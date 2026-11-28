@@ -174,7 +174,7 @@ const auditTargets: typeof inventory = {
     A1: [
       ['feelings', 'Ruh hâlini ve temel tercihini söyle', 'family'], ['forms', 'Ad, yaş ve iletişim bilgisiyle basit form doldur', 'numbers'],
       ['shift-note', 'Kısa vardiya çizelgesini oku ve yeni gün ile saat aralığını teyit et', 'numbers'],
-      ['sound-contrast', 'Sert/yumuşak ünsüzü ve sözcük vurgusunu ayır', 'script'], ['short-message', 'Davet veya adres içeren kısa mesaja cevap ver', 'repair'],
+      ['sound-contrast', 'Sert ve yumuşak ünsüzlerle sözcük anlamını ayırt et', 'script', 'ru.sound-contrast'], ['short-message', 'Davet veya adres içeren kısa mesaja cevap ver', 'repair'],
       ['contact-check', 'Kayıttaki iki bilgiyi teyit et ve yanlış olanı düzelt', 'forms'],
       ['routine-clock', 'Düzenli bir günü ve saat istisnasını anlat', 'feelings'],
       ['product-fit', 'Renk ve beden belirterek uygun ürünü iste', 'order'],
@@ -194,7 +194,7 @@ const auditTargets: typeof inventory = {
     ],
     B1: [
       ['feelings-story', 'Kişisel hikâyede beklenti ve duygu değişimini anlat', 'account'], ['cultural-visit', 'Bir kültürel deneyimi ziyaretçiye açıkla', 'culture'],
-      ['creative', 'Film veya öyküye gerekçeli kişisel tepki ver', 'account'], ['intonation', 'Soru, teyit ve vurguyla yanlış anlamayı onar', 'service'],
+      ['creative', 'Film veya öyküye gerekçeli kişisel tepki ver', 'account'], ['intonation', 'Soru, teyit ve vurguyla yanlış anlamayı onar', 'service', 'ru.clarify-intent'],
       ['community', 'Gündelik toplumsal öneriye iki tarafın ihtiyacıyla yanıt ver', 'opinion'],
     ],
     B2: [

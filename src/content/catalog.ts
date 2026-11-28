@@ -18,6 +18,7 @@ import { englishLife } from './curriculum/life-en'
 import { russianCommunity } from './curriculum/community-ru'
 import { englishSocial } from './curriculum/social-en'
 import { russianHome } from './curriculum/home-ru'
+import { russianCommunication } from './curriculum/communication-ru'
 import { englishSeminar } from './curriculum/seminar-en'
 import { russianSeminar } from './curriculum/seminar-ru'
 import { englishHome } from './curriculum/home-en'
@@ -71,7 +72,7 @@ export const baselineCatalog: Record<Language, Course> = {
   es: publishCourse(spanishCourse),
 }
 
-const batch = { en: [...englishBatch, ...englishTravel, ...englishAdvanced, ...englishInteraction, ...englishHealth, ...englishLife, ...englishSocial, ...englishSeminar, ...englishHome], ru: [...russianBatch, ...russianMovement, ...russianAdvanced, ...russianNarrative, ...russianCommunity, ...russianHome, ...russianSeminar] }
+const batch = { en: [...englishBatch, ...englishTravel, ...englishAdvanced, ...englishInteraction, ...englishHealth, ...englishLife, ...englishSocial, ...englishSeminar, ...englishHome], ru: [...russianBatch, ...russianMovement, ...russianAdvanced, ...russianNarrative, ...russianCommunity, ...russianHome, ...russianSeminar, ...russianCommunication] }
 
 function extend(language: 'en' | 'ru', extension: typeof enExperience | typeof ruExperience, packs: typeof packedLessons) {
   const course = baselineCatalog[language]

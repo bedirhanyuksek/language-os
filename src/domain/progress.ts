@@ -287,14 +287,15 @@ export function routeLessons(state: LearningState, course: Course) {
   const bridge = bridgeLesson(course)
   const includeBridge = bridge && needsBridge(course, state, bridge)
   const skipStarter = course.language === 'en' && !needsEnglishStarter(state)
-  const starterObjectives = new Set<string>()
+  const excludedObjectives = new Set<string>()
   return course.unit.lessons.filter((lesson) => {
     // The catalog orders prerequisites before their dependents.
-    if (skipStarter && (lesson.objective.level === 'A1' || lesson.prerequisites.some((id) => starterObjectives.has(id)))) {
-      starterObjectives.add(lesson.objective.id)
+    if ((lesson === bridge && !includeBridge) || (skipStarter && lesson.objective.level === 'A1') ||
+      lesson.prerequisites.some((id) => excludedObjectives.has(id))) {
+      excludedObjectives.add(lesson.objective.id)
       return false
     }
-    return levelSchema.options.indexOf(lesson.objective.level) <= targetIndex && (lesson !== bridge || includeBridge)
+    return levelSchema.options.indexOf(lesson.objective.level) <= targetIndex
   })
 }
 

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { catalog } from '../src/content/catalog'
+import { russianCommunication } from '../src/content/curriculum/communication-ru'
 import { additionsFor, loadPacks, packedLessons } from '../src/content/curriculum/packs'
 import { outcomesFor } from '../src/content/curriculum/inventory'
 import { audioMaterials } from '../scripts/curriculum-audio-inventory'
@@ -141,8 +142,10 @@ test('Phase 5 adds explicit senses and complete TTS work without packaging unrev
   expect(Object.fromEntries(Object.keys(catalog).map((language) => [language,
     second.filter((item) => item.language === language).map(({ entry }) => entry.level)])))
     .toEqual({ en: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], ru: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], es: ['A2', 'B1', 'B1', 'B1'] })
+  const textPracticeIds = new Set(russianCommunication.filter(({ audioMode }) => audioMode === 'script-practice').map(({ id }) => id))
   const deferredRussianAudio = new Set(russianFirstWave.lessons.filter(({ audioMode }) => audioMode === 'script-practice').map(({ id }) => id))
-  const existingAudioMaterials = materials.filter(({ lessonId }) => !deferredRussianAudio.has(lessonId))
+  for (const id of deferredRussianAudio) textPracticeIds.add(id)
+  const existingAudioMaterials = materials.filter(({ lessonId }) => !textPracticeIds.has(lessonId))
   expect(planCurriculumTts(existingAudioMaterials, pronunciation).filter(({ language, blocked }) => language === 'ru' && blocked)
     .length).toBeLessThanOrEqual(438)
   for (const { language, lesson } of deviceAudioPacks) {
