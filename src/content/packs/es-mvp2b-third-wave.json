@@ -1,0 +1,2299 @@
+{
+  "format": 1,
+  "language": "es",
+  "lessons": [
+    {
+      "id": "es.farmacia-necesidad",
+      "level": "A1",
+      "outcome": "A1.farmacia-necesidad",
+      "prerequisite": [
+        "es.objetos-perdidos"
+      ],
+      "title": "Eczanede temel ihtiyacını belirt",
+      "objective": "Temel bir belirtiyi veya ürün ihtiyacını söyle ve görevliye bir soru sor.",
+      "audioMode": "script-practice",
+      "situation": "Bir eczanede basit ihtiyacını ve almak istediğin ürün miktarını belirt.",
+      "bridge": "«Tener» ile sahiplikten sonra bazı belirtileri «tengo» ile ifade et.",
+      "grammarStrands": [
+        "«Tener» ve yaygın belirtiler",
+        "«Necesito» ve kibar ürün sorusu"
+      ],
+      "models": [
+        {
+          "phrase": "Tengo tos. Mi hijo tiene fiebre.",
+          "explanation": "«Tengo / tiene» kişinin değiştiğini gösterir. «Tengo tos» ve «tiene fiebre» sabit belirtme kalıplarıdır."
+        },
+        {
+          "phrase": "Necesito un termómetro. ¿Tiene pañuelos de papel?",
+          "explanation": "«Necesito + isim» ihtiyacı bildirir. «¿Tiene…?» görevliye ürünü sorar. İsimden önce un/una doğru cinsiyete uyar."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«Tener» ve yaygın belirtiler",
+          "incorrect": "Yo tiene tos.",
+          "correct": "Yo tengo tos.",
+          "explanation": "«Tengo / tiene» kişinin değiştiğini gösterir. «Tengo tos» ve «tiene fiebre» sabit belirtme kalıplarıdır.",
+          "guided": [
+            [
+              "Yo ___ tos.",
+              "tengo"
+            ],
+            [
+              "Mi hija ___ fiebre.",
+              "tiene"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Boğazda ağrım var» yaz. «Tengo» ve «dolor de garganta» kullan.",
+              "Tengo dolor de garganta."
+            ],
+            [
+              "«Kız kardeşimin öksürüğü var» yaz.",
+              "Mi hermana tiene tos."
+            ]
+          ],
+          "delayed": [
+            [
+              "Eczacıya çocuk için «Oğlumun ateşi var» yaz.",
+              "Mi hijo tiene fiebre."
+            ],
+            [
+              "Arkadaşına «Benim baş ağrım var» yaz.",
+              "Tengo dolor de cabeza."
+            ]
+          ]
+        },
+        {
+          "label": "«Necesito» ve kibar ürün sorusu",
+          "incorrect": "Necesito una termómetro.",
+          "correct": "Necesito un termómetro.",
+          "explanation": "«Necesito + isim» ihtiyacı bildirir. «¿Tiene…?» görevliye ürünü sorar. İsimden önce un/una doğru cinsiyete uyar.",
+          "guided": [
+            [
+              "Necesito ___ termómetro.",
+              "un"
+            ],
+            [
+              "Necesito ___ caja de pañuelos.",
+              "una"
+            ]
+          ],
+          "transfer": [
+            [
+              "Eczacıya «Kâğıt mendiliniz var mı?» sor.",
+              "¿Tiene pañuelos de papel?"
+            ],
+            [
+              "«Bir kutu mendile ihtiyacım var» yaz.",
+              "Necesito una caja de pañuelos."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Yara bandınız var mı?» diye sor. Yara bantları: tiritas.",
+              "¿Tiene tiritas?"
+            ],
+            [
+              "«Bir paket sargı bezine ihtiyacım var» yaz. Paquete de gasas.",
+              "Necesito un paquete de gasas."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "dolor de garganta",
+        "meaning": "boğaz ağrısı",
+        "example": "Tengo dolor de garganta.",
+        "pronunciation": "do-LOR de gar-GAN-ta",
+        "usage": "Eczacıya belirtinin yerini söylemek için kullanılır.",
+        "collocations": [
+          "tener dolor de garganta",
+          "decir que tiene dolor de garganta"
+        ],
+        "recognize": [
+          "Tengo dolor de garganta. «dolor de garganta» bu cümlede ne anlama geliyor?",
+          "boğaz ağrısı",
+          "baş ağrısı",
+          "öksürük",
+          "Eczacıya belirtinin yerini söylemek için kullanılır."
+        ],
+        "recall": [
+          "Boğaz ağrısını üç kelimeyle yaz.",
+          "dolor de garganta"
+        ],
+        "use": "Eczacıya bir arkadaşının boğaz ağrısı olduğunu söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "termómetro digital",
+          "meaning": "dijital termometre",
+          "example": "¿Tiene un termómetro digital?",
+          "pronunciation": "ter-MO-me-tro di-hi-TAL",
+          "usage": "Sıcaklığı ekranda gösteren araç.",
+          "collocations": [
+            "pedir un termómetro digital",
+            "comprar un termómetro digital"
+          ],
+          "recognize": [
+            "¿Tiene un termómetro digital? «termómetro digital» bu cümlede ne anlama geliyor?",
+            "dijital termometre",
+            "ilaç kutusu",
+            "ateş",
+            "Sıcaklığı ekranda gösteren araç."
+          ],
+          "recall": [
+            "Ekranlı sıcaklık ölçerin adını yaz.",
+            "termómetro digital"
+          ],
+          "use": "Başka bir müşteri için dijital termometre iste."
+        },
+        {
+          "term": "pañuelos de papel",
+          "meaning": "kâğıt mendiller",
+          "example": "Busco pañuelos de papel.",
+          "pronunciation": "pa-NYWE-los de pa-PEL",
+          "usage": "Tek kullanımlık kâğıt mendiller.",
+          "collocations": [
+            "una caja de pañuelos de papel",
+            "pedir pañuelos de papel"
+          ],
+          "recognize": [
+            "Busco pañuelos de papel. «pañuelos de papel» bu cümlede ne anlama geliyor?",
+            "kâğıt mendiller",
+            "sargı bezleri",
+            "kâğıt tabaklar",
+            "Tek kullanımlık kâğıt mendiller."
+          ],
+          "recall": [
+            "Kâğıttan yapılan mendilleri adlandır.",
+            "pañuelos de papel"
+          ],
+          "use": "Görevliye iki paket mendil istediğini söyle."
+        },
+        {
+          "term": "paquete de gasas",
+          "meaning": "gazlı bez paketi",
+          "example": "Hay un paquete de gasas en el mostrador.",
+          "pronunciation": "pa-KE-te de GA-sas",
+          "usage": "İçinde birden çok gazlı bez bulunan paket.",
+          "collocations": [
+            "pedir un paquete de gasas",
+            "abrir un paquete de gasas"
+          ],
+          "recognize": [
+            "Hay un paquete de gasas en el mostrador. «paquete de gasas» bu cümlede ne anlama geliyor?",
+            "gazlı bez paketi",
+            "vitamin kutusu",
+            "termometre",
+            "İçinde birden çok gazlı bez bulunan paket."
+          ],
+          "recall": [
+            "Birden fazla gazlı bez içeren paketi adlandır.",
+            "paquete de gasas"
+          ],
+          "use": "Görevliye gazlı bez paketinin fiyatını sor."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "pañuelos",
+          "cue": "mendiller"
+        }
+      ],
+      "input": {
+        "text": "Cliente: Tengo tos. ¿Tiene pañuelos de papel?\nFarmacéutica: Sí, una caja cuesta tres euros. También hay termómetros digitales.",
+        "reading": [
+          "Müşterinin belirttiği belirti ne?",
+          "öksürük",
+          "baş ağrısı",
+          "ateş",
+          "Tengo tos.",
+          "Tengo tos."
+        ],
+        "transcript": "Leamos el primer aviso. Cliente: Tengo tos. ¿Tiene pañuelos de papel? Farmacéutica: Sí, una caja cuesta tres euros. También hay termómetros digitales.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Mendil kutusu kaç avro?",
+          "üç",
+          "iki",
+          "beş",
+          "una caja cuesta tres euros.",
+          "una caja cuesta tres euros."
+        ],
+        "detail": [
+          "Mendil dışında ne var?",
+          "dijital termometre",
+          "sargı bezi",
+          "yara bandı",
+          "También hay termómetros digitales.",
+          "También hay termómetros digitales."
+        ]
+      },
+      "retry": {
+        "text": "Cliente: Mi hija tiene fiebre. Necesito un termómetro.\nFarmacéutico: Hay un termómetro digital en el mostrador. Las gasas están en el estante.",
+        "reading": [
+          "Kimin ateşi var?",
+          "müşterinin kızının",
+          "görevlinin",
+          "müşterinin",
+          "Mi hija tiene fiebre.",
+          "Mi hija tiene fiebre."
+        ],
+        "transcript": "Veamos el segundo caso. Cliente: Mi hija tiene fiebre. Necesito un termómetro. Farmacéutico: Hay un termómetro digital en el mostrador. Las gasas están en el estante.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Müşteri ne istiyor?",
+          "termometre",
+          "mendil",
+          "gazlı bez",
+          "Necesito un termómetro.",
+          "Necesito un termómetro."
+        ],
+        "detail": [
+          "Gazlı bezler nerede?",
+          "rafta",
+          "tezgâhta",
+          "girişte",
+          "Las gasas están en el estante.",
+          "Las gasas están en el estante."
+        ]
+      },
+      "writing": {
+        "prompt": "Eczacıya oğlunun boğazı ağrıdığını ve bir kutu kâğıt mendile ihtiyacın olduğunu söyle. Termometre olup olmadığını sor.",
+        "sample": "Mi hijo tiene dolor de garganta. Necesito una caja de pañuelos de papel. ¿Tiene un termómetro digital?",
+        "revision": "Mendil yerine sargı bezi istiyorsun. Yalnızca ürün ihtiyacını değiştir.",
+        "criteria": [
+          "Belirti doğru kişiye ait.",
+          "Ürün ihtiyacı ve soru ayrı."
+        ]
+      },
+      "speaking": "Eczacıya kısa bir ihtiyaç bildir ve ürünün varlığını veya fiyatını sor.",
+      "speakingContext": "daily_conversation",
+      "approach": "contrast",
+      "readingUse": "Temel bir belirtiyi veya ürün ihtiyacını söyle ve görevliye bir soru sor.",
+      "listeningUse": "Bu metin sesli prova içindir. İncelenmiş kayıt olmadığı için dinleme kanıtı üretilmez.",
+      "recovery": {
+        "reading": "Yanıtı hangi satırın ve hangi ayrıntının desteklediğine bak.",
+        "main": "Önce isteği veya kararı bul.",
+        "detail": "Sorudaki kişi, sayı veya koşulu ilgili ifadeyle eşleştir."
+      },
+      "readingPurpose": "Temel bir belirtiyi veya ürün ihtiyacını söyle ve görevliye bir soru sor.",
+      "genres": {
+        "reading": "eczane diyaloğu",
+        "listening": "yazılı prova",
+        "writing": "eczacıya kısa rica"
+      }
+    },
+    {
+      "id": "es.mercado-cantidades",
+      "level": "A1",
+      "outcome": "A1.mercado-cantidades",
+      "prerequisite": [
+        "es.cafe",
+        "es.numeros"
+      ],
+      "title": "Pazarda ölçü ve ek miktar iste",
+      "objective": "Bir ürünü sayıyla veya birimle iste ve gereken ek miktarı söyle.",
+      "audioMode": "script-practice",
+      "situation": "Pazarda ürünler tane, şişe ya da kilo ile satılıyor. Alışveriş listeni satıcıya doğru ölçüyle ver.",
+      "bridge": "Kafede ürün ve fiyat söyledin. Bu sefer ürünün satıldığı birimi de söyle.",
+      "grammarStrands": [
+        "«De» ile ölçü ve içindekiler",
+        "«Otro / otra» ile bir tane daha"
+      ],
+      "models": [
+        {
+          "phrase": "Quiero medio kilo de peras y una botella de agua.",
+          "explanation": "Birimin ardından «de» ve ürün gelir. «Medio kilo» yarım kilo. Sıvı için «una botella de…» kullanılır."
+        },
+        {
+          "phrase": "Quiero otra botella. ¿Tiene otro paquete?",
+          "explanation": "«Otro/a» bir tane daha veya farklı bir tane anlamı verebilir. İsmin cinsiyetine uyar. Tek başına söylendiğinde önceki nesneye bağlanır."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«De» ile ölçü ve içindekiler",
+          "incorrect": "Quiero medio kilo peras.",
+          "correct": "Quiero medio kilo de peras.",
+          "explanation": "Birimin ardından «de» ve ürün gelir. «Medio kilo» yarım kilo. Sıvı için «una botella de…» kullanılır.",
+          "guided": [
+            [
+              "Un kilo ___ tomates.",
+              "de"
+            ],
+            [
+              "Yarım kilo: ___ kilo.",
+              "medio"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Bir kilo elma istiyorum» yaz.",
+              "Quiero un kilo de manzanas."
+            ],
+            [
+              "«İki şişe su istiyorum» yaz.",
+              "Quiero dos botellas de agua."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Yarım kilo üzüm istiyorum» yaz.",
+              "Quiero medio kilo de uvas."
+            ],
+            [
+              "Pazar notuna «bir poşet patates» yaz.",
+              "una bolsa de patatas",
+              "una bolsa de papas"
+            ]
+          ]
+        },
+        {
+          "label": "«Otro / otra» ile bir tane daha",
+          "incorrect": "Quiero otro botella.",
+          "correct": "Quiero otra botella.",
+          "explanation": "«Otro/a» bir tane daha veya farklı bir tane anlamı verebilir. İsmin cinsiyetine uyar. Tek başına söylendiğinde önceki nesneye bağlanır.",
+          "guided": [
+            [
+              "___ bolsa, por favor. (bir tane daha)",
+              "Otra"
+            ],
+            [
+              "___ paquete, por favor. (bir tane daha)",
+              "Otro"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Bir poşet daha istiyorum» yaz.",
+              "Quiero otra bolsa."
+            ],
+            [
+              "«Başka bir kutunuz var mı?» yaz.",
+              "¿Tiene otra caja?"
+            ]
+          ],
+          "delayed": [
+            [
+              "Piknik için «Bir şişe daha, lütfen» yaz.",
+              "Otra botella, por favor."
+            ],
+            [
+              "Kasada «Bir paket daha istiyorum» yaz.",
+              "Quiero otro paquete."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "medio kilo",
+        "meaning": "yarım kilo",
+        "example": "Son dos euros por medio kilo.",
+        "pronunciation": "ME-dyo KI-lo",
+        "usage": "Bir kilogramın yarısı.",
+        "collocations": [
+          "pedir medio kilo",
+          "pesar medio kilo"
+        ],
+        "recognize": [
+          "Son dos euros por medio kilo. «medio kilo» bu cümlede ne anlama geliyor?",
+          "yarım kilo",
+          "iki kilo",
+          "bir litre",
+          "Bir kilogramın yarısı."
+        ],
+        "recall": [
+          "Yarım kilogramı İspanyolca yaz.",
+          "medio kilo"
+        ],
+        "use": "Pazarda yarım kilo armut iste."
+      },
+      "additionalWords": [
+        {
+          "term": "botella de agua",
+          "meaning": "su şişesi",
+          "example": "Traigo una botella de agua.",
+          "pronunciation": "bo-TE-ya de A-gwa",
+          "usage": "Su ile doldurulmuş şişe.",
+          "collocations": [
+            "pedir una botella de agua",
+            "abrir una botella de agua"
+          ],
+          "recognize": [
+            "Traigo una botella de agua. «botella de agua» bu cümlede ne anlama geliyor?",
+            "su şişesi",
+            "boş kutu",
+            "kâğıt poşet",
+            "Su ile doldurulmuş şişe."
+          ],
+          "recall": [
+            "İçinde su olan şişeyi adlandır.",
+            "botella de agua"
+          ],
+          "use": "Piknik için iki su şişesi iste."
+        },
+        {
+          "term": "bolsa de patatas",
+          "meaning": "patates poşeti",
+          "example": "Quiero una bolsa de patatas.",
+          "pronunciation": "BOL-sa de pa-TA-tas",
+          "usage": "Bir poşete konan patates miktarı.",
+          "collocations": [
+            "pesar una bolsa de patatas",
+            "comprar una bolsa de patatas"
+          ],
+          "recognize": [
+            "Quiero una bolsa de patatas. «bolsa de patatas» bu cümlede ne anlama geliyor?",
+            "patates poşeti",
+            "armut kutusu",
+            "patates sepeti",
+            "Bir poşete konan patates miktarı."
+          ],
+          "recall": [
+            "Bir poşet patatesi yaz.",
+            "bolsa de patatas"
+          ],
+          "use": "Satıcıya patates poşetinin kaç kilo olduğunu sor."
+        },
+        {
+          "term": "vender por kilos",
+          "meaning": "kiloyla satmak",
+          "example": "Aquí venden por kilos.",
+          "pronunciation": "ben-DER por KI-los",
+          "usage": "Ürünün ağırlığa göre fiyatlandırılması.",
+          "collocations": [
+            "vender fruta por kilos",
+            "vender por kilos en el mercado"
+          ],
+          "recognize": [
+            "Aquí venden por kilos. «vender por kilos» bu cümlede ne anlama geliyor?",
+            "kiloyla satmak",
+            "adetle satmak",
+            "şişeyle satmak",
+            "Ürünün ağırlığa göre fiyatlandırılması."
+          ],
+          "recall": [
+            "Ağırlığı kilo üzerinden satmayı mastarla yaz.",
+            "vender por kilos"
+          ],
+          "use": "Yiyeceğin tane yerine kiloyla satılıp satılmadığını sor."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "kilo",
+          "cue": "ağırlık birimi"
+        }
+      ],
+      "input": {
+        "text": "Puesto 8. Peras, tres euros el kilo. Tomates, dos euros el kilo. La botella de agua cuesta un euro. Las patatas se venden por bolsas.",
+        "reading": [
+          "Hangi ürün poşetle satılıyor?",
+          "patates",
+          "domates",
+          "armut",
+          "Las patatas se venden por bolsas.",
+          "Las patatas se venden por bolsas."
+        ],
+        "transcript": "Leamos el primer aviso. Puesto 8. Peras, tres euros el kilo. Tomates, dos euros el kilo. La botella de agua cuesta un euro. Las patatas se venden por bolsas.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Armutun kilosu kaç avro?",
+          "üç",
+          "iki",
+          "bir",
+          "Peras, tres euros el kilo.",
+          "Peras, tres euros el kilo."
+        ],
+        "detail": [
+          "Hangi ürün bir avro?",
+          "su şişesi",
+          "domates kilosu",
+          "armut kilosu",
+          "La botella de agua cuesta un euro.",
+          "La botella de agua cuesta un euro."
+        ]
+      },
+      "retry": {
+        "text": "Mercado del barrio. Uvas, cuatro euros el kilo. Medio kilo cuesta dos euros. En el puesto 3 hay dos bolsas pequeñas de cebollas.",
+        "reading": [
+          "Yarım kilo üzüm kaç avro?",
+          "iki",
+          "dört",
+          "üç",
+          "Medio kilo cuesta dos euros.",
+          "Medio kilo cuesta dos euros."
+        ],
+        "transcript": "Veamos el segundo caso. Mercado del barrio. Uvas, cuatro euros el kilo. Medio kilo cuesta dos euros. En el puesto 3 hay dos bolsas pequeñas de cebollas.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Küçük soğan poşetleri nerede?",
+          "üçüncü tezgahta",
+          "dördüncü tezgahta",
+          "dışarıda",
+          "En el puesto 3",
+          "En el puesto 3"
+        ],
+        "detail": [
+          "Kaç küçük poşet var?",
+          "iki",
+          "bir",
+          "üç",
+          "hay dos bolsas pequeñas de cebollas.",
+          "hay dos bolsas pequeñas de cebollas."
+        ]
+      },
+      "writing": {
+        "prompt": "Satıcıya yarım kilo armut ve iki şişe su istediğini yaz. Ardından bir şişe daha iste.",
+        "sample": "Quiero medio kilo de peras y dos botellas de agua. Otra botella, por favor.",
+        "revision": "Armutlar bitti. İlk ürünü yarım kilo üzümle değiştir.",
+        "criteria": [
+          "Ölçü ve ürün uyumlu.",
+          "Ek miktar açık."
+        ]
+      },
+      "speaking": "Pazarda iki farklı birimle sipariş ver ve bir kaleme ek miktar iste.",
+      "speakingContext": "daily_conversation",
+      "approach": "sequence",
+      "readingUse": "Bir ürünü sayıyla veya birimle iste ve gereken ek miktarı söyle.",
+      "listeningUse": "Bu metin sesli prova içindir. İncelenmiş kayıt olmadığı için dinleme kanıtı üretilmez.",
+      "recovery": {
+        "reading": "Yanıtı hangi satırın ve hangi ayrıntının desteklediğine bak.",
+        "main": "Önce isteği veya kararı bul.",
+        "detail": "Sorudaki kişi, sayı veya koşulu ilgili ifadeyle eşleştir."
+      },
+      "readingPurpose": "Bir ürünü sayıyla veya birimle iste ve gereken ek miktarı söyle.",
+      "genres": {
+        "reading": "pazar fiyat çizelgesi",
+        "listening": "yazılı prova",
+        "writing": "pazar sipariş notu"
+      }
+    },
+    {
+      "id": "es.visita-fecha",
+      "level": "A1",
+      "outcome": "A1.visita-fecha",
+      "prerequisite": [
+        "es.horario-diario",
+        "es.horario-servicio"
+      ],
+      "title": "Ziyaret günü ve uygunluğu bildir",
+      "objective": "İki günlük seçenek arasından uygun ziyaret gününü ve kimin gelebileceğini bildir.",
+      "audioMode": "script-practice",
+      "situation": "Arkadaşların bahçeye gidecek. İki haftalık bilgi arasında bu ziyaretin gününü seç.",
+      "bridge": "Rutin çizelgesini öğrendin. «El» ile tek tarihi, «los» ile düzeni ayır.",
+      "grammarStrands": [
+        "Tek gün ve haftalık tekrar",
+        "«Voy / vas» ve «a + hedef»"
+      ],
+      "models": [
+        {
+          "phrase": "El jueves voy al jardín. Los jueves trabajo.",
+          "explanation": "«El jueves» söz konusu perşembeyi, «los jueves» her perşembe düzenini gösterir. Bu ad «jueves» biçimini korur."
+        },
+        {
+          "phrase": "Voy al jardín. ¿Vas a la estación con Ana?",
+          "explanation": "«A + el = al». «A la» ayrı kalır. «Voy» kendi hareketin, «vas» tanıdığın kişinin hareketidir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Tek gün ve haftalık tekrar",
+          "incorrect": "Los jueves voy al jardín. (yalnız bu hafta)",
+          "correct": "El jueves voy al jardín.",
+          "explanation": "«El jueves» söz konusu perşembeyi, «los jueves» her perşembe düzenini gösterir. Bu ad «jueves» biçimini korur.",
+          "guided": [
+            [
+              "___ lunes estudio cada semana.",
+              "Los"
+            ],
+            [
+              "___ martes voy al museo esta semana.",
+              "El"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Cumaları çalışıyorum» yaz.",
+              "Los viernes trabajo."
+            ],
+            [
+              "«Bu hafta pazartesi müzeye gidiyorum» yaz. «El lunes» kullan.",
+              "El lunes voy al museo.",
+              "Esta semana voy al museo el lunes."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Bu hafta çarşamba kütüphaneye gidiyorum» yaz. «El miércoles» ile başla.",
+              "El miércoles voy a la biblioteca."
+            ],
+            [
+              "«Cumartesileri evde kahvaltı yapıyorum» yaz.",
+              "Los sábados desayuno en casa."
+            ]
+          ]
+        },
+        {
+          "label": "«Voy / vas» ve «a + hedef»",
+          "incorrect": "Voy a el jardín.",
+          "correct": "Voy al jardín.",
+          "explanation": "«A + el = al». «A la» ayrı kalır. «Voy» kendi hareketin, «vas» tanıdığın kişinin hareketidir.",
+          "guided": [
+            [
+              "Voy ___ cine.",
+              "al"
+            ],
+            [
+              "¿Vas ___ la biblioteca?",
+              "a"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Kütüphaneye gidiyorum» yaz.",
+              "Voy a la biblioteca."
+            ],
+            [
+              "«Parka Laura ile gidiyor musun?» yaz.",
+              "¿Vas al parque con Laura?"
+            ]
+          ],
+          "delayed": [
+            [
+              "«Müzeye Pablo ile gidiyorum» yaz.",
+              "Voy al museo con Pablo."
+            ],
+            [
+              "«Meydana arkadaşlarınla gidiyor musun?» yaz.",
+              "¿Vas a la plaza con tus amigos?"
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "los jueves",
+        "meaning": "perşembeleri",
+        "example": "Los jueves no trabajo.",
+        "pronunciation": "los HWE-bes",
+        "usage": "Haftada bir yinelenen günü bildirir.",
+        "collocations": [
+          "trabajar los jueves",
+          "quedar los jueves"
+        ],
+        "recognize": [
+          "Los jueves no trabajo. «los jueves» bu cümlede ne anlama geliyor?",
+          "perşembeleri",
+          "bu perşembe",
+          "hafta sonu",
+          "Haftada bir yinelenen günü bildirir."
+        ],
+        "recall": [
+          "Yinelenen perşembe günlerini yaz.",
+          "los jueves"
+        ],
+        "use": "Arkadaşına düzenli olarak hangi gün gelebileceğini söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "esta semana",
+          "meaning": "bu hafta",
+          "example": "Esta semana voy el martes.",
+          "pronunciation": "ES-ta se-MA-na",
+          "usage": "İçinde bulunulan hafta.",
+          "collocations": [
+            "volver esta semana",
+            "quedar esta semana"
+          ],
+          "recognize": [
+            "Esta semana voy el martes. «esta semana» bu cümlede ne anlama geliyor?",
+            "bu hafta",
+            "gelecek ay",
+            "her hafta",
+            "İçinde bulunulan hafta."
+          ],
+          "recall": [
+            "Şu anki haftayı belirten ifadeyi yaz.",
+            "esta semana"
+          ],
+          "use": "Tek seferlik ziyaretin bu hafta olduğunu bildir."
+        },
+        {
+          "term": "jardín público",
+          "meaning": "halk bahçesi",
+          "example": "Voy al jardín público.",
+          "pronunciation": "har-DIN PU-bli-ko",
+          "usage": "Halka açık bahçe.",
+          "collocations": [
+            "visitar el jardín público",
+            "entrar en el jardín público"
+          ],
+          "recognize": [
+            "Voy al jardín público. «jardín público» bu cümlede ne anlama geliyor?",
+            "halk bahçesi",
+            "özel otopark",
+            "kapalı pazar",
+            "Halka açık bahçe."
+          ],
+          "recall": [
+            "Halka açık bahçeyi adlandır.",
+            "jardín público"
+          ],
+          "use": "Bir tanıdığa bahçeye hangi gün gideceğini söyle."
+        },
+        {
+          "term": "ir con alguien",
+          "meaning": "biriyle gitmek",
+          "example": "Quiero ir con alguien.",
+          "pronunciation": "ir kon AL-gyen",
+          "usage": "Bir yere bir başka kişiyle gitmeyi anlatır.",
+          "collocations": [
+            "ir con alguien a la plaza",
+            "poder ir con alguien"
+          ],
+          "recognize": [
+            "Quiero ir con alguien. «ir con alguien» bu cümlede ne anlama geliyor?",
+            "biriyle gitmek",
+            "yalnız gitmek",
+            "birini aramak",
+            "Bir yere bir başka kişiyle gitmeyi anlatır."
+          ],
+          "recall": [
+            "Eşlik eden kişiyle gitmeyi mastarla yaz.",
+            "ir con alguien"
+          ],
+          "use": "Arkadaşına yalnız mı biriyle mi gideceğini söyle."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "jueves",
+          "cue": "haftanın bir günü"
+        }
+      ],
+      "input": {
+        "text": "Visita al jardín. Ana va el jueves de esta semana. Luis trabaja los jueves. Marta va al jardín el viernes y va con Luis.",
+        "reading": [
+          "Ana hangi gün gidiyor?",
+          "perşembe",
+          "cuma",
+          "pazartesi",
+          "Ana va el jueves de esta semana.",
+          "Ana va el jueves de esta semana."
+        ],
+        "transcript": "Leamos el primer aviso. Visita al jardín. Ana va el jueves de esta semana. Luis trabaja los jueves. Marta va al jardín el viernes y va con Luis.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Luis'in düzeni ne?",
+          "perşembeleri çalışmak",
+          "cumaları çalışmak",
+          "her gün bahçeye gitmek",
+          "Luis trabaja los jueves.",
+          "Luis trabaja los jueves."
+        ],
+        "detail": [
+          "Marta kiminle gidiyor?",
+          "Luis",
+          "Ana",
+          "yalnız",
+          "va con Luis.",
+          "va con Luis."
+        ]
+      },
+      "retry": {
+        "text": "Esta semana voy a la biblioteca el sábado. Los sábados normalmente voy al parque. Ana va conmigo a la biblioteca.",
+        "reading": [
+          "Bu hafta cumartesi nereye gidilecek?",
+          "kütüphane",
+          "park",
+          "sinema",
+          "voy a la biblioteca el sábado.",
+          "voy a la biblioteca el sábado."
+        ],
+        "transcript": "Veamos el segundo caso. Esta semana voy a la biblioteca el sábado. Los sábados normalmente voy al parque. Ana va conmigo a la biblioteca.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Normalde cumartesi nereye gidiliyor?",
+          "park",
+          "kütüphane",
+          "okul",
+          "Los sábados normalmente voy al parque.",
+          "Los sábados normalmente voy al parque."
+        ],
+        "detail": [
+          "Kütüphaneye kim eşlik edecek?",
+          "Ana",
+          "Luis",
+          "Marta",
+          "Ana va conmigo",
+          "Ana va conmigo"
+        ]
+      },
+      "writing": {
+        "prompt": "Arkadaşına normalde perşembeleri çalıştığını, bu hafta cuma günü Marta ile müzeye gideceğini yaz.",
+        "sample": "Los jueves trabajo. Esta semana voy al museo el viernes con Marta.",
+        "revision": "Ziyaret cuma yerine salıya alındı. Düzenli çalışma gününü değiştirme.",
+        "criteria": [
+          "Tek seferlik gün ve alışkanlık ayrılıyor.",
+          "Yer ve eşlik eden kişi açık."
+        ]
+      },
+      "speaking": "Arkadaşına alışılmış haftanı ve bu haftaya özel ziyaret gününü karşılaştırarak bildir.",
+      "speakingContext": "daily_conversation",
+      "approach": "contrast",
+      "readingUse": "İki günlük seçenek arasından uygun ziyaret gününü ve kimin gelebileceğini bildir.",
+      "listeningUse": "Bu metin sesli prova içindir. İncelenmiş kayıt olmadığı için dinleme kanıtı üretilmez.",
+      "recovery": {
+        "reading": "Yanıtı hangi satırın ve hangi ayrıntının desteklediğine bak.",
+        "main": "Önce isteği veya kararı bul.",
+        "detail": "Sorudaki kişi, sayı veya koşulu ilgili ifadeyle eşleştir."
+      },
+      "readingPurpose": "İki günlük seçenek arasından uygun ziyaret gününü ve kimin gelebileceğini bildir.",
+      "genres": {
+        "reading": "ziyaret takvimi",
+        "listening": "yazılı prova",
+        "writing": "ziyaret teyidi"
+      }
+    },
+    {
+      "id": "es.orientacion-edificio",
+      "level": "A1",
+      "outcome": "A1.orientacion-edificio",
+      "prerequisite": [
+        "es.turno-mostrador"
+      ],
+      "title": "Bina içinde hedefi teyit et",
+      "objective": "Bir levhadan hedefi bul ve yolun ilk adımını görevliye teyit ettir.",
+      "audioMode": "script-practice",
+      "situation": "Büyük bir binaya yandan girdin. Aradığın salon, giriş ve merdivenin yerini teyit et.",
+      "bridge": "«Está» ile bulunduğun yeri sordun. «Del / de la» ile bir konumu referans noktasına bağla.",
+      "grammarStrands": [
+        "«Del / de la» ile referans yeri",
+        "Bir yön adımını teyit etme"
+      ],
+      "models": [
+        {
+          "phrase": "La sala está enfrente del ascensor.",
+          "explanation": "«De + el = del». «De la» ayrı kalır. «Enfrente de» iki konumu karşı karşıya getirir."
+        },
+        {
+          "phrase": "¿Voy por este pasillo? ¿La sala está al final?",
+          "explanation": "«Por» geçtiğin güzergâhı bildirir. «Al final del pasillo» koridorun sonunu tarif eder."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«Del / de la» ile referans yeri",
+          "incorrect": "La sala está enfrente de el ascensor.",
+          "correct": "La sala está enfrente del ascensor.",
+          "explanation": "«De + el = del». «De la» ayrı kalır. «Enfrente de» iki konumu karşı karşıya getirir.",
+          "guided": [
+            [
+              "Enfrente ___ baño. (de + el)",
+              "del"
+            ],
+            [
+              "Al lado ___ entrada. (de + la)",
+              "de la"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Oda merdivenin karşısında» yaz. Merdiven: la escalera.",
+              "La sala está enfrente de la escalera."
+            ],
+            [
+              "«Gişe banyonun yanında» yaz. Gişe: la taquilla.",
+              "La taquilla está al lado del baño."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Çıkış bankonun karşısında» yaz. Banko: el mostrador.",
+              "La salida está enfrente del mostrador."
+            ],
+            [
+              "«Kayıt masası kapının yanında» yaz. Mesa de registro / puerta.",
+              "La mesa de registro está al lado de la puerta."
+            ]
+          ]
+        },
+        {
+          "label": "Bir yön adımını teyit etme",
+          "incorrect": "¿Voy para este pasillo? (geçilen yolu sorarken)",
+          "correct": "¿Voy por este pasillo?",
+          "explanation": "«Por» geçtiğin güzergâhı bildirir. «Al final del pasillo» koridorun sonunu tarif eder.",
+          "guided": [
+            [
+              "¿Voy ___ este pasillo?",
+              "por"
+            ],
+            [
+              "La sala está al final ___ pasillo.",
+              "del"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Şu kapıdan mı geçiyorum?» yaz.",
+              "¿Voy por esta puerta?",
+              "¿Paso por esta puerta?"
+            ],
+            [
+              "«Gişe koridorun sonunda mı?» yaz.",
+              "¿La taquilla está al final del pasillo?",
+              "¿Está la taquilla al final del pasillo?"
+            ]
+          ],
+          "delayed": [
+            [
+              "Gösteri için «Yan girişten mi giriyorum?» sor. «Entro» kullan.",
+              "¿Entro por la entrada lateral?"
+            ],
+            [
+              "«Salon merdivenin sonunda mı?» yaz.",
+              "¿La sala está al final de la escalera?",
+              "¿Está la sala al final de la escalera?"
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "entrada lateral",
+        "meaning": "yan giriş",
+        "example": "La entrada lateral está abierta.",
+        "pronunciation": "en-TRA-da la-te-RAL",
+        "usage": "Binanın yan tarafından girilen kapı.",
+        "collocations": [
+          "entrar por la entrada lateral",
+          "buscar la entrada lateral"
+        ],
+        "recognize": [
+          "La entrada lateral está abierta. «entrada lateral» bu cümlede ne anlama geliyor?",
+          "yan giriş",
+          "ana çıkış",
+          "üst kat",
+          "Binanın yan tarafından girilen kapı."
+        ],
+        "recall": [
+          "Binanın yanındaki girişi yaz.",
+          "entrada lateral"
+        ],
+        "use": "Ziyaretçiye yan girişten içeri girmesini söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "al final del pasillo",
+          "meaning": "koridorun sonunda",
+          "example": "La sala está al final del pasillo.",
+          "pronunciation": "al fi-NAL del pa-SI-yo",
+          "usage": "Koridorun sona erdiği noktayı gösterir.",
+          "collocations": [
+            "girar al final del pasillo",
+            "esperar al final del pasillo"
+          ],
+          "recognize": [
+            "La sala está al final del pasillo. «al final del pasillo» bu cümlede ne anlama geliyor?",
+            "koridorun sonunda",
+            "koridorun ortasında",
+            "binanın dışında",
+            "Koridorun sona erdiği noktayı gösterir."
+          ],
+          "recall": [
+            "Koridorun sonundaki yeri ifade et.",
+            "al final del pasillo"
+          ],
+          "use": "Birine koridorun sonunda beklemesini söyle."
+        },
+        {
+          "term": "enfrente del ascensor",
+          "meaning": "asansörün karşısında",
+          "example": "La taquilla está enfrente del ascensor.",
+          "pronunciation": "en-FREN-te del as-sen-SOR",
+          "usage": "Bir yerin asansörle karşı karşıya olduğunu bildirir.",
+          "collocations": [
+            "la mesa enfrente del ascensor",
+            "esperar enfrente del ascensor"
+          ],
+          "recognize": [
+            "La taquilla está enfrente del ascensor. «enfrente del ascensor» bu cümlede ne anlama geliyor?",
+            "asansörün karşısında",
+            "asansörün içinde",
+            "merdivenin yanında",
+            "Bir yerin asansörle karşı karşıya olduğunu bildirir."
+          ],
+          "recall": [
+            "Asansör karşısındaki yeri yaz.",
+            "enfrente del ascensor"
+          ],
+          "use": "Bir okulda odanın asansörün karşısında olduğunu söyle."
+        },
+        {
+          "term": "pasar por la puerta",
+          "meaning": "kapıdan geçmek",
+          "example": "Se puede pasar por la puerta gris.",
+          "pronunciation": "pa-SAR por la PWER-ta",
+          "usage": "Kapıyı izlenen rota üzerinde kullanmak.",
+          "collocations": [
+            "pasar por la puerta roja",
+            "tener que pasar por la puerta"
+          ],
+          "recognize": [
+            "Se puede pasar por la puerta gris. «pasar por la puerta» bu cümlede ne anlama geliyor?",
+            "kapıdan geçmek",
+            "kapıyı kapatmak",
+            "kapıyı aramak",
+            "Kapıyı izlenen rota üzerinde kullanmak."
+          ],
+          "recall": [
+            "Bir kapının içinden geçmeyi mastarla yaz.",
+            "pasar por la puerta"
+          ],
+          "use": "Ziyaretçiye hangi kapıdan geçmesi gerektiğini bildir."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "entrada lateral",
+          "cue": "yan giriş"
+        }
+      ],
+      "input": {
+        "text": "Entrada lateral abierta. Sala azul al final del pasillo. La taquilla está enfrente del ascensor. El baño está al lado de la escalera.",
+        "reading": [
+          "Mavi salon nerede?",
+          "koridorun sonunda",
+          "asansörün yanında",
+          "girişte",
+          "Sala azul al final del pasillo.",
+          "Sala azul al final del pasillo."
+        ],
+        "transcript": "Leamos el primer aviso. Entrada lateral abierta. Sala azul al final del pasillo. La taquilla está enfrente del ascensor. El baño está al lado de la escalera.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Gişe nerede?",
+          "asansörün karşısında",
+          "merdivenin yanında",
+          "salonun içinde",
+          "La taquilla está enfrente del ascensor.",
+          "La taquilla está enfrente del ascensor."
+        ],
+        "detail": [
+          "Hangi giriş açık?",
+          "yan giriş",
+          "arka çıkış",
+          "merdiven",
+          "Entrada lateral abierta.",
+          "Entrada lateral abierta."
+        ]
+      },
+      "retry": {
+        "text": "Para el aula verde, pasa por la puerta gris. El aula está enfrente de la escalera. La oficina está al final del pasillo.",
+        "reading": [
+          "Yeşil sınıfa giderken hangi kapıdan geçilir?",
+          "gri",
+          "yeşil",
+          "mavi",
+          "pasa por la puerta gris.",
+          "pasa por la puerta gris."
+        ],
+        "transcript": "Veamos el segundo caso. Para el aula verde, pasa por la puerta gris. El aula está enfrente de la escalera. La oficina está al final del pasillo.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Sınıf nerede?",
+          "merdivenin karşısında",
+          "ofisin yanında",
+          "koridorun sonunda",
+          "El aula está enfrente de la escalera.",
+          "El aula está enfrente de la escalera."
+        ],
+        "detail": [
+          "Koridor sonunda ne var?",
+          "ofis",
+          "sınıf",
+          "gişe",
+          "La oficina está al final del pasillo.",
+          "La oficina está al final del pasillo."
+        ]
+      },
+      "writing": {
+        "prompt": "Bir görevliye yan girişten geçip geçmeyeceğini sor. Mavi salonun asansörün karşısında olduğunu teyit et.",
+        "sample": "¿Entro por la entrada lateral? ¿La sala azul está enfrente del ascensor?",
+        "revision": "Salon merdivenin yanında. Yalnızca konum sorusunu güncelle.",
+        "criteria": [
+          "Geçilen yer ve hedef konumu ayrılıyor.",
+          "«Del / de la» doğru."
+        ]
+      },
+      "speaking": "Bir ziyaretçiye hangi kapıdan geçeceğini ve aradığı yerin neyin yanında olduğunu teyit ettir.",
+      "speakingContext": "daily_conversation",
+      "approach": "contrast",
+      "readingUse": "Bir levhadan hedefi bul ve yolun ilk adımını görevliye teyit ettir.",
+      "listeningUse": "Bu metin sesli prova içindir. İncelenmiş kayıt olmadığı için dinleme kanıtı üretilmez.",
+      "recovery": {
+        "reading": "Yanıtı hangi satırın ve hangi ayrıntının desteklediğine bak.",
+        "main": "Önce isteği veya kararı bul.",
+        "detail": "Sorudaki kişi, sayı veya koşulu ilgili ifadeyle eşleştir."
+      },
+      "readingPurpose": "Bir levhadan hedefi bul ve yolun ilk adımını görevliye teyit ettir.",
+      "genres": {
+        "reading": "bina yön levhası",
+        "listening": "yazılı prova",
+        "writing": "ziyaretçiye yer tarifi"
+      }
+    },
+    {
+      "id": "es.entrega-confirmada",
+      "level": "A2",
+      "outcome": "A2.entrega-confirmada",
+      "prerequisite": [
+        "es.reserva-alojamiento"
+      ],
+      "title": "Teslim edilen şeyi ve alıcıyı teyit et",
+      "objective": "Nesne ile alıcıyı ayırarak hangi belgenin kime teslim edildiğini açıkla.",
+      "audioMode": "script-practice",
+      "situation": "Bir kursta iki belge iki farklı kişiye verildi. Ekip arkadaşına teslimi kısa bir mesajla teyit et.",
+      "bridge": "«Lo / la» ile nesnenin yerini tutmayı biliyorsun. Şimdi «le / les» ile alıcıyı ayrı göster.",
+      "grammarStrands": [
+        "«Le / les» ile alıcı",
+        "Doğrudan nesne için «lo / la»"
+      ],
+      "models": [
+        {
+          "phrase": "Le di la carpeta a Eva. Les mandé el correo a los tutores.",
+          "explanation": "Eylemin alıcısına «le» veya «les» karşılık gelir. «A Eva / a los tutores» kimin kastedildiğini açıklar."
+        },
+        {
+          "phrase": "¿Recibiste el recibo? Sí, lo recibí. ¿Y la carpeta? La dejé en recepción.",
+          "explanation": "«El recibo» doğrudan nesne, bu yüzden «lo» kullanılır. «La carpeta» yerine «la». «Recibí / dejé» bitmiş işlemler."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«Le / les» ile alıcı",
+          "incorrect": "Lo di la carpeta a Eva.",
+          "correct": "Le di la carpeta a Eva.",
+          "explanation": "Eylemin alıcısına «le» veya «les» karşılık gelir. «A Eva / a los tutores» kimin kastedildiğini açıklar.",
+          "guided": [
+            [
+              "___ envié el recibo a Sara.",
+              "Le"
+            ],
+            [
+              "___ mandé el horario a los alumnos.",
+              "Les"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Dosyayı Pablo'ya verdim» yaz. «Le di» kullan.",
+              "Le di la carpeta a Pablo."
+            ],
+            [
+              "«İki görevliye mesaj gönderdim» yaz. «Les mandé» kullan.",
+              "Les mandé un mensaje a los dos empleados.",
+              "Les mandé un mensaje a los dos trabajadores."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Fotoğrafı Ana'ya gönderdim» yaz. «Le envié» kullan.",
+              "Le envié la foto a Ana."
+            ],
+            [
+              "«Belgeleri ziyaretçilere verdim» yaz. «Les di» kullan.",
+              "Les di los documentos a los visitantes."
+            ]
+          ]
+        },
+        {
+          "label": "Doğrudan nesne için «lo / la»",
+          "incorrect": "El recibo: sí, le recibí.",
+          "correct": "El recibo: sí, lo recibí.",
+          "explanation": "«El recibo» doğrudan nesne, bu yüzden «lo» kullanılır. «La carpeta» yerine «la». «Recibí / dejé» bitmiş işlemler.",
+          "guided": [
+            [
+              "¿Recibiste la tarjeta? Sí, ___ recibí.",
+              "la"
+            ],
+            [
+              "El paquete: ___ dejé en recepción.",
+              "lo"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Dosyayı masada bıraktım» cümlesini dosya adı yerine «la» ile yaz.",
+              "La dejé en la mesa."
+            ],
+            [
+              "«Makbuzu aldım» cümlesini makbuz adı yerine «lo» ile yaz.",
+              "Lo recibí."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Klasörü cuma aldım» cümlesini «la carpeta» yerine «la» ile yaz.",
+              "La recibí el viernes."
+            ],
+            [
+              "«Bileti gişede bıraktım» cümlesini «el billete» yerine «lo» ile yaz.",
+              "Lo dejé en la taquilla."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "acuse de recibo",
+        "meaning": "alındı teyidi",
+        "example": "Pide un acuse de recibo.",
+        "pronunciation": "a-KU-se de rre-SI-bo",
+        "usage": "Bir belgenin alındığını onaylayan mesaj veya kayıt.",
+        "collocations": [
+          "pedir un acuse de recibo",
+          "enviar un acuse de recibo"
+        ],
+        "recognize": [
+          "Pide un acuse de recibo. «acuse de recibo» bu cümlede ne anlama geliyor?",
+          "alındı teyidi",
+          "gönderim ücreti",
+          "adres değişikliği",
+          "Bir belgenin alındığını onaylayan mesaj veya kayıt."
+        ],
+        "recall": [
+          "Belgenin alındığını gösteren teyidi adlandır.",
+          "acuse de recibo"
+        ],
+        "use": "E-posta ile gönderdiğin dosyanın alındığını teyit ettir."
+      },
+      "additionalWords": [
+        {
+          "term": "entregar en mano",
+          "meaning": "elden teslim etmek",
+          "example": "Prefiero entregar el documento en mano.",
+          "pronunciation": "en-tre-GAR en MA-no",
+          "usage": "Evrakı doğrudan alıcıya vermek.",
+          "collocations": [
+            "entregar en mano en recepción",
+            "entregar una carta en mano"
+          ],
+          "recognize": [
+            "Prefiero entregar el documento en mano. «entregar en mano» bu cümlede ne anlama geliyor?",
+            "elden teslim etmek",
+            "postada kaybolmak",
+            "rafta bırakmak",
+            "Evrakı doğrudan alıcıya vermek."
+          ],
+          "recall": [
+            "Elden teslim etmeyi mastarla yaz.",
+            "entregar en mano"
+          ],
+          "use": "Görevliye belgeyi elden vereceğini söyle."
+        },
+        {
+          "term": "firmar la entrega",
+          "meaning": "teslimi imzalamak",
+          "example": "Eva tiene que firmar la entrega.",
+          "pronunciation": "fir-MAR la en-TRE-ga",
+          "usage": "Teslim işlemini imza ile kaydetmek.",
+          "collocations": [
+            "firmar la entrega en recepción",
+            "firmar la entrega del paquete"
+          ],
+          "recognize": [
+            "Eva tiene que firmar la entrega. «firmar la entrega» bu cümlede ne anlama geliyor?",
+            "teslimi imzalamak",
+            "teslimi iptal etmek",
+            "gönderiyi açmak",
+            "Teslim işlemini imza ile kaydetmek."
+          ],
+          "recall": [
+            "Teslim kaydına imza atmayı yaz.",
+            "firmar la entrega"
+          ],
+          "use": "Alıcıya teslimi nerede imzalayacağını bildir."
+        },
+        {
+          "term": "destinatario",
+          "meaning": "alıcı",
+          "example": "El destinatario ya recibió el documento.",
+          "pronunciation": "des-ti-na-TA-ryo",
+          "usage": "Mesaj veya gönderinin hedefindeki kişi.",
+          "collocations": [
+            "identificar al destinatario",
+            "avisar al destinatario"
+          ],
+          "recognize": [
+            "El destinatario ya recibió el documento. «destinatario» bu cümlede ne anlama geliyor?",
+            "alıcı",
+            "gönderen",
+            "görevli",
+            "Mesaj veya gönderinin hedefindeki kişi."
+          ],
+          "recall": [
+            "Gönderinin ulaşması istenen kişiyi adlandır.",
+            "destinatario"
+          ],
+          "use": "Kayıtta yanlış olan alıcıyı düzelt."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "Le di",
+          "cue": "ona verdim"
+        }
+      ],
+      "input": {
+        "text": "Le di la carpeta a Eva en recepción. El destinatario del recibo era Luis. Lo recibió a las once y firmó la entrega.",
+        "reading": [
+          "Klasörü kim aldı?",
+          "Eva",
+          "Luis",
+          "görevli",
+          "Le di la carpeta a Eva",
+          "Le di la carpeta a Eva"
+        ],
+        "transcript": "Leamos el primer aviso. Le di la carpeta a Eva en recepción. El destinatario del recibo era Luis. Lo recibió a las once y firmó la entrega.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Luis ne aldı?",
+          "makbuz",
+          "klasör",
+          "kart",
+          "El destinatario del recibo era Luis.",
+          "El destinatario del recibo era Luis."
+        ],
+        "detail": [
+          "Teslim kaçta teyit edildi?",
+          "on birde",
+          "onda",
+          "ikide",
+          "Lo recibió a las once",
+          "Lo recibió a las once"
+        ]
+      },
+      "retry": {
+        "text": "Les envié el horario a los tutores el lunes. La tarjeta la dejé en recepción. Marta firmó la entrega de la tarjeta a las cinco.",
+        "reading": [
+          "Takvim kime gönderildi?",
+          "öğreticilere",
+          "Marta'ya",
+          "ziyaretçilere",
+          "Les envié el horario a los tutores",
+          "Les envié el horario a los tutores"
+        ],
+        "transcript": "Veamos el segundo caso. Les envié el horario a los tutores el lunes. La tarjeta la dejé en recepción. Marta firmó la entrega de la tarjeta a las cinco.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Kart nerede bırakıldı?",
+          "resepsiyonda",
+          "sınıfta",
+          "garın önünde",
+          "La tarjeta la dejé en recepción.",
+          "La tarjeta la dejé en recepción."
+        ],
+        "detail": [
+          "Kart teslimini kim imzaladı?",
+          "Marta",
+          "tüm öğreticiler",
+          "görevli",
+          "Marta firmó la entrega",
+          "Marta firmó la entrega"
+        ]
+      },
+      "writing": {
+        "prompt": "Eva'ya klasörü verdiğini ve makbuzu öğlen aldığını yaz. İkinci cümlede makbuzu zamirle belirt.",
+        "sample": "Le di la carpeta a Eva. ¿Y el recibo? Lo recibí al mediodía. Puedo enviar un acuse de recibo.",
+        "revision": "Eva yerine iki görevli var. Alıcı kısmını değiştir.",
+        "criteria": [
+          "Alıcıya «le/les» ile gönderme doğru.",
+          "Makbuz için doğrudan nesne zamiri doğru."
+        ]
+      },
+      "speaking": "Teslim alan kişinin adını, belge türünü ve belgeyi ne zaman aldığını ekip arkadaşına teyit et.",
+      "speakingContext": "daily_conversation",
+      "approach": "contrast",
+      "readingUse": "Nesne ile alıcıyı ayırarak hangi belgenin kime teslim edildiğini açıkla.",
+      "listeningUse": "Bu metin sesli prova içindir. İncelenmiş kayıt olmadığı için dinleme kanıtı üretilmez.",
+      "recovery": {
+        "reading": "Yanıtı hangi satırın ve hangi ayrıntının desteklediğine bak.",
+        "main": "Önce isteği veya kararı bul.",
+        "detail": "Sorudaki kişi, sayı veya koşulu ilgili ifadeyle eşleştir."
+      },
+      "readingPurpose": "Nesne ile alıcıyı ayırarak hangi belgenin kime teslim edildiğini açıkla.",
+      "genres": {
+        "reading": "teslim kaydı",
+        "listening": "yazılı prova",
+        "writing": "teslim teyit mesajı"
+      }
+    },
+    {
+      "id": "es.servicio-solucion",
+      "level": "A2",
+      "outcome": "A2.servicio-solucion",
+      "prerequisite": [
+        "es.consejo-servicio",
+        "es.gestion-pasada"
+      ],
+      "title": "Hizmet hatasını yaz ve somut çözüm iste",
+      "objective": "Yaşanan işlem hatasını geçmişte bildir ve istenen düzeltmeyi kibarca açıkla.",
+      "audioMode": "script-practice",
+      "situation": "Bir satışta aynı ücret iki kez alındı. Fişi gösterip hangi düzeltmenin gerektiğini söyle.",
+      "bridge": "Az önce olanı anlattın. Tarihli bir işlemde neyin yanlış olduğunu ve çözüm hedefini ayrı yaz.",
+      "grammarStrands": [
+        "«Me» ve geçmiş işlem",
+        "Düzeltme isteme"
+      ],
+      "models": [
+        {
+          "phrase": "Me cobraron dos veces. Solo pedí un billete.",
+          "explanation": "Kimin yaptığı belirtilmeyen bitmiş işlemde üçüncü çoğul kullanılabilir: «me cobraron». Kendi işlemin için «pedí / pagué»."
+        },
+        {
+          "phrase": "¿Me puede devolver el importe? ¿Puede revisar el recibo?",
+          "explanation": "«¿Me puede + mastar?» kibar bir istek. Ne yapılacağını açıkla: revisar, devolver, corregir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«Me» ve geçmiş işlem",
+          "incorrect": "Me cobran dos veces ayer.",
+          "correct": "Me cobraron dos veces ayer.",
+          "explanation": "Kimin yaptığı belirtilmeyen bitmiş işlemde üçüncü çoğul kullanılabilir: «me cobraron». Kendi işlemin için «pedí / pagué».",
+          "guided": [
+            [
+              "Ayer me ___ dos veces. (cobrar)",
+              "cobraron"
+            ],
+            [
+              "Yo solo ___ una entrada. (pedir)",
+              "pedí"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Benden dün on avro aldılar» yaz.",
+              "Me cobraron diez euros ayer.",
+              "Ayer me cobraron diez euros."
+            ],
+            [
+              "«İki bilet istedim» yaz.",
+              "Pedí dos billetes.",
+              "Yo pedí dos billetes."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Bana yanlış fiş verdiler» yaz. «Me dieron» kullan.",
+              "Me dieron el recibo equivocado."
+            ],
+            [
+              "«Dün nakit ödedim» yaz. «En efectivo» kullan.",
+              "Ayer pagué en efectivo.",
+              "Pagué en efectivo ayer."
+            ]
+          ]
+        },
+        {
+          "label": "Düzeltme isteme",
+          "incorrect": "¿Me puede devuelve el importe?",
+          "correct": "¿Me puede devolver el importe?",
+          "explanation": "«¿Me puede + mastar?» kibar bir istek. Ne yapılacağını açıkla: revisar, devolver, corregir.",
+          "guided": [
+            [
+              "¿Me puede ___ el importe? (devolver)",
+              "devolver"
+            ],
+            [
+              "¿Puede ___ el recibo? (revisar)",
+              "revisar"
+            ]
+          ],
+          "transfer": [
+            [
+              "Görevliye «Ödemeyi kontrol edebilir misiniz?» yaz. «Comprobar el pago» kullan.",
+              "¿Puede comprobar el pago?"
+            ],
+            [
+              "«Farkı bana iade edebilir misiniz?» yaz.",
+              "¿Me puede devolver la diferencia?",
+              "¿Puede devolverme la diferencia?"
+            ]
+          ],
+          "delayed": [
+            [
+              "Görevliye «Bana doğru fişi yazdırabilir misiniz?» yaz. «Imprimir el recibo correcto».",
+              "¿Me puede imprimir el recibo correcto?",
+              "¿Puede imprimirme el recibo correcto?"
+            ],
+            [
+              "«Tutarı düzeltebilir misiniz?» yaz. «Corregir el importe».",
+              "¿Puede corregir el importe?"
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "cargo duplicado",
+        "meaning": "çift ödeme kaydı",
+        "example": "Hay un cargo duplicado en el recibo.",
+        "pronunciation": "KAR-go du-pli-KA-do",
+        "usage": "Aynı tutarın iki kez alındığını gösterir.",
+        "collocations": [
+          "revisar un cargo duplicado",
+          "reclamar un cargo duplicado"
+        ],
+        "recognize": [
+          "Hay un cargo duplicado en el recibo. «cargo duplicado» bu cümlede ne anlama geliyor?",
+          "çift ödeme kaydı",
+          "indirim",
+          "tek sefer bilet",
+          "Aynı tutarın iki kez alındığını gösterir."
+        ],
+        "recall": [
+          "Aynı tutarın iki kez alınmasını fiş üzerinde adlandır.",
+          "cargo duplicado"
+        ],
+        "use": "Görevliye çift ödemenin hangi işlemde olduğunu söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "devolver el importe",
+          "meaning": "tutarı iade etmek",
+          "example": "La oficina puede devolver el importe.",
+          "pronunciation": "de-bol-BER el im-POR-te",
+          "usage": "Ödenmiş parayı geri vermek.",
+          "collocations": [
+            "pedir devolver el importe",
+            "devolver el importe al cliente"
+          ],
+          "recognize": [
+            "La oficina puede devolver el importe. «devolver el importe» bu cümlede ne anlama geliyor?",
+            "tutarı iade etmek",
+            "ödemeyi geciktirmek",
+            "ücret eklemek",
+            "Ödenmiş parayı geri vermek."
+          ],
+          "recall": [
+            "Ödenen tutarı geri verme eylemini yaz.",
+            "devolver el importe"
+          ],
+          "use": "Kasadan hatalı tutarın iadesini iste."
+        },
+        {
+          "term": "recibo equivocado",
+          "meaning": "yanlış makbuz",
+          "example": "Me dieron el recibo equivocado.",
+          "pronunciation": "rre-SI-bo e-ki-bo-KA-do",
+          "usage": "Başka ürün veya işlem için kesilen fiş.",
+          "collocations": [
+            "detectar el recibo equivocado",
+            "cambiar el recibo equivocado"
+          ],
+          "recognize": [
+            "Me dieron el recibo equivocado. «recibo equivocado» bu cümlede ne anlama geliyor?",
+            "yanlış makbuz",
+            "boş fiş",
+            "banka kartı",
+            "Başka ürün veya işlem için kesilen fiş."
+          ],
+          "recall": [
+            "Doğru işleme ait olmayan fişi adlandır.",
+            "recibo equivocado"
+          ],
+          "use": "Görevliye yanlış fişin numarasını bildir."
+        },
+        {
+          "term": "corregir el importe",
+          "meaning": "tutarı düzeltmek",
+          "example": "Vamos a corregir el importe.",
+          "pronunciation": "ko-rre-HIR el im-POR-te",
+          "usage": "Yanlış ücreti doğru miktara çevirmek.",
+          "collocations": [
+            "pedir corregir el importe",
+            "corregir el importe del recibo"
+          ],
+          "recognize": [
+            "Vamos a corregir el importe. «corregir el importe» bu cümlede ne anlama geliyor?",
+            "tutarı düzeltmek",
+            "yeniden ödeme yapmak",
+            "ürünü teslim etmek",
+            "Yanlış ücreti doğru miktara çevirmek."
+          ],
+          "recall": [
+            "Fiyat tutarını doğru değerle değiştirmeyi yaz.",
+            "corregir el importe"
+          ],
+          "use": "Bir faturadaki yanlış tutarın düzeltilmesini iste."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "cargos iguales",
+          "cue": "aynı tutardaki ödeme kayıtları"
+        }
+      ],
+      "input": {
+        "text": "Ayer pagué una entrada de ocho euros. En el recibo hay dos cargos iguales. La taquilla dice que puede devolver el segundo importe el viernes.",
+        "reading": [
+          "İşlem hatası ne?",
+          "ücret iki kez alınmış",
+          "toplam sekizden az",
+          "bilet verilmemiş",
+          "hay dos cargos iguales",
+          "hay dos cargos iguales"
+        ],
+        "transcript": "Leamos el primer aviso. Ayer pagué una entrada de ocho euros. En el recibo hay dos cargos iguales. La taquilla dice que puede devolver el segundo importe el viernes.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Tek bilet kaç avro?",
+          "sekiz",
+          "on altı",
+          "dört",
+          "una entrada de ocho euros",
+          "una entrada de ocho euros"
+        ],
+        "detail": [
+          "İade ne zaman yapılabilir?",
+          "cuma",
+          "çarşamba",
+          "hemen",
+          "devolver el segundo importe el viernes.",
+          "devolver el segundo importe el viernes."
+        ]
+      },
+      "retry": {
+        "text": "Solo pedí un café. Me cobraron también un té. La encargada me pidió el recibo y corrigió el importe en el acto.",
+        "reading": [
+          "Hangi ürün fazladan yazılmış?",
+          "çay",
+          "kahve",
+          "su",
+          "Me cobraron también un té.",
+          "Me cobraron también un té."
+        ],
+        "transcript": "Veamos el segundo caso. Solo pedí un café. Me cobraron también un té. La encargada me pidió el recibo y corrigió el importe en el acto.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Görevli ne istedi?",
+          "fiş",
+          "kart",
+          "adres",
+          "me pidió el recibo",
+          "me pidió el recibo"
+        ],
+        "detail": [
+          "Tutar ne zaman düzeltildi?",
+          "hemen",
+          "yarın",
+          "hafta sonunda",
+          "corrigió el importe en el acto.",
+          "corrigió el importe en el acto."
+        ]
+      },
+      "writing": {
+        "prompt": "Dün bir bilet istediğini ama iki kez ücret alındığını yaz. Görevliye farkı iade edip edemeyeceğini sor.",
+        "sample": "Ayer pedí una entrada, pero me cobraron dos veces. Aquí está el recibo. ¿Me puede devolver la diferencia?",
+        "revision": "Çift ücret yerine yanlış ürün yazılmış. İstenen işlemi makbuz düzeltmesine çevir.",
+        "criteria": [
+          "Geçmiş hata açık.",
+          "İstenen çözüm somut ve kibar."
+        ]
+      },
+      "speaking": "Bir ücret hatasını görevliye kısa biçimde anlat. Ne ödenmesi gerektiğini söyle ve bir düzeltme iste.",
+      "speakingContext": "daily_conversation",
+      "approach": "contrast",
+      "readingUse": "Yaşanan işlem hatasını geçmişte bildir ve istenen düzeltmeyi kibarca açıkla.",
+      "listeningUse": "Bu metin sesli prova içindir. İncelenmiş kayıt olmadığı için dinleme kanıtı üretilmez.",
+      "recovery": {
+        "reading": "Yanıtı hangi satırın ve hangi ayrıntının desteklediğine bak.",
+        "main": "Önce isteği veya kararı bul.",
+        "detail": "Sorudaki kişi, sayı veya koşulu ilgili ifadeyle eşleştir."
+      },
+      "readingPurpose": "Yaşanan işlem hatasını geçmişte bildir ve istenen düzeltmeyi kibarca açıkla.",
+      "genres": {
+        "reading": "hizmet işlem fişi",
+        "listening": "yazılı prova",
+        "writing": "hizmet masasına düzeltme isteği"
+      }
+    },
+    {
+      "id": "es.cita-seguimiento",
+      "level": "A2",
+      "outcome": "A2.cita-seguimiento",
+      "prerequisite": [
+        "es.cita-servicio",
+        "es.perfect"
+      ],
+      "title": "Açık iş ile tarihli takip adımını ayır",
+      "objective": "Bir randevu dosyasında bugün yapılanı ve dün biten işlemi ayır, eksik yanıtı sor.",
+      "audioMode": "script-practice",
+      "situation": "Bir randevu için dün form gönderildi. Bugün yeni belgeler yüklendi ama yanıt gelmedi.",
+      "bridge": "«Hecho» ve «ayer» biçimlerini ayrı derslerde öğrendin. Şimdi zaman aralığı ve devam eden duruma göre ayır.",
+      "grammarStrands": [
+        "Bugün ve kapanmış geçmiş",
+        "«Desde hace» ve süren durum"
+      ],
+      "models": [
+        {
+          "phrase": "Hoy he subido el documento. Ayer envié el formulario.",
+          "explanation": "İspanya'daki yaygın yazışma kullanımında bitmemiş «hoy» aralığında birleşik geçmiş, «ayer» gibi biten aralıkta simple geçmiş seçilebilir. Bazı bölgelerde «hoy subí» da doğaldır."
+        },
+        {
+          "phrase": "Espero una respuesta desde hace dos días.",
+          "explanation": "Hâlâ süren eylemde şimdiki zamanla «desde hace + süre» kullanabilirsin. «Desde el lunes» başlangıç tarihidir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Bugün ve kapanmış geçmiş",
+          "incorrect": "Ayer he enviado el formulario. (bu yazışmada kapanmış günü belirtirken)",
+          "correct": "Ayer envié el formulario.",
+          "explanation": "İspanya'daki yaygın yazışma kullanımında bitmemiş «hoy» aralığında birleşik geçmiş, «ayer» gibi biten aralıkta simple geçmiş seçilebilir. Bazı bölgelerde «hoy subí» da doğaldır.",
+          "guided": [
+            [
+              "Bu yazışmanın biçimiyle: Hoy ___ mandado la foto. (ben)",
+              "he"
+            ],
+            [
+              "Ayer ___ el formulario. (enviar, ben)",
+              "envié"
+            ]
+          ],
+          "transfer": [
+            [
+              "Bugün randevuyu teyit ettiğini «he confirmado» ile yaz.",
+              "Hoy he confirmado la cita."
+            ],
+            [
+              "Dün kimliği yüklediğini «subí» ile yaz.",
+              "Ayer subí el documento de identidad.",
+              "Subí el documento de identidad ayer."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bugün mesajı okuduğunu «he leído» ile yaz.",
+              "Hoy he leído el mensaje."
+            ],
+            [
+              "Dün görevliyi aradığını «llamé» ile yaz.",
+              "Ayer llamé al empleado.",
+              "Llamé al empleado ayer."
+            ]
+          ]
+        },
+        {
+          "label": "«Desde hace» ve süren durum",
+          "incorrect": "Esperé desde hace dos días. (hâlâ beklerken)",
+          "correct": "Espero una respuesta desde hace dos días.",
+          "explanation": "Hâlâ süren eylemde şimdiki zamanla «desde hace + süre» kullanabilirsin. «Desde el lunes» başlangıç tarihidir.",
+          "guided": [
+            [
+              "Espero una respuesta ___ hace tres días.",
+              "desde"
+            ],
+            [
+              "La oficina está cerrada desde el ___. (salı)",
+              "martes"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Bir haftadır yanıt bekliyorum» yaz.",
+              "Espero una respuesta desde hace una semana."
+            ],
+            [
+              "«Pazartesiden beri teyit bekliyorum» yaz.",
+              "Espero la confirmación desde el lunes.",
+              "Espero una confirmación desde el lunes."
+            ]
+          ],
+          "delayed": [
+            [
+              "«İki saattir burada bekliyoruz» yaz.",
+              "Esperamos aquí desde hace dos horas.",
+              "Desde hace dos horas esperamos aquí."
+            ],
+            [
+              "«Dünden beri bir yanıt bekliyorum» yaz. «Desde ayer» kullan.",
+              "Espero una respuesta desde ayer.",
+              "Desde ayer espero una respuesta."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "subir el documento",
+        "meaning": "belge yüklemek",
+        "example": "Puedo subir el documento hoy.",
+        "pronunciation": "su-BIR el do-ku-MEN-to",
+        "usage": "Dosyayı bir sisteme eklemek.",
+        "collocations": [
+          "subir el documento al portal",
+          "volver a subir el documento"
+        ],
+        "recognize": [
+          "Puedo subir el documento hoy. «subir el documento» bu cümlede ne anlama geliyor?",
+          "belge yüklemek",
+          "belgeyi yazdırmak",
+          "formu silmek",
+          "Dosyayı bir sisteme eklemek."
+        ],
+        "recall": [
+          "Sisteme bir dosya yüklemeyi mastarla yaz.",
+          "subir el documento"
+        ],
+        "use": "Bir görevliye belgeyi nereye yüklediğini söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "solicitud pendiente",
+          "meaning": "bekleyen başvuru",
+          "example": "Tengo una solicitud pendiente.",
+          "pronunciation": "so-li-si-TUD pen-DYEN-te",
+          "usage": "Henüz sonucu gelmemiş talep.",
+          "collocations": [
+            "revisar una solicitud pendiente",
+            "tener una solicitud pendiente"
+          ],
+          "recognize": [
+            "Tengo una solicitud pendiente. «solicitud pendiente» bu cümlede ne anlama geliyor?",
+            "bekleyen başvuru",
+            "kabul edilmiş başvuru",
+            "silinen dosya",
+            "Henüz sonucu gelmemiş talep."
+          ],
+          "recall": [
+            "Sonucu gelmemiş başvuruyu adlandır.",
+            "solicitud pendiente"
+          ],
+          "use": "Görevliye başvurunun hâlâ bekleyip beklemediğini sor."
+        },
+        {
+          "term": "confirmación por escrito",
+          "meaning": "yazılı teyit",
+          "example": "Necesito una confirmación por escrito.",
+          "pronunciation": "kon-fir-ma-SYON por es-KRI-to",
+          "usage": "Sözlü onayı yazılı olarak istemeyi ifade eder.",
+          "collocations": [
+            "pedir confirmación por escrito",
+            "enviar confirmación por escrito"
+          ],
+          "recognize": [
+            "Necesito una confirmación por escrito. «confirmación por escrito» bu cümlede ne anlama geliyor?",
+            "yazılı teyit",
+            "sözlü duyuru",
+            "ödeme makbuzu",
+            "Sözlü onayı yazılı olarak istemeyi ifade eder."
+          ],
+          "recall": [
+            "Bir işlemin yazıyla onaylanmasını adlandır.",
+            "confirmación por escrito"
+          ],
+          "use": "Bir randevu için yazılı teyit iste."
+        },
+        {
+          "term": "seguir a la espera",
+          "meaning": "beklemeye devam etmek",
+          "example": "Sigo a la espera de una respuesta.",
+          "pronunciation": "se-GIR a la es-PE-ra",
+          "usage": "Sonuç gelmediği için beklemeyi sürdürmek.",
+          "collocations": [
+            "seguir a la espera del correo",
+            "seguir a la espera de noticias"
+          ],
+          "recognize": [
+            "Sigo a la espera de una respuesta. «seguir a la espera» bu cümlede ne anlama geliyor?",
+            "beklemeye devam etmek",
+            "işlemi kapatmak",
+            "cevabı silmek",
+            "Sonuç gelmediği için beklemeyi sürdürmek."
+          ],
+          "recall": [
+            "Yanıt gelmediğinde beklemeye devam etmeyi mastarla yaz.",
+            "seguir a la espera"
+          ],
+          "use": "Bir arkadaşına hâlâ hangi yanıtı beklediğini sor veya bildir."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "pendiente",
+          "cue": "henüz tamamlanmamış"
+        }
+      ],
+      "input": {
+        "text": "Ayer envié el formulario. Hoy he subido el documento. La solicitud sigue pendiente y espero una respuesta desde hace dos días.",
+        "reading": [
+          "Form ne zaman gönderildi?",
+          "dün",
+          "bugün",
+          "iki hafta önce",
+          "Ayer envié el formulario.",
+          "Ayer envié el formulario."
+        ],
+        "transcript": "Leamos el primer aviso. Ayer envié el formulario. Hoy he subido el documento. La solicitud sigue pendiente y espero una respuesta desde hace dos días.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Bugün ne yapıldı?",
+          "belge yüklendi",
+          "randevu iptal edildi",
+          "yanıt verildi",
+          "Hoy he subido el documento.",
+          "Hoy he subido el documento."
+        ],
+        "detail": [
+          "Yanıt ne kadar süredir bekleniyor?",
+          "iki gün",
+          "bir hafta",
+          "iki saat",
+          "desde hace dos días.",
+          "desde hace dos días."
+        ]
+      },
+      "retry": {
+        "text": "El martes escribí al centro. Hoy he recibido el número de referencia. Espero la confirmación por escrito desde el miércoles.",
+        "reading": [
+          "Merkeze hangi gün yazıldı?",
+          "salı",
+          "çarşamba",
+          "cuma",
+          "El martes escribí al centro.",
+          "El martes escribí al centro."
+        ],
+        "transcript": "Veamos el segundo caso. El martes escribí al centro. Hoy he recibido el número de referencia. Espero la confirmación por escrito desde el miércoles.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Bugün ne geldi?",
+          "referans numarası",
+          "yazılı teyit",
+          "yeni kimlik",
+          "Hoy he recibido el número de referencia.",
+          "Hoy he recibido el número de referencia."
+        ],
+        "detail": [
+          "Hâlâ ne bekleniyor?",
+          "yazılı teyit",
+          "referans numarası",
+          "ücret",
+          "Espero la confirmación por escrito",
+          "Espero la confirmación por escrito"
+        ]
+      },
+      "writing": {
+        "prompt": "Randevuya dün başvurduğunu, bugün kimliği yüklediğini ve iki gündür yanıt beklediğini yaz.",
+        "sample": "Ayer envié la solicitud. Hoy he subido el documento de identidad. Espero una respuesta desde hace dos días. ¿Me puede enviar una confirmación por escrito?",
+        "revision": "Yazılı teyit bugün geldi. Son iki cümleyi güncelle ve dün yapılan işlemi koru.",
+        "criteria": [
+          "Bitmiş tarih ve bugünkü işlem ayrılıyor.",
+          "Hangi teyidin eksik olduğu açık."
+        ]
+      },
+      "speaking": "Randevu hizmetine iki işlemin tarihini ve hâlâ beklediğin sonucu bildir.",
+      "speakingContext": "daily_conversation",
+      "approach": "sequence",
+      "readingUse": "Bir randevu dosyasında bugün yapılanı ve dün biten işlemi ayır, eksik yanıtı sor.",
+      "listeningUse": "Bu metin sesli prova içindir. İncelenmiş kayıt olmadığı için dinleme kanıtı üretilmez.",
+      "recovery": {
+        "reading": "Yanıtı hangi satırın ve hangi ayrıntının desteklediğine bak.",
+        "main": "Önce isteği veya kararı bul.",
+        "detail": "Sorudaki kişi, sayı veya koşulu ilgili ifadeyle eşleştir."
+      },
+      "readingPurpose": "Bir randevu dosyasında bugün yapılanı ve dün biten işlemi ayır, eksik yanıtı sor.",
+      "genres": {
+        "reading": "işlem çizelgesi",
+        "listening": "yazılı prova",
+        "writing": "randevu takip mesajı"
+      }
+    },
+    {
+      "id": "es.comparar-alojamiento",
+      "level": "A2",
+      "outcome": "A2.comparar-alojamiento",
+      "prerequisite": [
+        "es.opciones-viaje",
+        "es.reserva-alojamiento"
+      ],
+      "title": "Konaklamayı erişim ve fiyatla karşılaştır",
+      "objective": "İki odanın ortak özelliklerini ve yolcunun ihtiyacına göre daha iyi olan seçeneği belirt.",
+      "audioMode": "script-practice",
+      "situation": "İki konaklamanın fiyatı ve odaları benzer. Bir arkadaş merdivensiz erişime öncelik veriyor.",
+      "bridge": "Ulaşımda «más… que» kullandın. Bu kez eşit miktarı «tanto… como», daha iyi seçimi «mejor» ile ver.",
+      "grammarStrands": [
+        "Eşit miktar ve isim uyumu",
+        "«Mejor / peor» ile ölçüte göre seçim"
+      ],
+      "models": [
+        {
+          "phrase": "Hay tantas plazas como en el otro albergue.",
+          "explanation": "Adla karşılaştırmada «tanto/a/os/as + isim + como» kullan. «Plazas» dişil çoğuldur. «Tan» sıfatla kullanılır."
+        },
+        {
+          "phrase": "Este hotel es mejor para Ana porque tiene ascensor.",
+          "explanation": "«Mejor / peor» zaten karşılaştırma sözcükleridir. «Para + kişi» ölçütü kime göre seçtiğini, «porque» gerekçeyi verir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Eşit miktar ve isim uyumu",
+          "incorrect": "Hay tanto plazas como en el otro albergue.",
+          "correct": "Hay tantas plazas como en el otro albergue.",
+          "explanation": "Adla karşılaştırmada «tanto/a/os/as + isim + como» kullan. «Plazas» dişil çoğuldur. «Tan» sıfatla kullanılır.",
+          "guided": [
+            [
+              "Hay ___ habitaciones como allí.",
+              "tantas"
+            ],
+            [
+              "Hay ___ baños como en la otra casa.",
+              "tantos"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Öteki oteldeki kadar yatak var» yaz. «Camas» kullan.",
+              "Hay tantas camas como en el otro hotel."
+            ],
+            [
+              "«Odadaki kadar alan var» yaz. «Espacio» eril.",
+              "Hay tanto espacio como en la habitación."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Öteki binadaki kadar pencere var» yaz.",
+              "Hay tantas ventanas como en el otro edificio."
+            ],
+            [
+              "«Yan binadaki kadar kat var» yaz. «Pisos» kullan.",
+              "Hay tantos pisos como en el edificio de al lado."
+            ]
+          ]
+        },
+        {
+          "label": "«Mejor / peor» ile ölçüte göre seçim",
+          "incorrect": "Este hotel es más mejor para Ana.",
+          "correct": "Este hotel es mejor para Ana.",
+          "explanation": "«Mejor / peor» zaten karşılaştırma sözcükleridir. «Para + kişi» ölçütü kime göre seçtiğini, «porque» gerekçeyi verir.",
+          "guided": [
+            [
+              "Para Marta es ___ (daha iyi).",
+              "mejor"
+            ],
+            [
+              "Es peor para Luis ___ no tiene ascensor.",
+              "porque"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Bu oda benim için daha iyi çünkü sessiz» yaz. «Es tranquila» kullan.",
+              "Esta habitación es mejor para mí porque es tranquila."
+            ],
+            [
+              "«Bu otel Ana için daha kötü çünkü uzak» yaz.",
+              "Este hotel es peor para Ana porque está lejos."
+            ]
+          ],
+          "delayed": [
+            [
+              "«İkinci seçenek benim için daha iyi çünkü merdiven yok» yaz.",
+              "La segunda opción es mejor para mí porque no hay escaleras."
+            ],
+            [
+              "«A seçeneği ekip için daha kötü çünkü mutfağı yok» yaz.",
+              "La opción A es peor para el grupo porque no tiene cocina."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "acceso sin escalones",
+        "meaning": "basamaksız erişim",
+        "example": "El albergue tiene acceso sin escalones.",
+        "pronunciation": "ak-SE-so sin es-ka-LO-nes",
+        "usage": "Girişe merdiven kullanmadan ulaşılması.",
+        "collocations": [
+          "buscar acceso sin escalones",
+          "preguntar por el acceso sin escalones"
+        ],
+        "recognize": [
+          "El albergue tiene acceso sin escalones. «acceso sin escalones» bu cümlede ne anlama geliyor?",
+          "basamaksız erişim",
+          "üst kat",
+          "kapalı giriş",
+          "Girişe merdiven kullanmadan ulaşılması."
+        ],
+        "recall": [
+          "Basamak gerektirmeyen giriş biçimini yaz.",
+          "acceso sin escalones"
+        ],
+        "use": "Resepsiyona basamaksız erişim olup olmadığını sor."
+      },
+      "additionalWords": [
+        {
+          "term": "habitación tranquila",
+          "meaning": "sessiz oda",
+          "example": "Prefiero una habitación tranquila.",
+          "pronunciation": "a-bi-ta-SYON tran-KI-la",
+          "usage": "Gürültüsü az olan oda.",
+          "collocations": [
+            "elegir una habitación tranquila",
+            "reservar una habitación tranquila"
+          ],
+          "recognize": [
+            "Prefiero una habitación tranquila. «habitación tranquila» bu cümlede ne anlama geliyor?",
+            "sessiz oda",
+            "ortak mutfak",
+            "gürültülü oda",
+            "Gürültüsü az olan oda."
+          ],
+          "recall": [
+            "Gürültüsü az bir odayı adlandır.",
+            "habitación tranquila"
+          ],
+          "use": "Yol arkadaşına uyku için hangi odayı seçtiğini söyle."
+        },
+        {
+          "term": "plaza disponible",
+          "meaning": "boş yer",
+          "example": "Solo queda una plaza disponible.",
+          "pronunciation": "PLA-sa dis-po-NI-ble",
+          "usage": "Henüz ayrılmamış yatak veya konaklama yeri.",
+          "collocations": [
+            "buscar una plaza disponible",
+            "confirmar una plaza disponible"
+          ],
+          "recognize": [
+            "Solo queda una plaza disponible. «plaza disponible» bu cümlede ne anlama geliyor?",
+            "boş yer",
+            "kat numarası",
+            "rezervasyon kodu",
+            "Henüz ayrılmamış yatak veya konaklama yeri."
+          ],
+          "recall": [
+            "Henüz ayrılmamış bir yeri adlandır.",
+            "plaza disponible"
+          ],
+          "use": "Görevliye bir boş yer kalıp kalmadığını sor."
+        },
+        {
+          "term": "precio por noche",
+          "meaning": "gecelik fiyat",
+          "example": "El precio por noche es de cuarenta euros.",
+          "pronunciation": "PRE-syo por NO-che",
+          "usage": "Bir gecelik konaklamanın ücreti.",
+          "collocations": [
+            "comparar el precio por noche",
+            "preguntar por el precio por noche"
+          ],
+          "recognize": [
+            "El precio por noche es de cuarenta euros. «precio por noche» bu cümlede ne anlama geliyor?",
+            "gecelik fiyat",
+            "toplam depozito",
+            "giriş saati",
+            "Bir gecelik konaklamanın ücreti."
+          ],
+          "recall": [
+            "Bir gecelik konaklama fiyatını yaz.",
+            "precio por noche"
+          ],
+          "use": "İki tesisin gecelik fiyatını arkadaşına bildir."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "ascensor",
+          "cue": "asansör"
+        }
+      ],
+      "input": {
+        "text": "Los dos albergues tienen seis plazas. El Norte cuesta cuarenta euros por noche y tiene ascensor. El Sur cuesta cuarenta euros, pero solo tiene escaleras.",
+        "reading": [
+          "Asansör gereken yolcu için hangi tesis uygun?",
+          "Norte",
+          "Sur",
+          "ikisi de",
+          "El Norte cuesta cuarenta euros por noche y tiene ascensor.",
+          "El Norte cuesta cuarenta euros por noche y tiene ascensor."
+        ],
+        "transcript": "Leamos el primer aviso. Los dos albergues tienen seis plazas. El Norte cuesta cuarenta euros por noche y tiene ascensor. El Sur cuesta cuarenta euros, pero solo tiene escaleras.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "İki tesisin yatak sayısı nasıl?",
+          "eşit",
+          "Norte daha çok",
+          "Sur daha çok",
+          "Los dos albergues tienen seis plazas.",
+          "Los dos albergues tienen seis plazas."
+        ],
+        "detail": [
+          "Sur'da hangi erişim var?",
+          "yalnız merdiven",
+          "asansör",
+          "yan kapı",
+          "solo tiene escaleras.",
+          "solo tiene escaleras."
+        ]
+      },
+      "retry": {
+        "text": "Los dos hoteles tienen cuatro habitaciones tranquilas. Plaza cuesta cincuenta euros y está junto a la estación. Jardín cuesta treinta euros y está a veinte minutos a pie.",
+        "reading": [
+          "Erken tren için hangisi daha yakın?",
+          "Plaza",
+          "Jardín",
+          "ikisi aynı",
+          "Plaza cuesta cincuenta euros y está junto a la estación.",
+          "Plaza cuesta cincuenta euros y está junto a la estación."
+        ],
+        "transcript": "Veamos el segundo caso. Los dos hoteles tienen cuatro habitaciones tranquilas. Plaza cuesta cincuenta euros y está junto a la estación. Jardín cuesta treinta euros y está a veinte minutos a pie.",
+        "preparation": "İşlemi, muhatabı ve sonuca etkisi olan ayrıntıyı izle.",
+        "main": [
+          "Hangisi daha ucuz?",
+          "Jardín",
+          "Plaza",
+          "ikisi aynı",
+          "Jardín cuesta treinta euros",
+          "Jardín cuesta treinta euros"
+        ],
+        "detail": [
+          "İkisinde kaç sessiz oda var?",
+          "dört",
+          "iki",
+          "altı",
+          "Los dos hoteles tienen cuatro habitaciones tranquilas.",
+          "Los dos hoteles tienen cuatro habitaciones tranquilas."
+        ]
+      },
+      "writing": {
+        "prompt": "İki tesiste aynı sayıda yer olduğunu bildir. Merdivensiz erişim isteyen arkadaşına Norte'yi öner ve fiyatların aynı olduğunu söyle.",
+        "sample": "Hay tantas plazas en el Norte como en el Sur. El Norte es mejor para ti porque tiene ascensor. Los dos cuestan cuarenta euros por noche.",
+        "revision": "Arkadaşın artık sadece istasyona yakın olmayı önemsiyor. Kaynaktan mesafe bilgisi iste.",
+        "criteria": [
+          "Eşit sayı isimle uyumlu ifade ediliyor.",
+          "Öneri yolcunun ölçütüne bağlı."
+        ]
+      },
+      "speaking": "İki konaklamanın bir ortak yönünü ve bir farkını açıkla. Yolcunun ihtiyacı için birini öner.",
+      "speakingContext": "daily_conversation",
+      "approach": "contrast",
+      "readingUse": "İki odanın ortak özelliklerini ve yolcunun ihtiyacına göre daha iyi olan seçeneği belirt.",
+      "listeningUse": "Bu metin sesli prova içindir. İncelenmiş kayıt olmadığı için dinleme kanıtı üretilmez.",
+      "recovery": {
+        "reading": "Yanıtı hangi satırın ve hangi ayrıntının desteklediğine bak.",
+        "main": "Önce isteği veya kararı bul.",
+        "detail": "Sorudaki kişi, sayı veya koşulu ilgili ifadeyle eşleştir."
+      },
+      "readingPurpose": "İki odanın ortak özelliklerini ve yolcunun ihtiyacına göre daha iyi olan seçeneği belirt.",
+      "genres": {
+        "reading": "konaklama karşılaştırma kartı",
+        "listening": "yazılı prova",
+        "writing": "yol arkadaşına öneri"
+      }
+    }
+  ]
+}

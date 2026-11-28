@@ -143,10 +143,10 @@ test('Phase 5 adds explicit senses and complete TTS work without packaging unrev
     second.filter((item) => item.language === language).map(({ entry }) => entry.level)])))
     .toEqual({ en: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], ru: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], es: ['A2', 'B1', 'B1', 'B1'] })
   const textPracticeIds = new Set(russianCommunication.filter(({ audioMode }) => audioMode === 'script-practice').map(({ id }) => id))
-  const secondWave = loadPacks(import.meta.glob('../src/content/packs/*-mvp2b-second-wave.json', { eager: true, import: 'default' }))
+  const scriptWaves = loadPacks(import.meta.glob('../src/content/packs/*-mvp2b-{second,third}-wave.json', { eager: true, import: 'default' }))
   const deferredAudio = new Set([
     ...russianFirstWave.lessons.filter(({ audioMode }) => audioMode === 'script-practice').map(({ id }) => id),
-    ...secondWave.filter(({ entry }) => entry.audioMode === 'script-practice').map(({ entry }) => entry.id),
+    ...scriptWaves.filter(({ entry }) => entry.audioMode === 'script-practice').map(({ entry }) => entry.id),
   ])
   for (const id of deferredAudio) textPracticeIds.add(id)
   const existingAudioMaterials = materials.filter(({ lessonId }) => !textPracticeIds.has(lessonId))

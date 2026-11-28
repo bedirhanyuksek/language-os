@@ -2,6 +2,9 @@ import { expect, test } from 'vitest'
 import enWave from '../src/content/packs/en-mvp2b-second-wave.json'
 import ruWave from '../src/content/packs/ru-mvp2b-second-wave.json'
 import esWave from '../src/content/packs/es-mvp2b-second-wave.json'
+import enThirdWave from '../src/content/packs/en-mvp2b-third-wave.json'
+import ruThirdWave from '../src/content/packs/ru-mvp2b-third-wave.json'
+import esThirdWave from '../src/content/packs/es-mvp2b-third-wave.json'
 import { catalog, createCatalog } from '../src/content/catalog'
 import { packedLessons } from '../src/content/curriculum/packs'
 import { vocabularyIndex } from '../src/content/vocabulary'
@@ -16,6 +19,11 @@ import { parseBackup } from '../src/persistence/repository'
 import { sampleAnswers, teachWords } from './teaching-fixture'
 
 const waves = { en: enWave, ru: ruWave, es: esWave } as const
+const thirdWaves = { en: enThirdWave, ru: ruThirdWave, es: esThirdWave } as const
+const waveGroups = [
+  { name: 'second-wave', packs: waves },
+  { name: 'third-wave', packs: thirdWaves },
+] as const
 const dayLength = 86_400_000
 const startAt = '2026-11-30T10:00:00.000Z'
 const zone = 'Europe/Istanbul'
@@ -48,14 +56,18 @@ function completeAdaptivePlacement(course: Course) {
   return placed
 }
 
-test('second-wave lessons add stable senses, separate delayed checks, and preserve existing courses', () => {
-  for (const [language, wave] of Object.entries(waves)) {
+test.each(waveGroups)('$name lessons add stable senses, separate delayed checks, and preserve existing courses', ({ name, packs }) => {
+  for (const [language, wave] of Object.entries(packs)) {
     const ids = new Set(wave.lessons.map(({ id }) => id))
+    const descendantIds = name === 'second-wave'
+      ? new Set(thirdWaves[language as keyof typeof thirdWaves].lessons.map(({ id }) => id))
+      : new Set<string>()
+    const excludedIds = new Set([...ids, ...descendantIds])
     expect(wave.lessons).toHaveLength(8)
     const before = createCatalog(packedLessons.filter(({ language: packLanguage, entry }) =>
-      packLanguage !== language || !ids.has(entry.id)))[language as keyof typeof catalog]
+      packLanguage !== language || !excludedIds.has(entry.id)))[language as keyof typeof catalog]
     const after = catalog[language as keyof typeof catalog]
-    expect(after.unit.lessons.filter(({ id }) => !ids.has(id))).toEqual(before.unit.lessons)
+    expect(after.unit.lessons.filter(({ id }) => !excludedIds.has(id))).toEqual(before.unit.lessons)
     expect(after.placement).toEqual(before.placement)
 
     for (const band of ['A1', 'A2', 'B1', 'B2'] as const) {
@@ -66,7 +78,7 @@ test('second-wave lessons add stable senses, separate delayed checks, and preser
 
     const course = catalog[language as keyof typeof catalog]
     const normalize = (term: string) => term.normalize('NFC').trim().toLocaleLowerCase(language)
-    const existingTerms = new Set(course.unit.lessons.filter(({ id }) => !ids.has(id))
+    const existingTerms = new Set(course.unit.lessons.filter(({ id }) => !excludedIds.has(id))
       .flatMap(({ vocabulary }) => vocabulary.map(({ term }) => normalize(term))))
     const index = vocabularyIndex(course)
     const placed = completeAdaptivePlacement(course)
@@ -110,7 +122,9 @@ test('second-wave lessons add stable senses, separate delayed checks, and preser
   }
 })
 
-test.each(Object.entries(waves))('daily planner reaches every %s second-wave lesson with its prerequisites ready', (language, wave) => {
+const routeCases = waveGroups.flatMap(({ name, packs }) => Object.entries(packs).map(([language, wave]) => [name, language, wave] as const))
+
+test.each(routeCases)('daily planner reaches every %s %s lesson with its prerequisites ready', (name, language, wave) => {
   const course = catalog[language as keyof typeof catalog]
   const ids = new Set(wave.lessons.map(({ id }) => id))
   let state = completeAdaptivePlacement(course)
@@ -169,7 +183,7 @@ test.each(Object.entries(waves))('daily planner reaches every %s second-wave les
     }
   }
 
-  expect([...reached].sort()).toEqual([...ids].sort())
+  expect([...reached].sort(), `${name} ${language} lessons reached within the simulation bound`).toEqual([...ids].sort())
   expect([...delayed].sort()).toEqual([...ids].sort())
   expect(state.attempts.some(({ lessonId, context }) => ids.has(lessonId ?? '') && context === 'listening')).toBe(false)
   for (const id of ids) {
@@ -180,18 +194,27 @@ test.each(Object.entries(waves))('daily planner reaches every %s second-wave les
   }
 })
 
-test('second-wave catalog preserves old mastery, typed review dates, and an open draft in a v5 backup', () => {
-  const waveIds = new Set(enWave.lessons.map(({ id }) => id))
-  const before = createCatalog(packedLessons.filter(({ language, entry }) => language !== 'en' || !waveIds.has(entry.id))).en
+test.each(waveGroups)('$name catalog preserves old mastery, typed review dates, and an open draft in a v5 backup', ({ name }) => {
+  const excludedIds = new Set(name === 'second-wave'
+    ? [...enWave.lessons.map(({ id }) => id), ...enThirdWave.lessons.map(({ id }) => id)]
+    : enThirdWave.lessons.map(({ id }) => id))
+  const before = createCatalog(packedLessons.filter(({ language, entry }) => language !== 'en' || !excludedIds.has(entry.id))).en
   const after = catalog.en
   const profile: Profile = { id: 'c1288d67-673e-436f-a554-c5fe6e8c81dc', language: 'en', estimate: 'B1', target: 'B2',
     minutes: 20, goals: ['general'], days: [1, 2, 3, 4, 5] }
-  const [lesson, successor] = before.unit.lessons
+  const lesson = name === 'third-wave'
+    ? before.unit.lessons.find(({ id }) => id === 'en.public-faq')!
+    : before.unit.lessons[0]
+  const successor = before.unit.lessons[1]
   let state = finishPlacement(initialState(profile), before, sampleAnswers(before.placement), legacyAt)
-  state = finishLesson(state, before, lesson, sampleAnswers(lessonTasks(state, lesson)), legacyAt)
-  state = teachWords(state, before, lesson, legacyAt)
-  state = finishLesson(state, before, lesson, sampleAnswers(lessonTasks(state, lesson)), legacyAt)
-  state = finishPedagogy(state, before, lesson, 'transfer', sampleAnswers(phaseTasks(state, lesson, 'transfer', legacyAt)), legacyAt)
+  const priorPath = name === 'third-wave' ? ['en.experience', 'en.sequence', 'en.update', 'en.opinion', 'en.clarify'] : []
+  for (const id of [...priorPath, lesson.id]) {
+    const current = before.unit.lessons.find((item) => item.id === id)!
+    state = finishLesson(state, before, current, sampleAnswers(lessonTasks(state, current)), legacyAt)
+    state = teachWords(state, before, current, legacyAt)
+    state = finishLesson(state, before, current, sampleAnswers(lessonTasks(state, current)), legacyAt)
+    state = finishPedagogy(state, before, current, 'transfer', sampleAnswers(phaseTasks(state, current, 'transfer', legacyAt)), legacyAt)
+  }
   expect(masteryFor(state, lesson).status).toBe('ready')
   const { cardId, recall } = lesson.pedagogy!.vocabulary[0]
   state = finishTypedReview(state, before, cardId, String(answer(recall)), legacyNextDay)

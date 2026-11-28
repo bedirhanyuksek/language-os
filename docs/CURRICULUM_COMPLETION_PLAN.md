@@ -63,6 +63,23 @@ Ek ön koşullar yalnızca yeni derslere bağlanır. Yeni derslerde kısa yazıl
 
 Sıradaki partiler EN B1 metinler arası aktarımını ve B2 kaynak değerlendirmesini, RU A1 günlük ihtiyaçları ve A2 hâl ve görünüş kullanımını, ES A1 temel işlemleri ve A2 yolculuk ile hizmet görevlerini derinleştirir. Gerçek dinleme ve hazırlıksız sözlü etkileşim için kaynak ve değerlendirme incelemesi ayrıca planlanır.
 
+### Üçüncü dalga ve tamamlanacak kapsam
+
+Üçüncü dalga **24 ders ve 96 aktif ifade** ekler. Üç dalgada **80 ders ve 374 aktif ifade** üretildi. Genişleme hedefinde 26 ders kalıyor.
+
+| Rota | Üçüncü dalga kazanımları | Yeni ders / ifade | Kalan ders |
+| --- | --- | ---: | ---: |
+| EN B1 | Güncel talimatı birleştirme, kaydı yoruma karıştırmadan aktarma, kapsamı teyit etme ve belirsizlik için hazırlık | 4 / 16 | 3 |
+| EN B2 | Karar eşiği, farklı sayım tanımları, koşullu yedek plan ve iddianın güven düzeyini düzeltme | 4 / 16 | 7 |
+| RU A1 | İki noktaya göre konum, ihtiyaç uyumu, yarım ve çeyrek saat, bilet ve koltuk sayısı | 4 / 16 | 2 |
+| RU A2 | Ayrılış ve dönüş, görünüşle onarım süreci ve bitişi, ürün değişiminde hâller, gecikme gerekçesi | 4 / 16 | 6 |
+| ES A1 | Eczanede temel ihtiyaç, pazar miktarları, tek gün ve haftalık düzen, bina içi yön teyidi | 4 / 16 | 3 |
+| ES A2 | Nesne ve alıcı zamirleri, tarihli hizmet hatası ve çözüm, randevu takibi, eşitlik ve nitelik karşılaştırması | 4 / 16 | 5 |
+
+CEFR'de A1 görevleri somut ihtiyaçları bildirme ve sayılarla basit işlem yapmaya, A2 görevleri rutin hizmetlerde bilgi alışverişi ve gündelik geçmiş olayları anlatmaya bağlanır. B1 görevleri tanıdık konulardaki bilgiyi yazılı iletme ve açıklama istemeyi çalıştırır. B2 görevleri birden fazla kaynağı işleme, kanıt ile yorumu ayırma ve bir öneriyi gerekçelerle savunmayı çalıştırır. [CEFR 2020](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume-and-its-language-versions) · [Eaquals İngilizce envanteri](https://www.eaquals.org/resources/the-core-inventory-for-general-english/) · [Между нами Rusça kapsamı](https://www.mezhdunami.org/scope.shtml) · [Instituto Cervantes A1–A2 grameri](https://cvc.cervantes.es/Ensenanza/Biblioteca_Ele/plan_curricular/niveles/02_gramatica_inventario_a1-a2.htm)
+
+Kalan dersler EN B1'de aktarımı ve B2'de kanıta dayalı etkileşimi, RU A1'de temel ihtiyaçları ve A2'de hâl, görünüş ve hareketi, ES A1'de temel işlemleri ve A2'de hizmet sorunlarını derinleştirir. İncelenmiş ses ve rubrikle gözden geçirilen açık yanıtlar ayrı kanıt çalışmaları olarak planlanır.
+
 ## Önceki envanter kaydı
 
 Milestone 5 raporu 103 ders ve 144 iletişim hedefi gösteriyordu. Açık 41 hedef, bağlanmış ders bulunmayan envanter maddeleriydi. Bir iletişim hedefinde ders bulunması, bağlantılı gramerin öğretilmesini, söz varlığının yeterliliğini veya bağımsız görevin kalitesini garanti etmez. Örneğin o raporda İngilizce B1 envanterinde 14/14 hedefin dersi vardı, doğal dinleme ve hazırlıksız etkileşim için ayrıca kanıt ve materyal gerekiyordu. [Milestone 5 kapsamı ve simülasyonu](MILESTONE_5_REVIEW_LOAD.md)
