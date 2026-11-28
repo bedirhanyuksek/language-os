@@ -1,0 +1,128 @@
+[
+  {
+    "id": "en.simple-form.1",
+    "language": "en",
+    "lemma": "last name",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "soyadı",
+    "example": "Please write your last name here.",
+    "usage": "Last name ve surname aynı alanı belirtir.",
+    "revision": 1,
+    "change": "İngilizce başlangıç rotası ilk içerik kaydı",
+    "links": [
+      {
+        "cardId": "en.simple-form.word.1",
+        "lessonId": "en.simple-form",
+        "objectiveId": "en.simple-form.objective",
+        "band": "A1",
+        "assessmentRevision": "9da85db2"
+      }
+    ]
+  },
+  {
+    "id": "en.simple-form.2",
+    "language": "en",
+    "lemma": "email address",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "e-posta adresi",
+    "example": "Is this your email address?",
+    "usage": "E-posta adresinde @ işaretini ve noktaları metindeki gibi yaz.",
+    "revision": 1,
+    "change": "İngilizce başlangıç rotası ilk içerik kaydı",
+    "links": [
+      {
+        "cardId": "en.simple-form.word.2",
+        "lessonId": "en.simple-form",
+        "objectiveId": "en.simple-form.objective",
+        "band": "A1",
+        "assessmentRevision": "6429dfae"
+      }
+    ]
+  },
+  {
+    "id": "en.everyday-past.1",
+    "language": "en",
+    "lemma": "the day before yesterday",
+    "partOfSpeech": "time phrase",
+    "band": "A2",
+    "meaning": "evvelsi gün",
+    "example": "We saw a play the day before yesterday.",
+    "usage": "Bugünden iki gün önceki bitmiş zamanı verir.",
+    "revision": 1,
+    "change": "İngilizce başlangıç rotası ilk içerik kaydı",
+    "links": [
+      {
+        "cardId": "en.everyday-past.word.1",
+        "lessonId": "en.everyday-past",
+        "objectiveId": "en.everyday-past.objective",
+        "band": "A2",
+        "assessmentRevision": "6f40cca5"
+      }
+    ]
+  },
+  {
+    "id": "en.everyday-past.2",
+    "language": "en",
+    "lemma": "on the way home",
+    "partOfSpeech": "place phrase",
+    "band": "A2",
+    "meaning": "eve dönerken",
+    "example": "I bought some milk on the way home.",
+    "usage": "On the way home, eve dönüş yolundaki bir eylemi anlatır.",
+    "revision": 1,
+    "change": "İngilizce başlangıç rotası ilk içerik kaydı",
+    "links": [
+      {
+        "cardId": "en.everyday-past.word.2",
+        "lessonId": "en.everyday-past",
+        "objectiveId": "en.everyday-past.objective",
+        "band": "A2",
+        "assessmentRevision": "dcd386cc"
+      }
+    ]
+  },
+  {
+    "id": "en.phone-message.1",
+    "language": "en",
+    "lemma": "call back",
+    "partOfSpeech": "verb phrase",
+    "band": "A1",
+    "meaning": "geri aramak",
+    "example": "Please call back after lunch.",
+    "usage": "Call back, daha önce seni arayan birini geri aramaktır.",
+    "revision": 1,
+    "change": "İngilizce başlangıç rotası ilk içerik kaydı",
+    "links": [
+      {
+        "cardId": "en.phone-message.word.1",
+        "lessonId": "en.phone-message",
+        "objectiveId": "en.phone-message.objective",
+        "band": "A1",
+        "assessmentRevision": "2c58a491"
+      }
+    ]
+  },
+  {
+    "id": "en.phone-message.2",
+    "language": "en",
+    "lemma": "leave a message",
+    "partOfSpeech": "verb phrase",
+    "band": "A1",
+    "meaning": "mesaj bırakmak",
+    "example": "You can leave a message after the beep.",
+    "usage": "Leave a message, telefonda karşındaki açmayınca mesaj bırakmaktır.",
+    "revision": 1,
+    "change": "İngilizce başlangıç rotası ilk içerik kaydı",
+    "links": [
+      {
+        "cardId": "en.phone-message.word.2",
+        "lessonId": "en.phone-message",
+        "objectiveId": "en.phone-message.objective",
+        "band": "A1",
+        "assessmentRevision": "7137ad58"
+      }
+    ]
+  }
+]

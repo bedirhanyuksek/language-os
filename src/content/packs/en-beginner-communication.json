@@ -1,0 +1,750 @@
+{
+  "format": 1,
+  "language": "en",
+  "lessons": [
+    {
+      "id": "en.phone-message",
+      "outcome": "A1.routine-message",
+      "level": "A1",
+      "prerequisite": [
+        "en.repair"
+      ],
+      "title": "Kısa telefon mesajına yanıt ver",
+      "objective": "Bir sesli mesaj veya SMS’te isteneni bul, kısa yanıtında uygunluğunu ve doğru ayrıntıyı belirt.",
+      "situation": "Bir arkadaşın buluşma için kısa bir sesli mesaj bırakıyor. Mesajda yeni bir saat var ve yanıt bekliyor.",
+      "bridge": "Önce isteği ve son bilgiyi bul. Uygunsan I can, uygun değilsen I can’t de. Cevabında doğru saat veya yeri yaz.",
+      "approach": "dialogue",
+      "grammarStrands": [
+        "can / can’t ile kısa yanıt ve ayrıntı teyidi"
+      ],
+      "models": [
+        {
+          "phrase": "Can you come at four? Yes, I can.",
+          "explanation": "Can you ile başlayan soruya Yes, I can ya da Sorry, I can’t ile yanıt ver. Ardından gerekirse bilgiyi tekrarla."
+        },
+        {
+          "phrase": "Not the park. Meet me at the café. OK, see you at the café.",
+          "explanation": "Bir düzeltme duyarsan önceki yeri kullanma. See you at the café, yeni buluşma yerini teyit eder."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Uygunluğuna göre evet ya da hayır de",
+          "incorrect": "I am free at five. No, I can’t.",
+          "correct": "I am free at five. Yes, I can.",
+          "explanation": "İstenen zamanda uygunsan Yes, I can. Uygun değilsen Sorry, I can’t.",
+          "guided": [
+            [
+              "Can you come at six? Saat altıda uygunsun. Yes, ___.",
+              "I can"
+            ],
+            [
+              "Can you call at eight? O saatte derstesin. Sorry, ___.",
+              "I can't",
+              "I cannot"
+            ]
+          ],
+          "transfer": [
+            [
+              "Sesli mesaj: “Can you help at two?” Saat ikide çalışıyorsun. İngilizce kısa yanıtını yaz.",
+              "I can't",
+              "I cannot",
+              "Sorry, I can't",
+              "Sorry, I cannot",
+              "No, I can't",
+              "No, I cannot"
+            ],
+            [
+              "Mesaj: “Can you call on Friday?” Cuma aramak için uygunsun. İngilizce kısa yanıtını yaz.",
+              "I can",
+              "Yes, I can"
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir komşun soruyor: “Can you come at noon?” Öğlen evdesin ve uygunsun. İngilizce kısa yanıtını yaz.",
+              "I can",
+              "Yes, I can"
+            ],
+            [
+              "Kulüpten mesaj: “Can you bring the book today?” Kitap evde, bugün götüremezsin. İngilizce kısa yanıtını yaz.",
+              "I can't",
+              "I cannot",
+              "Sorry, I can't",
+              "Sorry, I cannot",
+              "No, I can't",
+              "No, I cannot"
+            ]
+          ]
+        },
+        {
+          "label": "Düzeltilen yeri veya saati teyit et",
+          "incorrect": "Not at three. Meet me at five. OK, see you at three.",
+          "correct": "Not at three. Meet me at five. OK, see you at five.",
+          "explanation": "Not ile reddedilen eski ayrıntıyı bırak. Mesajdaki yeni bilgiyi kısa yanıtında kullan.",
+          "skill": "reading",
+          "guided": [
+            [
+              "Meet me at the library, not the park. OK, see you at the ___.",
+              "library"
+            ],
+            [
+              "Not at seven. Meet me at nine. OK, see you at ___.",
+              "nine",
+              "9",
+              "nine o'clock"
+            ]
+          ],
+          "transfer": [
+            [
+              "“The bus is late. See you at ten, not eight.” Yanıtın: OK, see you at ___.",
+              "ten",
+              "10",
+              "ten o'clock"
+            ],
+            [
+              "“The pool is closed. Meet me at the gym.” Yanıtın: OK, see you at the ___.",
+              "gym"
+            ]
+          ],
+          "delayed": [
+            [
+              "“Can you meet me at the shop, not the school?” Teyidin: See you at the ___.",
+              "shop"
+            ],
+            [
+              "“The lesson starts at eleven, not at six.” Yanıtın: OK, see you at ___.",
+              "eleven",
+              "11",
+              "eleven o'clock"
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "call back",
+        "meaning": "geri aramak",
+        "example": "Please call back after lunch.",
+        "usage": "Call back, daha önce seni arayan birini geri aramaktır.",
+        "pronunciation": "/kɔl bæk/",
+        "collocations": [
+          "call back after lunch",
+          "call back later"
+        ],
+        "recognize": [
+          "“call back” bu bağlamda ne anlama gelir?",
+          "geri aramak",
+          "beklemek",
+          "mesajı silmek",
+          "Call back, daha önce seni arayan birini geri aramaktır."
+        ],
+        "recall": [
+          "“geri aramak” anlamındaki İngilizce ifadeyi yaz.",
+          "call back"
+        ],
+        "use": "Cevapsız aramana dönmesi için bir arkadaşına kısa mesaj yaz."
+      },
+      "additionalWords": [
+        {
+          "term": "leave a message",
+          "meaning": "mesaj bırakmak",
+          "example": "You can leave a message after the beep.",
+          "usage": "Leave a message, telefonda karşındaki açmayınca mesaj bırakmaktır.",
+          "pronunciation": "/liv ə ˈmɛsɪdʒ/",
+          "collocations": [
+            "leave a short message",
+            "leave a message after the beep"
+          ],
+          "recognize": [
+            "“leave a message” bu bağlamda ne anlama gelir?",
+            "mesaj bırakmak",
+            "telefonu açmak",
+            "buluşmayı iptal etmek",
+            "Leave a message, telefonda karşındaki açmayınca mesaj bırakmaktır."
+          ],
+          "recall": [
+            "“mesaj bırakmak” anlamındaki İngilizce ifadeyi yaz.",
+            "leave a message"
+          ],
+          "use": "Arkadaşın telefonu açmadı. Bir aile bireyine mesaj bırakacağını söyle."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "text me",
+          "cue": "bana mesaj yaz"
+        }
+      ],
+      "writing": {
+        "prompt": "Maya’nın mesajı: “Can you meet me at the park at five? Text me, please.” Parka gidebilirsin ama beşte uygun değilsin. Maya’ya İngilizce en fazla iki cümle yaz. Altıyı öner ve yeri söyle.",
+        "sample": "Sorry, I can't meet at five. Can we meet at the park at six?",
+        "revision": "Maya altıyı kabul ediyor ama park yerine istasyonu istiyor. İstasyonu ve saati teyit eden yeni bir kısa yanıt yaz.",
+        "criteria": [
+          "Yanıt beşte gelemeyeceğini ve altıda buluşma önerisini içeriyor.",
+          "Yanıtta buluşma yeri açıkça yazılıyor."
+        ]
+      },
+      "input": {
+        "text": "Hi, it’s Mia. The class is in room four today, not room two. Can you come at six? Please text me.",
+        "reading": [
+          "Mia nasıl yanıt istiyor?",
+          "Mesajla",
+          "Telefonla",
+          "Yüz yüze",
+          "Text me, mesajla cevap istediğini gösterir.",
+          "Please text me."
+        ],
+        "transcript": "Hi, Leo. It’s Ada. Can you meet me at the station at three? Please call back.",
+        "preparation": "Kim arıyor, nerede ve saat kaçta buluşmak istiyor?",
+        "main": [
+          "Ada neden arıyor?",
+          "Buluşmak için",
+          "Ders iptali için",
+          "Numara istemek için",
+          "Meet me, buluşmak istediğini belirtir.",
+          "Can you meet me"
+        ],
+        "detail": [
+          "Buluşma saati ne?",
+          "Üç",
+          "İki",
+          "Altı",
+          "At three, saat üç demektir.",
+          "at three"
+        ]
+      },
+      "retry": {
+        "text": "Hi, Lee. The shop closes at four. Meet me at the library at five instead. Can you come?",
+        "reading": [
+          "Yeni buluşma yeri neresi?",
+          "Kütüphane",
+          "Dükkân",
+          "Park",
+          "Meet me at the library, yeni yeri verir.",
+          "Meet me at the library"
+        ],
+        "transcript": "Hi, Sam. It’s Jo. The game is on Sunday, not Saturday. Can you come at ten?",
+        "preparation": "Eski gün ile yeni günü ayır, sonra saati dinle.",
+        "main": [
+          "Maç hangi gün?",
+          "Pazar",
+          "Cumartesi",
+          "Cuma",
+          "On Sunday, geçerli günü verir.",
+          "on Sunday"
+        ],
+        "detail": [
+          "Jo hangi saati soruyor?",
+          "On",
+          "Bir",
+          "Dört",
+          "At ten, saat on demektir.",
+          "at ten"
+        ]
+      },
+      "recovery": {
+        "reading": "Meet me sözlerinden sonraki yere bak.",
+        "main": "Not sözcüğüyle verilen eski günü ele.",
+        "detail": "At sözcüğünden sonra gelen sayıyı yakala."
+      },
+      "readingPurpose": "Mesajın yanıt isteyip istemediğini ve değişen bilgiyi bul.",
+      "readingUse": "Mia’ya gelip gelemeyeceğini yaz ve doğru oda numarasını tekrar et.",
+      "listeningUse": "Ada’ya üçte istasyonda olup olamayacağını kısa bir yanıtla söyle.",
+      "speaking": "Bir arkadaşın yer ve saat içeren mesaj bırakıyor. Uygunluğunu ve yeri sesli mesaj olarak bildir.",
+      "genres": {
+        "reading": "kısa telefon mesajı",
+        "listening": "sesli mesaj",
+        "writing": "SMS yanıtı"
+      },
+      "audioMode": "device-synthesis",
+      "speakingContext": "daily_conversation"
+    },
+    {
+      "id": "en.simple-form",
+      "outcome": "A1.forms",
+      "level": "A1",
+      "prerequisite": [
+        "en.identity"
+      ],
+      "title": "Basit bir kayıt formu doldur",
+      "objective": "Kısa bir tanıtımdaki ad, soyadı ve iletişim bilgisini uygun kayıt alanlarına yaz.",
+      "situation": "Bir kursa veya kulübe kaydolmak için kısa bir form dolduruyorsun.",
+      "bridge": "First name ad, last name soyad, email e-posta demektir. Her alanın istediği bilgiyi bul ve metindeki yazımı koru.",
+      "approach": "decoding",
+      "grammarStrands": [],
+      "models": [
+        {
+          "phrase": "I’m Nora Reed. First name: Nora. Last name: Reed.",
+          "explanation": "Bu örnekte Nora addır, Reed soyaddır. Her birini ayrı alana yaz."
+        },
+        {
+          "phrase": "Email: nora@example.org. Phone: 020 7946 0100.",
+          "explanation": "Email alanına e-posta adresini, Phone alanına telefon numarasını yaz. Formda e-posta için @ işaretini koru."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Adı ve soyadı ayrı alanlara yaz",
+          "incorrect": "My name is Max Bell. Last name: Max.",
+          "correct": "My name is Max Bell. Last name: Bell.",
+          "explanation": "First name kişinin adı, last name veya surname soyadıdır. Kişinin verdiği yazımı kullan.",
+          "skill": "reading",
+          "guided": [
+            [
+              "My name is Tia Green. First name: ___",
+              "Tia"
+            ],
+            [
+              "I’m Joel Ahmed. Last name: ___",
+              "Ahmed"
+            ]
+          ],
+          "transfer": [
+            [
+              "Yüzme kulübü kartı: “I’m Eric Lane.” Çevrim içi formda Surname: ___",
+              "Lane"
+            ],
+            [
+              "Müze gezisi listesi: “My last name is Singh. My first name is Mira.” Name badge — First name: ___",
+              "Mira"
+            ]
+          ],
+          "delayed": [
+            [
+              "Atölye için mesaj: “Please register me. I’m June Patel.” Formdaki Last name: ___",
+              "Patel"
+            ],
+            [
+              "Kütüphane kaydı: “My surname is Wood. I’m Ben.” First name: ___",
+              "Ben"
+            ]
+          ]
+        },
+        {
+          "label": "İstenen iletişim bilgisini doğru alana yaz",
+          "incorrect": "Email: 555 0102",
+          "correct": "Email: learner@example.com",
+          "explanation": "Email yazılı bir adrestir, Phone bir numaradır. Form hangi alanı istiyorsa onu doldur. Yazımı veya rakamları değiştirme.",
+          "skill": "reading",
+          "guided": [
+            [
+              "Email: eli@example.com. Phone: 555 0103. E-posta alanı: ___",
+              "eli@example.com"
+            ],
+            [
+              "Phone: 555 0104. Email: lina@example.org. Telefon alanı: ___",
+              "555 0104",
+              "5550104",
+              "555-0104"
+            ]
+          ],
+          "transfer": [
+            [
+              "Spor merkezi: “You can email me at ivy@example.net. My phone is 555 0105.” Formdaki Phone: ___",
+              "555 0105",
+              "5550105",
+              "555-0105"
+            ],
+            [
+              "Kulüp üyesi: “Call 555 0106 or email me at luca@example.org.” Formdaki Email: ___",
+              "luca@example.org"
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir fotoğraf kulübüne kayıt: “Use my new email, rose@example.com. My old email was rose@example.org.” Formdaki Email: ___",
+              "rose@example.com"
+            ],
+            [
+              "Gezi formu için: “My number is 555 0107. My sister’s number is 555 0108.” Başvuran kişinin Phone alanı: ___",
+              "555 0107",
+              "5550107",
+              "555-0107"
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "last name",
+        "meaning": "soyadı",
+        "example": "Please write your last name here.",
+        "usage": "Last name ve surname aynı alanı belirtir.",
+        "pronunciation": "/læst neɪm/",
+        "collocations": [
+          "write your last name",
+          "first and last name"
+        ],
+        "recognize": [
+          "“last name” bu bağlamda ne anlama gelir?",
+          "soyadı",
+          "ilk ad",
+          "semt",
+          "Last name ve surname aynı alanı belirtir."
+        ],
+        "recall": [
+          "“soyadı” anlamındaki İngilizce ifadeyi yaz.",
+          "last name"
+        ],
+        "use": "Bir kurs görevlisine soyadının hangi alana yazılacağını sor."
+      },
+      "additionalWords": [
+        {
+          "term": "email address",
+          "meaning": "e-posta adresi",
+          "example": "Is this your email address?",
+          "usage": "E-posta adresinde @ işaretini ve noktaları metindeki gibi yaz.",
+          "pronunciation": "/ˈiːmeɪl əˈdrɛs/",
+          "collocations": [
+            "enter your email address",
+            "check your email address"
+          ],
+          "recognize": [
+            "“email address” bu bağlamda ne anlama gelir?",
+            "e-posta adresi",
+            "ev adresi",
+            "telefon numarası",
+            "E-posta adresinde @ işaretini ve noktaları metindeki gibi yaz."
+          ],
+          "recall": [
+            "“e-posta adresi” anlamındaki İngilizce ifadeyi yaz.",
+            "email address"
+          ],
+          "use": "Bir kayıt görevlisinden e-posta adresini kontrol etmesini iste."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "registration",
+          "cue": "kayıt"
+        }
+      ],
+      "writing": {
+        "prompt": "Okuma kulübü kaydı için bu kurgusal kişiyi kullan: “I’m Eva Stone. My email is eva@example.net. My phone number is 555 0112.” İngilizce dört alanı ayrı satıra doldur: First name, Last name, Email, Phone.",
+        "sample": "First name: Eva\nLast name: Stone\nEmail: eva@example.net\nPhone: 555 0112",
+        "revision": "Kişinin telefonu 555 0113 olarak değişti. Dört alanı yeniden yaz. Yalnızca değişen bilgiyi güncelle.",
+        "criteria": [
+          "Ad ve soyadı doğru alanlara ayrılmış.",
+          "E-posta adresi ve telefon doğru alanlarda ve verilen yazımla yer alıyor."
+        ]
+      },
+      "input": {
+        "text": "Art club registration. First name: Asha. Last name: Cole. Email: asha@example.com. Contact by email, please.",
+        "reading": [
+          "Formdaki soyadı nedir?",
+          "Cole",
+          "Asha",
+          "Art",
+          "Last name etiketinden sonraki ad soyadıdır.",
+          "Last name: Cole"
+        ],
+        "transcript": "Hi. My name is Leo Marsh. My phone number ends in five, nine.",
+        "preparation": "Kişinin adını ve numaranın son iki rakamını dinle.",
+        "main": [
+          "Kişinin adı nedir?",
+          "Leo",
+          "Marsh",
+          "Asha",
+          "My name is Leo Marsh cümlesinde ilk ad Leo’dur.",
+          "Leo Marsh"
+        ],
+        "detail": [
+          "Son iki rakam nedir?",
+          "59",
+          "95",
+          "55",
+          "Five, nine sırasıyla 5 ve 9’dur.",
+          "five, nine"
+        ]
+      },
+      "retry": {
+        "text": "Book group sign-up. First name: Zoe. Last name: Khan. Phone: 555 0114. There is no email on the form.",
+        "reading": [
+          "Formda hangi iletişim bilgisi var?",
+          "Telefon numarası",
+          "E-posta adresi",
+          "Ev adresi",
+          "Phone satırı doldurulmuştur.",
+          "Phone: 555 0114"
+        ],
+        "transcript": "I’m Nina Price. Please use my email address. Don’t call my phone.",
+        "preparation": "İstenen iletişim yolunu ve soyadını dinle.",
+        "main": [
+          "Nina hangi yolla iletişim istiyor?",
+          "E-posta",
+          "Telefon",
+          "Mektup",
+          "Use my email address, e-posta adresinin kullanılmasını ister.",
+          "use my email address"
+        ],
+        "detail": [
+          "Nina’nın soyadı nedir?",
+          "Price",
+          "Nina",
+          "Khan",
+          "Nina Price ifadesinde ikinci ad soyadıdır.",
+          "Nina Price"
+        ]
+      },
+      "recovery": {
+        "reading": "Telefon için Phone etiketine bak. Dolu satırı bul.",
+        "main": "Please use ile hangi iletişim yolunu istediğine dikkat et.",
+        "detail": "Kişinin verdiği ilk ad ile soyadını ayır."
+      },
+      "readingPurpose": "Etiketi oku ve yanındaki bilgiyi bul.",
+      "readingUse": "Formdaki adı, soyadı ve iletişim tercihini ayrı söyle.",
+      "listeningUse": "Duyduğun adı ve iki rakamı kayıt görevlisine geri söyle.",
+      "speaking": "Kurgusal bir kişi olarak bir kulübe kayıt ol. Adını ve soyadını söyle, ardından iletişim tercihini belirt.",
+      "genres": {
+        "reading": "basit kayıt formu",
+        "listening": "kayıt diyaloğu",
+        "writing": "kayıt alanları"
+      },
+      "audioMode": "device-synthesis",
+      "speakingContext": "daily_conversation"
+    },
+    {
+      "id": "en.everyday-past",
+      "outcome": "A2.past",
+      "level": "A2",
+      "prerequisite": [
+        "en.rebook"
+      ],
+      "title": "Düzensiz geçmiş zamanla gündelik bir olayı anlat",
+      "objective": "Bitmiş bir zamanda yaşanan gündelik bir olayı iki eylem ve bir olumsuz ayrıntıyla anlat.",
+      "situation": "Bir arkadaşına dün nereye gittiğini, ne olduğunu ve yapmadığın bir şeyi anlatıyorsun.",
+      "bridge": "Bitmiş zamanı belirt. Olumlu cümlede went, saw, took veya bought gibi geçmiş biçimi kullan. Didn’t sonrasında fiil yalın kalır.",
+      "approach": "sequence",
+      "grammarStrands": [
+        "düzensiz geçmiş zaman ve didn’t + yalın fiil"
+      ],
+      "models": [
+        {
+          "phrase": "Yesterday I went to the market and bought some apples.",
+          "explanation": "Yesterday bitmiş zamanı gösterir. Go → went ve buy → bought, -ed almayan geçmiş biçimleridir. See → saw; take → took."
+        },
+        {
+          "phrase": "I saw Lina, but I didn’t take the bus home.",
+          "explanation": "Olumlu eylemde saw kullanılır. Olumsuzlukta geçmiş zamanı didn’t taşır; ardından take gelir, took gelmez."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Bitmiş olayda düzensiz geçmiş biçimini kur",
+          "incorrect": "Yesterday I goed to class.",
+          "correct": "Yesterday I went to class.",
+          "explanation": "Bitmiş olayda go → went, see → saw, take → took ve buy → bought kullan. Bu fiillere -ed ekleme.",
+          "skill": "grammar",
+          "guided": [
+            [
+              "Last Monday we ___ (go) to the library.",
+              "went"
+            ],
+            [
+              "At the park I ___ (see) my neighbor.",
+              "saw"
+            ]
+          ],
+          "transfer": [
+            [
+              "Dün yağmur yağınca otobüse bindin. Yesterday I ___ the bus because it rained.",
+              "took"
+            ],
+            [
+              "Dün pazardan ekmek satın aldın. I ___ some bread at the market yesterday.",
+              "bought"
+            ]
+          ],
+          "delayed": [
+            [
+              "Geçen cumartesi sahile gittiniz. We ___ to the beach last Saturday.",
+              "went"
+            ],
+            [
+              "Bir arkadaşına dün akşam izlediğin filmi anlat (see). I ___ a great film last night.",
+              "saw"
+            ]
+          ]
+        },
+        {
+          "label": "Geçmişte yapılmayan işi didn’t + yalın fiille anlat",
+          "incorrect": "We didn’t saw the game.",
+          "correct": "We didn’t see the game.",
+          "explanation": "Didn’t geçmiş zaman olumsuzluğunu zaten taşır. Ardından see, buy, take veya go gibi yalın biçimi kullan.",
+          "guided": [
+            [
+              "I had my own lunch. I ___ (not buy) a sandwich.",
+              "didn't buy",
+              "did not buy"
+            ],
+            [
+              "We walked home. We ___ (not take) a taxi.",
+              "didn't take",
+              "did not take"
+            ]
+          ],
+          "transfer": [
+            [
+              "Dün hayvanat bahçesine gitmediniz. We ___ to the zoo yesterday.",
+              "didn't go",
+              "did not go"
+            ],
+            [
+              "Dün müzede arkadaşını görmedin. I ___ my friend at the museum yesterday.",
+              "didn't see",
+              "did not see"
+            ]
+          ],
+          "delayed": [
+            [
+              "Kitabı ödünç aldın ve satın almadın. I borrowed the book. I ___ it.",
+              "didn't buy",
+              "did not buy"
+            ],
+            [
+              "Eva bugün geç kaldı ve sekiz otobüsüne binmedi. Eva ___ the eight o’clock bus this morning.",
+              "didn't take",
+              "did not take"
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "the day before yesterday",
+        "meaning": "evvelsi gün",
+        "example": "We saw a play the day before yesterday.",
+        "usage": "Bugünden iki gün önceki bitmiş zamanı verir.",
+        "pronunciation": "/ðə deɪ bɪˈfɔɹ ˈjɛstɚdeɪ/",
+        "collocations": [
+          "went there the day before yesterday",
+          "saw him the day before yesterday"
+        ],
+        "recognize": [
+          "“the day before yesterday” bu bağlamda ne anlama gelir?",
+          "evvelsi gün",
+          "önümüzdeki gün",
+          "dün akşam",
+          "Bugünden iki gün önceki bitmiş zamanı verir."
+        ],
+        "recall": [
+          "“evvelsi gün” anlamındaki İngilizce ifadeyi yaz.",
+          "the day before yesterday"
+        ],
+        "use": "Bir arkadaşına iki gün önce nereye gittiğini yaz."
+      },
+      "additionalWords": [
+        {
+          "term": "on the way home",
+          "meaning": "eve dönerken",
+          "example": "I bought some milk on the way home.",
+          "usage": "On the way home, eve dönüş yolundaki bir eylemi anlatır.",
+          "pronunciation": "/ɑn ðə weɪ hoʊm/",
+          "collocations": [
+            "stop on the way home",
+            "buy something on the way home"
+          ],
+          "recognize": [
+            "“on the way home” bu bağlamda ne anlama gelir?",
+            "eve dönerken",
+            "evin önünde",
+            "evden çıkmadan",
+            "On the way home, eve dönüş yolundaki bir eylemi anlatır."
+          ],
+          "recall": [
+            "“eve dönerken” anlamındaki İngilizce ifadeyi yaz.",
+            "on the way home"
+          ],
+          "use": "Eve dönerken kimi gördüğünü anlat."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "after lunch",
+          "cue": "öğle yemeğinden sonra"
+        }
+      ],
+      "writing": {
+        "prompt": "Bir arkadaşına dün yaptığın kısa bir geziden söz et. İngilizce üç cümle yaz. Ne zaman gittiğini belirt, iki farklı düzensiz geçmiş fiili kullan ve yapmadığın bir şeyi didn’t ile ekle.",
+        "sample": "Yesterday I went to the town center. I bought some fruit after lunch. I didn’t take a taxi home.",
+        "revision": "Geziyi geçen cumartesi başka bir yerde geçmiş gibi yeniden anlat. Yeri ve eylemlerden birini değiştir, olumsuz ayrıntıyı koru.",
+        "criteria": [
+          "Bitmiş zaman ve iki farklı düzensiz olumlu geçmiş fiil uygun kullanılmış.",
+          "Gerçekleşmeyen bir eylem didn’t + yalın fiille anlatılmış."
+        ]
+      },
+      "input": {
+        "text": "Last Sunday Omar went to the market after lunch. He bought two bags of oranges. He didn’t take the bus home. He walked.",
+        "reading": [
+          "Omar eve nasıl döndü?",
+          "Yürüyerek",
+          "Otobüsle",
+          "Taksiyle",
+          "He walked, yürüdüğünü söyler.",
+          "He walked."
+        ],
+        "transcript": "Yesterday I went to the park with Tom. We saw a little dog. We didn’t go to the café.",
+        "preparation": "Önce gidilen yeri, sonra yapılmayanı bul.",
+        "main": [
+          "Tom ile nereye gitti?",
+          "Parka",
+          "Kafeye",
+          "Pazara",
+          "Went to the park, gidilen yeri verir.",
+          "went to the park"
+        ],
+        "detail": [
+          "Hangisini yapmadılar?",
+          "Kafeye gitmek",
+          "Parka gitmek",
+          "Köpek görmek",
+          "Didn’t go to the café olumsuz eylemdir.",
+          "didn’t go to the café"
+        ]
+      },
+      "retry": {
+        "text": "On Friday Lena took the train to Bath. She saw her cousin there. She didn’t buy a ticket for the museum.",
+        "reading": [
+          "Lena Bath’ta kimi gördü?",
+          "Kuzenini",
+          "Bir arkadaşını",
+          "Komşusunu",
+          "Saw her cousin, kuzenini gördüğünü söyler.",
+          "saw her cousin"
+        ],
+        "transcript": "Last night we went to the new shop. I bought a bag, but I didn’t buy any shoes.",
+        "preparation": "Alınan ile alınmayanı ayır.",
+        "main": [
+          "Konuşmacı ne aldı?",
+          "Çanta",
+          "Ayakkabı",
+          "Kitap",
+          "I bought a bag, alınan eşyayı belirtir.",
+          "bought a bag"
+        ],
+        "detail": [
+          "Konuşmacı ne almadı?",
+          "Ayakkabı",
+          "Çanta",
+          "Bilet",
+          "Didn’t buy any shoes, alınmayanı belirtir.",
+          "didn’t buy any shoes"
+        ]
+      },
+      "recovery": {
+        "reading": "Saw fiilinden sonra gelen kişiyi bul.",
+        "main": "Didn’t gelmeden önceki olumlu cümleyi dinle.",
+        "detail": "Didn’t buy sonrasındaki nesneye dikkat et."
+      },
+      "readingPurpose": "Olayın zamanını, gerçekleşen eylemleri ve olumsuz eylemi ayır.",
+      "readingUse": "Omar’ın ne yaptığını ve ne yapmadığını iki kısa cümleyle söyle.",
+      "listeningUse": "Tom’un grubunun nereye gittiğini ve nereye gitmediğini tekrar anlat.",
+      "speaking": "Dünkü bir alışverişi iki geçmiş eylem ve bir olumsuz ayrıntıyla anlat.",
+      "genres": {
+        "reading": "kısa geçmiş olay anlatısı",
+        "listening": "gündelik anı",
+        "writing": "arkadaşa kısa olay mesajı"
+      },
+      "audioMode": "device-synthesis",
+      "speakingContext": "daily_conversation"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ import type { ListeningActivity } from './pedagogy-schema'
 type Practice = [prompt: string, answer: string, ...alternatives: string[]]
 type Concept = {
   skill?: 'grammar' | 'reading'; label: string; incorrect: string; correct: string; explanation: string
-  guided: [Practice, Practice]; transfer: [Practice, Practice]; delayed: [Practice, Practice]
+  guided: [Practice, Practice]; transfer: [Practice, Practice, ...Practice[]]; delayed: [Practice, Practice, ...Practice[]]
   foundation?: { conceptId: string; errorAnswers: string[]; practice: Practice; explanation: string }
 }
 type Question = [prompt: string, answer: string, wrongA: string, wrongB: string, explanation: string]

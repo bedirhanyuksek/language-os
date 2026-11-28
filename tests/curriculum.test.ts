@@ -99,7 +99,7 @@ test.each([['en', [...englishBatch, ...englishTravel, ...englishAdvanced, ...eng
     for (const check of p.checks) {
       const guided = lesson.concepts.find(({ id }) => id === check.conceptId)!.variants
       const prompts = [...guided, ...check.transfer, ...check.delayed].map(({ prompt }) => prompt)
-      expect(new Set(prompts).size).toBe(6)
+      expect(new Set(prompts).size).toBe(prompts.length)
       expect(lesson.teaching!.models.some(({ phrase }) => prompts.includes(phrase))).toBe(false)
     }
   }
