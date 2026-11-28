@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import firstWave from '../src/content/packs/en-mvp2b-first-wave.json'
-import { catalog, createCatalog, legacyCatalog } from '../src/content/catalog'
+import secondWave from '../src/content/packs/en-mvp2b-second-wave.json'
+import { createCatalog, legacyCatalog } from '../src/content/catalog'
 import { packedLessons } from '../src/content/curriculum/packs'
 import { nextPlacementItem, recordPlacementSample, rescreenPlacementTrack } from '../src/domain/adaptive-placement'
 import { phaseTasks, receptionTask } from '../src/domain/pedagogy'
@@ -17,8 +18,10 @@ const profile: Profile = { id: 'c1288d67-673e-436f-a554-c5fe6e8c81dc', language:
 
 test('the new pack is additive across v1–v5 backups, assessment, reviews and a live draft', () => {
   const additions = new Set(firstWave.lessons.map(({ id }) => id))
-  const before = createCatalog(packedLessons.filter(({ entry }) => !additions.has(entry.id))).en
-  const after = catalog.en
+  const secondWaveIds = new Set(secondWave.lessons.map(({ id }) => id))
+  const firstWaveCatalog = packedLessons.filter(({ entry }) => !secondWaveIds.has(entry.id))
+  const before = createCatalog(firstWaveCatalog.filter(({ entry }) => !additions.has(entry.id))).en
+  const after = createCatalog(firstWaveCatalog).en
   expect(after.unit.lessons.filter(({ id }) => !additions.has(id))).toEqual(before.unit.lessons)
   expect(after.placement).toEqual(before.placement)
 

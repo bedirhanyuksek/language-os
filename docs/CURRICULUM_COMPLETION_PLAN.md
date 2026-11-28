@@ -48,6 +48,21 @@ Başlangıçtaki 26 ders form, temel fiyat ve saat, kısa mesaj, yol tarifi, mik
 
 Ek ön koşullar yalnızca yeni derslere bağlanır. Yeni derslerde kısa yazılı kaynak, yardımsız kontrollü üretim ve en az 24 saat sonra farklı koşulda kontrol bulunur. Açık yanıtlar inceleme gerektirir. Benzer adlar, telefon rakamları ve vurgu için gerçek dinleme ölçümü, kaynağı ve hakları incelenmiş kayıtlarla ayrı değerlendirilir. [CEFR 2020](https://rm.coe.int/cefr-companion-volume-with-new-descriptors-2020/16809ea0d4) · [Между нами gramer kapsamı](https://www.mezhdunami.org/scope.shtml)
 
+### İkinci dalga ve kalan dersler
+
+İkinci dalga **24 ders ve 96 aktif ifade** ekler. İlk iki dalga toplamı **56 ders ve 278 aktif ifade**. İlk 102 derslik tahmin, Rusça A2 hedefindeki dört derslik artışla 106'ya güncellendi. Aşağıdaki kalan ders sayıları güncel hedefe göre hesaplandı.
+
+| Rota | İkinci dalga kazanımları | Yeni ders / ifade | Kalan ders |
+| --- | --- | ---: | ---: |
+| EN B1 | Özneyi ve nesneyi soran sorular, saatli olay aktarımı, iki kaynaktan stok özeti ve koşula bağlı vardiya planı | 4 / 16 | 7 |
+| EN B2 | Örneklem kapsamı, ham sayı ve oran, grafikte ilişki ve neden, iki kaynaktan ölçülebilir karar önerisi | 4 / 16 | 11 |
+| RU A1 | Olumsuz sahiplik, çoğul iyelik ve uyum, kütüphane izni ve komşuya kibar rica | 4 / 16 | 6 |
+| RU A2 | Meslekte araç hâli, takvimde sıra sayıları, alışılmış ve tek yönlü hareket, gerekçeli kurs seçimi | 4 / 16 | 10 |
+| ES A1 | Giyim uyumu, tek yön ve gidiş dönüş bileti, mekân izinleri ve kayıp eşyayı tarif | 4 / 16 | 7 |
+| ES A2 | Ulaşım karşılaştırması, kaçan bağlantı, rezervasyonda nesne zamirinin yeri ve yeniden deneme önerisi | 4 / 16 | 9 |
+
+Sıradaki partiler EN B1 metinler arası aktarımını ve B2 kaynak değerlendirmesini, RU A1 günlük ihtiyaçları ve A2 hâl ve görünüş kullanımını, ES A1 temel işlemleri ve A2 yolculuk ile hizmet görevlerini derinleştirir. Gerçek dinleme ve hazırlıksız sözlü etkileşim için kaynak ve değerlendirme incelemesi ayrıca planlanır.
+
 ## Önceki envanter kaydı
 
 Milestone 5 raporu 103 ders ve 144 iletişim hedefi gösteriyordu. Açık 41 hedef, bağlanmış ders bulunmayan envanter maddeleriydi. Bir iletişim hedefinde ders bulunması, bağlantılı gramerin öğretilmesini, söz varlığının yeterliliğini veya bağımsız görevin kalitesini garanti etmez. Örneğin o raporda İngilizce B1 envanterinde 14/14 hedefin dersi vardı, doğal dinleme ve hazırlıksız etkileşim için ayrıca kanıt ve materyal gerekiyordu. [Milestone 5 kapsamı ve simülasyonu](MILESTONE_5_REVIEW_LOAD.md)

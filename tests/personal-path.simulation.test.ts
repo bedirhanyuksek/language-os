@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import { catalog } from '../src/content/catalog'
 import { vocabularyEvidence } from '../src/content/curriculum/language-audit'
 import { packedLessons } from '../src/content/curriculum/packs'
+import russianSecondWave from '../src/content/packs/ru-mvp2b-second-wave.json'
 import { mapPlacement } from '../src/domain/assessment'
 import { nextDiagnostic } from '../src/domain/diagnostic'
 import { phaseTasks } from '../src/domain/pedagogy'
@@ -268,12 +269,13 @@ test.each([...Object.values(catalog).map((course) => ({ course, target: 'A2' as 
   expect(first).toMatchObject({ kind: 'lesson', lessonId: { en: 'en.identity', ru: 'ru.cyrillic', es: 'es.saludos' }[course.language] })
   const studies = new Map<string, number>()
   let reviewMinutes = 0
-  let exhausted = false
-  for (let elapsed = 0; elapsed < 90 && !exhausted; elapsed++) {
+  let completedOn = 0
+  const dayLimit = 90 + (course.language === 'ru' ? russianSecondWave.lessons.length * 3 : 0)
+  for (let elapsed = 0; elapsed < dayLimit && !completedOn; elapsed++) {
     const now = new Date(Date.parse(at) + elapsed * day).toISOString()
     for (let block = 0; block < 30; block++) {
       const plan = dailyPlan(state, course, now, zone)
-      if (plan.kind === 'complete') exhausted = true
+      if (plan.kind === 'complete') completedOn = elapsed + 1
       if (!('minutes' in plan)) break
       expect(dailyMinutes(state, now, zone) + plan.minutes).toBeLessThanOrEqual(30)
       if (plan.kind === 'review') {
@@ -303,7 +305,7 @@ test.each([...Object.values(catalog).map((course) => ({ course, target: 'A2' as 
   }
   const reached = new Set(state.attempts.flatMap(({ lessonId }) => lessonId ? [lessonId] : []))
   const phases = [...new Set([...studies.keys()].map((key) => key.split(':')[1]))].sort()
-  expect(exhausted).toBe(true)
+  expect(completedOn, `Route did not finish within ${dayLimit} days`).toBeGreaterThan(0)
   const routePack = packedLessons.filter(({ language, entry }) => language === course.language &&
     ['A1', 'A2', ...(target === 'B1' ? ['B1'] : [])].includes(entry.level))
   expect(reached.size).toBe({ en: 11, ru: 13, es: 9 }[course.language] + routePack.length)
@@ -329,7 +331,7 @@ test.each([...Object.values(catalog).map((course) => ({ course, target: 'A2' as 
   expect(phases).toEqual(['draft', 'instruction', 'listening', 'reading', 'revision', 'transfer', 'vocabulary'])
   expect(parseBackup(exportBackup(state))).toEqual(state)
   if (process.env.npm_lifecycle_event === 'curriculum:report') {
-    console.log(JSON.stringify({ beginner: course.language, reached: reached.size, blocks: studies.size,
+    console.log(JSON.stringify({ beginner: course.language, reached: reached.size, completedOn, blocks: studies.size,
       firstTimePlannerMinutes: [...studies.values()].reduce((sum, value) => sum + value, 0), reviewMinutes,
       introducedCards: state.reviews.length, speakingOffers: state.skippedSpeaking.length, phases }))
   }
@@ -347,14 +349,14 @@ test.each(['B2', 'C2'] as const)('Russian A1 start links movement and aspect to 
   let firstStudyMinutes = 0
   let reviewMinutes = 0
   const firstBlocks = new Set<string>()
-  let reachedPublishedEnd = false
-  // The C2 fixture reaches the end around day 168 with the 12 new lessons and 72 cards.
-  const dayLimit = 180
-  for (let elapsed = 0; elapsed < dayLimit && !reachedPublishedEnd; elapsed++) {
+  let completedOn = 0
+  // Keep the first-wave bound and allow study and reviews for eight additional lessons.
+  const dayLimit = 180 + russianSecondWave.lessons.length * 4
+  for (let elapsed = 0; elapsed < dayLimit && !completedOn; elapsed++) {
     const now = new Date(Date.parse(at) + elapsed * day).toISOString()
     for (let block = 0; block < 30; block++) {
       const plan = dailyPlan(state, course, now, zone)
-      if (plan.kind === 'complete') reachedPublishedEnd = true
+      if (plan.kind === 'complete') completedOn = elapsed + 1
       if (!('minutes' in plan)) break
       expect(dailyMinutes(state, now, zone) + plan.minutes).toBeLessThanOrEqual(30)
       if (plan.kind === 'review') {
@@ -383,7 +385,7 @@ test.each(['B2', 'C2'] as const)('Russian A1 start links movement and aspect to 
     }
   }
   expect(order).toEqual(targets)
-  expect(reachedPublishedEnd, `Studied ${studied.size} lessons in ${dayLimit} calendar days`).toBe(true)
+  expect(completedOn, `Studied ${studied.size} lessons in ${dayLimit} calendar days`).toBeGreaterThan(0)
   const available = course.unit.lessons.filter(({ objective }) =>
     target === 'C2' || ['A1', 'A2', 'B1', 'B2', 'B2+'].includes(objective.level))
   expect(studied).toEqual(new Set(available.map(({ id }) => id).filter((id) => !['ru.cyrillic', 'ru.intro', 'ru.sound-contrast'].includes(id))))
@@ -403,6 +405,6 @@ test.each(['B2', 'C2'] as const)('Russian A1 start links movement and aspect to 
   expect(parseBackup(exportBackup(state))).toEqual(state)
   expect(state.profile.estimate).toBe('A1')
   if (process.env.npm_lifecycle_event === 'curriculum:report') {
-    console.log(JSON.stringify({ russianFromA1: target, newLessons: studied.size, introducedCards: state.reviews.length, firstStudyMinutes, reviewMinutes }))
+    console.log(JSON.stringify({ russianFromA1: target, completedOn, newLessons: studied.size, introducedCards: state.reviews.length, firstStudyMinutes, reviewMinutes }))
   }
 })

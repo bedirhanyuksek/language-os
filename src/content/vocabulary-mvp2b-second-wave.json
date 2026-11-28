@@ -1,0 +1,2018 @@
+[
+  {
+    "id": "en.public-faq.1",
+    "language": "en",
+    "lemma": "visitor list",
+    "partOfSpeech": "noun phrase",
+    "band": "B1",
+    "meaning": "ziyaretçi listesi",
+    "example": "The desk volunteer keeps the visitor list.",
+    "usage": "Gelen ziyaretçilerin kaydedildiği isim listesi.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.public-faq.word.1",
+        "lessonId": "en.public-faq",
+        "objectiveId": "en.public-faq.objective",
+        "band": "B1",
+        "assessmentRevision": "6f2b1feb"
+      }
+    ]
+  },
+  {
+    "id": "en.public-faq.2",
+    "language": "en",
+    "lemma": "collection desk",
+    "partOfSpeech": "noun phrase",
+    "band": "B1",
+    "meaning": "teslim alma masası",
+    "example": "The collection desk closes at six.",
+    "usage": "Rezervasyonun veya bulunan eşyanın teslim alındığı yer.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.public-faq.word.2",
+        "lessonId": "en.public-faq",
+        "objectiveId": "en.public-faq.objective",
+        "band": "B1",
+        "assessmentRevision": "b01246ed"
+      }
+    ]
+  },
+  {
+    "id": "en.public-faq.3",
+    "language": "en",
+    "lemma": "hand out",
+    "partOfSpeech": "phrasal verb",
+    "band": "B1",
+    "meaning": "dağıtmak",
+    "example": "A volunteer hands out the maps.",
+    "usage": "Elde bulunan maddeleri bir gruba tek tek vermek.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.public-faq.word.3",
+        "lessonId": "en.public-faq",
+        "objectiveId": "en.public-faq.objective",
+        "band": "B1",
+        "assessmentRevision": "8740c56f"
+      }
+    ]
+  },
+  {
+    "id": "en.public-faq.4",
+    "language": "en",
+    "lemma": "check against",
+    "partOfSpeech": "verb phrase",
+    "band": "B1",
+    "meaning": "karşılaştırarak kontrol etmek",
+    "example": "She checks each ticket against the list.",
+    "usage": "Bir kaydı başka bir kayıtla karşılaştırarak doğrulamak.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.public-faq.word.4",
+        "lessonId": "en.public-faq",
+        "objectiveId": "en.public-faq.objective",
+        "band": "B1",
+        "assessmentRevision": "7de10497"
+      }
+    ]
+  },
+  {
+    "id": "en.incident-timeline.1",
+    "language": "en",
+    "lemma": "time log",
+    "partOfSpeech": "noun phrase",
+    "band": "B1",
+    "meaning": "saatli olay kaydı",
+    "example": "The time log shows two changes at noon.",
+    "usage": "Her olay veya adımı zamanı ile kaydeden liste.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.incident-timeline.word.1",
+        "lessonId": "en.incident-timeline",
+        "objectiveId": "en.incident-timeline.objective",
+        "band": "B1",
+        "assessmentRevision": "87dc4b5d"
+      }
+    ]
+  },
+  {
+    "id": "en.incident-timeline.2",
+    "language": "en",
+    "lemma": "go off",
+    "partOfSpeech": "phrasal verb",
+    "band": "B1",
+    "meaning": "aniden devre dışı kalmak",
+    "example": "The screen went off during the check.",
+    "usage": "Ekran veya ışığın yanmaması anlamında burada kullanılır. Alarm için «go off» çalmaya başlamak anlamına gelebilir.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.incident-timeline.word.2",
+        "lessonId": "en.incident-timeline",
+        "objectiveId": "en.incident-timeline.objective",
+        "band": "B1",
+        "assessmentRevision": "47312f6c"
+      }
+    ]
+  },
+  {
+    "id": "en.incident-timeline.3",
+    "language": "en",
+    "lemma": "restore power",
+    "partOfSpeech": "verb phrase",
+    "band": "B1",
+    "meaning": "elektriği geri getirmek",
+    "example": "The repair team restored power at four.",
+    "usage": "Kesintiden sonra enerji akışını yeniden sağlamak.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.incident-timeline.word.3",
+        "lessonId": "en.incident-timeline",
+        "objectiveId": "en.incident-timeline.objective",
+        "band": "B1",
+        "assessmentRevision": "da174272"
+      }
+    ]
+  },
+  {
+    "id": "en.incident-timeline.4",
+    "language": "en",
+    "lemma": "safety check",
+    "partOfSpeech": "noun phrase",
+    "band": "B1",
+    "meaning": "güvenlik kontrolü",
+    "example": "The lift reopened after a safety check.",
+    "usage": "Kullanım öncesinde riskleri kontrol eden işlem.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.incident-timeline.word.4",
+        "lessonId": "en.incident-timeline",
+        "objectiveId": "en.incident-timeline.objective",
+        "band": "B1",
+        "assessmentRevision": "908719da"
+      }
+    ]
+  },
+  {
+    "id": "en.stock-update.1",
+    "language": "en",
+    "lemma": "stock count",
+    "partOfSpeech": "noun phrase",
+    "band": "B1",
+    "meaning": "stok sayımı",
+    "example": "Today's stock count shows four boxes.",
+    "usage": "Fiziksel olarak bulunan miktarın kaydı.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.stock-update.word.1",
+        "lessonId": "en.stock-update",
+        "objectiveId": "en.stock-update.objective",
+        "band": "B1",
+        "assessmentRevision": "485a33dd"
+      }
+    ]
+  },
+  {
+    "id": "en.stock-update.2",
+    "language": "en",
+    "lemma": "packing slip",
+    "partOfSpeech": "noun phrase",
+    "band": "B1",
+    "meaning": "paket içeriği fişi",
+    "example": "The packing slip lists three trays.",
+    "usage": "Paketle birlikte gelen, içinde olması gereken kalemleri gösteren belge.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.stock-update.word.2",
+        "lessonId": "en.stock-update",
+        "objectiveId": "en.stock-update.objective",
+        "band": "B1",
+        "assessmentRevision": "ff5986fc"
+      }
+    ]
+  },
+  {
+    "id": "en.stock-update.3",
+    "language": "en",
+    "lemma": "spare plug",
+    "partOfSpeech": "noun phrase",
+    "band": "B1",
+    "meaning": "yedek fiş",
+    "example": "There is one spare plug in the cupboard.",
+    "usage": "Burada elektrik kablosu için yedek fiş.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.stock-update.word.3",
+        "lessonId": "en.stock-update",
+        "objectiveId": "en.stock-update.objective",
+        "band": "B1",
+        "assessmentRevision": "b1b007dd"
+      }
+    ]
+  },
+  {
+    "id": "en.stock-update.4",
+    "language": "en",
+    "lemma": "short of stock",
+    "partOfSpeech": "adjective phrase",
+    "band": "B1",
+    "meaning": "yeterli stok olmaması",
+    "example": "We're short of stock on labels.",
+    "usage": "Eldeki malzemenin iş için yeterli olmadığı durum.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.stock-update.word.4",
+        "lessonId": "en.stock-update",
+        "objectiveId": "en.stock-update.objective",
+        "band": "B1",
+        "assessmentRevision": "713888fd"
+      }
+    ]
+  },
+  {
+    "id": "en.shift-alternative.1",
+    "language": "en",
+    "lemma": "backup venue",
+    "partOfSpeech": "noun phrase",
+    "band": "B1",
+    "meaning": "yedek mekân",
+    "example": "The library is our backup venue.",
+    "usage": "İlk yer kullanılamadığında kullanılabilecek mekân.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.shift-alternative.word.1",
+        "lessonId": "en.shift-alternative",
+        "objectiveId": "en.shift-alternative.objective",
+        "band": "B1",
+        "assessmentRevision": "11c63259"
+      }
+    ]
+  },
+  {
+    "id": "en.shift-alternative.2",
+    "language": "en",
+    "lemma": "give notice",
+    "partOfSpeech": "verb phrase",
+    "band": "B1",
+    "meaning": "önceden haber vermek",
+    "example": "Please give notice before moving the event.",
+    "usage": "Değişikliği muhataba zamanında bildirmek.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.shift-alternative.word.2",
+        "lessonId": "en.shift-alternative",
+        "objectiveId": "en.shift-alternative.objective",
+        "band": "B1",
+        "assessmentRevision": "226ea09"
+      }
+    ]
+  },
+  {
+    "id": "en.shift-alternative.3",
+    "language": "en",
+    "lemma": "hold a slot",
+    "partOfSpeech": "verb phrase",
+    "band": "B1",
+    "meaning": "zaman dilimini ayırmak",
+    "example": "Can you hold a slot for the evening team?",
+    "usage": "Bir kişinin ya da grubun saati başkası almadan ayırmak.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.shift-alternative.word.3",
+        "lessonId": "en.shift-alternative",
+        "objectiveId": "en.shift-alternative.objective",
+        "band": "B1",
+        "assessmentRevision": "dba781d5"
+      }
+    ]
+  },
+  {
+    "id": "en.shift-alternative.4",
+    "language": "en",
+    "lemma": "set up chairs",
+    "partOfSpeech": "verb phrase",
+    "band": "B1",
+    "meaning": "sandalyeleri hazırlamak",
+    "example": "We can set up chairs before five.",
+    "usage": "Etkinlik için sandalyeleri konumlarına dizmek.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.shift-alternative.word.4",
+        "lessonId": "en.shift-alternative",
+        "objectiveId": "en.shift-alternative.objective",
+        "band": "B1",
+        "assessmentRevision": "f8508249"
+      }
+    ]
+  },
+  {
+    "id": "en.sample-limit.1",
+    "language": "en",
+    "lemma": "sampling window",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "örnekleme aralığı",
+    "example": "The sampling window was limited to evenings.",
+    "usage": "Gözlemlerin veya yanıtların toplandığı süre.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.sample-limit.word.1",
+        "lessonId": "en.sample-limit",
+        "objectiveId": "en.sample-limit.objective",
+        "band": "B2",
+        "assessmentRevision": "e2ddb353"
+      }
+    ]
+  },
+  {
+    "id": "en.sample-limit.2",
+    "language": "en",
+    "lemma": "nonresponse",
+    "partOfSpeech": "noun",
+    "band": "B2",
+    "meaning": "yanıt vermeme",
+    "example": "The report lists nonresponse by age group.",
+    "usage": "Anketin gönderildiği kişilerden yanıt gelmemesi.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.sample-limit.word.2",
+        "lessonId": "en.sample-limit",
+        "objectiveId": "en.sample-limit.objective",
+        "band": "B2",
+        "assessmentRevision": "923b05da"
+      }
+    ]
+  },
+  {
+    "id": "en.sample-limit.3",
+    "language": "en",
+    "lemma": "underrepresented group",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "yetersiz temsil edilen grup",
+    "example": "Night workers are an underrepresented group in this survey.",
+    "usage": "Örneklemde varlığı, hedef nüfustaki payına göre sınırlı grup.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.sample-limit.word.3",
+        "lessonId": "en.sample-limit",
+        "objectiveId": "en.sample-limit.objective",
+        "band": "B2",
+        "assessmentRevision": "a8e3536c"
+      }
+    ]
+  },
+  {
+    "id": "en.sample-limit.4",
+    "language": "en",
+    "lemma": "generalize from a sample",
+    "partOfSpeech": "verb phrase",
+    "band": "B2",
+    "meaning": "örneklemden genelleme yapmak",
+    "example": "It is risky to generalize from a sample of one shift.",
+    "usage": "Ölçülen küçük gruptan daha geniş bir nüfus hakkında çıkarım yapmayı anlatır.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.sample-limit.word.4",
+        "lessonId": "en.sample-limit",
+        "objectiveId": "en.sample-limit.objective",
+        "band": "B2",
+        "assessmentRevision": "a627c3b7"
+      }
+    ]
+  },
+  {
+    "id": "en.rate-comparison.1",
+    "language": "en",
+    "lemma": "absolute count",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "mutlak sayı",
+    "example": "The absolute count increased by twenty.",
+    "usage": "Bir oranın pay ve paydasından ayrı ham adet.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.rate-comparison.word.1",
+        "lessonId": "en.rate-comparison",
+        "objectiveId": "en.rate-comparison.objective",
+        "band": "B2",
+        "assessmentRevision": "6cbbe18b"
+      }
+    ]
+  },
+  {
+    "id": "en.rate-comparison.2",
+    "language": "en",
+    "lemma": "percentage point",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "yüzde puanı",
+    "example": "The change was one percentage point.",
+    "usage": "İki yüzde değeri arasındaki mutlak farkın birimi.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.rate-comparison.word.2",
+        "lessonId": "en.rate-comparison",
+        "objectiveId": "en.rate-comparison.objective",
+        "band": "B2",
+        "assessmentRevision": "ad99f607"
+      }
+    ]
+  },
+  {
+    "id": "en.rate-comparison.3",
+    "language": "en",
+    "lemma": "base total",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "hesaplamaya temel toplam",
+    "example": "The base total is all registered requests.",
+    "usage": "Oranı üretmek için kullanılan toplam işlem sayısı.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.rate-comparison.word.3",
+        "lessonId": "en.rate-comparison",
+        "objectiveId": "en.rate-comparison.objective",
+        "band": "B2",
+        "assessmentRevision": "e0fd170e"
+      }
+    ]
+  },
+  {
+    "id": "en.rate-comparison.4",
+    "language": "en",
+    "lemma": "hold steady",
+    "partOfSpeech": "verb phrase",
+    "band": "B2",
+    "meaning": "sabit kalmak",
+    "example": "The rate held steady at ten percent.",
+    "usage": "Bir dönem boyunca kayda değer değişim göstermemek.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.rate-comparison.word.4",
+        "lessonId": "en.rate-comparison",
+        "objectiveId": "en.rate-comparison.objective",
+        "band": "B2",
+        "assessmentRevision": "a552d5dc"
+      }
+    ]
+  },
+  {
+    "id": "en.graphic-claim.1",
+    "language": "en",
+    "lemma": "vertical axis",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "dikey eksen",
+    "example": "The vertical axis starts at eighty.",
+    "usage": "Dikey olarak okunan sayısal ölçek.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.graphic-claim.word.1",
+        "lessonId": "en.graphic-claim",
+        "objectiveId": "en.graphic-claim.objective",
+        "band": "B2",
+        "assessmentRevision": "84c0314c"
+      }
+    ]
+  },
+  {
+    "id": "en.graphic-claim.2",
+    "language": "en",
+    "lemma": "control group",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "kontrol grubu",
+    "example": "The study had no control group.",
+    "usage": "Müdahaleyi almayan ve sonuçları karşılaştırmada kullanılan grup.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.graphic-claim.word.2",
+        "lessonId": "en.graphic-claim",
+        "objectiveId": "en.graphic-claim.objective",
+        "band": "B2",
+        "assessmentRevision": "c63fabb3"
+      }
+    ]
+  },
+  {
+    "id": "en.graphic-claim.3",
+    "language": "en",
+    "lemma": "visual scale",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "görsel ölçek",
+    "example": "Changing the visual scale made the difference look larger.",
+    "usage": "Grafik üzerindeki mesafenin değerlerle nasıl eşleştiği.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.graphic-claim.word.3",
+        "lessonId": "en.graphic-claim",
+        "objectiveId": "en.graphic-claim.objective",
+        "band": "B2",
+        "assessmentRevision": "b665debb"
+      }
+    ]
+  },
+  {
+    "id": "en.graphic-claim.4",
+    "language": "en",
+    "lemma": "track together",
+    "partOfSpeech": "verb phrase",
+    "band": "B2",
+    "meaning": "birlikte değişmek",
+    "example": "The two measures tracked together for three months.",
+    "usage": "Ölçülerin birlikte yükselme veya düşme eğilimi göstermesi.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.graphic-claim.word.4",
+        "lessonId": "en.graphic-claim",
+        "objectiveId": "en.graphic-claim.objective",
+        "band": "B2",
+        "assessmentRevision": "8999f1ab"
+      }
+    ]
+  },
+  {
+    "id": "en.evidence-brief.1",
+    "language": "en",
+    "lemma": "walk-in slot",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "randevusuz ziyaretçi için ayrılan yer",
+    "example": "We left one walk-in slot after lunch.",
+    "usage": "Önceden randevu almadan gelenler için ayrılmış süre.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.evidence-brief.word.1",
+        "lessonId": "en.evidence-brief",
+        "objectiveId": "en.evidence-brief.objective",
+        "band": "B2",
+        "assessmentRevision": "d8f1821f"
+      }
+    ]
+  },
+  {
+    "id": "en.evidence-brief.2",
+    "language": "en",
+    "lemma": "trial period",
+    "partOfSpeech": "noun phrase",
+    "band": "B2",
+    "meaning": "deneme süresi",
+    "example": "The trial period ends in June.",
+    "usage": "Bir uygulamanın kalıcı karar öncesi denendiği zaman.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.evidence-brief.word.2",
+        "lessonId": "en.evidence-brief",
+        "objectiveId": "en.evidence-brief.objective",
+        "band": "B2",
+        "assessmentRevision": "81ea022e"
+      }
+    ]
+  },
+  {
+    "id": "en.evidence-brief.3",
+    "language": "en",
+    "lemma": "maintain access",
+    "partOfSpeech": "verb phrase",
+    "band": "B2",
+    "meaning": "erişimi sürdürmek",
+    "example": "A staffed desk helps maintain access.",
+    "usage": "Hizmetten eskiden yararlanabilen kişilerin yararlanmaya devam etmesi.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.evidence-brief.word.3",
+        "lessonId": "en.evidence-brief",
+        "objectiveId": "en.evidence-brief.objective",
+        "band": "B2",
+        "assessmentRevision": "9b603733"
+      }
+    ]
+  },
+  {
+    "id": "en.evidence-brief.4",
+    "language": "en",
+    "lemma": "revisit the decision",
+    "partOfSpeech": "verb phrase",
+    "band": "B2",
+    "meaning": "kararı yeniden ele almak",
+    "example": "We should revisit the decision after the trial.",
+    "usage": "Yeni bilgiye göre bir kararı tekrar değerlendirmek.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "en.evidence-brief.word.4",
+        "lessonId": "en.evidence-brief",
+        "objectiveId": "en.evidence-brief.objective",
+        "band": "B2",
+        "assessmentRevision": "d50153d9"
+      }
+    ]
+  },
+  {
+    "id": "ru.missing-supplies.1",
+    "language": "ru",
+    "lemma": "крышка",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "kapak",
+    "example": "Крышка лежит рядом с чайником.",
+    "usage": "Kap veya tencerenin üstünü kapatan parça.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.missing-supplies.word.1",
+        "lessonId": "ru.missing-supplies",
+        "objectiveId": "ru.missing-supplies.objective",
+        "band": "A1",
+        "assessmentRevision": "294e1902"
+      }
+    ]
+  },
+  {
+    "id": "ru.missing-supplies.2",
+    "language": "ru",
+    "lemma": "удлинитель",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "uzatma kablosu",
+    "example": "Удлинитель лежит на столе.",
+    "usage": "Priz ile uzaktaki cihaz arasında kullanılır.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.missing-supplies.word.2",
+        "lessonId": "ru.missing-supplies",
+        "objectiveId": "ru.missing-supplies.objective",
+        "band": "A1",
+        "assessmentRevision": "fab4fe04"
+      }
+    ]
+  },
+  {
+    "id": "ru.missing-supplies.3",
+    "language": "ru",
+    "lemma": "запасной ключ",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "yedek anahtar",
+    "example": "Запасной ключ лежит у меня.",
+    "usage": "Asıl anahtar kullanılamadığında işe yarayan ikinci anahtar.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.missing-supplies.word.3",
+        "lessonId": "ru.missing-supplies",
+        "objectiveId": "ru.missing-supplies.objective",
+        "band": "A1",
+        "assessmentRevision": "751905b3"
+      }
+    ]
+  },
+  {
+    "id": "ru.missing-supplies.4",
+    "language": "ru",
+    "lemma": "веник",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "süpürge",
+    "example": "Веник стоит у двери.",
+    "usage": "Burada zemini süpürmeye yarayan basit süpürge.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.missing-supplies.word.4",
+        "lessonId": "ru.missing-supplies",
+        "objectiveId": "ru.missing-supplies.objective",
+        "band": "A1",
+        "assessmentRevision": "4e8cdba0"
+      }
+    ]
+  },
+  {
+    "id": "ru.shared-belongings.1",
+    "language": "ru",
+    "lemma": "папка с резинкой",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "lastikli dosya",
+    "example": "Это моя папка с резинкой.",
+    "usage": "Kapakları lastikle kapanan dosya.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.shared-belongings.word.1",
+        "lessonId": "ru.shared-belongings",
+        "objectiveId": "ru.shared-belongings.objective",
+        "band": "A1",
+        "assessmentRevision": "3021a207"
+      }
+    ]
+  },
+  {
+    "id": "ru.shared-belongings.2",
+    "language": "ru",
+    "lemma": "ярлык",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "etiket",
+    "example": "На сумке есть ярлык.",
+    "usage": "Sahip, ölçü veya ürün bilgisi gösteren ek parça.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.shared-belongings.word.2",
+        "lessonId": "ru.shared-belongings",
+        "objectiveId": "ru.shared-belongings.objective",
+        "band": "A1",
+        "assessmentRevision": "33ec9935"
+      }
+    ]
+  },
+  {
+    "id": "ru.shared-belongings.3",
+    "language": "ru",
+    "lemma": "цветные карандаши",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "renkli kalemler",
+    "example": "Её цветные карандаши в коробке.",
+    "usage": "Bir set halinde çoğul kullanılır.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.shared-belongings.word.3",
+        "lessonId": "ru.shared-belongings",
+        "objectiveId": "ru.shared-belongings.objective",
+        "band": "A1",
+        "assessmentRevision": "ef289dbb"
+      }
+    ]
+  },
+  {
+    "id": "ru.shared-belongings.4",
+    "language": "ru",
+    "lemma": "общая полка",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "ortak raf",
+    "example": "Общая полка рядом с окном.",
+    "usage": "Birden fazla kişinin kullanımına açık raf.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.shared-belongings.word.4",
+        "lessonId": "ru.shared-belongings",
+        "objectiveId": "ru.shared-belongings.objective",
+        "band": "A1",
+        "assessmentRevision": "fef8b004"
+      }
+    ]
+  },
+  {
+    "id": "ru.library-loan.1",
+    "language": "ru",
+    "lemma": "читательский билет",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "kütüphane üye kartı",
+    "example": "Покажите читательский билет.",
+    "usage": "Kitap ödünç alırken kullanılan kurum kartı.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.library-loan.word.1",
+        "lessonId": "ru.library-loan",
+        "objectiveId": "ru.library-loan.objective",
+        "band": "A1",
+        "assessmentRevision": "a1233dc0"
+      }
+    ]
+  },
+  {
+    "id": "ru.library-loan.2",
+    "language": "ru",
+    "lemma": "читальный зал",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "okuma salonu",
+    "example": "Журналы можно читать в читальном зале.",
+    "usage": "Materyallerin yerinde okunabildiği salon.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.library-loan.word.2",
+        "lessonId": "ru.library-loan",
+        "objectiveId": "ru.library-loan.objective",
+        "band": "A1",
+        "assessmentRevision": "4e85dfc"
+      }
+    ]
+  },
+  {
+    "id": "ru.library-loan.3",
+    "language": "ru",
+    "lemma": "взять домой",
+    "partOfSpeech": "verb phrase",
+    "band": "A1",
+    "meaning": "eve götürmek",
+    "example": "Эту книгу можно взять домой.",
+    "usage": "Bir nesnenin eve götürülmesine ilişkin izin veya karar.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.library-loan.word.3",
+        "lessonId": "ru.library-loan",
+        "objectiveId": "ru.library-loan.objective",
+        "band": "A1",
+        "assessmentRevision": "db5b298"
+      }
+    ]
+  },
+  {
+    "id": "ru.library-loan.4",
+    "language": "ru",
+    "lemma": "вернуть книгу",
+    "partOfSpeech": "verb phrase",
+    "band": "A1",
+    "meaning": "kitabı iade etmek",
+    "example": "Книгу нужно вернуть в пятницу.",
+    "usage": "Ödünç alınan kitabı geri verme eylemi.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.library-loan.word.4",
+        "lessonId": "ru.library-loan",
+        "objectiveId": "ru.library-loan.objective",
+        "band": "A1",
+        "assessmentRevision": "7fa36c2a"
+      }
+    ]
+  },
+  {
+    "id": "ru.neighbor-favor.1",
+    "language": "ru",
+    "lemma": "домофон",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "kapı interkomu",
+    "example": "Домофон не работает.",
+    "usage": "Bina girişinde arama ve kapı açma cihazı.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.neighbor-favor.word.1",
+        "lessonId": "ru.neighbor-favor",
+        "objectiveId": "ru.neighbor-favor.objective",
+        "band": "A1",
+        "assessmentRevision": "686f7784"
+      }
+    ]
+  },
+  {
+    "id": "ru.neighbor-favor.2",
+    "language": "ru",
+    "lemma": "у двери",
+    "partOfSpeech": "prepositional phrase",
+    "band": "A1",
+    "meaning": "kapının yanında",
+    "example": "Пакет лежит у двери.",
+    "usage": "Nesnenin kapıya yakın konumu.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.neighbor-favor.word.2",
+        "lessonId": "ru.neighbor-favor",
+        "objectiveId": "ru.neighbor-favor.objective",
+        "band": "A1",
+        "assessmentRevision": "c27deef6"
+      }
+    ]
+  },
+  {
+    "id": "ru.neighbor-favor.3",
+    "language": "ru",
+    "lemma": "дежурный",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "nöbetçi görevli",
+    "example": "Сейчас у входа дежурный.",
+    "usage": "Burada belirli bir saatte görev başında olan kişi.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.neighbor-favor.word.3",
+        "lessonId": "ru.neighbor-favor",
+        "objectiveId": "ru.neighbor-favor.objective",
+        "band": "A1",
+        "assessmentRevision": "d5fd11b1"
+      }
+    ]
+  },
+  {
+    "id": "ru.neighbor-favor.4",
+    "language": "ru",
+    "lemma": "оставить пакет",
+    "partOfSpeech": "verb phrase",
+    "band": "A1",
+    "meaning": "paketi bırakmak",
+    "example": "Оставьте пакет у двери.",
+    "usage": "Paketi sonraki teslim alan için bir yere koyma isteği.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.neighbor-favor.word.4",
+        "lessonId": "ru.neighbor-favor",
+        "objectiveId": "ru.neighbor-favor.objective",
+        "band": "A1",
+        "assessmentRevision": "2011e8b6"
+      }
+    ]
+  },
+  {
+    "id": "ru.job-duties.1",
+    "language": "ru",
+    "lemma": "дежурить",
+    "partOfSpeech": "verb",
+    "band": "A2",
+    "meaning": "nöbet tutmak",
+    "example": "Сегодня я дежурю до шести.",
+    "usage": "Bir görev noktasında sırayla bulunma.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.job-duties.word.1",
+        "lessonId": "ru.job-duties",
+        "objectiveId": "ru.job-duties.objective",
+        "band": "A2",
+        "assessmentRevision": "89a8b0b3"
+      }
+    ]
+  },
+  {
+    "id": "ru.job-duties.2",
+    "language": "ru",
+    "lemma": "переводчица",
+    "partOfSpeech": "noun",
+    "band": "A2",
+    "meaning": "kadın çevirmen",
+    "example": "Переводчица уже в зале.",
+    "usage": "Kadın çevirmen için kullanılan meslek adı.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.job-duties.word.2",
+        "lessonId": "ru.job-duties",
+        "objectiveId": "ru.job-duties.objective",
+        "band": "A2",
+        "assessmentRevision": "f150cea3"
+      }
+    ]
+  },
+  {
+    "id": "ru.job-duties.3",
+    "language": "ru",
+    "lemma": "отвечать за",
+    "partOfSpeech": "verb phrase",
+    "band": "A2",
+    "meaning": "bir şeyden sorumlu olmak",
+    "example": "Она отвечает за список.",
+    "usage": "Ardındaki isim kişinin sorumluluğunu belirtir.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.job-duties.word.3",
+        "lessonId": "ru.job-duties",
+        "objectiveId": "ru.job-duties.objective",
+        "band": "A2",
+        "assessmentRevision": "24c25fba"
+      }
+    ]
+  },
+  {
+    "id": "ru.job-duties.4",
+    "language": "ru",
+    "lemma": "принять смену",
+    "partOfSpeech": "verb phrase",
+    "band": "A2",
+    "meaning": "vardiyayı devralmak",
+    "example": "В шесть я приму смену.",
+    "usage": "Önceki görevliden sorumluluğu teslim almak.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.job-duties.word.4",
+        "lessonId": "ru.job-duties",
+        "objectiveId": "ru.job-duties.objective",
+        "band": "A2",
+        "assessmentRevision": "b2001bd"
+      }
+    ]
+  },
+  {
+    "id": "ru.calendar-date.1",
+    "language": "ru",
+    "lemma": "какое число",
+    "partOfSpeech": "question",
+    "band": "A2",
+    "meaning": "ayın kaçı",
+    "example": "Какое сегодня число?",
+    "usage": "Haftanın gününü değil ayın gün numarasını sorar.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.calendar-date.word.1",
+        "lessonId": "ru.calendar-date",
+        "objectiveId": "ru.calendar-date.objective",
+        "band": "A2",
+        "assessmentRevision": "91619ef9"
+      }
+    ]
+  },
+  {
+    "id": "ru.calendar-date.2",
+    "language": "ru",
+    "lemma": "не позднее",
+    "partOfSpeech": "adverbial phrase",
+    "band": "A2",
+    "meaning": "en geç",
+    "example": "Заявка нужна не позднее восьмого июня.",
+    "usage": "Bir işin kabul edildiği son tarihi belirtir.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.calendar-date.word.2",
+        "lessonId": "ru.calendar-date",
+        "objectiveId": "ru.calendar-date.objective",
+        "band": "A2",
+        "assessmentRevision": "28d47ae1"
+      }
+    ]
+  },
+  {
+    "id": "ru.calendar-date.3",
+    "language": "ru",
+    "lemma": "приём заявок",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "başvuru kabulü",
+    "example": "Приём заявок начинается в мае.",
+    "usage": "Başvuruların alındığı işlem veya süre.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.calendar-date.word.3",
+        "lessonId": "ru.calendar-date",
+        "objectiveId": "ru.calendar-date.objective",
+        "band": "A2",
+        "assessmentRevision": "441673ff"
+      }
+    ]
+  },
+  {
+    "id": "ru.calendar-date.4",
+    "language": "ru",
+    "lemma": "срок подачи",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "son teslim süresi",
+    "example": "Срок подачи указан в письме.",
+    "usage": "Burada belgelerin sunulması için belirlenen süre.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.calendar-date.word.4",
+        "lessonId": "ru.calendar-date",
+        "objectiveId": "ru.calendar-date.objective",
+        "band": "A2",
+        "assessmentRevision": "a9a55e31"
+      }
+    ]
+  },
+  {
+    "id": "ru.commute-habit.1",
+    "language": "ru",
+    "lemma": "ехать домой",
+    "partOfSpeech": "verb phrase",
+    "band": "A2",
+    "meaning": "eve araçla gitmek",
+    "example": "Сейчас я еду домой.",
+    "usage": "Araçla yapılan ve eve yönelen yolculuk.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.commute-habit.word.1",
+        "lessonId": "ru.commute-habit",
+        "objectiveId": "ru.commute-habit.objective",
+        "band": "A2",
+        "assessmentRevision": "a3244fb0"
+      }
+    ]
+  },
+  {
+    "id": "ru.commute-habit.2",
+    "language": "ru",
+    "lemma": "ездить на работу",
+    "partOfSpeech": "verb phrase",
+    "band": "A2",
+    "meaning": "işe düzenli olarak araçla gitmek",
+    "example": "Я езжу на работу на метро.",
+    "usage": "İşe araçla yapılan alışılmış gidişler.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.commute-habit.word.2",
+        "lessonId": "ru.commute-habit",
+        "objectiveId": "ru.commute-habit.objective",
+        "band": "A2",
+        "assessmentRevision": "71227a1b"
+      }
+    ]
+  },
+  {
+    "id": "ru.commute-habit.3",
+    "language": "ru",
+    "lemma": "линия закрыта",
+    "partOfSpeech": "fixed expression",
+    "band": "A2",
+    "meaning": "hat kapalı",
+    "example": "Сегодня линия закрыта.",
+    "usage": "Ulaşım hattının o sırada hizmet dışı olduğunu söyler.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.commute-habit.word.3",
+        "lessonId": "ru.commute-habit",
+        "objectiveId": "ru.commute-habit.objective",
+        "band": "A2",
+        "assessmentRevision": "e80ee92e"
+      }
+    ]
+  },
+  {
+    "id": "ru.commute-habit.4",
+    "language": "ru",
+    "lemma": "на другой стороне",
+    "partOfSpeech": "prepositional phrase",
+    "band": "A2",
+    "meaning": "öteki tarafta",
+    "example": "Остановка на другой стороне улицы.",
+    "usage": "Sokağın ya da mekânın karşı tarafını gösterir.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.commute-habit.word.4",
+        "lessonId": "ru.commute-habit",
+        "objectiveId": "ru.commute-habit.objective",
+        "band": "A2",
+        "assessmentRevision": "55ab608c"
+      }
+    ]
+  },
+  {
+    "id": "ru.course-choice.1",
+    "language": "ru",
+    "lemma": "размер группы",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "grup büyüklüğü",
+    "example": "Уточните размер группы.",
+    "usage": "Bir grupta bulunan kişi sayısını gösteren ölçüt.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.course-choice.word.1",
+        "lessonId": "ru.course-choice",
+        "objectiveId": "ru.course-choice.objective",
+        "band": "A2",
+        "assessmentRevision": "730aaf65"
+      }
+    ]
+  },
+  {
+    "id": "ru.course-choice.2",
+    "language": "ru",
+    "lemma": "длительность занятия",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "ders süresi",
+    "example": "Длительность занятия — час.",
+    "usage": "Bir dersin ne kadar sürdüğünü ifade eden başlık.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.course-choice.word.2",
+        "lessonId": "ru.course-choice",
+        "objectiveId": "ru.course-choice.objective",
+        "band": "A2",
+        "assessmentRevision": "37aeb3a6"
+      }
+    ]
+  },
+  {
+    "id": "ru.course-choice.3",
+    "language": "ru",
+    "lemma": "есть места",
+    "partOfSpeech": "fixed expression",
+    "band": "A2",
+    "meaning": "boş yer var",
+    "example": "В утренней группе есть места.",
+    "usage": "Bir gruba yeni kayıt yapılabildiğini ifade eder.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.course-choice.word.3",
+        "lessonId": "ru.course-choice",
+        "objectiveId": "ru.course-choice.objective",
+        "band": "A2",
+        "assessmentRevision": "d3e16718"
+      }
+    ]
+  },
+  {
+    "id": "ru.course-choice.4",
+    "language": "ru",
+    "lemma": "выбрать курс",
+    "partOfSpeech": "verb phrase",
+    "band": "A2",
+    "meaning": "kurs seçmek",
+    "example": "Можно выбрать курс вечером.",
+    "usage": "Mevcut eğitim seçeneklerinden birine karar verme.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "ru.course-choice.word.4",
+        "lessonId": "ru.course-choice",
+        "objectiveId": "ru.course-choice.objective",
+        "band": "A2",
+        "assessmentRevision": "da68102c"
+      }
+    ]
+  },
+  {
+    "id": "es.talla-color.1",
+    "language": "es",
+    "lemma": "talla mediana",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "orta beden",
+    "example": "Busco una talla mediana.",
+    "usage": "Genellikle M ile gösterilen giysi bedeni.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.talla-color.word.1",
+        "lessonId": "es.talla-color",
+        "objectiveId": "es.talla-color.objective",
+        "band": "A1",
+        "assessmentRevision": "4d99feec"
+      }
+    ]
+  },
+  {
+    "id": "es.talla-color.2",
+    "language": "es",
+    "lemma": "probador",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "deneme kabini",
+    "example": "El probador está al fondo.",
+    "usage": "Giysi denenen küçük bölüm.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.talla-color.word.2",
+        "lessonId": "es.talla-color",
+        "objectiveId": "es.talla-color.objective",
+        "band": "A1",
+        "assessmentRevision": "85249ad9"
+      }
+    ]
+  },
+  {
+    "id": "es.talla-color.3",
+    "language": "es",
+    "lemma": "quedar grande",
+    "partOfSpeech": "verb phrase",
+    "band": "A1",
+    "meaning": "büyük gelmek",
+    "example": "La falda me queda grande.",
+    "usage": "Giysinin giyen kişiye bol ve büyük gelmesi.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.talla-color.word.3",
+        "lessonId": "es.talla-color",
+        "objectiveId": "es.talla-color.objective",
+        "band": "A1",
+        "assessmentRevision": "7a1fa8ab"
+      }
+    ]
+  },
+  {
+    "id": "es.talla-color.4",
+    "language": "es",
+    "lemma": "en otro color",
+    "partOfSpeech": "prepositional phrase",
+    "band": "A1",
+    "meaning": "başka renkte",
+    "example": "¿Lo tiene en otro color?",
+    "usage": "Aynı ürünün farklı rengini sorarken kullanılır.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.talla-color.word.4",
+        "lessonId": "es.talla-color",
+        "objectiveId": "es.talla-color.objective",
+        "band": "A1",
+        "assessmentRevision": "1ca6950b"
+      }
+    ]
+  },
+  {
+    "id": "es.billete-ida.1",
+    "language": "es",
+    "lemma": "billete de ida",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "tek yön bileti",
+    "example": "Tengo un billete de ida para Vigo.",
+    "usage": "Dönüşü içermeyen yolculuk bileti.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.billete-ida.word.1",
+        "lessonId": "es.billete-ida",
+        "objectiveId": "es.billete-ida.objective",
+        "band": "A1",
+        "assessmentRevision": "b633f28b"
+      }
+    ]
+  },
+  {
+    "id": "es.billete-ida.2",
+    "language": "es",
+    "lemma": "ida y vuelta",
+    "partOfSpeech": "fixed expression",
+    "band": "A1",
+    "meaning": "gidiş dönüş",
+    "example": "Prefiero un billete de ida y vuelta.",
+    "usage": "Aynı bilete iki yönü dâhil eden tür.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.billete-ida.word.2",
+        "lessonId": "es.billete-ida",
+        "objectiveId": "es.billete-ida.objective",
+        "band": "A1",
+        "assessmentRevision": "e67b8020"
+      }
+    ]
+  },
+  {
+    "id": "es.billete-ida.3",
+    "language": "es",
+    "lemma": "andén",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "peron",
+    "example": "El tren sale del andén dos.",
+    "usage": "Trene biniş ve trenden iniş alanı.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.billete-ida.word.3",
+        "lessonId": "es.billete-ida",
+        "objectiveId": "es.billete-ida.objective",
+        "band": "A1",
+        "assessmentRevision": "7a511998"
+      }
+    ]
+  },
+  {
+    "id": "es.billete-ida.4",
+    "language": "es",
+    "lemma": "precio total",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "toplam fiyat",
+    "example": "El precio total son veinte euros.",
+    "usage": "Birden fazla bilet veya kalemin birlikte maliyeti.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.billete-ida.word.4",
+        "lessonId": "es.billete-ida",
+        "objectiveId": "es.billete-ida.objective",
+        "band": "A1",
+        "assessmentRevision": "9fa2a7ff"
+      }
+    ]
+  },
+  {
+    "id": "es.cartel-permiso.1",
+    "language": "es",
+    "lemma": "hacer fotos sin flash",
+    "partOfSpeech": "verb phrase",
+    "band": "A1",
+    "meaning": "flaşsız fotoğraf çekmek",
+    "example": "Se puede hacer fotos sin flash.",
+    "usage": "Işık kullanmadan fotoğraf çekme izni.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.cartel-permiso.word.1",
+        "lessonId": "es.cartel-permiso",
+        "objectiveId": "es.cartel-permiso.objective",
+        "band": "A1",
+        "assessmentRevision": "c3492d38"
+      }
+    ]
+  },
+  {
+    "id": "es.cartel-permiso.2",
+    "language": "es",
+    "lemma": "zona de descanso",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "dinlenme alanı",
+    "example": "La zona de descanso está fuera.",
+    "usage": "Ziyaretçinin oturup ara verebileceği bölüm.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.cartel-permiso.word.2",
+        "lessonId": "es.cartel-permiso",
+        "objectiveId": "es.cartel-permiso.objective",
+        "band": "A1",
+        "assessmentRevision": "f1aaca07"
+      }
+    ]
+  },
+  {
+    "id": "es.cartel-permiso.3",
+    "language": "es",
+    "lemma": "sin comida",
+    "partOfSpeech": "prepositional phrase",
+    "band": "A1",
+    "meaning": "yiyeceksiz",
+    "example": "Entramos sin comida.",
+    "usage": "İçeriye yiyecek götürülmemesini belirtir.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.cartel-permiso.word.3",
+        "lessonId": "es.cartel-permiso",
+        "objectiveId": "es.cartel-permiso.objective",
+        "band": "A1",
+        "assessmentRevision": "baaf2d79"
+      }
+    ]
+  },
+  {
+    "id": "es.cartel-permiso.4",
+    "language": "es",
+    "lemma": "entrada libre",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "serbest giriş",
+    "example": "Hoy hay entrada libre.",
+    "usage": "Ön izin veya bilet alınmadan girilebildiğini gösteren yaygın levha. Ücret politikası bağlama göre ayrıca teyit edilir.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.cartel-permiso.word.4",
+        "lessonId": "es.cartel-permiso",
+        "objectiveId": "es.cartel-permiso.objective",
+        "band": "A1",
+        "assessmentRevision": "b7ac833c"
+      }
+    ]
+  },
+  {
+    "id": "es.objetos-perdidos.1",
+    "language": "es",
+    "lemma": "cremallera",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "fermuar",
+    "example": "Mi mochila tiene una cremallera verde.",
+    "usage": "Çanta veya giysinin açılıp kapanan parçası.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.objetos-perdidos.word.1",
+        "lessonId": "es.objetos-perdidos",
+        "objectiveId": "es.objetos-perdidos.objective",
+        "band": "A1",
+        "assessmentRevision": "6ff858d9"
+      }
+    ]
+  },
+  {
+    "id": "es.objetos-perdidos.2",
+    "language": "es",
+    "lemma": "llavero",
+    "partOfSpeech": "noun",
+    "band": "A1",
+    "meaning": "anahtarlık",
+    "example": "El llavero está en la mesa.",
+    "usage": "Anahtarları bir arada tutan halka veya aksesuar.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.objetos-perdidos.word.2",
+        "lessonId": "es.objetos-perdidos",
+        "objectiveId": "es.objetos-perdidos.objective",
+        "band": "A1",
+        "assessmentRevision": "3759aa68"
+      }
+    ]
+  },
+  {
+    "id": "es.objetos-perdidos.3",
+    "language": "es",
+    "lemma": "bolsillo interior",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "iç cep",
+    "example": "Hay un papel en el bolsillo interior.",
+    "usage": "Çanta veya giysinin iç tarafındaki cep.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.objetos-perdidos.word.3",
+        "lessonId": "es.objetos-perdidos",
+        "objectiveId": "es.objetos-perdidos.objective",
+        "band": "A1",
+        "assessmentRevision": "4be17a0d"
+      }
+    ]
+  },
+  {
+    "id": "es.objetos-perdidos.4",
+    "language": "es",
+    "lemma": "objetos perdidos",
+    "partOfSpeech": "noun phrase",
+    "band": "A1",
+    "meaning": "kayıp eşyalar",
+    "example": "La mesa de objetos perdidos está junto a la entrada.",
+    "usage": "Bulunan eşyaların tutulduğu hizmetin levhasında görülür.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.objetos-perdidos.word.4",
+        "lessonId": "es.objetos-perdidos",
+        "objectiveId": "es.objetos-perdidos.objective",
+        "band": "A1",
+        "assessmentRevision": "23a7bb09"
+      }
+    ]
+  },
+  {
+    "id": "es.opciones-viaje.1",
+    "language": "es",
+    "lemma": "trayecto directo",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "doğrudan güzergâh",
+    "example": "El autobús ofrece un trayecto directo.",
+    "usage": "Araç değiştirmeden yapılan yol.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.opciones-viaje.word.1",
+        "lessonId": "es.opciones-viaje",
+        "objectiveId": "es.opciones-viaje.objective",
+        "band": "A2",
+        "assessmentRevision": "44512a64"
+      }
+    ]
+  },
+  {
+    "id": "es.opciones-viaje.2",
+    "language": "es",
+    "lemma": "tiempo de espera",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "bekleme süresi",
+    "example": "El tiempo de espera es de diez minutos.",
+    "usage": "Hareketten veya aktarmadan önce geçen süre.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.opciones-viaje.word.2",
+        "lessonId": "es.opciones-viaje",
+        "objectiveId": "es.opciones-viaje.objective",
+        "band": "A2",
+        "assessmentRevision": "d9b9b8a5"
+      }
+    ]
+  },
+  {
+    "id": "es.opciones-viaje.3",
+    "language": "es",
+    "lemma": "parada final",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "son durak",
+    "example": "La parada final está cerca del museo.",
+    "usage": "Bir hattın son durağı.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.opciones-viaje.word.3",
+        "lessonId": "es.opciones-viaje",
+        "objectiveId": "es.opciones-viaje.objective",
+        "band": "A2",
+        "assessmentRevision": "d58f630f"
+      }
+    ]
+  },
+  {
+    "id": "es.opciones-viaje.4",
+    "language": "es",
+    "lemma": "sin transbordo",
+    "partOfSpeech": "prepositional phrase",
+    "band": "A2",
+    "meaning": "aktarmasız",
+    "example": "Llegamos sin transbordo.",
+    "usage": "Araç değiştirmenin gerekmediğini bildirir.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.opciones-viaje.word.4",
+        "lessonId": "es.opciones-viaje",
+        "objectiveId": "es.opciones-viaje.objective",
+        "band": "A2",
+        "assessmentRevision": "494da6b9"
+      }
+    ]
+  },
+  {
+    "id": "es.enlace-perdido.1",
+    "language": "es",
+    "lemma": "perder el enlace",
+    "partOfSpeech": "verb phrase",
+    "band": "A2",
+    "meaning": "bağlantıyı kaçırmak",
+    "example": "Perdí el enlace por el retraso.",
+    "usage": "Bir sonraki bağlantı aracına yetişememek.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.enlace-perdido.word.1",
+        "lessonId": "es.enlace-perdido",
+        "objectiveId": "es.enlace-perdido.objective",
+        "band": "A2",
+        "assessmentRevision": "3d029301"
+      }
+    ]
+  },
+  {
+    "id": "es.enlace-perdido.2",
+    "language": "es",
+    "lemma": "servicio alternativo",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "alternatif sefer",
+    "example": "Hay un servicio alternativo a las ocho.",
+    "usage": "Kesilen veya kaçan sefer yerine kullanılabilen hizmet.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.enlace-perdido.word.2",
+        "lessonId": "es.enlace-perdido",
+        "objectiveId": "es.enlace-perdido.objective",
+        "band": "A2",
+        "assessmentRevision": "d7c0034b"
+      }
+    ]
+  },
+  {
+    "id": "es.enlace-perdido.3",
+    "language": "es",
+    "lemma": "siguiente parada",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "bir sonraki durak",
+    "example": "Bajamos en la siguiente parada.",
+    "usage": "Güzergâhta şu anki konumdan sonra gelen durak.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.enlace-perdido.word.3",
+        "lessonId": "es.enlace-perdido",
+        "objectiveId": "es.enlace-perdido.objective",
+        "band": "A2",
+        "assessmentRevision": "35c8e026"
+      }
+    ]
+  },
+  {
+    "id": "es.enlace-perdido.4",
+    "language": "es",
+    "lemma": "aviso de cambio",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "değişiklik duyurusu",
+    "example": "Lee el aviso de cambio antes de salir.",
+    "usage": "Mevcut hizmette bir değişiklik olduğunu bildiren duyuru.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.enlace-perdido.word.4",
+        "lessonId": "es.enlace-perdido",
+        "objectiveId": "es.enlace-perdido.objective",
+        "band": "A2",
+        "assessmentRevision": "824d5d91"
+      }
+    ]
+  },
+  {
+    "id": "es.reserva-alojamiento.1",
+    "language": "es",
+    "lemma": "habitación doble",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "iki kişilik oda",
+    "example": "La habitación doble está confirmada.",
+    "usage": "İki kişi için ayrılan oda.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.reserva-alojamiento.word.1",
+        "lessonId": "es.reserva-alojamiento",
+        "objectiveId": "es.reserva-alojamiento.objective",
+        "band": "A2",
+        "assessmentRevision": "cb449774"
+      }
+    ]
+  },
+  {
+    "id": "es.reserva-alojamiento.2",
+    "language": "es",
+    "lemma": "hora de entrada",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "giriş saati",
+    "example": "La hora de entrada es a las tres.",
+    "usage": "Tesise kabul veya odaya giriş saati.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.reserva-alojamiento.word.2",
+        "lessonId": "es.reserva-alojamiento",
+        "objectiveId": "es.reserva-alojamiento.objective",
+        "band": "A2",
+        "assessmentRevision": "faa5f75a"
+      }
+    ]
+  },
+  {
+    "id": "es.reserva-alojamiento.3",
+    "language": "es",
+    "lemma": "código de reserva",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "rezervasyon kodu",
+    "example": "El código de reserva está en el correo.",
+    "usage": "Görevlinin rezervasyonu bulmak için kullandığı kod.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.reserva-alojamiento.word.3",
+        "lessonId": "es.reserva-alojamiento",
+        "objectiveId": "es.reserva-alojamiento.objective",
+        "band": "A2",
+        "assessmentRevision": "ae81d8ca"
+      }
+    ]
+  },
+  {
+    "id": "es.reserva-alojamiento.4",
+    "language": "es",
+    "lemma": "seguir igual",
+    "partOfSpeech": "verb phrase",
+    "band": "A2",
+    "meaning": "aynı kalmak",
+    "example": "La fecha puede seguir igual.",
+    "usage": "Bir değişiklik sırasında diğer ayrıntının korunması.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.reserva-alojamiento.word.4",
+        "lessonId": "es.reserva-alojamiento",
+        "objectiveId": "es.reserva-alojamiento.objective",
+        "band": "A2",
+        "assessmentRevision": "1d834020"
+      }
+    ]
+  },
+  {
+    "id": "es.consejo-servicio.1",
+    "language": "es",
+    "lemma": "mensaje de error",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "hata mesajı",
+    "example": "Aparece un mensaje de error.",
+    "usage": "Başarısız işlemi açıklayan uyarı.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.consejo-servicio.word.1",
+        "lessonId": "es.consejo-servicio",
+        "objectiveId": "es.consejo-servicio.objective",
+        "band": "A2",
+        "assessmentRevision": "603163f8"
+      }
+    ]
+  },
+  {
+    "id": "es.consejo-servicio.2",
+    "language": "es",
+    "lemma": "guardar el borrador",
+    "partOfSpeech": "verb phrase",
+    "band": "A2",
+    "meaning": "taslağı kaydetmek",
+    "example": "Puedes guardar el borrador.",
+    "usage": "Göndermeden önce girilen bilgileri saklamak.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.consejo-servicio.word.2",
+        "lessonId": "es.consejo-servicio",
+        "objectiveId": "es.consejo-servicio.objective",
+        "band": "A2",
+        "assessmentRevision": "5ca99780"
+      }
+    ]
+  },
+  {
+    "id": "es.consejo-servicio.3",
+    "language": "es",
+    "lemma": "intentar de nuevo",
+    "partOfSpeech": "verb phrase",
+    "band": "A2",
+    "meaning": "yeniden denemek",
+    "example": "Voy a intentar de nuevo.",
+    "usage": "Bir işlemi tekrar denemeyi söyler.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.consejo-servicio.word.3",
+        "lessonId": "es.consejo-servicio",
+        "objectiveId": "es.consejo-servicio.objective",
+        "band": "A2",
+        "assessmentRevision": "e6b99694"
+      }
+    ]
+  },
+  {
+    "id": "es.consejo-servicio.4",
+    "language": "es",
+    "lemma": "servicio de ayuda",
+    "partOfSpeech": "noun phrase",
+    "band": "A2",
+    "meaning": "destek hizmeti",
+    "example": "Escribe al servicio de ayuda.",
+    "usage": "Bir sorun yaşandığında yardım istenen birim.",
+    "revision": 1,
+    "change": "MVP-2B ikinci genişleme paketi",
+    "links": [
+      {
+        "cardId": "es.consejo-servicio.word.4",
+        "lessonId": "es.consejo-servicio",
+        "objectiveId": "es.consejo-servicio.objective",
+        "band": "A2",
+        "assessmentRevision": "fbc97a66"
+      }
+    ]
+  }
+]

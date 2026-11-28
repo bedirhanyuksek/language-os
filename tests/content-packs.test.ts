@@ -143,8 +143,12 @@ test('Phase 5 adds explicit senses and complete TTS work without packaging unrev
     second.filter((item) => item.language === language).map(({ entry }) => entry.level)])))
     .toEqual({ en: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], ru: ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], es: ['A2', 'B1', 'B1', 'B1'] })
   const textPracticeIds = new Set(russianCommunication.filter(({ audioMode }) => audioMode === 'script-practice').map(({ id }) => id))
-  const deferredRussianAudio = new Set(russianFirstWave.lessons.filter(({ audioMode }) => audioMode === 'script-practice').map(({ id }) => id))
-  for (const id of deferredRussianAudio) textPracticeIds.add(id)
+  const secondWave = loadPacks(import.meta.glob('../src/content/packs/*-mvp2b-second-wave.json', { eager: true, import: 'default' }))
+  const deferredAudio = new Set([
+    ...russianFirstWave.lessons.filter(({ audioMode }) => audioMode === 'script-practice').map(({ id }) => id),
+    ...secondWave.filter(({ entry }) => entry.audioMode === 'script-practice').map(({ entry }) => entry.id),
+  ])
+  for (const id of deferredAudio) textPracticeIds.add(id)
   const existingAudioMaterials = materials.filter(({ lessonId }) => !textPracticeIds.has(lessonId))
   expect(planCurriculumTts(existingAudioMaterials, pronunciation).filter(({ language, blocked }) => language === 'ru' && blocked)
     .length).toBeLessThanOrEqual(438)
@@ -152,10 +156,10 @@ test('Phase 5 adds explicit senses and complete TTS work without packaging unrev
     const jobs = planCurriculumTts(materials.filter(({ lessonId }) => lessonId === lesson.id), pronunciation)
     expect(jobs).toHaveLength(4 + lesson.vocabulary.length * 2)
     for (const job of jobs) {
-      if (!deferredRussianAudio.has(lesson.id)) expect(job.blocked, job.id).toBeUndefined()
+      if (!deferredAudio.has(lesson.id)) expect(job.blocked, job.id).toBeUndefined()
       expect(job.bundledFile, job.id).toBeUndefined()
       expect(existsSync(`src/content/audio/${job.id}.mp3`), job.id).toBe(false)
-      if (language === 'ru' && !deferredRussianAudio.has(lesson.id)) {
+      if (language === 'ru' && !deferredAudio.has(lesson.id)) {
         expect(pronunciation).toHaveProperty([job.id])
         expect(job.segments?.some(({ input }) => input?.includes('+')), job.id).toBe(true)
       }

@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import firstWave from '../src/content/packs/ru-mvp2b-first-wave.json'
+import secondWave from '../src/content/packs/ru-mvp2b-second-wave.json'
 import { catalog, createCatalog, legacyCatalog } from '../src/content/catalog'
 import { measureCurriculum } from '../src/content/curriculum/inventory'
 import { packedLessons } from '../src/content/curriculum/packs'
@@ -19,9 +20,11 @@ const profile: Profile = { id: '6ba455f4-d689-4508-acde-d291449d206d', language:
 
 test('Russian expansion preserves legacy assessments, evidence, due dates, access and open drafts in v1–v5 backups', () => {
   const added = new Set(firstWave.lessons.map(({ id }) => id))
-  const beforeExpansion = createCatalog(packedLessons.filter(({ entry }) => !added.has(entry.id)))
+  const secondWaveIds = new Set(secondWave.lessons.map(({ id }) => id))
+  const firstWaveCatalog = packedLessons.filter(({ entry }) => !secondWaveIds.has(entry.id))
+  const beforeExpansion = createCatalog(firstWaveCatalog.filter(({ entry }) => !added.has(entry.id)))
   const before = beforeExpansion.ru
-  const after = catalog.ru
+  const after = createCatalog(firstWaveCatalog).ru
   expect(after.unit.lessons.filter(({ id }) => !added.has(id))).toEqual(before.unit.lessons)
   expect(after.placement).toEqual(before.placement)
   expect(catalog.en).toEqual(beforeExpansion.en)

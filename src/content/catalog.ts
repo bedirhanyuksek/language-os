@@ -34,6 +34,7 @@ import vocabularyBeginnerCommunication from './vocabulary-beginner-communication
 import vocabularyMvp2bFirstWave from './vocabulary-mvp2b-first-wave.json' with { type: 'json' }
 import vocabularyEsMvp2bFirstWave from './vocabulary-es-mvp2b-first-wave.json' with { type: 'json' }
 import vocabularyRuMvp2bFirstWave from './vocabulary-ru-mvp2b-first-wave.json' with { type: 'json' }
+import vocabularyMvp2bSecondWave from './vocabulary-mvp2b-second-wave.json' with { type: 'json' }
 import vocabularyPilot from './vocabulary-pilot.json' with { type: 'json' }
 
 export function publishCourse(data: unknown): Course {
@@ -107,5 +108,5 @@ export const catalog = createCatalog(packedLessons)
 // The raw Node catalog used by Playwright fixtures has no Vite pack loader.
 registerVocabularySenses(catalog, import.meta.env
   ? [...vocabularyPilot, ...vocabularyPhase5, ...vocabularyPhase5Second, ...vocabularyBeginnerCommunication,
-      ...vocabularyMvp2bFirstWave, ...vocabularyEsMvp2bFirstWave, ...vocabularyRuMvp2bFirstWave]
+      ...vocabularyMvp2bFirstWave, ...vocabularyEsMvp2bFirstWave, ...vocabularyRuMvp2bFirstWave, ...vocabularyMvp2bSecondWave]
   : vocabularyPilot)

@@ -1,0 +1,2310 @@
+{
+  "format": 1,
+  "language": "en",
+  "lessons": [
+    {
+      "id": "en.public-faq",
+      "outcome": "B1.public-faq",
+      "level": "B1",
+      "prerequisite": [
+        "en.clarify"
+      ],
+      "title": "Eksik bilgiyi doğru soru türüyle al",
+      "objective": "Etkinlik duyurusunda eylemi gerçekleştiren kişiyi veya eylemin nesnesini sor, yanıtı kısa bir SSS metnine aktar.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Özneyi soran doğrudan soru",
+        "Nesneyi soran doğrudan soru"
+      ],
+      "situation": "Bir ziyaretçi kayıp eşyayı kimin kontrol ettiğini ve görevlinin neyi kontrol ettiğini öğrenmek istiyor. Soruları aynı yapıyla kurmak anlamı değiştirir.",
+      "bridge": "Gömülü sorudaki düz sırayı öğrendin. Burada doğrudan soruda «who/what» sözcüğünün hangi işi yaptığını belirle.",
+      "models": [
+        {
+          "phrase": "Who keeps the visitor list? The desk volunteer does.",
+          "explanation": "«Who» eylemi yapan öznedir. Nötr şimdiki zamanda yardımcı «does» ekleme. Geçmişte «Who checked the list?» kalıbı aynı işi yapar."
+        },
+        {
+          "phrase": "What does the volunteer check? She checks the booking number.",
+          "explanation": "Eylemi yapan zaten söylenmişse, nesne sorusunda «What does/did + özne + yalın fiil» kullan."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Özneyi soran doğrudan soru",
+          "incorrect": "Who does keep the visitor list? (vurgu olmadan)",
+          "correct": "Who keeps the visitor list?",
+          "explanation": "«Who» eylemi yapan öznedir. Nötr şimdiki zamanda yardımcı «does» ekleme. Geçmişte «Who checked the list?» kalıbı aynı işi yapar.",
+          "guided": [
+            [
+              "Sorumluyu öğren: Who ___ the bookings? (check, geniş zaman)",
+              "checks"
+            ],
+            [
+              "Eylemi yapanı sor: Who ___ the room yesterday? (open, geçmiş)",
+              "opened"
+            ]
+          ],
+          "transfer": [
+            [
+              "Gönüllüleri kimin seçtiğini sor. «Selects the volunteers» kullan.",
+              "Who selects the volunteers?"
+            ],
+            [
+              "Projektörü dün kimin taşıdığını sor. «Move» kullan.",
+              "Who moved the projector yesterday?"
+            ]
+          ],
+          "delayed": [
+            [
+              "Ödünç kartlarını kimin dağıttığını sor. «hands out the loan cards» kullan.",
+              "Who hands out the loan cards?"
+            ],
+            [
+              "Dün anahtarı kimin bulduğunu sor.",
+              "Who found the key yesterday?"
+            ]
+          ]
+        },
+        {
+          "label": "Nesneyi soran doğrudan soru",
+          "incorrect": "What the volunteer checks?",
+          "correct": "What does the volunteer check?",
+          "explanation": "Eylemi yapan zaten söylenmişse, nesne sorusunda «What does/did + özne + yalın fiil» kullan.",
+          "guided": [
+            [
+              "Nesneyi öğren: What ___ the receptionist check each day?",
+              "does"
+            ],
+            [
+              "Dün hangi kişiyi aradılar? Who ___ they call yesterday?",
+              "did"
+            ]
+          ],
+          "transfer": [
+            [
+              "Güvenliğin günlük olarak neyi kontrol ettiğini sor. «The guard» kullan.",
+              "What does the guard check each day?",
+              "What does the guard check every day?"
+            ],
+            [
+              "Ödünç masasında görevlinin dün neyi kaydettiğini sor.",
+              "What did the clerk record yesterday?"
+            ]
+          ],
+          "delayed": [
+            [
+              "Taşıma için ekibin dün ne getirdiğini sor.",
+              "What did the team bring yesterday?"
+            ],
+            [
+              "Bilet gişesinin gün sonunda neyi saydığını sor. «The ticket office» kullan.",
+              "What does the ticket office count at the end of the day?"
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "visitor list",
+        "meaning": "ziyaretçi listesi",
+        "example": "The desk volunteer keeps the visitor list.",
+        "usage": "Gelen ziyaretçilerin kaydedildiği isim listesi.",
+        "pronunciation": "VI-zi-ter list",
+        "collocations": [
+          "check the visitor list",
+          "add a name to the visitor list"
+        ],
+        "recognize": [
+          "«visitor list» bu örnekte ne anlama geliyor? The desk volunteer keeps the visitor list.",
+          "ziyaretçi listesi",
+          "vardiya listesi",
+          "bekleme süresi",
+          "Gelen ziyaretçilerin kaydedildiği isim listesi."
+        ],
+        "recall": [
+          "Ziyaretçilerin adının yazıldığı listeyi adlandır.",
+          "visitor list"
+        ],
+        "use": "Bir görevliye ziyaretten önce listeyi kimin kontrol ettiğini sor."
+      },
+      "additionalWords": [
+        {
+          "term": "collection desk",
+          "meaning": "teslim alma masası",
+          "example": "The collection desk closes at six.",
+          "usage": "Rezervasyonun veya bulunan eşyanın teslim alındığı yer.",
+          "pronunciation": "ke-LEK-shen desk",
+          "collocations": [
+            "go to the collection desk",
+            "ask at the collection desk"
+          ],
+          "recognize": [
+            "«collection desk» bu örnekte ne anlama geliyor? The collection desk closes at six.",
+            "teslim alma masası",
+            "kayıt numarası",
+            "bilgi panosu",
+            "Rezervasyonun veya bulunan eşyanın teslim alındığı yer."
+          ],
+          "recall": [
+            "Siparişi almak için gidilen hizmet masasını adlandır.",
+            "collection desk"
+          ],
+          "use": "Bir ziyaretçiye kartını hangi masadan alacağını söyle."
+        },
+        {
+          "term": "hand out",
+          "meaning": "dağıtmak",
+          "example": "A volunteer hands out the maps.",
+          "usage": "Elde bulunan maddeleri bir gruba tek tek vermek.",
+          "pronunciation": "hand out",
+          "collocations": [
+            "hand out maps",
+            "hand out entry cards"
+          ],
+          "recognize": [
+            "«hand out» bu örnekte ne anlama geliyor? A volunteer hands out the maps.",
+            "dağıtmak",
+            "toplamak",
+            "saklamak",
+            "Elde bulunan maddeleri bir gruba tek tek vermek."
+          ],
+          "recall": [
+            "Bir gruba harita dağıtma anlamındaki öbek fiili yaz.",
+            "hand out"
+          ],
+          "use": "Yeni gönüllüye biletleri kimin dağıttığını söyle."
+        },
+        {
+          "term": "check against",
+          "meaning": "karşılaştırarak kontrol etmek",
+          "example": "She checks each ticket against the list.",
+          "usage": "Bir kaydı başka bir kayıtla karşılaştırarak doğrulamak.",
+          "pronunciation": "chek e-GENST",
+          "collocations": [
+            "check against the register",
+            "check against a booking"
+          ],
+          "recognize": [
+            "«check against» bu örnekte ne anlama geliyor? She checks each ticket against the list.",
+            "karşılaştırarak kontrol etmek",
+            "tahmin etmek",
+            "silmek",
+            "Bir kaydı başka bir kayıtla karşılaştırarak doğrulamak."
+          ],
+          "recall": [
+            "Bir bileti listeye göre doğrularken kullanılan fiil ve edatı yaz.",
+            "check against"
+          ],
+          "use": "Görevliye kodu hangi belgeye göre kontrol edeceğini sor."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "collection desk",
+          "cue": "ziyaretçilerin rozet aldığı masa"
+        }
+      ],
+      "writing": {
+        "prompt": "Henüz çalışanı tanımayan ziyaretçi için bir SSS sorusu ve yanıtı yaz. Rozetleri kimin verdiğini ve o kişinin neyi kontrol ettiğini söyle.",
+        "sample": "Who hands out the badges? Maya does. What does she check? She checks the badge number against the visitor list.",
+        "revision": "Maya yerine Karim rozeti veriyor. Kontrol edilen ayrıntı numara yerine ad. İki yanıtı güncelle.",
+        "criteria": [
+          "Kimin yaptığı ve neyin kontrol edildiği ayrılıyor.",
+          "SSS yanıtı kaynak bilgisini koruyor."
+        ]
+      },
+      "input": {
+        "text": "Volunteer handbook. Maya hands out visitor badges at the collection desk. She checks each badge number against the visitor list. At five, Karim locks the badge box. The list stays with Maya until the end of the event.",
+        "reading": [
+          "Rozetleri kim dağıtır?",
+          "Maya",
+          "Karim",
+          "ziyaretçiler",
+          "Maya hands out visitor badges",
+          "Maya hands out visitor badges"
+        ],
+        "transcript": "Here's the note for today. Volunteer handbook. Maya hands out visitor badges at the collection desk. She checks each badge number against the visitor list. At five, Karim locks the badge box. The list stays with Maya until the end of the event.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Maya rozet numarasını neye göre kontrol eder?",
+          "ziyaretçi listesi",
+          "saat çizelgesi",
+          "yerleşim planı",
+          "She checks each badge number against the visitor list.",
+          "She checks each badge number against the visitor list."
+        ],
+        "detail": [
+          "Karim saat beşte ne yapar?",
+          "rozet kutusunu kilitler",
+          "listeyi teslim alır",
+          "masayı açar",
+          "At five, Karim locks the badge box.",
+          "At five, Karim locks the badge box."
+        ]
+      },
+      "retry": {
+        "text": "Tool library note. Omar records the number on each returned drill. Leila takes the chargers to the store room. They close the returns window at four. On Fridays, Omar also checks that every box is dry.",
+        "reading": [
+          "İade edilen matkabın numarasını kim yazar?",
+          "Omar",
+          "Leila",
+          "müşteri",
+          "Omar records the number on each returned drill.",
+          "Omar records the number on each returned drill."
+        ],
+        "transcript": "Let's check another case. Tool library note. Omar records the number on each returned drill. Leila takes the chargers to the store room. They close the returns window at four. On Fridays, Omar also checks that every box is dry.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Leila neyi depoya götürür?",
+          "şarj aletlerini",
+          "matkapları",
+          "listeleri",
+          "Leila takes the chargers to the store room.",
+          "Leila takes the chargers to the store room."
+        ],
+        "detail": [
+          "İade penceresi ne zaman kapanır?",
+          "dörtte",
+          "beşte",
+          "cuma açılmadan önce",
+          "They close the returns window at four.",
+          "They close the returns window at four."
+        ]
+      },
+      "readingUse": "Etkinlik duyurusunda eylemi gerçekleştiren kişiyi veya eylemin nesnesini sor, yanıtı kısa bir SSS metnine aktar.",
+      "listeningUse": "Metin sesli prova için kullanılabilir. İncelenmiş kayıt bulunmadığından dinleme değerlendirmesi sunulmaz.",
+      "speaking": "Bir hizmet masasında iki farklı soru sor, ardından yanıtları yeni ziyaretçiye aktar.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Önce hangi işlem veya kararın istendiğini bul. Ardından ilgili satırda gerekçeyi doğrula.",
+        "main": "İlk turda muhatabı ve ana isteği belirle.",
+        "detail": "Ayrıntıyı doğru kişi, yer, nesne veya koşula bağla."
+      },
+      "approach": "contrast",
+      "readingPurpose": "Etkinlik duyurusunda eylemi gerçekleştiren kişiyi veya eylemin nesnesini sor, yanıtı kısa bir SSS metnine aktar.",
+      "genres": {
+        "reading": "kamu duyurusu ve soru notu",
+        "listening": "yazılı prova",
+        "writing": "ziyaretçi SSS yanıtı"
+      }
+    },
+    {
+      "id": "en.incident-timeline",
+      "outcome": "B1.incident-timeline",
+      "level": "B1",
+      "prerequisite": [
+        "en.sequence"
+      ],
+      "title": "Olay çizelgesinde eşzaman ve bitişi ayır",
+      "objective": "Bir aksaklığı anlatırken sürmekte olan eylemle biten eylemi ve beklemenin sınırını ayır.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Süren arka plan ve anlık olay",
+        "Bitiş noktası ve bitiş öncesi"
+      ],
+      "situation": "Bir bina arızasında iki işlem eşzamanlıydı. Yeni ekip hangi eylemin ne zaman durduğunu öğrenmek istiyor.",
+      "bridge": "Geçmiş olayların sırasını biliyorsun. «While» ve «until» ile süren işin başka bir olayla nasıl ilişkilendiğini açıkla.",
+      "models": [
+        {
+          "phrase": "While the caretaker was checking the doors, the alarm stopped.",
+          "explanation": "«While» süren arka planı bağlar. Bir kez olan ve tamamlanan ikinci olayı basit geçmişle ver. İki eylem bir süre birlikte sürüyorsa ikisinde de süreklilik biçimi kullanılabilir."
+        },
+        {
+          "phrase": "We waited until the lift reopened. The signs were ready before it reopened.",
+          "explanation": "«Until» bir eylemin sürdüğü son noktayı belirtir. «Before» başka bir eylemin o noktadan daha erken tamamlandığını söyler."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Süren arka plan ve anlık olay",
+          "incorrect": "While the caretaker was checking the doors, the alarm was stopped. (kendiliğinden durduğunda)",
+          "correct": "While the caretaker was checking the doors, the alarm stopped.",
+          "explanation": "«While» süren arka planı bağlar. Bir kez olan ve tamamlanan ikinci olayı basit geçmişle ver. İki eylem bir süre birlikte sürüyorsa ikisinde de süreklilik biçimi kullanılabilir.",
+          "guided": [
+            [
+              "Arka planı bağla: ___ Jo was checking the keys, the lamp went out.",
+              "While"
+            ],
+            [
+              "Birkaç dakika süren arka plan: Sam ___ the cables when the lights came on. (check)",
+              "was checking"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Ben sayaçları okurken telefon çaldı» yaz. «While I was reading the meters» ile başla.",
+              "While I was reading the meters, the phone rang."
+            ],
+            [
+              "«Teknisyen yazarken ekran kapandı» yaz. «The technician was typing» kullan.",
+              "The screen went off while the technician was typing.",
+              "While the technician was typing, the screen went off."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Görevli araçları taşırken kapı kapandı» yaz. «The caretaker» kullan.",
+              "The door closed while the caretaker was moving the tools.",
+              "While the caretaker was moving the tools, the door closed."
+            ],
+            [
+              "«Arda not alırken ışıklar söndü» yaz. «Take notes / go out».",
+              "While Arda was taking notes, the lights went out.",
+              "The lights went out while Arda was taking notes."
+            ]
+          ]
+        },
+        {
+          "label": "Bitiş noktası ve bitiş öncesi",
+          "incorrect": "We waited before the lift reopened. (süren bekleyişin bitişini belirtirken)",
+          "correct": "We waited until the lift reopened.",
+          "explanation": "«Until» bir eylemin sürdüğü son noktayı belirtir. «Before» başka bir eylemin o noktadan daha erken tamamlandığını söyler.",
+          "guided": [
+            [
+              "We stayed outside ___ the doors opened. (açılana kadar)",
+              "until"
+            ],
+            [
+              "The team finished the checks ___ the visitors arrived. (gelmeden önce)",
+              "before"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Müze açılana kadar dışarıda bekledik» yaz.",
+              "We waited outside until the museum opened."
+            ],
+            [
+              "«Ekip gösteri başlamadan önce ses kontrolünü bitirdi» yaz.",
+              "The team finished the sound check before the show began.",
+              "The team finished the sound check before the show started."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Tekne gelene kadar iskelede kaldık» yaz.",
+              "We stayed on the pier until the boat arrived.",
+              "We stayed at the pier until the boat arrived."
+            ],
+            [
+              "«Kapılar kapatılmadan önce konuklar geldi» yaz. «The guests arrived …» kullan.",
+              "The guests arrived before the doors closed."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "time log",
+        "meaning": "saatli olay kaydı",
+        "example": "The time log shows two changes at noon.",
+        "usage": "Her olay veya adımı zamanı ile kaydeden liste.",
+        "pronunciation": "time log",
+        "collocations": [
+          "check the time log",
+          "update the time log"
+        ],
+        "recognize": [
+          "«time log» bu örnekte ne anlama geliyor? The time log shows two changes at noon.",
+          "saatli olay kaydı",
+          "görev listesi",
+          "ziyaretçi kartı",
+          "Her olay veya adımı zamanı ile kaydeden liste."
+        ],
+        "recall": [
+          "Olayları saatleriyle gösteren kaydı adlandır.",
+          "time log"
+        ],
+        "use": "Yeni ekibe gecikmenin hangi kayıtta göründüğünü söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "go off",
+          "meaning": "aniden devre dışı kalmak",
+          "example": "The screen went off during the check.",
+          "usage": "Ekran veya ışığın yanmaması anlamında burada kullanılır. Alarm için «go off» çalmaya başlamak anlamına gelebilir.",
+          "pronunciation": "go off",
+          "collocations": [
+            "the lights go off",
+            "the screen goes off"
+          ],
+          "recognize": [
+            "«go off» bu örnekte ne anlama geliyor? The screen went off during the check.",
+            "aniden devre dışı kalmak",
+            "tekrar açılmak",
+            "sabit kalmak",
+            "Ekran veya ışığın yanmaması anlamında burada kullanılır. Alarm için «go off» çalmaya başlamak anlamına gelebilir."
+          ],
+          "recall": [
+            "Ekran veya ışığın sönmesini anlatan fiili yaz.",
+            "go off"
+          ],
+          "use": "Bir görevliye ışıkların ne zaman söndüğünü bildir."
+        },
+        {
+          "term": "restore power",
+          "meaning": "elektriği geri getirmek",
+          "example": "The repair team restored power at four.",
+          "usage": "Kesintiden sonra enerji akışını yeniden sağlamak.",
+          "pronunciation": "ri-STOR PAU-er",
+          "collocations": [
+            "restore power to the hall",
+            "work to restore power"
+          ],
+          "recognize": [
+            "«restore power» bu örnekte ne anlama geliyor? The repair team restored power at four.",
+            "elektriği geri getirmek",
+            "hattı kesmek",
+            "sayacı okumak",
+            "Kesintiden sonra enerji akışını yeniden sağlamak."
+          ],
+          "recall": [
+            "Elektrik hizmetini yeniden sağlamayı mastarla yaz.",
+            "restore power"
+          ],
+          "use": "İş arkadaşına hangi saatte elektriğin geri geldiğini bildir."
+        },
+        {
+          "term": "safety check",
+          "meaning": "güvenlik kontrolü",
+          "example": "The lift reopened after a safety check.",
+          "usage": "Kullanım öncesinde riskleri kontrol eden işlem.",
+          "pronunciation": "SEYF-ti chek",
+          "collocations": [
+            "carry out a safety check",
+            "pass a safety check"
+          ],
+          "recognize": [
+            "«safety check» bu örnekte ne anlama geliyor? The lift reopened after a safety check.",
+            "güvenlik kontrolü",
+            "giriş kaydı",
+            "stok sayımı",
+            "Kullanım öncesinde riskleri kontrol eden işlem."
+          ],
+          "recall": [
+            "Bir alan kullanıma açılmadan yapılan kontrolü adlandır.",
+            "safety check"
+          ],
+          "use": "Bir duyuruda kontrolün tamamlanmasını beklemek gerektiğini yaz."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "safety check",
+          "cue": "kullanım öncesi yapılan kontrol"
+        }
+      ],
+      "writing": {
+        "prompt": "Saatli bir kaydı vardiya arkadaşına aktar. Ekran görevli kapıyı kontrol ederken söndü. Giriş saat ona kadar kapalı kaldı. Levha saat dokuzda hazırdı.",
+        "sample": "While the caretaker was checking the door, the display went off. The entrance stayed closed until ten. The sign was ready at nine, before the entrance reopened.",
+        "revision": "Saat onu on birle değiştir. Levhanın zamanını koru ve hangi olayın daha önce olduğunu açıkça yaz.",
+        "criteria": [
+          "Eşzamanlı olaylar ve kapanış sınırı doğru.",
+          "Geçmiş çizelge kaynakla uyumlu."
+        ]
+      },
+      "input": {
+        "text": "Time log. 09:05: The caretaker was checking the lift doors when the display went off. The doors remained closed until the safety check ended at ten.\nReception note. At 09:45, a sign was already in place at the main entrance. Visitors waited by reception.",
+        "reading": [
+          "Asansör ne zamana kadar kapalıydı?",
+          "kontrol bitene kadar",
+          "09.45'e kadar",
+          "ziyaretçiler gelene kadar",
+          "until the safety check ended at ten",
+          "until the safety check ended at ten"
+        ],
+        "transcript": "Here's the note for today. Time log. 09:05: The caretaker was checking the lift doors when the display went off. The doors remained closed until the safety check ended at ten. Reception filed a separate note. At 09:45, a sign was already in place at the main entrance. Visitors waited by reception.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Ekran söndüğünde ne yapılıyordu?",
+          "kapılar kontrol ediliyordu",
+          "asansör açılıyordu",
+          "giriş levhası indiriliyordu",
+          "The caretaker was checking the lift doors when the display went off.",
+          "The caretaker was checking the lift doors when the display went off."
+        ],
+        "detail": [
+          "Levha saat 10'dan önce hazır mıydı?",
+          "evet",
+          "hayır",
+          "bilinmiyor",
+          "At 09:45, a sign was already in place",
+          "At 09:45, a sign was already in place"
+        ]
+      },
+      "retry": {
+        "text": "Pool maintenance. The staff were checking the water when the outside lights went off. The gate stayed closed until staff restored power at seven. The printed lane plan was ready at six, but swimmers did not enter the pool early.",
+        "reading": [
+          "Girişin açılmasını hangi olay belirledi?",
+          "elektriğin gelmesi",
+          "yol planının hazırlanması",
+          "suyun kontrol edilmeye başlanması",
+          "until staff restored power at seven",
+          "until staff restored power at seven"
+        ],
+        "transcript": "Let's check another case. Pool maintenance. The staff were checking the water when the outside lights went off. The gate stayed closed until staff restored power at seven. The printed lane plan was ready at six, but swimmers did not enter the pool early.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Işıklar söndüğünde ne yapılıyordu?",
+          "su kontrolü",
+          "havuzun açılışı",
+          "kulvar planı basılıyordu",
+          "The staff were checking the water when the outside lights went off.",
+          "The staff were checking the water when the outside lights went off."
+        ],
+        "detail": [
+          "Kulvar planı ne zaman hazırdı?",
+          "altıda",
+          "yedide",
+          "sekizde",
+          "The printed lane plan was ready at six",
+          "The printed lane plan was ready at six"
+        ]
+      },
+      "readingUse": "Bir aksaklığı anlatırken sürmekte olan eylemle biten eylemi ve beklemenin sınırını ayır.",
+      "listeningUse": "Metin sesli prova için kullanılabilir. İncelenmiş kayıt bulunmadığından dinleme değerlendirmesi sunulmaz.",
+      "speaking": "Devralan görevliye hangi iş sürerken sorun çıktığını, beklemenin ne zaman bittiğini ve görevlinin hangi hazırlığı bitirdiğini açıkla.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Önce hangi işlem veya kararın istendiğini bul. Ardından ilgili satırda gerekçeyi doğrula.",
+        "main": "İlk turda muhatabı ve ana isteği belirle.",
+        "detail": "Ayrıntıyı doğru kişi, yer, nesne veya koşula bağla."
+      },
+      "approach": "sequence",
+      "readingPurpose": "Bir aksaklığı anlatırken sürmekte olan eylemle biten eylemi ve beklemenin sınırını ayır.",
+      "genres": {
+        "reading": "bakım kayıt çizelgesi",
+        "listening": "yazılı prova",
+        "writing": "devralan ekibe olay özeti"
+      }
+    },
+    {
+      "id": "en.stock-update",
+      "outcome": "B1.stock-update",
+      "level": "B1",
+      "prerequisite": [
+        "en.return-process"
+      ],
+      "title": "İki kaynaktan stok ve eksik kalem özeti çıkar",
+      "objective": "İki envanter satırını birleştirerek bütün, bazı ve eksik olan kalemleri doğru belirt.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "İki öğe ve sayılabilir grupta nicelik",
+        "Hiç ve mevcut olan miktarı ayırma"
+      ],
+      "situation": "Teslimat listesi ve raf sayımı farklı. Aynı olan iki kalemi, eksik olanları ve her gruptan bir örneği ayır.",
+      "bridge": "İade kayıtlarını karşılaştırmayı biliyorsun. Şimdi nicelik sözcüğünün hangi isimle kullanılacağını seç.",
+      "models": [
+        {
+          "phrase": "Both boxes are here, but only a few tags are left.",
+          "explanation": "«Both» tam iki sayılabilir öğeyi kapsar ve çoğul alır. «A few» birkaç sayılabilir öğe, «a little» sayılamayan miktar içindir."
+        },
+        {
+          "phrase": "There aren't any spare plugs, but there's some tape.",
+          "explanation": "Olumsuzlukta «not … any» hiç olmadığını ifade eder. Olumlu «some» belirsiz ama mevcut miktar verir. «Any»yi varlık sorusunda da kullanabilirsin."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "İki öğe ve sayılabilir grupta nicelik",
+          "incorrect": "Both box is here.",
+          "correct": "Both boxes are here.",
+          "explanation": "«Both» tam iki sayılabilir öğeyi kapsar ve çoğul alır. «A few» birkaç sayılabilir öğe, «a little» sayılamayan miktar içindir.",
+          "guided": [
+            [
+              "Tam iki kutu var: ___ boxes are sealed.",
+              "Both"
+            ],
+            [
+              "Birkaç etiket kaldı: a ___ tags are left.",
+              "few"
+            ]
+          ],
+          "transfer": [
+            [
+              "Depoda iki sandığın da kapalı olduğunu yaz. «Both crates» ile başla.",
+              "Both crates are closed.",
+              "Both crates are sealed."
+            ],
+            [
+              "«Biraz kâğıt kaldı» yaz. Sayılmayan «paper» kullan.",
+              "A little paper is left.",
+              "There is a little paper left."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Birkaç yedek parça var» yaz. «Spare parts».",
+              "There are a few spare parts."
+            ],
+            [
+              "«Her iki çanta da hazır» yaz.",
+              "Both bags are ready."
+            ]
+          ]
+        },
+        {
+          "label": "Hiç ve mevcut olan miktarı ayırma",
+          "incorrect": "There aren't some spare plugs.",
+          "correct": "There aren't any spare plugs.",
+          "explanation": "Olumsuzlukta «not … any» hiç olmadığını ifade eder. Olumlu «some» belirsiz ama mevcut miktar verir. «Any»yi varlık sorusunda da kullanabilirsin.",
+          "guided": [
+            [
+              "There aren't ___ labels in this drawer.",
+              "any"
+            ],
+            [
+              "There is ___ tape in the cupboard. (bir miktar)",
+              "some"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Rafın üzerinde hiç fiş yok» yaz. «Receipts» kullan.",
+              "There aren't any receipts on the shelf.",
+              "There are not any receipts on the shelf."
+            ],
+            [
+              "«Dolapta bir miktar tutkal var» yaz.",
+              "There is some glue in the cupboard.",
+              "There's some glue in the cupboard."
+            ]
+          ],
+          "delayed": [
+            [
+              "Gönüllüden «Yedek pil var mı?» diye sor. «Spare batteries» kullan.",
+              "Are there any spare batteries?"
+            ],
+            [
+              "«Kasada hiç bozuk para yok» yaz. Sayılamayan «change» kullan.",
+              "There isn't any change in the till.",
+              "There is not any change in the till."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "stock count",
+        "meaning": "stok sayımı",
+        "example": "Today's stock count shows four boxes.",
+        "usage": "Fiziksel olarak bulunan miktarın kaydı.",
+        "pronunciation": "stok kaunt",
+        "collocations": [
+          "do a stock count",
+          "check the stock count"
+        ],
+        "recognize": [
+          "«stock count» bu örnekte ne anlama geliyor? Today's stock count shows four boxes.",
+          "stok sayımı",
+          "sipariş kutusu",
+          "teslimat saati",
+          "Fiziksel olarak bulunan miktarın kaydı."
+        ],
+        "recall": [
+          "Raflardaki gerçek miktarın sayımını adlandır.",
+          "stock count"
+        ],
+        "use": "Ekip arkadaşına yeni stok sayımının neyi gösterdiğini söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "packing slip",
+          "meaning": "paket içeriği fişi",
+          "example": "The packing slip lists three trays.",
+          "usage": "Paketle birlikte gelen, içinde olması gereken kalemleri gösteren belge.",
+          "pronunciation": "PAK-ing slip",
+          "collocations": [
+            "read the packing slip",
+            "compare the packing slip"
+          ],
+          "recognize": [
+            "«packing slip» bu örnekte ne anlama geliyor? The packing slip lists three trays.",
+            "paket içeriği fişi",
+            "banka özeti",
+            "müşteri kimliği",
+            "Paketle birlikte gelen, içinde olması gereken kalemleri gösteren belge."
+          ],
+          "recall": [
+            "Kutuda bulunması gereken ürünleri sıralayan belgeyi adlandır.",
+            "packing slip"
+          ],
+          "use": "Bir ürünün gönderim fişinde yer alıp almadığını sor."
+        },
+        {
+          "term": "spare plug",
+          "meaning": "yedek fiş",
+          "example": "There is one spare plug in the cupboard.",
+          "usage": "Burada elektrik kablosu için yedek fiş.",
+          "pronunciation": "sper plag",
+          "collocations": [
+            "keep a spare plug",
+            "look for a spare plug"
+          ],
+          "recognize": [
+            "«spare plug» bu örnekte ne anlama geliyor? There is one spare plug in the cupboard.",
+            "yedek fiş",
+            "ana priz",
+            "teslim etiketi",
+            "Burada elektrik kablosu için yedek fiş."
+          ],
+          "recall": [
+            "Bir elektrik kablosu için ek fişi iki sözcükle yaz.",
+            "spare plug"
+          ],
+          "use": "Bir tamir ekibine yedek fiş kalmadığını söyle."
+        },
+        {
+          "term": "short of stock",
+          "meaning": "yeterli stok olmaması",
+          "example": "We're short of stock on labels.",
+          "usage": "Eldeki malzemenin iş için yeterli olmadığı durum.",
+          "pronunciation": "short ev stok",
+          "collocations": [
+            "be short of stock",
+            "short of stock on gloves"
+          ],
+          "recognize": [
+            "«short of stock» bu örnekte ne anlama geliyor? We're short of stock on labels.",
+            "yeterli stok olmaması",
+            "stok fazlası",
+            "paket teslimi",
+            "Eldeki malzemenin iş için yeterli olmadığı durum."
+          ],
+          "recall": [
+            "Bir satış noktasının yeterli stok bulundurmadığını ifade et.",
+            "short of stock"
+          ],
+          "use": "Etiket stoğu yetersizse bir iş arkadaşına bildir."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "Packing slip",
+          "cue": "gönderideki ürünlerin belgesi"
+        }
+      ],
+      "writing": {
+        "prompt": "Depo listesinde iki kutu, on etiket ve pil var. Rafta iki kutu, üç etiket ve hiç pil yok. Ekibe sayımı ve eksik eşyayı yaz.",
+        "sample": "Both boxes are here. We have a few labels, but there aren't any batteries. The packing slip shows ten labels, so we need more before Friday.",
+        "revision": "Yeni sayımda piller geldi ama etiketler bitti. Mesajı ayırarak güncelle.",
+        "criteria": [
+          "Miktar sözcüğü doğru isimle kullanılıyor.",
+          "Kayıt ve gerçek stok farklı olduğunda açıklanıyor."
+        ]
+      },
+      "input": {
+        "text": "Packing slip: two cases, ten labels and one roll of tape. Stock count: both cases arrived. There are four labels and some tape. There aren't any spare plugs. The desk asks for labels before Friday.",
+        "reading": [
+          "Hangi kalemde kayıt ile sayım farklı?",
+          "etiket",
+          "kasa sayısı",
+          "bant varlığı",
+          "ten labels and one roll of tape. Stock count: both cases arrived. There are four labels",
+          "ten labels and one roll of tape. Stock count: both cases arrived. There are four labels"
+        ],
+        "transcript": "Here's the note for today. Packing slip: two cases, ten labels and one roll of tape. Stock count: both cases arrived. There are four labels and some tape. There aren't any spare plugs. The desk asks for labels before Friday.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Kaç kasa geldi?",
+          "iki",
+          "bir",
+          "hiç",
+          "both cases arrived",
+          "both cases arrived"
+        ],
+        "detail": [
+          "Yedek fiş var mı?",
+          "hayır",
+          "evet, iki tane",
+          "bilinmiyor",
+          "There aren't any spare plugs.",
+          "There aren't any spare plugs."
+        ]
+      },
+      "retry": {
+        "text": "Volunteers' count. The order lists two bags and six battery packs. Both bags are on the shelf. There are no battery packs, but there is a little glue. We need the packs for Saturday.",
+        "reading": [
+          "Siparişten hangi kalem gelmemiş?",
+          "pil paketleri",
+          "çantalar",
+          "tutkal",
+          "There are no battery packs",
+          "There are no battery packs"
+        ],
+        "transcript": "Let's check another case. Volunteers' count. The order lists two bags and six battery packs. Both bags are on the shelf. There are no battery packs, but there is a little glue. We need the packs for Saturday.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Kaç çanta var?",
+          "iki",
+          "altı",
+          "hiç",
+          "Both bags are on the shelf.",
+          "Both bags are on the shelf."
+        ],
+        "detail": [
+          "Hangi malzeme az da olsa var?",
+          "tutkal",
+          "pil",
+          "etiket",
+          "there is a little glue.",
+          "there is a little glue."
+        ]
+      },
+      "readingUse": "İki envanter satırını birleştirerek bütün, bazı ve eksik olan kalemleri doğru belirt.",
+      "listeningUse": "Metin sesli prova için kullanılabilir. İncelenmiş kayıt bulunmadığından dinleme değerlendirmesi sunulmaz.",
+      "speaking": "İki listeyi okuyup ekip arkadaşına hangi iki parçanın geldiğini ve hangi stokların eksik olduğunu bildir.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Önce hangi işlem veya kararın istendiğini bul. Ardından ilgili satırda gerekçeyi doğrula.",
+        "main": "İlk turda muhatabı ve ana isteği belirle.",
+        "detail": "Ayrıntıyı doğru kişi, yer, nesne veya koşula bağla."
+      },
+      "approach": "decoding",
+      "readingPurpose": "İki envanter satırını birleştirerek bütün, bazı ve eksik olan kalemleri doğru belirt.",
+      "genres": {
+        "reading": "depo kontrol listesi",
+        "listening": "yazılı prova",
+        "writing": "ekibe stok özeti"
+      }
+    },
+    {
+      "id": "en.shift-alternative",
+      "outcome": "B1.shift-alternative",
+      "level": "B1",
+      "prerequisite": [
+        "en.venue-rules"
+      ],
+      "title": "Kısıta göre vardiya planı öner",
+      "objective": "Saat veya mekân kısıtı oluşursa uygulanabilecek ekip planını bildiren kısa bir mesaj yaz.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Olası gelecek koşulu ve uygulanacak adım",
+        "Öneri ve plan B"
+      ],
+      "situation": "Etkinlik salonu en geç beşte boş olabilir. Bir karar için şartı, kişinin eylemini ve alternatif planı ayrı yaz.",
+      "bridge": "İzin ve zorunluluk dilini biliyorsun. Bu kez gerçekçi gelecekteki bir koşulu öneriyle bağla.",
+      "models": [
+        {
+          "phrase": "If the hall opens at five, we'll meet there. If not, we'll use the courtyard.",
+          "explanation": "Gelecekte olası «if» koşulunda genellikle şimdiki zaman, beklenen sonuçta «will» kullan. «If not» önceki koşul gerçekleşmezse ikinci seçeneği başlatır."
+        },
+        {
+          "phrase": "We could meet in the café instead. Let's let the evening group know.",
+          "explanation": "«Could + yalın fiil» seçeneği önerir. «Instead» önce anılan seçeneğin yerini alır. «Let's + fiil» ortak adım önerir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Olası gelecek koşulu ve uygulanacak adım",
+          "incorrect": "If the hall will open at five, we'll meet there.",
+          "correct": "If the hall opens at five, we'll meet there.",
+          "explanation": "Gelecekte olası «if» koşulunda genellikle şimdiki zaman, beklenen sonuçta «will» kullan. «If not» önceki koşul gerçekleşmezse ikinci seçeneği başlatır.",
+          "guided": [
+            [
+              "If the door ___ at six, we will move the chairs. (open)",
+              "opens"
+            ],
+            [
+              "If he arrives, we ___ ask for the key.",
+              "will"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Otobüs gecikirse sizi arayacağım» yaz.",
+              "If the bus is late, I'll call you.",
+              "If the bus is late, I will call you."
+            ],
+            [
+              "«Oda boşsa toplantıya orada başlayacağız» yaz.",
+              "If the room is free, we'll start the meeting there.",
+              "If the room is free, we will start the meeting there."
+            ]
+          ],
+          "delayed": [
+            [
+              "Yağmur başlarsa içeride kalacağız. «Starts / stay inside» kullan.",
+              "If it starts raining, we'll stay inside.",
+              "If it starts raining, we will stay inside."
+            ],
+            [
+              "«Giriş erken açılırsa yardım edeceğim» yaz. «Opens early» kullan.",
+              "If the entrance opens early, I'll help.",
+              "If the entrance opens early, I will help."
+            ]
+          ]
+        },
+        {
+          "label": "Öneri ve plan B",
+          "incorrect": "We could to meet in the café instead.",
+          "correct": "We could meet in the café instead.",
+          "explanation": "«Could + yalın fiil» seçeneği önerir. «Instead» önce anılan seçeneğin yerini alır. «Let's + fiil» ortak adım önerir.",
+          "guided": [
+            [
+              "We could ___ at the side entrance instead. (meet)",
+              "meet"
+            ],
+            [
+              "Let's ___ the later group know.",
+              "let"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Bunun yerine salonda bekleyebiliriz» önerisi yaz. «Wait in the hall» kullan.",
+              "We could wait in the hall instead."
+            ],
+            [
+              "«Hadi ilk gruba haber verelim» yaz.",
+              "Let's let the first group know."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Bunun yerine yedek anahtarı kullanabiliriz» yaz.",
+              "We could use the spare key instead."
+            ],
+            [
+              "«Hadi başlangıcı on dakika erteleyelim» yaz. «Delay the start» kullan.",
+              "Let's delay the start by ten minutes."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "backup venue",
+        "meaning": "yedek mekân",
+        "example": "The library is our backup venue.",
+        "usage": "İlk yer kullanılamadığında kullanılabilecek mekân.",
+        "pronunciation": "BAK-ap VEN-yu",
+        "collocations": [
+          "choose a backup venue",
+          "use a backup venue"
+        ],
+        "recognize": [
+          "«backup venue» bu örnekte ne anlama geliyor? The library is our backup venue.",
+          "yedek mekân",
+          "ana giriş",
+          "vardiya çizelgesi",
+          "İlk yer kullanılamadığında kullanılabilecek mekân."
+        ],
+        "recall": [
+          "Asıl mekân boş değilse kullanılacak yeri adlandır.",
+          "backup venue"
+        ],
+        "use": "Ekip arkadaşına yedek yerin saatini bildir."
+      },
+      "additionalWords": [
+        {
+          "term": "give notice",
+          "meaning": "önceden haber vermek",
+          "example": "Please give notice before moving the event.",
+          "usage": "Değişikliği muhataba zamanında bildirmek.",
+          "pronunciation": "giv NO-tis",
+          "collocations": [
+            "give notice of a change",
+            "give notice in advance"
+          ],
+          "recognize": [
+            "«give notice» bu örnekte ne anlama geliyor? Please give notice before moving the event.",
+            "önceden haber vermek",
+            "onay beklemek",
+            "bilgiyi gizlemek",
+            "Değişikliği muhataba zamanında bildirmek."
+          ],
+          "recall": [
+            "Değişikliği önceden bildirme kalıbını yaz.",
+            "give notice"
+          ],
+          "use": "Kimin saat değişikliğini hangi gruba bildireceğini yaz."
+        },
+        {
+          "term": "hold a slot",
+          "meaning": "zaman dilimini ayırmak",
+          "example": "Can you hold a slot for the evening team?",
+          "usage": "Bir kişinin ya da grubun saati başkası almadan ayırmak.",
+          "pronunciation": "hold e slot",
+          "collocations": [
+            "hold a slot for a group",
+            "hold a slot until noon"
+          ],
+          "recognize": [
+            "«hold a slot» bu örnekte ne anlama geliyor? Can you hold a slot for the evening team?",
+            "zaman dilimini ayırmak",
+            "sırayı iptal etmek",
+            "oda değiştirmek",
+            "Bir kişinin ya da grubun saati başkası almadan ayırmak."
+          ],
+          "recall": [
+            "Bir saat dilimini geçici olarak ayırma kalıbını yaz.",
+            "hold a slot"
+          ],
+          "use": "Kurumdan akşam için bir yer tutmasını iste."
+        },
+        {
+          "term": "set up chairs",
+          "meaning": "sandalyeleri hazırlamak",
+          "example": "We can set up chairs before five.",
+          "usage": "Etkinlik için sandalyeleri konumlarına dizmek.",
+          "pronunciation": "set ap cherz",
+          "collocations": [
+            "set up chairs outside",
+            "set up chairs in rows"
+          ],
+          "recognize": [
+            "«set up chairs» bu örnekte ne anlama geliyor? We can set up chairs before five.",
+            "sandalyeleri hazırlamak",
+            "sandalyeleri toplamak",
+            "biletleri dağıtmak",
+            "Etkinlik için sandalyeleri konumlarına dizmek."
+          ],
+          "recall": [
+            "Etkinlik öncesi oturma düzeninin kurulmasını ifade et.",
+            "set up chairs"
+          ],
+          "use": "Bir ekibe salon boşalırsa sandalyeleri hazırlamalarını söyle."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "backup venue",
+          "cue": "yedek etkinlik yeri"
+        }
+      ],
+      "writing": {
+        "prompt": "Salon açılırsa prova orada başlayacak. Açılmazsa bahçe uygun. Gönüllülere bir şart cümlesi, bir alternatif ve kimin haber vereceğini yaz.",
+        "sample": "If the hall opens at five, we'll start there. If not, we could use the courtyard instead. Let's ask Maya to let both groups know.",
+        "revision": "Bahçe dolu. Yedek yeri kütüphaneyle değiştir ve bildirim görevini koru.",
+        "criteria": [
+          "Ana ve alternatif plan birbirine karışmıyor.",
+          "Ekipte kimin haber vereceği açık."
+        ]
+      },
+      "input": {
+        "text": "Event chat. If the hall opens at five, Dora will set up chairs inside. If not, the library is our backup venue. Sami will give notice to the evening group at four. The courtyard is already reserved for another event.",
+        "reading": [
+          "Beşte salon açılmazsa nereye gidilecek?",
+          "kütüphane",
+          "avlu",
+          "ana giriş",
+          "If not, the library is our backup venue.",
+          "If not, the library is our backup venue."
+        ],
+        "transcript": "Here's the note for today. Event chat. If the hall opens at five, Dora will set up chairs inside. If not, the library is our backup venue. Sami will give notice to the evening group at four. The courtyard is already reserved for another event.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Salon açılırsa sandalyeleri kim hazırlar?",
+          "Dora",
+          "Sami",
+          "akşam grubu",
+          "Dora will set up chairs inside.",
+          "Dora will set up chairs inside."
+        ],
+        "detail": [
+          "Akşam grubuna ne zaman haber verilecek?",
+          "dörtte",
+          "beşte",
+          "altıda",
+          "Sami will give notice to the evening group at four.",
+          "Sami will give notice to the evening group at four."
+        ]
+      },
+      "retry": {
+        "text": "School event notes. If the rain stops before lunch, the front steps are free for the photo. Otherwise, meet at the gym. Iris can hold a slot there until two. No one should send the new location before noon.",
+        "reading": [
+          "Yağmur devam ederse nerede buluşulur?",
+          "spor salonu",
+          "ön merdiven",
+          "yemekhane",
+          "Otherwise, meet at the gym.",
+          "Otherwise, meet at the gym."
+        ],
+        "transcript": "Let's check another case. School event notes. If the rain stops before lunch, the front steps are free for the photo. Otherwise, meet at the gym. Iris can hold a slot there until two. No one should send the new location before noon.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Iris saati ne zamana kadar ayırabilir?",
+          "ikiye kadar",
+          "öğlene kadar",
+          "beşe kadar",
+          "Iris can hold a slot there until two.",
+          "Iris can hold a slot there until two."
+        ],
+        "detail": [
+          "Yeni yer ne zaman bildirilebilir?",
+          "öğlenden itibaren",
+          "hemen",
+          "yalnız sabah",
+          "No one should send the new location before noon.",
+          "No one should send the new location before noon."
+        ]
+      },
+      "readingUse": "Saat veya mekân kısıtı oluşursa uygulanabilecek ekip planını bildiren kısa bir mesaj yaz.",
+      "listeningUse": "Metin sesli prova için kullanılabilir. İncelenmiş kayıt bulunmadığından dinleme değerlendirmesi sunulmaz.",
+      "speaking": "Bir vardiya sorununda uygulanabilir iki plan öner. Bir ekibe hangi koşulda hangi kararın devreye gireceğini bildir.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Önce hangi işlem veya kararın istendiğini bul. Ardından ilgili satırda gerekçeyi doğrula.",
+        "main": "İlk turda muhatabı ve ana isteği belirle.",
+        "detail": "Ayrıntıyı doğru kişi, yer, nesne veya koşula bağla."
+      },
+      "approach": "dialogue",
+      "readingPurpose": "Saat veya mekân kısıtı oluşursa uygulanabilecek ekip planını bildiren kısa bir mesaj yaz.",
+      "genres": {
+        "reading": "gönüllü planlama zinciri",
+        "listening": "yazılı prova",
+        "writing": "ekibe iki seçenekli plan"
+      }
+    },
+    {
+      "id": "en.sample-limit",
+      "outcome": "B2.sample-limit",
+      "level": "B2",
+      "prerequisite": [
+        "en.newsviews"
+      ],
+      "title": "Örneklem sınırını karar notunda açıkla",
+      "objective": "Bir anketin kimi kapsadığına ve kimin dışarıda kaldığına bakarak geçerli bir sonuç ile aşırı genellemeyi ayır.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Only kapsamını doğru öğeye bağlama",
+        "Kanıt yetersizliğini so … that ile belirtme"
+      ],
+      "situation": "Anketin yanıtları bir duyuruda bütün bölgenin görüşü gibi sunulmuş. Sonucu hangi grubun desteklediğini ve eksik kalan grubu karar ekibine yaz.",
+      "bridge": "Kanıtın desteklemediği sonucu ayırmayı öğrendin. Şimdi «only» sözcüğünün yeriyle kapsamı değiştir ve çıkarım için neyin yetersiz olduğunu yaz.",
+      "models": [
+        {
+          "phrase": "Only evening users were surveyed. The team surveyed evening users only.",
+          "explanation": "«Only evening users» kapsamı ankete katılanlarla sınırlar. «The team only surveyed…» eylemi de sınırlayabilir. Kapsamı açık tutmak için «only»yi sınırladığı öbeğin yanına koy."
+        },
+        {
+          "phrase": "So few morning visitors replied that we cannot compare the two groups.",
+          "explanation": "«So few + sayılabilir çoğul», «so little + sayılamayan» bir eksikliğin derecesini gösterir. «That» sonrasında doğan sınırlamayı ver."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Only kapsamını doğru öğeye bağlama",
+          "incorrect": "The team only surveyed evening users. (vurguyu tereddütsüz kişi grubuna koymak için)",
+          "correct": "The team surveyed only evening users.",
+          "explanation": "«Only evening users» kapsamı ankete katılanlarla sınırlar. «The team only surveyed…» eylemi de sınırlayabilir. Kapsamı açık tutmak için «only»yi sınırladığı öbeğin yanına koy.",
+          "guided": [
+            [
+              "Yalnız üyeler yanıt verdi: ___ members responded.",
+              "Only"
+            ],
+            [
+              "Yalnız iki şube örneğe alındı: The study included ___ two branches.",
+              "only"
+            ]
+          ],
+          "transfer": [
+            [
+              "Yalnızca hafta sonu ziyaretçilerinin görüşü alındı. «Only» ve edilgen yapı kullan.",
+              "Only weekend visitors were surveyed."
+            ],
+            [
+              "Ekip sadece salı günlerini örneğe kattı. «Only»yi günlerin önüne koy.",
+              "The team included only Tuesdays."
+            ]
+          ],
+          "delayed": [
+            [
+              "Yalnız çevrim içi başvuranlar sayıldı. Edilgen ve «online applicants» kullan.",
+              "Only online applicants were counted."
+            ],
+            [
+              "Araştırma yalnızca iki otobüs güzergâhını izledi. «Covered» ve «bus routes» kullan.",
+              "The study covered only two bus routes."
+            ]
+          ]
+        },
+        {
+          "label": "Kanıt yetersizliğini so … that ile belirtme",
+          "incorrect": "So little morning visitors replied that we cannot compare the groups.",
+          "correct": "So few morning visitors replied that we cannot compare the groups.",
+          "explanation": "«So few + sayılabilir çoğul», «so little + sayılamayan» bir eksikliğin derecesini gösterir. «That» sonrasında doğan sınırlamayı ver.",
+          "guided": [
+            [
+              "So ___ responses arrived that the weekend rate was unclear.",
+              "few"
+            ],
+            [
+              "So ___ information was recorded that no comparison was possible.",
+              "little"
+            ]
+          ],
+          "transfer": [
+            [
+              "Çok az üye yanıt verdiği için sonucu kıyaslayamıyoruz. «So few» ile başla.",
+              "So few members replied that we cannot compare the results.",
+              "So few members replied that we can't compare the results."
+            ],
+            [
+              "Çok az zaman kalmıştı, bu yüzden yeni grubu soramadık. «So little» ile başla.",
+              "So little time was left that we could not ask the new group.",
+              "So little time was left that we couldn't ask the new group."
+            ]
+          ],
+          "delayed": [
+            [
+              "Çok az bisikletli işaretlendiği için oranı tahmin edemiyoruz. «Cyclists were recorded» kullan.",
+              "So few cyclists were recorded that we cannot estimate the rate.",
+              "So few cyclists were recorded that we can't estimate the rate."
+            ],
+            [
+              "Puana ilişkin çok az veri saklandığı için karşılaştırma yapamadık. «Data was saved» kullan.",
+              "So little data was saved that we could not make a comparison.",
+              "So little data was saved that we couldn't make a comparison."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "sampling window",
+        "meaning": "örnekleme aralığı",
+        "example": "The sampling window was limited to evenings.",
+        "usage": "Gözlemlerin veya yanıtların toplandığı süre.",
+        "pronunciation": "SAM-pling WIN-doh",
+        "collocations": [
+          "narrow the sampling window",
+          "extend the sampling window"
+        ],
+        "recognize": [
+          "«sampling window» bu örnekte ne anlama geliyor? The sampling window was limited to evenings.",
+          "örnekleme aralığı",
+          "yayın saati",
+          "saha alanı",
+          "Gözlemlerin veya yanıtların toplandığı süre."
+        ],
+        "recall": [
+          "Gözlemlerin kabul edildiği süreyi İngilizce adlandır.",
+          "sampling window"
+        ],
+        "use": "Bir ekibe öğle saatlerini de örnekleme aralığına katmayı öner."
+      },
+      "additionalWords": [
+        {
+          "term": "nonresponse",
+          "meaning": "yanıt vermeme",
+          "example": "The report lists nonresponse by age group.",
+          "usage": "Anketin gönderildiği kişilerden yanıt gelmemesi.",
+          "pronunciation": "non-ri-SPONS",
+          "collocations": [
+            "measure nonresponse",
+            "high nonresponse"
+          ],
+          "recognize": [
+            "«nonresponse» bu örnekte ne anlama geliyor? The report lists nonresponse by age group.",
+            "yanıt vermeme",
+            "olumsuz cevap",
+            "yanlış kayıt",
+            "Anketin gönderildiği kişilerden yanıt gelmemesi."
+          ],
+          "recall": [
+            "Ankete yanıt gelmemesi durumunu adlandır.",
+            "nonresponse"
+          ],
+          "use": "Bir ekibe hangi grupta yanıtsızlığın yüksek olduğunu aktar."
+        },
+        {
+          "term": "underrepresented group",
+          "meaning": "yetersiz temsil edilen grup",
+          "example": "Night workers are an underrepresented group in this survey.",
+          "usage": "Örneklemde varlığı, hedef nüfustaki payına göre sınırlı grup.",
+          "pronunciation": "un-der-rep-ri-ZEN-tid groop",
+          "collocations": [
+            "reach an underrepresented group",
+            "identify an underrepresented group"
+          ],
+          "recognize": [
+            "«underrepresented group» bu örnekte ne anlama geliyor? Night workers are an underrepresented group in this survey.",
+            "yetersiz temsil edilen grup",
+            "en kalabalık grup",
+            "rastgele örneklem",
+            "Örneklemde varlığı, hedef nüfustaki payına göre sınırlı grup."
+          ],
+          "recall": [
+            "Örneklemde yeterince görünmeyen grubu adlandır.",
+            "underrepresented group"
+          ],
+          "use": "Yeni araştırmada eksik kalan bir grubu ve ona nasıl ulaşılacağını belirt."
+        },
+        {
+          "term": "generalize from a sample",
+          "meaning": "örneklemden genelleme yapmak",
+          "example": "It is risky to generalize from a sample of one shift.",
+          "usage": "Ölçülen küçük gruptan daha geniş bir nüfus hakkında çıkarım yapmayı anlatır.",
+          "pronunciation": "JE-ne-re-layz from e SAM-pel",
+          "collocations": [
+            "generalize from a sample of volunteers",
+            "be unable to generalize from a sample"
+          ],
+          "recognize": [
+            "«Generalize from a sample» burada ne demek? It is risky to generalize from a sample of one shift.",
+            "örneklemden genelleme yapmak",
+            "verileri örnekleme almak",
+            "yanıtları depolamak",
+            "Küçük örneğin sonucunu daha geniş bir gruba uygulamaktan bahsediyor."
+          ],
+          "recall": [
+            "Bir örneklemden daha geniş nüfus için çıkarım yapmayı İngilizce mastarla yaz.",
+            "generalize from a sample"
+          ],
+          "use": "Karar notunda neden mevcut örneklemden genelleme yapılamadığını açıkla."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "sampling window",
+          "cue": "ölçüm yapılabilen süre"
+        }
+      ],
+      "writing": {
+        "prompt": "Taslak başlığa yanıt ver. Ankete kimlerin katıldığını sınırla, eksik grubu belirle ve ikinci bir örnekleme öner.",
+        "sample": "Only Wednesday evening visitors to the main building were invited to reply. Sixty people in that group supported the current opening hours, which gives the branch useful information about one evening service. We cannot draw a conclusion about the whole town, the other branches or families who use the Saturday group. So little information was collected about people who declined that we cannot estimate nonresponse. Before changing opening hours across the town, I would survey weekend visitors and users of the mobile library. The new invitations should ask the same question.",
+        "revision": "Şimdi cumartesi aileleri de çalışmaya katıldı, gezici kütüphane katılmadı. Kapsam ve sonraki adım cümlelerini güncelle.",
+        "criteria": [
+          "Kanıt yalnız ölçülen gruba bağlanıyor.",
+          "Yeni veri toplama adımı kalan boşluğu hedefliyor."
+        ]
+      },
+      "input": {
+        "text": "The library team counted 84 visitors during a two-hour sampling window on three Wednesday evenings. Only visitors who entered the main building were invited to answer. The mobile library and the Saturday children's group were outside the sampling window. Sixty respondents approved of the evening opening hours. The team did not record how many people declined the survey, so it cannot estimate nonresponse. The draft headline reads, “Most residents support the new timetable.” The head librarian wants a more precise statement before the council votes on opening hours at every branch. She also asks for a weekend sample.",
+        "reading": [
+          "Hangi grup gerçekte temsil edildi?",
+          "ana binaya giren çarşamba akşamı ziyaretçileri",
+          "tüm şubelerdeki tüm sakinler",
+          "yalnız cumartesi çocuk grubu",
+          "Only visitors who entered the main building were invited to answer.",
+          "Only visitors who entered the main building were invited to answer."
+        ],
+        "transcript": "Here's the note for today. The library team counted 84 visitors during a two-hour sampling window on three Wednesday evenings. Only visitors who entered the main building were invited to answer. The mobile library and the Saturday children's group were outside the sampling window. Sixty respondents approved of the evening opening hours. The team did not record how many people declined the survey, so it cannot estimate nonresponse. The draft headline reads, “Most residents support the new timetable.” The head librarian wants a more precise statement before the council votes on opening hours at every branch. She also asks for a weekend sample.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Neden yanıt vermeme oranı çıkarılamıyor?",
+          "kaç kişinin reddettiği kaydedilmedi",
+          "her ziyaretçi yanıtladı",
+          "toplam yanıt bilinmiyor",
+          "The team did not record how many people declined the survey",
+          "The team did not record how many people declined the survey"
+        ],
+        "detail": [
+          "Baş kütüphaneci ek olarak ne istiyor?",
+          "hafta sonu örneklemi",
+          "başka bir oy sayımı",
+          "daha uzun başlık",
+          "She also asks for a weekend sample.",
+          "She also asks for a weekend sample."
+        ]
+      },
+      "retry": {
+        "text": "The transport office posted a survey code inside three morning buses. Only passengers on those services could see the notice. Seventy people replied, and almost all of them wanted a later return trip. The office received just two replies from passengers who usually travel after work. It does not know how many people saw the code. An internal summary suggests that passengers on every route prefer a later timetable. The operations manager asks the team to publish a narrower claim, call it a morning-bus survey and collect responses at evening stops before changing the timetable.",
+        "reading": [
+          "Kodu kimler gördü?",
+          "üç sabah seferindeki yolcular",
+          "tüm hatlardaki yolcular",
+          "yalnız gece yolcuları",
+          "Only passengers on those services could see the notice.",
+          "Only passengers on those services could see the notice."
+        ],
+        "transcript": "Let's check another case. The transport office posted a survey code inside three morning buses. Only passengers on those services could see the notice. Seventy people replied, and almost all of them wanted a later return trip. The office received just two replies from passengers who usually travel after work. It does not know how many people saw the code. An internal summary suggests that passengers on every route prefer a later timetable. The operations manager asks the team to publish a narrower claim, call it a morning-bus survey and collect responses at evening stops before changing the timetable.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "İş sonrası yolculardan kaç yanıt var?",
+          "iki",
+          "yetmiş",
+          "üç",
+          "just two replies from passengers who usually travel after work.",
+          "just two replies from passengers who usually travel after work."
+        ],
+        "detail": [
+          "Önerilen ek uygulama ne?",
+          "akşam duraklarında veri toplamak",
+          "üç sabah hattını kapatmak",
+          "hemen dönüş saatini değiştirmek",
+          "collect responses at evening stops before changing the timetable.",
+          "collect responses at evening stops before changing the timetable."
+        ]
+      },
+      "readingUse": "Bir anketin kimi kapsadığına ve kimin dışarıda kaldığına bakarak geçerli bir sonuç ile aşırı genellemeyi ayır.",
+      "listeningUse": "Metin sesli prova için kullanılabilir. İncelenmiş kayıt bulunmadığından dinleme değerlendirmesi sunulmaz.",
+      "speaking": "Komiteye bir anketin başlığını daraltan iki cümle sun. Hangi yeni grubun davet edilmesi gerektiğini gerekçelendir.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Önce hangi işlem veya kararın istendiğini bul. Ardından ilgili satırda gerekçeyi doğrula.",
+        "main": "İlk turda muhatabı ve ana isteği belirle.",
+        "detail": "Ayrıntıyı doğru kişi, yer, nesne veya koşula bağla."
+      },
+      "approach": "decoding",
+      "readingPurpose": "Bir anketin kimi kapsadığına ve kimin dışarıda kaldığına bakarak geçerli bir sonuç ile aşırı genellemeyi ayır.",
+      "genres": {
+        "reading": "araştırma notu",
+        "listening": "yazılı prova",
+        "writing": "karar ekibine yöntem notu"
+      }
+    },
+    {
+      "id": "en.rate-comparison",
+      "outcome": "B2.rate-comparison",
+      "level": "B2",
+      "prerequisite": [
+        "en.report"
+      ],
+      "title": "Sayı, oran ve değişimi birbirinden ayır",
+      "objective": "İki kaynakta toplam, oran ve oran değişimini doğru ölçü birimiyle karşılaştır.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Son değer ve artış miktarı",
+        "İki sayının kıyasını doğru ölçüyle verme"
+      ],
+      "situation": "Bir hizmet noktasının işlem sayısı ve gecikme oranı artmış gibi görünüyor. Yönetici ölçek büyümesi ile oranın değişmesini ayırmanı istiyor.",
+      "bridge": "Raporlanan bilgiyi kaynağına bağladın. Şimdi «by / to» ve «as many / as much» yapılarının sayıya etkisini açık tut.",
+      "models": [
+        {
+          "phrase": "The rate rose from 10% to 15%, an increase of five percentage points.",
+          "explanation": "«To» ulaşılan yeni değeri, «by» farkı belirtir. İki yüzde değeri arasındaki çıkarma yüzde puanıdır."
+        },
+        {
+          "phrase": "The north desk handled twice as many requests as the south desk.",
+          "explanation": "«Twice as many + çoğul» sayılabilir, «twice as much + sayılamayan» miktar içindir. Kıyas ondalık oranı değil sayıyı anlattığında ölçüyü söyle."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Son değer ve artış miktarı",
+          "incorrect": "The rate rose by 15% when it moved from 10% to 15%.",
+          "correct": "The rate rose to 15%, by five percentage points.",
+          "explanation": "«To» ulaşılan yeni değeri, «by» farkı belirtir. İki yüzde değeri arasındaki çıkarma yüzde puanıdır.",
+          "guided": [
+            [
+              "Şimdiki değer 18: Output rose ___ 18 units.",
+              "to"
+            ],
+            [
+              "12%'den 16%'ya: The rate rose ___ four percentage points.",
+              "by"
+            ]
+          ],
+          "transfer": [
+            [
+              "Oran 20%'den 18%'e indi. «Fell by» ile farkı yaz.",
+              "The rate fell by two percentage points."
+            ],
+            [
+              "Pano için «Gecikme oranı yüzde 9'a çıktı» yaz.",
+              "The delay rate rose to 9%.",
+              "The delay rate rose to nine percent."
+            ]
+          ],
+          "delayed": [
+            [
+              "Aylık iadeler 30'dan 36'ya çıktı. «Increased by» ile yaz.",
+              "Monthly returns increased by six.",
+              "Monthly returns increased by 6."
+            ],
+            [
+              "Kabul oranı 50%'den 45%'e indi. «Fell to» ile yeni değeri yaz.",
+              "The acceptance rate fell to 45%.",
+              "The acceptance rate fell to forty-five percent."
+            ]
+          ]
+        },
+        {
+          "label": "İki sayının kıyasını doğru ölçüyle verme",
+          "incorrect": "The north desk handled twice as much requests as the south desk.",
+          "correct": "The north desk handled twice as many requests as the south desk.",
+          "explanation": "«Twice as many + çoğul» sayılabilir, «twice as much + sayılamayan» miktar içindir. Kıyas ondalık oranı değil sayıyı anlattığında ölçüyü söyle.",
+          "guided": [
+            [
+              "Desk A made four visits and desk B made two: twice as ___ visits.",
+              "many"
+            ],
+            [
+              "The new team used twice as ___ paper as the old team.",
+              "much"
+            ]
+          ],
+          "transfer": [
+            [
+              "A takımı B'nin iki katı form işledi. «Handled twice …» kullan.",
+              "Team A handled twice as many forms as Team B."
+            ],
+            [
+              "Yeni ekran eskisinin iki katı elektrik harcıyor. «Uses … electricity» yaz.",
+              "The new screen uses twice as much electricity as the old one.",
+              "The new screen uses twice as much electricity as the old screen."
+            ]
+          ],
+          "delayed": [
+            [
+              "Kütüphane A, B'nin iki katı kitabı ödünç verdi. «Loaned» ve «Library A / Library B» kullan.",
+              "Library A loaned twice as many books as Library B."
+            ],
+            [
+              "İkinci tesis ilk tesisin iki katı su kullandı. «The second site» kullan.",
+              "The second site used twice as much water as the first site.",
+              "The second site used twice as much water as the first."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "absolute count",
+        "meaning": "mutlak sayı",
+        "example": "The absolute count increased by twenty.",
+        "usage": "Bir oranın pay ve paydasından ayrı ham adet.",
+        "pronunciation": "AB-se-loot kaunt",
+        "collocations": [
+          "report an absolute count",
+          "compare the absolute count"
+        ],
+        "recognize": [
+          "«absolute count» bu örnekte ne anlama geliyor? The absolute count increased by twenty.",
+          "mutlak sayı",
+          "oran",
+          "örnekleme aralığı",
+          "Bir oranın pay ve paydasından ayrı ham adet."
+        ],
+        "recall": [
+          "Yüzdeye dönüştürülmemiş adedi adlandır.",
+          "absolute count"
+        ],
+        "use": "Veri panosunda ham adedi ve oranı ayrı bildir."
+      },
+      "additionalWords": [
+        {
+          "term": "percentage point",
+          "meaning": "yüzde puanı",
+          "example": "The change was one percentage point.",
+          "usage": "İki yüzde değeri arasındaki mutlak farkın birimi.",
+          "pronunciation": "per-SEN-tij point",
+          "collocations": [
+            "increase by a percentage point",
+            "a percentage point change"
+          ],
+          "recognize": [
+            "«percentage point» bu örnekte ne anlama geliyor? The change was one percentage point.",
+            "yüzde puanı",
+            "yüzde artış",
+            "çeyrek dönem",
+            "İki yüzde değeri arasındaki mutlak farkın birimi."
+          ],
+          "recall": [
+            "İki yüzde arasındaki farkın birimini yaz.",
+            "percentage point"
+          ],
+          "use": "Yüzde 16'dan 14'e düşüşü doğru birimle ilet."
+        },
+        {
+          "term": "base total",
+          "meaning": "hesaplamaya temel toplam",
+          "example": "The base total is all registered requests.",
+          "usage": "Oranı üretmek için kullanılan toplam işlem sayısı.",
+          "pronunciation": "bays TOH-tel",
+          "collocations": [
+            "state the base total",
+            "check the base total"
+          ],
+          "recognize": [
+            "«base total» bu örnekte ne anlama geliyor? The base total is all registered requests.",
+            "hesaplamaya temel toplam",
+            "başarı yüzdesi",
+            "alt sınır",
+            "Oranı üretmek için kullanılan toplam işlem sayısı."
+          ],
+          "recall": [
+            "Bir oranın dayandığı toplamı adlandır.",
+            "base total"
+          ],
+          "use": "Panoda oranı yorumlamak için hangi toplamın gerekli olduğunu söyle."
+        },
+        {
+          "term": "hold steady",
+          "meaning": "sabit kalmak",
+          "example": "The rate held steady at ten percent.",
+          "usage": "Bir dönem boyunca kayda değer değişim göstermemek.",
+          "pronunciation": "hold STE-di",
+          "collocations": [
+            "hold steady at ten percent",
+            "demand holds steady"
+          ],
+          "recognize": [
+            "«hold steady» bu örnekte ne anlama geliyor? The rate held steady at ten percent.",
+            "sabit kalmak",
+            "hızla artmak",
+            "bir hedefe ulaşmak",
+            "Bir dönem boyunca kayda değer değişim göstermemek."
+          ],
+          "recall": [
+            "Bir ölçünün değişmeden kalması için öbek fiili yaz.",
+            "hold steady"
+          ],
+          "use": "İşlem sayısı artarken oranın sabit kaldığını raporla."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "absolute count",
+          "cue": "oran hesabından ayrı ham adet"
+        }
+      ],
+      "writing": {
+        "prompt": "Taslakta kuzey masasındaki gecikmelerin iki kat daha yaygın olduğu yazıyor. Ham sayı, payda ve oranı ayırarak yöneticiye düzeltme gönder.",
+        "sample": "The north desk handled twice as many requests as the south desk in April, and it recorded twice as many delays. Its absolute count rose from twenty in March to thirty in April. However, the rate held steady at ten percent because the base total rose from two hundred to three hundred. The south desk also had a ten percent delay rate. I would therefore remove the claim that delays were twice as common in the north and publish both the rate and the total. Readers can then see how workload grew without mistaking it for slower service.",
+        "revision": "Güney masası 150 başvurudan 12'sini geciktirdi. Güney oranını ve kuzeyle farkını yeniden yaz.",
+        "criteria": [
+          "Ham adet ile oran karışmıyor.",
+          "Artış veya düşüş doğru ölçü birimiyle belirtiliyor."
+        ]
+      },
+      "input": {
+        "text": "The north desk processed 200 requests in March, and twenty of them were late. In April it processed 300 requests, and thirty were late. The absolute count of delays therefore increased by ten, while the delay rate stayed at ten percent. The south desk processed 150 requests in April and recorded fifteen delays. It used the same definition of a late request as the north desk. An early draft says delays were twice as common at the north desk. Before that sentence is published, the operations team wants the total number of requests and the delay rate shown separately.",
+        "reading": [
+          "Kuzey masasındaki gecikme oranı nasıl değişti?",
+          "yüzde 10'da kaldı",
+          "yüzde 20'ye çıktı",
+          "yüzde 5'e indi",
+          "the delay rate stayed at ten percent.",
+          "the delay rate stayed at ten percent."
+        ],
+        "transcript": "Here's the note for today. The north desk processed 200 requests in March, and twenty of them were late. In April it processed 300 requests, and thirty were late. The absolute count of delays therefore increased by ten, while the delay rate stayed at ten percent. The south desk processed 150 requests in April and recorded fifteen delays. It used the same definition of a late request as the north desk. An early draft says delays were twice as common at the north desk. Before that sentence is published, the operations team wants the total number of requests and the delay rate shown separately.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Nisan ayında kuzeyde kaç başvuru işlendi?",
+          "300",
+          "200",
+          "150",
+          "In April it processed 300 requests",
+          "In April it processed 300 requests"
+        ],
+        "detail": [
+          "Güney masasında kaç gecikme oldu?",
+          "15",
+          "30",
+          "20",
+          "recorded fifteen delays.",
+          "recorded fifteen delays."
+        ]
+      },
+      "retry": {
+        "text": "One depot handled forty repairs last July and eight needed a second visit. This July, it handled one hundred repairs, and fifteen needed a second visit. The local manager says the repair service has deteriorated because the count of repeat visits has nearly doubled. A colleague notes that the base total of repairs rose by sixty. The share of repairs requiring a second visit fell from twenty percent to fifteen percent. The report covers visits booked by the same office during the same four weeks. It says nothing about emergency repairs handled by another team.",
+        "reading": [
+          "İkinci ziyaretlerin payı nasıl değişti?",
+          "yüzde 20'den 15'e indi",
+          "yüzde 15'ten 20'ye çıktı",
+          "sabit kaldı",
+          "fell from twenty percent to fifteen percent.",
+          "fell from twenty percent to fifteen percent."
+        ],
+        "transcript": "Let's check another case. One depot handled forty repairs last July and eight needed a second visit. This July, it handled one hundred repairs, and fifteen needed a second visit. The local manager says the repair service has deteriorated because the count of repeat visits has nearly doubled. A colleague notes that the base total of repairs rose by sixty. The share of repairs requiring a second visit fell from twenty percent to fifteen percent. The report covers visits booked by the same office during the same four weeks. It says nothing about emergency repairs handled by another team.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Onarım toplamı kaç arttı?",
+          "60",
+          "15",
+          "7",
+          "the base total of repairs rose by sixty.",
+          "the base total of repairs rose by sixty."
+        ],
+        "detail": [
+          "Hangi işler kapsam dışında?",
+          "başka ekibin acil onarımları",
+          "bu yılki olağan işler",
+          "ilk işlemler",
+          "It says nothing about emergency repairs handled by another team.",
+          "It says nothing about emergency repairs handled by another team."
+        ]
+      },
+      "readingUse": "İki kaynakta toplam, oran ve oran değişimini doğru ölçü birimiyle karşılaştır.",
+      "listeningUse": "Metin sesli prova için kullanılabilir. İncelenmiş kayıt bulunmadığından dinleme değerlendirmesi sunulmaz.",
+      "speaking": "Toplantıda iki farklı hizmet panosu verisini sözlü olarak özetle. Yanlış “iki kat yaygın” iddiasını hangi sayılarla düzelttiğini açıkla.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Önce hangi işlem veya kararın istendiğini bul. Ardından ilgili satırda gerekçeyi doğrula.",
+        "main": "İlk turda muhatabı ve ana isteği belirle.",
+        "detail": "Ayrıntıyı doğru kişi, yer, nesne veya koşula bağla."
+      },
+      "approach": "contrast",
+      "readingPurpose": "İki kaynakta toplam, oran ve oran değişimini doğru ölçü birimiyle karşılaştır.",
+      "genres": {
+        "reading": "işlem sayısı ve oran panosu",
+        "listening": "yazılı prova",
+        "writing": "işlem verisi değerlendirmesi"
+      }
+    },
+    {
+      "id": "en.graphic-claim",
+      "outcome": "B2.graphic-claim",
+      "level": "B2",
+      "prerequisite": [
+        "en.media"
+      ],
+      "title": "Grafikte ilişkiyi nedensellikten ayrı aktar",
+      "objective": "Bir yazılı yorumla grafik eksenlerini karşılaştır, birlikte değişen ölçüleri ve çıkarım sınırını açıkla.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Karşılıklı değişim kalıbı",
+        "Bağlantı ve nedensellik"
+      ],
+      "situation": "Bir başlık iki grafiğin birlikte hareket etmesini neden olarak sunuyor. Eksenin tabanını, grupları ve olası başka bir etkeni kontrol et.",
+      "bridge": "Haber ve kanıtı ayırmayı biliyorsun. Burada koşullu, birlikte değişen ve nedensel iddiaları dil düzeyinde ayırt et.",
+      "models": [
+        {
+          "phrase": "The longer the wait, the lower the satisfaction score tended to be.",
+          "explanation": "«The + comparative …, the + comparative …» iki ölçünün birlikte değişimini anlatabilir. «Tended to» genel eğilimi verir."
+        },
+        {
+          "phrase": "The figures suggest a link, but they do not show that longer waits caused lower scores.",
+          "explanation": "«Suggest a link» gözlenen ilişkiyi ifade eder. «Do not show that X caused Y» ile başka etkenler varken nedeni ortaya koyan iddiayı sınırla."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Karşılıklı değişim kalıbı",
+          "incorrect": "The longer the wait, lower the satisfaction score tended to be.",
+          "correct": "The longer the wait, the lower the satisfaction score tended to be.",
+          "explanation": "«The + comparative …, the + comparative …» iki ölçünün birlikte değişimini anlatabilir. «Tended to» genel eğilimi verir.",
+          "guided": [
+            [
+              "The longer the wait, ___ lower the score tended to be.",
+              "the"
+            ],
+            [
+              "The more the ticket cost, the ___ people booked it. (daha az kişi)",
+              "fewer"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Saat ne kadar geç olursa kuyruk o kadar kısalma eğilimindeydi» yaz. «The later the hour» ile başla.",
+              "The later the hour, the shorter the queue tended to be."
+            ],
+            [
+              "«Ne kadar çok durak olursa yolculuk o kadar uzar» yaz. «The more stops» ile başla.",
+              "The more stops there are, the longer the journey takes."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Kira ne kadar yüksek olursa o kadar az kişi başvurdu» yaz. «The higher the rent» kullan.",
+              "The higher the rent, the fewer people applied."
+            ],
+            [
+              "«Sınav ne kadar zorsa ortalama puan o kadar düşüktü» yaz. «The harder the test» kullan.",
+              "The harder the test, the lower the average score was.",
+              "The harder the test, the lower the average score."
+            ]
+          ]
+        },
+        {
+          "label": "Bağlantı ve nedensellik",
+          "incorrect": "The figures suggest a link, so they prove that waits caused the change.",
+          "correct": "The figures suggest a link, but they do not prove that waits caused the change.",
+          "explanation": "«Suggest a link» gözlenen ilişkiyi ifade eder. «Do not show that X caused Y» ile başka etkenler varken nedeni ortaya koyan iddiayı sınırla.",
+          "guided": [
+            [
+              "The figures ___ a link, but they do not prove it. (ilişki olduğunu düşündürüyor)",
+              "suggest"
+            ],
+            [
+              "They do not show ___ the new fee caused the change.",
+              "that"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Grafik bir ilişki olduğunu düşündürüyor ama nedeni kanıtlamıyor» yaz. «The chart» kullan.",
+              "The chart suggests a link, but it does not prove the cause.",
+              "The chart suggests a link, but it doesn't prove the cause."
+            ],
+            [
+              "«Rakamlar hava durumunun düşüşe neden olduğunu göstermiyor» yaz.",
+              "The figures do not show that the weather caused the decline.",
+              "The figures don't show that the weather caused the decline."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Veriler ücretin artışa neden olduğunu kanıtlamıyor» yaz. «The data» kullan.",
+              "The data do not prove that the fee caused the increase.",
+              "The data does not prove that the fee caused the increase."
+            ],
+            [
+              "«Sonuçlar bir bağlantı olduğunu düşündürüyor. Kontrol grubu yok.» yaz.",
+              "The results suggest a link. There is no control group.",
+              "The results suggest a link, but there is no control group."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "vertical axis",
+        "meaning": "dikey eksen",
+        "example": "The vertical axis starts at eighty.",
+        "usage": "Dikey olarak okunan sayısal ölçek.",
+        "pronunciation": "VER-ti-kel AK-sis",
+        "collocations": [
+          "label the vertical axis",
+          "read the vertical axis"
+        ],
+        "recognize": [
+          "«vertical axis» bu örnekte ne anlama geliyor? The vertical axis starts at eighty.",
+          "dikey eksen",
+          "yatay eksen",
+          "açıklama kutusu",
+          "Dikey olarak okunan sayısal ölçek."
+        ],
+        "recall": [
+          "Grafiğin yukarı uzanan eksenini adlandır.",
+          "vertical axis"
+        ],
+        "use": "Bir okura eksenin sıfırdan başlamadığını bildir."
+      },
+      "additionalWords": [
+        {
+          "term": "control group",
+          "meaning": "kontrol grubu",
+          "example": "The study had no control group.",
+          "usage": "Müdahaleyi almayan ve sonuçları karşılaştırmada kullanılan grup.",
+          "pronunciation": "ken-TROL groop",
+          "collocations": [
+            "include a control group",
+            "compare with a control group"
+          ],
+          "recognize": [
+            "«control group» bu örnekte ne anlama geliyor? The study had no control group.",
+            "kontrol grubu",
+            "anket bağlantısı",
+            "daha geniş örneklem",
+            "Müdahaleyi almayan ve sonuçları karşılaştırmada kullanılan grup."
+          ],
+          "recall": [
+            "Müdahale almayan karşılaştırma grubunu adlandır.",
+            "control group"
+          ],
+          "use": "Sonucun neden henüz kesin olmadığını açıklarken bu gruba değin."
+        },
+        {
+          "term": "visual scale",
+          "meaning": "görsel ölçek",
+          "example": "Changing the visual scale made the difference look larger.",
+          "usage": "Grafik üzerindeki mesafenin değerlerle nasıl eşleştiği.",
+          "pronunciation": "VI-zhoo-el skayl",
+          "collocations": [
+            "check the visual scale",
+            "change the visual scale"
+          ],
+          "recognize": [
+            "«visual scale» bu örnekte ne anlama geliyor? Changing the visual scale made the difference look larger.",
+            "görsel ölçek",
+            "renk açıklaması",
+            "örneklem süresi",
+            "Grafik üzerindeki mesafenin değerlerle nasıl eşleştiği."
+          ],
+          "recall": [
+            "Grafikte çizilen uzaklıkları değerlerle eşleyen düzeni adlandır.",
+            "visual scale"
+          ],
+          "use": "Okura çizimdeki görünür farkın ölçekte büyütüldüğünü söyle."
+        },
+        {
+          "term": "track together",
+          "meaning": "birlikte değişmek",
+          "example": "The two measures tracked together for three months.",
+          "usage": "Ölçülerin birlikte yükselme veya düşme eğilimi göstermesi.",
+          "pronunciation": "trak te-GE-ther",
+          "collocations": [
+            "the two measures track together",
+            "track together over time"
+          ],
+          "recognize": [
+            "«track together» bu örnekte ne anlama geliyor? The two measures tracked together for three months.",
+            "birlikte değişmek",
+            "birbirini iptal etmek",
+            "aynı sayıda olmak",
+            "Ölçülerin birlikte yükselme veya düşme eğilimi göstermesi."
+          ],
+          "recall": [
+            "Birlikte hareket eden iki ölçü için kullanılan fiil öbeğini yaz.",
+            "track together"
+          ],
+          "use": "İki serinin beraber değiştiğini ama nedenin bilinmediğini yaz."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "vertical axis",
+          "cue": "grafiğin dikey ölçeği"
+        }
+      ],
+      "writing": {
+        "prompt": "Bir grafik başlığını yeniden yaz. Bekleme ve memnuniyetin birlikte değiştiğini aktar. Ekseni ve alternatif açıklamayı da belirt.",
+        "sample": "The longer the wait, the lower the satisfaction score tended to be across the six shifts. The figures suggest a link, but they do not show that waiting time alone caused the fall. Some of the busy shifts also had fewer staff, and the survey did not include a control group. The vertical axis starts at seventy, making small differences look large. A clearer caption would describe the pattern and give the scale, then leave readers room to judge the other possible explanation. The next report should compare shifts with similar staffing.",
+        "revision": "Yeni tabloda eksen sıfırdan başlıyor, vardiyalarda benzer sayıda çalışan var. Metinden artık geçerli olmayan iki sınırlamayı çıkar ve kalan kanıt sınırını koru.",
+        "criteria": [
+          "Eğilim nedensellikten ayrılıyor.",
+          "Eksen ve alternatif etken doğru aktarılıyor."
+        ]
+      },
+      "input": {
+        "text": "The reception survey chart plots average waiting time against satisfaction scores for six weekday shifts. Shifts with longer waits usually received lower scores. The vertical axis begins at seventy, so a two-point change takes up a large amount of space on the screen. There was no control group. Several shifts with long waits were also short of staff, which may have affected how visitors rated the service.\nChart extract. Wait (min) → satisfaction (out of 100): 4 → 83; 9 → 81; 14 → 80.\nA newsletter caption reads, “Long waits caused the fall in satisfaction.” The survey team accepts that the two measures moved together, but it asks the editor to remove the claim of cause.",
+        "reading": [
+          "Üç örnek içinde en uzun beklemeyle hangi puan eşleşiyor?",
+          "80",
+          "81",
+          "83",
+          "4 → 83; 9 → 81; 14 → 80.",
+          "4 → 83; 9 → 81; 14 → 80."
+        ],
+        "transcript": "Here's the note for today. The reception survey chart plots average waiting time against satisfaction scores for six weekday shifts. Shifts with longer waits usually received lower scores. The vertical axis begins at seventy, so a two-point change takes up a large amount of space on the screen. There was no control group. Several shifts with long waits were also short of staff, which may have affected how visitors rated the service. At four minutes the score was eighty-three. At nine minutes it was eighty-one. At fourteen minutes it was eighty. A newsletter caption reads, “Long waits caused the fall in satisfaction.” The survey team accepts that the two measures moved together, but it asks the editor to remove the claim of cause.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Alternatif etken neydi?",
+          "personel eksikliği",
+          "ücret artışı",
+          "kötü hava",
+          "Several shifts with long waits were also short of staff",
+          "Several shifts with long waits were also short of staff"
+        ],
+        "detail": [
+          "Ekip hangi iddianın çıkarılmasını istiyor?",
+          "neden iddiası",
+          "iki ölçünün birlikte değiştiği",
+          "altı vardiya ölçüldüğü",
+          "it asks the editor to remove the claim of cause.",
+          "it asks the editor to remove the claim of cause."
+        ]
+      },
+      "retry": {
+        "text": "A magazine compared the number of outdoor bookings with average sunlight hours across four spring months. The horizontal axis shows months, and both figures increased between March and May. Prices were reduced in April, and that reduction may also explain some of the new bookings. The designer used a visual scale that begins at ninety bookings, making the change appear steep. There was no record of bookings on comparable days without the discount. The proposed caption says the extra sunlight was responsible for every new booking. The editor has asked for a caption that describes the association and explains one limit.",
+        "reading": [
+          "Güneş süresinin dışında hangi değişiklik vardı?",
+          "Nisan indirimi",
+          "arıza",
+          "sefer değişikliği",
+          "Prices were reduced in April",
+          "Prices were reduced in April"
+        ],
+        "transcript": "Let's check another case. A magazine compared the number of outdoor bookings with average sunlight hours across four spring months. The horizontal axis shows months, and both figures increased between March and May. Prices were reduced in April, and that reduction may also explain some of the new bookings. The designer used a visual scale that begins at ninety bookings, making the change appear steep. There was no record of bookings on comparable days without the discount. The proposed caption says the extra sunlight was responsible for every new booking. The editor has asked for a caption that describes the association and explains one limit.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Dikey ölçeğin başlangıcı?",
+          "90 rezervasyon",
+          "sıfır",
+          "dört rezervasyon",
+          "begins at ninety bookings",
+          "begins at ninety bookings"
+        ],
+        "detail": [
+          "Editör ne istiyor?",
+          "ilişkiyi ve bir sınırlamayı yazmak",
+          "kesin nedensel başlığı korumak",
+          "Mart verisini çıkarmak",
+          "a caption that describes the association and explains one limit.",
+          "a caption that describes the association and explains one limit."
+        ]
+      },
+      "readingUse": "Bir yazılı yorumla grafik eksenlerini karşılaştır, birlikte değişen ölçüleri ve çıkarım sınırını açıkla.",
+      "listeningUse": "Metin sesli prova için kullanılabilir. İncelenmiş kayıt bulunmadığından dinleme değerlendirmesi sunulmaz.",
+      "speaking": "Editörden gelen nedensel başlığı düzelt. Grafiğin neyi gösterdiğini ve hangi ikinci açıklamanın hâlâ mümkün olduğunu tartış.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Önce hangi işlem veya kararın istendiğini bul. Ardından ilgili satırda gerekçeyi doğrula.",
+        "main": "İlk turda muhatabı ve ana isteği belirle.",
+        "detail": "Ayrıntıyı doğru kişi, yer, nesne veya koşula bağla."
+      },
+      "approach": "decoding",
+      "readingPurpose": "Bir yazılı yorumla grafik eksenlerini karşılaştır, birlikte değişen ölçüleri ve çıkarım sınırını açıkla.",
+      "genres": {
+        "reading": "grafik açıklaması ve haber altyazısı",
+        "listening": "yazılı prova",
+        "writing": "grafik altı editoryal düzeltme"
+      }
+    },
+    {
+      "id": "en.evidence-brief",
+      "outcome": "B2.evidence-brief",
+      "level": "B2",
+      "prerequisite": [
+        "en.tradeoff"
+      ],
+      "title": "İki kaynaktan sıralı ve denetlenebilir öneri yaz",
+      "objective": "Farklı ölçütleri karşılayan bir çözümü iki kaynaktan gerekçelendir ve sonraki kararın hangi bulguya bağlı olduğunu yaz.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Not only ve but also ile paralel gerekçeler",
+        "Uygulanabilir yöntemi by ile gösterme"
+      ],
+      "situation": "Bir merkez iki pilot seçeneğini tartıyor. Biri hızı artırdı, diğeri eşit erişimi korudu. Bir karar ver ve iki ölçütü de açıklayan takip adımı öner.",
+      "bridge": "Ödünleme ve koşullu öneriyi biliyorsun. Şimdi iki gerekçeyi aynı yapıda tut ve önerinin nasıl işe yarayacağını göster.",
+      "models": [
+        {
+          "phrase": "The plan not only shortens the queue but also keeps the desk open.",
+          "explanation": "«Not only … but also» iki gerekçeyi birlikte öne çıkarır. İki bölüm aynı dilbilgisel biçimde kurulursa hangi fikirlerin paralel olduğu açık olur."
+        },
+        {
+          "phrase": "We can keep queue times low by setting aside two slots for walk-ins.",
+          "explanation": "«By + -ing» yöntemi açıklar. Belirlenen riski nasıl azaltacağını somut eylemle göster."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Not only ve but also ile paralel gerekçeler",
+          "incorrect": "The plan not only shortens the queue but also keeping the desk open.",
+          "correct": "The plan not only shortens the queue but also keeps the desk open.",
+          "explanation": "«Not only … but also» iki gerekçeyi birlikte öne çıkarır. İki bölüm aynı dilbilgisel biçimde kurulursa hangi fikirlerin paralel olduğu açık olur.",
+          "guided": [
+            [
+              "The change not only saves time but also ___ access. (protect, geniş zaman)",
+              "protects"
+            ],
+            [
+              "The form is not only shorter ___ also easier to read.",
+              "but"
+            ]
+          ],
+          "transfer": [
+            [
+              "Plan beklemeyi kısaltıyor ve yardımı koruyor. «The plan not only … but also …» kullan.",
+              "The plan not only shortens the wait but also keeps the help available.",
+              "The plan not only shortens the wait but also preserves access to help."
+            ],
+            [
+              "Yeni etiket hem daha büyük hem de daha açık. «The new label is not only…» ile başla.",
+              "The new label is not only larger but also clearer."
+            ]
+          ],
+          "delayed": [
+            [
+              "Öneri kâğıttan tasarruf sağlıyor ve kayıp kayıtları azaltıyor. «Cuts paper use» kullan.",
+              "The proposal not only cuts paper use but also reduces lost records."
+            ],
+            [
+              "Hizmet daha az pahalı ve ulaşması daha kolay. «The service is not only…» ile başla.",
+              "The service is not only cheaper but also easier to reach.",
+              "The service is not only less expensive but also easier to reach."
+            ]
+          ]
+        },
+        {
+          "label": "Uygulanabilir yöntemi by ile gösterme",
+          "incorrect": "We can keep queue times low by set aside two slots.",
+          "correct": "We can keep queue times low by setting aside two slots.",
+          "explanation": "«By + -ing» yöntemi açıklar. Belirlenen riski nasıl azaltacağını somut eylemle göster.",
+          "guided": [
+            [
+              "Keep the desk accessible by ___ a paper option. (offer)",
+              "offering"
+            ],
+            [
+              "Reduce confusion by ___ the deadline on both notices. (print)",
+              "printing"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Hafıza hatalarını tarihleri kontrol ederek azaltabiliriz» yaz. «We can reduce memory errors» kullan.",
+              "We can reduce memory errors by checking the dates."
+            ],
+            [
+              "Görevlileri iki kısa oturum sunarak eğitmeyi öner. «We can train staff» kullan.",
+              "We can train staff by offering two short sessions."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Vardiya karışıklığını tek bir çizelge kullanarak önleyebiliriz» yaz.",
+              "We can prevent shift confusion by using one timetable.",
+              "We can prevent shift confusion by using a single timetable."
+            ],
+            [
+              "«Adres hatalarını kodu kontrol ederek fark edebiliriz» yaz. «Spot» kullan.",
+              "We can spot address errors by checking the code."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "walk-in slot",
+        "meaning": "randevusuz ziyaretçi için ayrılan yer",
+        "example": "We left one walk-in slot after lunch.",
+        "usage": "Önceden randevu almadan gelenler için ayrılmış süre.",
+        "pronunciation": "WAWK-in slot",
+        "collocations": [
+          "reserve a walk-in slot",
+          "offer a walk-in slot"
+        ],
+        "recognize": [
+          "«walk-in slot» bu örnekte ne anlama geliyor? We left one walk-in slot after lunch.",
+          "randevusuz ziyaretçi için ayrılan yer",
+          "randevu kodu",
+          "personel molası",
+          "Önceden randevu almadan gelenler için ayrılmış süre."
+        ],
+        "recall": [
+          "Randevusuz gelenlere ayrılan zaman dilimini adlandır.",
+          "walk-in slot"
+        ],
+        "use": "Yoğun saat için bir randevusuz zaman dilimi ayırmayı öner."
+      },
+      "additionalWords": [
+        {
+          "term": "trial period",
+          "meaning": "deneme süresi",
+          "example": "The trial period ends in June.",
+          "usage": "Bir uygulamanın kalıcı karar öncesi denendiği zaman.",
+          "pronunciation": "TRY-el PEER-ee-ed",
+          "collocations": [
+            "extend the trial period",
+            "review the trial period"
+          ],
+          "recognize": [
+            "«trial period» bu örnekte ne anlama geliyor? The trial period ends in June.",
+            "deneme süresi",
+            "kurulum bedeli",
+            "dönem sonu",
+            "Bir uygulamanın kalıcı karar öncesi denendiği zaman."
+          ],
+          "recall": [
+            "Bir yöntemin denenip gözlendiği süreyi yaz.",
+            "trial period"
+          ],
+          "use": "Komiteye bir pilot denemenin ne zaman değerlendirileceğini söyle."
+        },
+        {
+          "term": "maintain access",
+          "meaning": "erişimi sürdürmek",
+          "example": "A staffed desk helps maintain access.",
+          "usage": "Hizmetten eskiden yararlanabilen kişilerin yararlanmaya devam etmesi.",
+          "pronunciation": "mayn-TAYN AK-ses",
+          "collocations": [
+            "maintain access for visitors",
+            "measures that maintain access"
+          ],
+          "recognize": [
+            "«maintain access» bu örnekte ne anlama geliyor? A staffed desk helps maintain access.",
+            "erişimi sürdürmek",
+            "işlem süresini azaltmak",
+            "hizmeti kapatmak",
+            "Hizmetten eskiden yararlanabilen kişilerin yararlanmaya devam etmesi."
+          ],
+          "recall": [
+            "Bir hizmetin erişilebilir kalmasını iki sözcükle ifade et.",
+            "maintain access"
+          ],
+          "use": "Başvuru yöntemi değişirse erişimin nasıl korunacağını öner."
+        },
+        {
+          "term": "revisit the decision",
+          "meaning": "kararı yeniden ele almak",
+          "example": "We should revisit the decision after the trial.",
+          "usage": "Yeni bilgiye göre bir kararı tekrar değerlendirmek.",
+          "pronunciation": "ree-VI-zit the di-SI-zhen",
+          "collocations": [
+            "revisit the decision in June",
+            "revisit the decision with new data"
+          ],
+          "recognize": [
+            "«revisit the decision» bu örnekte ne anlama geliyor? We should revisit the decision after the trial.",
+            "kararı yeniden ele almak",
+            "planı hemen duyurmak",
+            "başvuruları saymak",
+            "Yeni bilgiye göre bir kararı tekrar değerlendirmek."
+          ],
+          "recall": [
+            "Yeni kanıtla bir kararı tekrar değerlendirmeyi yaz.",
+            "revisit the decision"
+          ],
+          "use": "Hangi verinin gelmesiyle kararın yeniden ele alınacağını bildir."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "trial period",
+          "cue": "kalıcı karar öncesi deneme süresi"
+        }
+      ],
+      "writing": {
+        "prompt": "Komiteye karar önerisi yaz. Her iki memodan bir bulgu aktar, bugünkü pilot yöntemini ve kalıcı karar için neyi ölçeceğini yaz.",
+        "sample": "I would extend the trial rather than adopt the booking system everywhere. Memo A shows that bookings reduced waits for people who had booked, but it did not measure the walk-in queue. Memo B shows that a staffed desk helped visitors without internet access. The pilot can not only preserve shorter waits but also maintain access by reserving two afternoon slots for walk-ins. Record waiting time and completed forms for both groups on the same busy days. If access falls or one group consistently waits longer, we should revisit the decision before the new timetable becomes permanent.",
+        "revision": "Artık ilk saatte ofisin boş olduğu teyit edildi. Masanın zamanını buna göre değiştir. İki grubun bekleme ölçütünü koru.",
+        "criteria": [
+          "İki kaynağın bulguları ayrı atfediliyor.",
+          "Bir sonraki karar ölçülebilir sonuçlara bağlanıyor."
+        ]
+      },
+      "input": {
+        "text": "Memo A. Advance bookings reduced the average queue from eighteen minutes to eleven. During the same trial period, people still arrived without a booking at a rate of seven per afternoon. The team counted waiting times for booked visitors only. Memo B. Keeping a staffed desk for two walk-in slots made it possible for visitors without internet access to complete the form. Staff said the walk-in desk was idle in the first hour. Neither memo measured both waiting times and access on busy afternoons. The committee must decide whether to extend the trial and what evidence to collect before it commits to a permanent policy.",
+        "reading": [
+          "İlk memo kimin beklemesini ölçtü?",
+          "yalnız randevulular",
+          "yalnız randevusuzlar",
+          "her iki grup",
+          "The team counted waiting times for booked visitors only.",
+          "The team counted waiting times for booked visitors only."
+        ],
+        "transcript": "Here's the note for today. Memo A. Advance bookings reduced the average queue from eighteen minutes to eleven. During the same trial period, people still arrived without a booking at a rate of seven per afternoon. The team counted waiting times for booked visitors only. Memo B. Keeping a staffed desk for two walk-in slots made it possible for visitors without internet access to complete the form. Staff said the walk-in desk was idle in the first hour. Neither memo measured both waiting times and access on busy afternoons. The committee must decide whether to extend the trial and what evidence to collect before it commits to a permanent policy.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "İkinci memo hangi faydayı gösterdi?",
+          "internetsiz ziyaretçinin form doldurabilmesi",
+          "ilk saatte bütün yerlerin dolması",
+          "randevu sayısının sabit kalması",
+          "made it possible for visitors without internet access to complete the form.",
+          "made it possible for visitors without internet access to complete the form."
+        ],
+        "detail": [
+          "Hangi birleşik ölçüm eksik?",
+          "yoğun öğleden sonra bekleme ve erişim",
+          "sabah randevularının saatleri",
+          "internete erişim fiyatı",
+          "Neither memo measured both waiting times and access on busy afternoons.",
+          "Neither memo measured both waiting times and access on busy afternoons."
+        ]
+      },
+      "retry": {
+        "text": "A school tested a printed sign-out sheet and a tablet for lending sports equipment. According to the first report, the tablet cut recording time at the main desk. The librarian noticed, however, that equipment was often returned during outdoor sessions, where the tablet had no signal. The second report describes a paper fallback: it kept returns available outdoors but sometimes left a volunteer with two lists to reconcile. The school council wants one recommendation that deals with speed and outdoor access. It asks for a limited test before replacing the existing stock records and for a way to count duplicate entries.",
+        "reading": [
+          "Tablet hangi yararı sağladı?",
+          "ana masada kayıt süresi kısaldı",
+          "dışarıdaki teslim hızlandı",
+          "stok belgeleri azaldı",
+          "the tablet cut recording time at the main desk.",
+          "the tablet cut recording time at the main desk."
+        ],
+        "transcript": "Let's check another case. A school tested a printed sign-out sheet and a tablet for lending sports equipment. According to the first report, the tablet cut recording time at the main desk. The librarian noticed, however, that equipment was often returned during outdoor sessions, where the tablet had no signal. The second report describes a paper fallback: it kept returns available outdoors but sometimes left a volunteer with two lists to reconcile. The school council wants one recommendation that deals with speed and outdoor access. It asks for a limited test before replacing the existing stock records and for a way to count duplicate entries.",
+        "preparation": "Yazılı prova sırasında konuşma sırasını ve karar için gereken ayrıntıyı izle.",
+        "main": [
+          "Kâğıt hangi yeni güçlüğü getirdi?",
+          "iki listeyi uzlaştırma",
+          "tablet şarj etme",
+          "açık alanı kapatma",
+          "left a volunteer with two lists to reconcile.",
+          "left a volunteer with two lists to reconcile."
+        ],
+        "detail": [
+          "Sonraki denemede ne sayılmalı?",
+          "yinelenen kayıtlar",
+          "gönüllü başvuruları",
+          "kapanış saatleri",
+          "a way to count duplicate entries.",
+          "a way to count duplicate entries."
+        ]
+      },
+      "readingUse": "Farklı ölçütleri karşılayan bir çözümü iki kaynaktan gerekçelendir ve sonraki kararın hangi bulguya bağlı olduğunu yaz.",
+      "listeningUse": "Metin sesli prova için kullanılabilir. İncelenmiş kayıt bulunmadığından dinleme değerlendirmesi sunulmaz.",
+      "speaking": "Komiteye iki kaynağa dayanan bir karar öner. Önerinin nasıl uygulanacağını ve hangi ölçümle yeniden ele alınacağını açıkla.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Önce hangi işlem veya kararın istendiğini bul. Ardından ilgili satırda gerekçeyi doğrula.",
+        "main": "İlk turda muhatabı ve ana isteği belirle.",
+        "detail": "Ayrıntıyı doğru kişi, yer, nesne veya koşula bağla."
+      },
+      "approach": "contrast",
+      "readingPurpose": "Farklı ölçütleri karşılayan bir çözümü iki kaynaktan gerekçelendir ve sonraki kararın hangi bulguya bağlı olduğunu yaz.",
+      "genres": {
+        "reading": "seçenek notu ve bağımsız değerlendirme",
+        "listening": "yazılı prova",
+        "writing": "karar ekibine gerekçeli öneri"
+      }
+    }
+  ]
+}
