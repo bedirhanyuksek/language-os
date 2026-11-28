@@ -4,12 +4,13 @@ import { existsSync, readFileSync } from 'node:fs'
 import { pilotAudioManifest } from './src/content/pilot-audio.ts'
 import { isLoopbackAddress, isPilotAudioFile, readLocalPilotAudioReviewAsset, rejectPublicPilotAudioAssets, validatePilotAudioAssets } from './scripts/validate-pilot-audio.ts'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vitest/config'
+import { defaultExclude, defineConfig } from 'vitest/config'
 import { audioPackCachePrefix, audioPackClipPath, audioPackMarker } from './src/content/audio-packs.ts'
 import { validateCurriculumAudioPacks } from './scripts/validate-curriculum-audio-packs.ts'
 
 const pilotAudioDirectory = resolve(import.meta.dirname, 'src/content/audio')
 let publicDirectory = ''
+const simulationTests = 'tests/**/*.simulation.test.ts'
 
 export default defineConfig({
   build: { assetsInlineLimit: (file) => isPilotAudioFile(basename(file)) ? false : undefined },
@@ -138,6 +139,17 @@ self.addEventListener('fetch', event => {
 });` })
     },
   }],
-  // Long learner simulations replay weeks of daily plans; shared CI runners exceed Vitest's 5 s default.
-  test: { include: ['tests/**/*.test.ts'], testTimeout: 30_000 },
+  test: {
+    projects: [
+      { extends: true, test: {
+        name: 'correctness', include: ['tests/**/*.test.ts'], exclude: [...defaultExclude, simulationTests],
+        maxWorkers: process.env.CI ? 2 : undefined, testTimeout: 30_000,
+      } },
+      { extends: true, test: {
+        // Replay runs after the parallel suite so the longest files do not compete for runner CPU.
+        name: 'simulations', include: [simulationTests], sequence: { groupOrder: 1 },
+        fileParallelism: false, testTimeout: 180_000,
+      } },
+    ],
+  },
 })
