@@ -3,6 +3,7 @@ import { catalog, createCatalog } from '../src/content/catalog'
 import { packedLessons } from '../src/content/curriculum/packs'
 import secondWave from '../src/content/packs/ru-mvp2b-second-wave.json'
 import thirdWave from '../src/content/packs/ru-mvp2b-third-wave.json'
+import fourthWave from '../src/content/packs/ru-mvp2b-fourth-wave.json'
 import { vocabularyIndex } from '../src/content/vocabulary'
 import { beginPlacementTrack, finishMiniPlacement, nextPlacementItem, recordPlacementSample } from '../src/domain/adaptive-placement'
 import { wordsPrepared } from '../src/domain/instruction'
@@ -17,7 +18,7 @@ const day = 86_400_000
 const a1Ids = ['ru.contact-check', 'ru.routine-clock', 'ru.product-fit', 'ru.market-basket', 'ru.destination-check', 'ru.opening-hours']
 const a2Ids = ['ru.appointment-change', 'ru.travel-options', 'ru.with-and-by', 'ru.errand-log', 'ru.receipt-repair', 'ru.pickup-handoff']
 const packIds = [...a1Ids, ...a2Ids]
-const laterWaveIds = new Set([...secondWave.lessons, ...thirdWave.lessons].map(({ id }) => id))
+const laterWaveIds = new Set([...secondWave.lessons, ...thirdWave.lessons, ...fourthWave.lessons].map(({ id }) => id))
 const firstWaveCourse = createCatalog(packedLessons.filter(({ entry }) => !laterWaveIds.has(entry.id))).ru
 
 function start(target: 'A1' | 'A2') {

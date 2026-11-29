@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import firstWave from '../src/content/packs/es-mvp2b-first-wave.json'
 import secondWave from '../src/content/packs/es-mvp2b-second-wave.json'
 import thirdWave from '../src/content/packs/es-mvp2b-third-wave.json'
+import fourthWave from '../src/content/packs/es-mvp2b-fourth-wave.json'
 import { createCatalog, legacyCatalog } from '../src/content/catalog'
 import { measureCurriculum } from '../src/content/curriculum/inventory'
 import { packedLessons } from '../src/content/curriculum/packs'
@@ -19,12 +20,15 @@ const zone = 'Europe/Istanbul'
 const profile: Profile = { id: '6ba455f4-d689-4508-acde-d291449d206d', language: 'es', estimate: 'A1', target: 'A2',
   minutes: 20, goals: ['general'], days: [1, 2, 3, 4, 5] }
 
-test('Spanish expansion preserves legacy assessments, evidence, due dates, access and open drafts in v1–v5 backups', () => {
-  const added = new Set(firstWave.lessons.map(({ id }) => id))
-  const laterWaveIds = new Set([...secondWave.lessons, ...thirdWave.lessons].map(({ id }) => id))
-  const firstWaveCatalog = packedLessons.filter(({ entry }) => !laterWaveIds.has(entry.id))
-  const before = createCatalog(firstWaveCatalog.filter(({ entry }) => !added.has(entry.id))).es
-  const after = createCatalog(firstWaveCatalog).es
+test.each([
+  { wave: 'first', pack: firstWave, later: [secondWave, thirdWave, fourthWave] },
+  { wave: 'fourth', pack: fourthWave, later: [] },
+])('$wave-wave Spanish expansion preserves legacy assessments, evidence, due dates, access and open drafts in v1–v5 backups', ({ pack, later }) => {
+  const added = new Set(pack.lessons.map(({ id }) => id))
+  const laterWaveIds = new Set(later.flatMap(({ lessons }) => lessons.map(({ id }) => id)))
+  const candidatePacks = packedLessons.filter(({ entry }) => !laterWaveIds.has(entry.id))
+  const before = createCatalog(candidatePacks.filter(({ entry }) => !added.has(entry.id))).es
+  const after = createCatalog(candidatePacks).es
   expect(after.unit.lessons.filter(({ id }) => !added.has(id))).toEqual(before.unit.lessons)
   expect(after.placement).toEqual(before.placement)
 
@@ -78,6 +82,7 @@ test('Spanish expansion preserves legacy assessments, evidence, due dates, acces
     const previousCoverage = measureCurriculum(before).find((row) => row.band === band)!
     const currentCoverage = measureCurriculum(after).find((row) => row.band === band)!
     expect(currentCoverage.listening).toBe(previousCoverage.listening)
-    expect(currentCoverage.scriptPractice - previousCoverage.scriptPractice).toBe(10)
+    expect(currentCoverage.scriptPractice - previousCoverage.scriptPractice)
+      .toBe(pack.lessons.filter(({ level, audioMode }) => level === band && audioMode === 'script-practice').length * 2)
   }
 })

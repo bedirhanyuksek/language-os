@@ -3,9 +3,12 @@ import { catalog } from '../src/content/catalog'
 import { vocabularyEvidence } from '../src/content/curriculum/language-audit'
 import { packedLessons } from '../src/content/curriculum/packs'
 import englishThirdWave from '../src/content/packs/en-mvp2b-third-wave.json'
+import englishFourthWave from '../src/content/packs/en-mvp2b-fourth-wave.json'
 import russianSecondWave from '../src/content/packs/ru-mvp2b-second-wave.json'
 import russianThirdWave from '../src/content/packs/ru-mvp2b-third-wave.json'
+import russianFourthWave from '../src/content/packs/ru-mvp2b-fourth-wave.json'
 import spanishThirdWave from '../src/content/packs/es-mvp2b-third-wave.json'
+import spanishFourthWave from '../src/content/packs/es-mvp2b-fourth-wave.json'
 import { mapPlacement } from '../src/domain/assessment'
 import { nextDiagnostic } from '../src/domain/diagnostic'
 import { phaseTasks } from '../src/domain/pedagogy'
@@ -15,7 +18,9 @@ import { exportBackup, parseBackup } from '../src/persistence/repository'
 import { answer, answers, at, start, zone } from './personal-path-fixture'
 
 const day = 86_400_000
-const russianExpansionLessonCount = russianSecondWave.lessons.length + russianThirdWave.lessons.length
+const russianExpansionLessonCount = russianSecondWave.lessons.length + russianThirdWave.lessons.length +
+  russianFourthWave.lessons.length
+const russianFourthWaveIds = new Set(russianFourthWave.lessons.map(({ id }) => id))
 const courseIndexes = new Map(Object.values(catalog).map((course) => [course, {
   lessonById: new Map(course.unit.lessons.map((lesson) => [lesson.id, lesson])),
   recallById: new Map(course.unit.lessons.flatMap(({ pedagogy }) => pedagogy?.vocabulary ?? [])
@@ -142,7 +147,8 @@ test.each([[15, 'C1'], [30, 'C1'], [60, 'C1'], [15, 'C2']] as const)(
   const finalLessonId = target === 'C2' ? 'en.mediation' : 'en.seminar'
   const previousAllowance = previousHorizon + routePack.filter(({ entry }) => entry.audioMode === 'script-practice').length * 10
   // The 15-minute profile needs more days to accommodate new reviews alongside instruction.
-  const horizon = previousAllowance + (minutes === 15 ? englishThirdWave.lessons.length * 3 : 0)
+  const additionalReviewDays = (englishThirdWave.lessons.length + englishFourthWave.lessons.length) * 3
+  const horizon = previousAllowance + (minutes === 15 ? additionalReviewDays : 0)
   for (let elapsed = 0; elapsed < horizon && !completedOn; elapsed++) {
     if (elapsed === previousHorizon) {
       const oldEndpoint = course.unit.lessons.find(({ id }) => id === finalLessonId)!
@@ -276,7 +282,12 @@ test.each([...Object.values(catalog).map((course) => ({ course, target: 'A2' as 
   const studies = new Map<string, number>()
   let reviewMinutes = 0
   let completedOn = 0
-  const addedDays = { en: 0, ru: russianExpansionLessonCount * 3, es: spanishThirdWave.lessons.length }
+  const addedDays = {
+    en: 0,
+    ru: russianExpansionLessonCount * 3,
+    // The eight fourth-wave lessons add study blocks and typed reviews at the same 30-minute daily budget.
+    es: spanishThirdWave.lessons.length + spanishFourthWave.lessons.length * 3,
+  }
   const dayLimit = 90 + addedDays[course.language]
   for (let elapsed = 0; elapsed < dayLimit && !completedOn; elapsed++) {
     const now = new Date(Date.parse(at) + elapsed * day).toISOString()
@@ -328,6 +339,7 @@ test.each([...Object.values(catalog).map((course) => ({ course, target: 'A2' as 
     const delayed = attempts.find(({ context }) => context === 'delayed')!
     expect(Date.parse(delayed.at) - Date.parse(transfer.at), lesson.id).toBeGreaterThanOrEqual(day)
     expect(delayed.exerciseId, lesson.id).not.toBe(transfer.exerciseId)
+    if (russianFourthWaveIds.has(lesson.id)) expect(masteryFor(state, lesson).status, lesson.id).toBe('retained')
     expect(attempts.find(({ exerciseId }) => exerciseId === lesson.production.id)?.evidence.outcome)
       .toBe('review_required')
     for (const { id } of lesson.vocabulary) {
@@ -396,10 +408,13 @@ test.each(['B2', 'C2'] as const)('Russian A1 start links movement and aspect to 
   const available = course.unit.lessons.filter(({ objective }) =>
     target === 'C2' || ['A1', 'A2', 'B1', 'B2', 'B2+'].includes(objective.level))
   expect(studied).toEqual(new Set(available.map(({ id }) => id).filter((id) => !['ru.cyrillic', 'ru.intro', 'ru.sound-contrast'].includes(id))))
-  for (const { id } of russianThirdWave.lessons) {
+  for (const { id } of [...russianThirdWave.lessons, ...russianFourthWave.lessons]) {
     const lesson = lessonById.get(id)!
     expect(masteryFor(state, lesson).status, id).toBe('retained')
-    expect(state.attempts.some((attempt) => attempt.lessonId === id && attempt.context === 'delayed'), id).toBe(true)
+    const transfer = state.attempts.find((attempt) => attempt.lessonId === id && attempt.context === 'transfer')!
+    const delayed = state.attempts.find((attempt) => attempt.lessonId === id && attempt.context === 'delayed')!
+    expect(Date.parse(delayed.at) - Date.parse(transfer.at), id).toBeGreaterThanOrEqual(day)
+    expect(delayed.exerciseId, id).not.toBe(transfer.exerciseId)
   }
   const preparationOrder = ['ru.cyrillic', 'ru.intro', ...studied]
   for (const { entry } of packedLessons.filter(({ language, entry }) =>

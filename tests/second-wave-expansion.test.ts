@@ -5,6 +5,9 @@ import esWave from '../src/content/packs/es-mvp2b-second-wave.json'
 import enThirdWave from '../src/content/packs/en-mvp2b-third-wave.json'
 import ruThirdWave from '../src/content/packs/ru-mvp2b-third-wave.json'
 import esThirdWave from '../src/content/packs/es-mvp2b-third-wave.json'
+import enFourthWave from '../src/content/packs/en-mvp2b-fourth-wave.json'
+import ruFourthWave from '../src/content/packs/ru-mvp2b-fourth-wave.json'
+import esFourthWave from '../src/content/packs/es-mvp2b-fourth-wave.json'
 import { catalog, createCatalog } from '../src/content/catalog'
 import { packedLessons } from '../src/content/curriculum/packs'
 import { vocabularyIndex } from '../src/content/vocabulary'
@@ -20,6 +23,7 @@ import { sampleAnswers, teachWords } from './teaching-fixture'
 
 const waves = { en: enWave, ru: ruWave, es: esWave } as const
 const thirdWaves = { en: enThirdWave, ru: ruThirdWave, es: esThirdWave } as const
+const fourthWaves = { en: enFourthWave, ru: ruFourthWave, es: esFourthWave } as const
 const waveGroups = [
   { name: 'second-wave', packs: waves },
   { name: 'third-wave', packs: thirdWaves },
@@ -59,10 +63,9 @@ function completeAdaptivePlacement(course: Course) {
 test.each(waveGroups)('$name lessons add stable senses, separate delayed checks, and preserve existing courses', ({ name, packs }) => {
   for (const [language, wave] of Object.entries(packs)) {
     const ids = new Set(wave.lessons.map(({ id }) => id))
-    const descendantIds = name === 'second-wave'
-      ? new Set(thirdWaves[language as keyof typeof thirdWaves].lessons.map(({ id }) => id))
-      : new Set<string>()
-    const excludedIds = new Set([...ids, ...descendantIds])
+    const languageKey = language as keyof typeof catalog
+    const laterWaves = name === 'second-wave' ? [thirdWaves[languageKey], fourthWaves[languageKey]] : [fourthWaves[languageKey]]
+    const excludedIds = new Set([...ids, ...laterWaves.flatMap(({ lessons }) => lessons.map(({ id }) => id))])
     expect(wave.lessons).toHaveLength(8)
     const before = createCatalog(packedLessons.filter(({ language: packLanguage, entry }) =>
       packLanguage !== language || !excludedIds.has(entry.id)))[language as keyof typeof catalog]
@@ -122,10 +125,13 @@ test.each(waveGroups)('$name lessons add stable senses, separate delayed checks,
   }
 })
 
+// Keep the published second/third-wave route and its fixed budget under regression.
+const fourthWaveIds = new Set(Object.values(fourthWaves).flatMap(({ lessons }) => lessons.map(({ id }) => id)))
+const throughThirdWave = createCatalog(packedLessons.filter(({ entry }) => !fourthWaveIds.has(entry.id)))
 const routeCases = waveGroups.flatMap(({ name, packs }) => Object.entries(packs).map(([language, wave]) => [name, language, wave] as const))
 
 test.each(routeCases)('daily planner reaches every %s %s lesson with its prerequisites ready', (name, language, wave) => {
-  const course = catalog[language as keyof typeof catalog]
+  const course = throughThirdWave[language as keyof typeof throughThirdWave]
   const ids = new Set(wave.lessons.map(({ id }) => id))
   let state = completeAdaptivePlacement(course)
   const reached = new Set<string>()
@@ -195,9 +201,8 @@ test.each(routeCases)('daily planner reaches every %s %s lesson with its prerequ
 })
 
 test.each(waveGroups)('$name catalog preserves old mastery, typed review dates, and an open draft in a v5 backup', ({ name }) => {
-  const excludedIds = new Set(name === 'second-wave'
-    ? [...enWave.lessons.map(({ id }) => id), ...enThirdWave.lessons.map(({ id }) => id)]
-    : enThirdWave.lessons.map(({ id }) => id))
+  const excludedWaves = name === 'second-wave' ? [enWave, enThirdWave, enFourthWave] : [enThirdWave, enFourthWave]
+  const excludedIds = new Set(excludedWaves.flatMap(({ lessons }) => lessons.map(({ id }) => id)))
   const before = createCatalog(packedLessons.filter(({ language, entry }) => language !== 'en' || !excludedIds.has(entry.id))).en
   const after = catalog.en
   const profile: Profile = { id: 'c1288d67-673e-436f-a554-c5fe6e8c81dc', language: 'en', estimate: 'B1', target: 'B2',

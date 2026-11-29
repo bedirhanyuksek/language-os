@@ -1,0 +1,2107 @@
+{
+  "format": 1,
+  "language": "ru",
+  "lessons": [
+    {
+      "id": "ru.guest-welcome",
+      "level": "A1",
+      "outcome": "A1.guest-welcome",
+      "prerequisite": [
+        "ru.short-message",
+        "ru.neighbor-favor"
+      ],
+      "title": "Misafiri karşıla",
+      "objective": "Misafiri hitaba uygun biçimde içeri çağır ve ilk adımı tarif et.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Tek kişiye yakın hitap ve kibar hitap",
+        "Bir eşyayı bırakmayı teklif etme"
+      ],
+      "situation": "Evde veya kulüpte bir misafiri karşılayıp içeri çağır.",
+      "bridge": "Kısa rica yaptın. Aynı eylemi arkadaş ve yetişkin misafir için farklı hitapla söyle.",
+      "models": [
+        {
+          "phrase": "Заходи, Дима. Заходите, пожалуйста, Анна Петровна.",
+          "explanation": "Yakın tekil hitap «заходи / проходи». Kibar tekil veya çoğul hitapta «заходите / проходите». Adın sonuna hitap virgülü koy."
+        },
+        {
+          "phrase": "Можете оставить куртку здесь. Сумку можно поставить у двери.",
+          "explanation": "«Можете» ve «можно» sonrasında mastar gelir. «Здесь» bulunduğun yeri, «сюда» hareket hedefini gösterir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Tek kişiye yakın hitap ve kibar hitap",
+          "incorrect": "Заходи, пожалуйста, Анна Петровна. (kibar hitapta)",
+          "correct": "Заходите, пожалуйста, Анна Петровна.",
+          "explanation": "Yakın tekil hitap «заходи / проходи». Kibar tekil veya çoğul hitapta «заходите / проходите». Adın sonuna hitap virgülü koy.",
+          "guided": [
+            [
+              "Дима, ___ сюда. (заходи / заходите, yakın hitap)",
+              "заходи"
+            ],
+            [
+              "Гости, ___ в зал. (проходи / проходите)",
+              "проходите"
+            ]
+          ],
+          "transfer": [
+            [
+              "Tanıdığın kişiye «Buyur içeri» yaz. «Заходи» kullan.",
+              "Заходи, пожалуйста."
+            ],
+            [
+              "Resmî misafire «Lütfen salona geçin» yaz.",
+              "Проходите, пожалуйста, в зал.",
+              "Проходите в зал, пожалуйста."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir arkadaşına mutfağa geçmesini söyle. «Проходи» kullan.",
+              "Проходи на кухню."
+            ],
+            [
+              "Kulüp ziyaretçilerine içeri girmelerini kibarca bildir. «Заходите» kullan.",
+              "Заходите, пожалуйста.",
+              "Пожалуйста, заходите."
+            ]
+          ]
+        },
+        {
+          "label": "Bir eşyayı bırakmayı teklif etme",
+          "incorrect": "Можете оставьте куртку здесь.",
+          "correct": "Можете оставить куртку здесь.",
+          "explanation": "«Можете» ve «можно» sonrasında mastar gelir. «Здесь» bulunduğun yeri, «сюда» hareket hedefini gösterir.",
+          "guided": [
+            [
+              "Можете ___ сумку здесь. (оставить)",
+              "оставить"
+            ],
+            [
+              "Поставьте сумку ___ (buraya, yön).",
+              "сюда"
+            ]
+          ],
+          "transfer": [
+            [
+              "Misafire «Çantanızı burada bırakabilirsiniz» yaz. «Можете» kullan.",
+              "Можете оставить сумку здесь."
+            ],
+            [
+              "«Paltoyu buraya koyun» yaz.",
+              "Поставьте пальто сюда."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Ayakkabılarınızı burada bırakabilirsiniz» yaz. «Можете» kullan.",
+              "Можете оставить обувь здесь."
+            ],
+            [
+              "«Çantanızı kapının yanına koyabilirsiniz» yaz. «Можно» ile başla.",
+              "Можно поставить сумку у двери."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "пройти в гостиную",
+        "meaning": "oturma odasına geçmek",
+        "example": "Гости могут пройти в гостиную.",
+        "pronunciation": "пройти́ в гости́ную",
+        "usage": "Misafirin geçeceği odayı belirtir.",
+        "collocations": [
+          "пройти в гостиную после звонка",
+          "попросить пройти в гостиную"
+        ],
+        "recognize": [
+          "Гости могут пройти в гостиную. «пройти в гостиную» ne anlama geliyor?",
+          "oturma odasına geçmek",
+          "mutfağa dönmek",
+          "kapıda beklemek",
+          "Misafirin geçeceği odayı belirtir."
+        ],
+        "recall": [
+          "Oturma odasına geçmeyi mastarla yaz.",
+          "пройти в гостиную"
+        ],
+        "use": "Misafire hangi odaya geçebileceğini söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "вешалка у входа",
+          "meaning": "girişteki askılık",
+          "example": "Вешалка у входа свободна.",
+          "pronunciation": "ве́шалка у вхо́да",
+          "usage": "Kapı yakınında giysinin asılacağı yeri gösterir.",
+          "collocations": [
+            "найти вешалку у входа",
+            "оставить куртку на вешалке у входа"
+          ],
+          "recognize": [
+            "Вешалка у входа свободна. «вешалка у входа» ne anlama geliyor?",
+            "girişteki askılık",
+            "salondaki masa",
+            "giriş anahtarı",
+            "Kapı yakınında giysinin asılacağı yeri gösterir."
+          ],
+          "recall": [
+            "Girişte bulunan askılığı adlandır.",
+            "вешалка у входа"
+          ],
+          "use": "Bir ziyaretçiye montu nereye bırakacağını söyle."
+        },
+        {
+          "term": "оставить обувь",
+          "meaning": "ayakkabıları bırakmak",
+          "example": "Обувь можно оставить в коридоре.",
+          "pronunciation": "оста́вить о́бувь",
+          "usage": "Ayakkabının girişte veya koridorda bırakılması.",
+          "collocations": [
+            "оставить обувь здесь",
+            "оставить обувь в коридоре"
+          ],
+          "recognize": [
+            "Обувь можно оставить в коридоре. «оставить обувь» ne anlama geliyor?",
+            "ayakkabıları bırakmak",
+            "ayakkabıyı giymek",
+            "çantayı taşımak",
+            "Ayakkabının girişte veya koridorda bırakılması."
+          ],
+          "recall": [
+            "Ayakkabıyı belirli bir yere bırakmayı mastarla yaz.",
+            "оставить обувь"
+          ],
+          "use": "Misafire ayakkabısını nerede bırakabileceğini bildir."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "Гости",
+          "cue": "misafirler"
+        }
+      ],
+      "writing": {
+        "prompt": "Üç misafiri içeri çağır. Ayakkabılarını koridorda bırakabileceklerini söyle ve oturma odasına yönlendir.",
+        "sample": "Заходите, пожалуйста! Можете оставить обувь в коридоре. Проходите в гостиную.",
+        "revision": "Şimdi tek yakın arkadaşın geliyor. Hitabı ve iki eylemi buna göre değiştir.",
+        "criteria": [
+          "Hitap ve fiil uyumlu.",
+          "Yer ile hareket yönü anlaşılır."
+        ]
+      },
+      "input": {
+        "text": "Гости, заходите! Вешалка у входа. Можете оставить обувь в коридоре. Проходите в гостиную.",
+        "reading": [
+          "Misafirler nereye geçecek?",
+          "oturma odasına",
+          "mutfağa",
+          "bahçeye",
+          "Проходите в гостиную.",
+          "Проходите в гостиную."
+        ],
+        "transcript": "Читаем первый пример. Гости, заходите! Вешалка у входа. Можете оставить обувь в коридоре. Проходите в гостиную.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Askılık nerede?",
+          "girişte",
+          "mutfakta",
+          "bahçede",
+          "Вешалка у входа.",
+          "Вешалка у входа."
+        ],
+        "detail": [
+          "Ayakkabı nerede bırakılabilir?",
+          "koridorda",
+          "oturma odasında",
+          "bahçede",
+          "оставить обувь в коридоре",
+          "оставить обувь в коридоре"
+        ]
+      },
+      "retry": {
+        "text": "Ира, заходи! Куртку можешь оставить здесь. Чай на кухне. Сумку можно поставить у двери.",
+        "reading": [
+          "Hitap kime?",
+          "Ира",
+          "bir ziyaretçi grubu",
+          "bir görevli",
+          "Ира, заходи!",
+          "Ира, заходи!"
+        ],
+        "transcript": "Читаем другой пример. Ира, заходи! Куртку можешь оставить здесь. Чай на кухне. Сумку можно поставить у двери.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Çay nerede?",
+          "mutfakta",
+          "kapının yanında",
+          "burada",
+          "Чай на кухне.",
+          "Чай на кухне."
+        ],
+        "detail": [
+          "Çanta nereye konabilir?",
+          "kapının yanına",
+          "mutfağa",
+          "dışarıya",
+          "Сумку можно поставить у двери.",
+          "Сумку можно поставить у двери."
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Misafiri hitaba uygun biçimde içeri çağır ve ilk adımı tarif et.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir ziyaretçiyi karşıla ve eşyasıyla ne yapabileceğini söyle.",
+      "speakingContext": "daily_conversation",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Misafiri hitaba uygun biçimde içeri çağır ve ilk adımı tarif et.",
+      "genres": {
+        "reading": "karşılama diyaloğu",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "ru.weather-clothes",
+      "level": "A1",
+      "outcome": "A1.weather-clothes",
+      "prerequisite": [
+        "ru.product-fit",
+        "ru.needed-items"
+      ],
+      "title": "Havaya göre kıyafet seç",
+      "objective": "Hava durumunu bildir ve hangi kıyafeti giydiğini ya da giymeyi önerdiğini ayır.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Hava için değişmeyen durum sözü",
+        "Üstündeki kıyafet ve giyme eylemi"
+      ],
+      "situation": "Geziden önce hava notunu okuyup yanında ne götüreceğini bildir.",
+      "bridge": "Ürünün rengini ve biçimini söyledin. Şimdi giyilen kıyafetle yapılacak eylemi ayır.",
+      "models": [
+        {
+          "phrase": "Сегодня на улице холодно. В комнате тепло.",
+          "explanation": "«Холодно / тепло / ветрено» havanın veya yerin durumunu tek başlarına bildirir. Bir eşyanın niteliğini sorduğunda sıfat kullanılır."
+        },
+        {
+          "phrase": "Я в куртке. Лучше надеть шапку.",
+          "explanation": "Birinin üstünde olan kıyafet için «в + bulunma hâli» kullan. «Надеть + belirtme» giyme eylemini anlatır. Куртка → в куртке / надеть куртку."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Hava için değişmeyen durum sözü",
+          "incorrect": "На улице холодная. (hava tarifinde)",
+          "correct": "На улице холодно.",
+          "explanation": "«Холодно / тепло / ветрено» havanın veya yerin durumunu tek başlarına bildirir. Bir eşyanın niteliğini sorduğunda sıfat kullanılır.",
+          "guided": [
+            [
+              "На улице ___ (soğuk).",
+              "холодно"
+            ],
+            [
+              "В комнате ___ (ılık).",
+              "тепло"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Bugün dışarıda rüzgâr var» yaz. «Ветрено» kullan.",
+              "Сегодня на улице ветрено."
+            ],
+            [
+              "«Bu salonda sıcak» yaz. «Жарко» kullan.",
+              "В этом зале жарко."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Sabah parkta serin» yaz. «Прохладно» kullan.",
+              "Утром в парке прохладно."
+            ],
+            [
+              "«Akşam dışarıda soğuk» yaz.",
+              "Вечером на улице холодно."
+            ]
+          ]
+        },
+        {
+          "label": "Üstündeki kıyafet ve giyme eylemi",
+          "incorrect": "Я в куртку. (ceket üstündeyken)",
+          "correct": "Я в куртке.",
+          "explanation": "Birinin üstünde olan kıyafet için «в + bulunma hâli» kullan. «Надеть + belirtme» giyme eylemini anlatır. Куртка → в куртке / надеть куртку.",
+          "guided": [
+            [
+              "Я сейчас в ___ (шапка).",
+              "шапке"
+            ],
+            [
+              "Лучше надеть ___ (куртка).",
+              "куртку"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Üzerimde atkı var» yaz. «Шарф» kullan.",
+              "Я в шарфе."
+            ],
+            [
+              "«Bir şapka giymek daha iyi» yaz.",
+              "Лучше надеть шапку."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Üzerimde kazak var» yaz. «Свитер» kullan.",
+              "Я в свитере."
+            ],
+            [
+              "«Atkı takmak daha iyi» anlamında «шарф» ile öner.",
+              "Лучше надеть шарф."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "на улице ветрено",
+        "meaning": "dışarıda rüzgâr var",
+        "example": "Сегодня на улице ветрено.",
+        "pronunciation": "на у́лице ве́трено",
+        "usage": "Rüzgârı dışarıdaki durum olarak bildirir.",
+        "collocations": [
+          "с утра на улице ветрено",
+          "на улице ветрено и холодно"
+        ],
+        "recognize": [
+          "Сегодня на улице ветрено. «на улице ветрено» ne anlama geliyor?",
+          "dışarıda rüzgâr var",
+          "dışarıda sıcak",
+          "içeride sessiz",
+          "Rüzgârı dışarıdaki durum olarak bildirir."
+        ],
+        "recall": [
+          "Dışarıdaki rüzgâr durumunu yaz.",
+          "на улице ветрено"
+        ],
+        "use": "Gezi grubuna dışarıdaki hava durumunu bildir."
+      },
+      "additionalWords": [
+        {
+          "term": "надеть шапку",
+          "meaning": "şapka giymek",
+          "example": "Лучше надеть шапку.",
+          "pronunciation": "наде́ть ша́пку",
+          "usage": "Şapkanın başa takılacağı eylemi bildirir.",
+          "collocations": [
+            "надеть тёплую шапку",
+            "надеть шапку перед выходом"
+          ],
+          "recognize": [
+            "Лучше надеть шапку. «надеть шапку» ne anlama geliyor?",
+            "şapka giymek",
+            "şapkayı çıkarmak",
+            "eldiven almak",
+            "Şapkanın başa takılacağı eylemi bildirir."
+          ],
+          "recall": [
+            "Şapka giyme eylemini mastarla yaz.",
+            "надеть шапку"
+          ],
+          "use": "Soğukta dışarı çıkana bir kıyafet öner."
+        },
+        {
+          "term": "тёплый свитер",
+          "meaning": "sıcak tutan kazak",
+          "example": "Возьми тёплый свитер.",
+          "pronunciation": "тёплый сви́тер",
+          "usage": "Soğukta kullanılan bir giysi.",
+          "collocations": [
+            "надеть тёплый свитер",
+            "взять тёплый свитер"
+          ],
+          "recognize": [
+            "Возьми тёплый свитер. «тёплый свитер» ne anlama geliyor?",
+            "sıcak tutan kazak",
+            "ince palto",
+            "yazlık gömlek",
+            "Soğukta kullanılan bir giysi."
+          ],
+          "recall": [
+            "Sıcak tutan kazağı adlandır.",
+            "тёплый свитер"
+          ],
+          "use": "Yol arkadaşına hangi kazağı götüreceğini söyle."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "На улице",
+          "cue": "dışarıda"
+        }
+      ],
+      "writing": {
+        "prompt": "Dışarıda rüzgârlı olduğunu yaz. Şapka öner ve üzerinde ceket olduğunu bildir.",
+        "sample": "На улице ветрено. Лучше надеть шапку. Я уже в куртке.",
+        "revision": "Artık içeri girileceğini ve salonun sıcak olduğunu yaz. Üstündeki eşyayı koru.",
+        "criteria": [
+          "Hava ile kıyafet ayrı.",
+          "Giyme ve giyili olma doğru biçimlerle yazılıyor."
+        ]
+      },
+      "input": {
+        "text": "На улице ветрено и холодно. На прогулку лучше надеть шапку. В зале тепло. Я уже в куртке.",
+        "reading": [
+          "Dışarıda hava nasıl?",
+          "rüzgârlı ve soğuk",
+          "sıcak",
+          "sakin",
+          "На улице ветрено и холодно.",
+          "На улице ветрено и холодно."
+        ],
+        "transcript": "Читаем первый пример. На улице ветрено и холодно. На прогулку лучше надеть шапку. В зале тепло. Я уже в куртке.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Gezide ne öneriliyor?",
+          "şapka giymek",
+          "mont çıkarmak",
+          "içeride beklemek",
+          "лучше надеть шапку.",
+          "лучше надеть шапку."
+        ],
+        "detail": [
+          "Kişinin üstünde ne var?",
+          "ceket",
+          "atkı",
+          "kazak",
+          "Я уже в куртке.",
+          "Я уже в куртке."
+        ]
+      },
+      "retry": {
+        "text": "На стадионе утром прохладно. Лучше взять тёплый свитер. В кафе тепло. Я иду в шарфе.",
+        "reading": [
+          "Sabah stat nasıl?",
+          "serin",
+          "sıcak",
+          "rüzgârsız",
+          "На стадионе утром прохладно.",
+          "На стадионе утром прохладно."
+        ],
+        "transcript": "Читаем другой пример. На стадионе утром прохладно. Лучше взять тёплый свитер. В кафе тепло. Я иду в шарфе.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Ne almak öneriliyor?",
+          "sıcak kazak",
+          "şapka",
+          "çantalar",
+          "Лучше взять тёплый свитер.",
+          "Лучше взять тёплый свитер."
+        ],
+        "detail": [
+          "Kişinin üstünde ne var?",
+          "atkı",
+          "kazak",
+          "mont",
+          "Я иду в шарфе.",
+          "Я иду в шарфе."
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Hava durumunu bildir ve hangi kıyafeti giydiğini ya da giymeyi önerdiğini ayır.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir arkadaşına havayı söyle. Ne giyebileceğini ve senin üstündeki kıyafeti belirt.",
+      "speakingContext": "daily_conversation",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Hava durumunu bildir ve hangi kıyafeti giydiğini ya da giymeyi önerdiğini ayır.",
+      "genres": {
+        "reading": "gezi hava notu",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "ru.care-reception",
+      "level": "A2",
+      "outcome": "A2.care-reception",
+      "prerequisite": [
+        "ru.doctor",
+        "ru.destination-check"
+      ],
+      "title": "Sağlık merkezinde kime gideceğini teyit et",
+      "objective": "Randevu hedefini ve kişinin şu anda nerede olduğunu doğru hâlle bildir.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "«К» + yönelme hâliyle kişi hedefi",
+        "«У» + ilgi hâliyle bulunma"
+      ],
+      "situation": "Danışma görevlisi iki belgedeki doktoru ve odayı eşleştiriyor.",
+      "bridge": "Belirti bildiriminden sonra «к врачу» ve «у врача» farkını kullan.",
+      "models": [
+        {
+          "phrase": "Я иду к врачу. Мы идём к медсестре.",
+          "explanation": "«К кому?» bir kişiye doğru hareketi sorar. «К врачу / к медсестре» yönelme hâlindedir."
+        },
+        {
+          "phrase": "Анна уже у врача. Павел ждёт у медсестры.",
+          "explanation": "«У кого?» kişinin yanında bulunmayı sorar. «У врача / у медсестры» ilgi hâlindedir. Hareket bildirirken önceki yapı «к» kullanılır."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«К» + yönelme hâliyle kişi hedefi",
+          "incorrect": "Я иду к врачом.",
+          "correct": "Я иду к врачу.",
+          "explanation": "«К кому?» bir kişiye doğru hareketi sorar. «К врачу / к медсестре» yönelme hâlindedir.",
+          "guided": [
+            [
+              "Пациент идёт к ___ (врач).",
+              "врачу"
+            ],
+            [
+              "Подойдите к ___ (медсестра).",
+              "медсестре"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Oleg hemşireye gidiyor» yaz.",
+              "Олег идёт к медсестре."
+            ],
+            [
+              "«Marina doktora gidiyor» yaz.",
+              "Марина идёт к врачу."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Görevliye gidiyorum» yaz. Администратор kullan.",
+              "Я иду к администратору."
+            ],
+            [
+              "«Teknisyene yaklaşın» yaz. «Подойдите» kullan.",
+              "Подойдите к технику."
+            ]
+          ]
+        },
+        {
+          "label": "«У» + ilgi hâliyle bulunma",
+          "incorrect": "Анна уже у врачу.",
+          "correct": "Анна уже у врача.",
+          "explanation": "«У кого?» kişinin yanında bulunmayı sorar. «У врача / у медсестры» ilgi hâlindedir. Hareket bildirirken önceki yapı «к» kullanılır.",
+          "guided": [
+            [
+              "Вера уже у ___ (врач).",
+              "врача"
+            ],
+            [
+              "Мы ждём у ___ (медсестра).",
+              "медсестры"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Hasta şu an doktorun yanında» yaz.",
+              "Пациент сейчас у врача."
+            ],
+            [
+              "«Irina görevlinin yanında bekliyor» yaz.",
+              "Ирина ждёт у администратора."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Pavel teknisyenin yanında» yaz.",
+              "Павел у техника."
+            ],
+            [
+              "«Vera hemşirenin yanında bekliyor» yaz.",
+              "Вера ждёт у медсестры."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "записаться к врачу",
+        "meaning": "doktor randevusu almak",
+        "example": "Нужно записаться к врачу.",
+        "pronunciation": "записа́ться к врачу́",
+        "usage": "Hedef kişiyi yönelme hâliyle gösterir.",
+        "collocations": [
+          "записаться к врачу на утро",
+          "помочь записаться к врачу"
+        ],
+        "recognize": [
+          "Нужно записаться к врачу. «записаться к врачу» ne anlama geliyor?",
+          "doktor randevusu almak",
+          "randevuyu iptal etmek",
+          "odada beklemek",
+          "Hedef kişiyi yönelme hâliyle gösterir."
+        ],
+        "recall": [
+          "Doktora randevu alma eylemini yaz.",
+          "записаться к врачу"
+        ],
+        "use": "Görevliye doktora hangi gün kayıt almak istediğini söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "ждать у кабинета",
+          "meaning": "oda önünde beklemek",
+          "example": "Пациенты ждут у кабинета.",
+          "pronunciation": "ждать у кабине́та",
+          "usage": "Bir odanın yakınında beklemeyi bildirir.",
+          "collocations": [
+            "ждать у кабинета номер три",
+            "попросить ждать у кабинета"
+          ],
+          "recognize": [
+            "Пациенты ждут у кабинета. «ждать у кабинета» ne anlama geliyor?",
+            "oda önünde beklemek",
+            "odaya girmek",
+            "çıkışa yürümek",
+            "Bir odanın yakınında beklemeyi bildirir."
+          ],
+          "recall": [
+            "Muayene odasının önünde beklemeyi mastarla yaz.",
+            "ждать у кабинета"
+          ],
+          "use": "Arkadaşına hangi oda önünde beklediğini bildir."
+        },
+        {
+          "term": "номер кабинета",
+          "meaning": "oda numarası",
+          "example": "Уточните номер кабинета.",
+          "pronunciation": "но́мер кабине́та",
+          "usage": "Klinikte doğru kapıyı bulmaya yarayan numara.",
+          "collocations": [
+            "проверить номер кабинета",
+            "записать номер кабинета"
+          ],
+          "recognize": [
+            "Уточните номер кабинета. «номер кабинета» ne anlama geliyor?",
+            "oda numarası",
+            "dosya adı",
+            "sokak numarası",
+            "Klinikte doğru kapıyı bulmaya yarayan numara."
+          ],
+          "recall": [
+            "Klinikte oda numarasını adlandır.",
+            "номер кабинета"
+          ],
+          "use": "Randevudan önce oda numarasını teyit ettir."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "к врачу",
+          "cue": "sağlık görevlisine yön"
+        }
+      ],
+      "writing": {
+        "prompt": "Danışmaya doktora gittiğini ve kız kardeşinin şu anda hemşirenin yanında olduğunu yaz. Oda numarasını sor.",
+        "sample": "Я иду к врачу. Моя сестра уже у медсестры. Какой номер кабинета?",
+        "revision": "Sen hemşireye gidiyorsun, kız kardeşin doktorun yanında. İki ifadeyi değiştir.",
+        "criteria": [
+          "Hedef ve bulunduğu yer ayrılıyor.",
+          "Oda sorusu anlaşılır."
+        ]
+      },
+      "input": {
+        "text": "Анна идёт к врачу в кабинет пять. Её брат уже у медсестры. Пациенты ждут у кабинета.",
+        "reading": [
+          "Anna nereye gidiyor?",
+          "beş numaralı odaya",
+          "hemşireye",
+          "girişe",
+          "в кабинет пять",
+          "в кабинет пять"
+        ],
+        "transcript": "Читаем первый пример. Анна идёт к врачу в кабинет пять. Её брат уже у медсестры. Пациенты ждут у кабинета.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Kardeşi kimin yanında?",
+          "hemşirenin",
+          "doktorun",
+          "görevlinin",
+          "у медсестры",
+          "у медсестры"
+        ],
+        "detail": [
+          "Hastalar nerede bekliyor?",
+          "oda önünde",
+          "dışarıda",
+          "girişte",
+          "ждут у кабинета",
+          "ждут у кабинета"
+        ]
+      },
+      "retry": {
+        "text": "Павел уже у врача. Ира идёт к медсестре в кабинет два. Следующий приём в три.",
+        "reading": [
+          "Pavel nerede?",
+          "doktorun yanında",
+          "hemşirede",
+          "girişte",
+          "Павел уже у врача.",
+          "Павел уже у врача."
+        ],
+        "transcript": "Читаем другой пример. Павел уже у врача. Ира идёт к медсестре в кабинет два. Следующий приём в три.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Ira nereye gidiyor?",
+          "iki numaralı odaya",
+          "üç numaralı odaya",
+          "çıkışa",
+          "в кабинет два",
+          "в кабинет два"
+        ],
+        "detail": [
+          "Sonraki görüşme saati?",
+          "üç",
+          "iki",
+          "bir",
+          "Следующий приём в три.",
+          "Следующий приём в три."
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Randevu hedefini ve kişinin şu anda nerede olduğunu doğru hâlle bildir.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Randevu sırasında kime gideceğini ve bir arkadaşının şu anda kimin yanında olduğunu teyit et.",
+      "speakingContext": "daily_conversation",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Randevu hedefini ve kişinin şu anda nerede olduğunu doğru hâlle bildir.",
+      "genres": {
+        "reading": "danışma diyaloğu",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "ru.borrow-return",
+      "level": "A2",
+      "outcome": "A2.borrow-return",
+      "prerequisite": [
+        "ru.library-loan",
+        "ru.with-and-by"
+      ],
+      "title": "Ödünç alma ve verme yönünü ayır",
+      "objective": "Bir eşyayı kimden aldığını ve kime geri vereceğini bildir.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "«Взять у» ile kaynak",
+        "«Дать / вернуть» ile alıcı"
+      ],
+      "situation": "Bir ekip üyesi aracı kimin verdiğini ve iadenin kime yapılacağını öğreniyor.",
+      "bridge": "Kütüphane ödünç izninin ardından iki kişi arasındaki yönü çekimle göster.",
+      "models": [
+        {
+          "phrase": "Ира взяла книгу у Лены.",
+          "explanation": "«Взять у кого?» eşyanın kimden alındığını bildirir. «У» sonrasında ilgi hâli gelir. Лена → Лены."
+        },
+        {
+          "phrase": "Я дала книгу Ире. Ира вернёт книгу Лене.",
+          "explanation": "«Дать / вернуть кому?» alıcıyı yönelme hâliyle gösterir. «Лене» kime verileceğini, «у Лены» kimden alındığını ayırır."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«Взять у» ile kaynak",
+          "incorrect": "Ира взяла книгу к Лене.",
+          "correct": "Ира взяла книгу у Лены.",
+          "explanation": "«Взять у кого?» eşyanın kimden alındığını bildirir. «У» sonrasında ilgi hâli gelir. Лена → Лены.",
+          "guided": [
+            [
+              "Я взял диск у ___ (Олег).",
+              "Олега"
+            ],
+            [
+              "Вера взяла журнал ___ Нины.",
+              "у"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Kartı Nina'dan aldım» yaz. Anlatan kadın.",
+              "Я взяла карту у Нины."
+            ],
+            [
+              "«Pavel anahtarı Oleg'den aldı» yaz.",
+              "Павел взял ключ у Олега."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Marta çantayı Anna'dan aldı» yaz.",
+              "Марта взяла сумку у Анны."
+            ],
+            [
+              "«Çekici görevliden aldım» yaz. Çekiç «молоток», görevli «дежурный». Anlatan erkek.",
+              "Я взял молоток у дежурного."
+            ]
+          ]
+        },
+        {
+          "label": "«Дать / вернуть» ile alıcı",
+          "incorrect": "Ира вернёт книгу Лены. (Lena'ya iade)",
+          "correct": "Ира вернёт книгу Лене.",
+          "explanation": "«Дать / вернуть кому?» alıcıyı yönelme hâliyle gösterir. «Лене» kime verileceğini, «у Лены» kimden alındığını ayırır.",
+          "guided": [
+            [
+              "Верните книгу ___ (Ира).",
+              "Ире"
+            ],
+            [
+              "Олег дал карту ___ (Дима).",
+              "Диме"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Kitabı Lena'ya iade edeceğim» yaz.",
+              "Я верну книгу Лене."
+            ],
+            [
+              "«Pavel anahtarı görevliye verdi» yaz.",
+              "Павел дал ключ дежурному."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Marta bileti Nina'ya verecek» yaz.",
+              "Марта даст билет Нине."
+            ],
+            [
+              "«Aracı teknisyene iade edeceğiz» yaz. «Инструмент» kullan.",
+              "Мы вернём инструмент технику."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "взять на время",
+        "meaning": "geçici olarak ödünç almak",
+        "example": "Инструмент можно взять на время.",
+        "pronunciation": "взять на вре́мя",
+        "usage": "Bir eşyayı kısa süreliğine kullanmak için almak.",
+        "collocations": [
+          "взять ключ на время",
+          "взять на время у друга"
+        ],
+        "recognize": [
+          "Инструмент можно взять на время. «взять на время» ne anlama geliyor?",
+          "geçici olarak ödünç almak",
+          "satın almak",
+          "hediye etmek",
+          "Bir eşyayı kısa süreliğine kullanmak için almak."
+        ],
+        "recall": [
+          "Geçici kullanmak üzere ödünç almayı yaz.",
+          "взять на время"
+        ],
+        "use": "Bir arkadaşından bir eşyayı geçici olarak iste."
+      },
+      "additionalWords": [
+        {
+          "term": "вернуть владельцу",
+          "meaning": "sahibine iade etmek",
+          "example": "Ключ нужно вернуть владельцу.",
+          "pronunciation": "верну́ть владе́льцу",
+          "usage": "Eşyayı sahibine geri vermek.",
+          "collocations": [
+            "вернуть владельцу ключ",
+            "вернуть владельцу вечером"
+          ],
+          "recognize": [
+            "Ключ нужно вернуть владельцу. «вернуть владельцу» ne anlama geliyor?",
+            "sahibine iade etmek",
+            "masaya bırakmak",
+            "başkasına vermek",
+            "Eşyayı sahibine geri vermek."
+          ],
+          "recall": [
+            "Bir nesneyi sahibine geri verme kalıbını yaz.",
+            "вернуть владельцу"
+          ],
+          "use": "Nesnenin bugün sahibine kimin tarafından döneceğini bildir."
+        },
+        {
+          "term": "залог за ключ",
+          "meaning": "anahtar depozitosu",
+          "example": "Залог за ключ — сто рублей.",
+          "pronunciation": "зало́г за ключ",
+          "usage": "Ödünç bir anahtarın iadesine kadar alınan güvence ücreti.",
+          "collocations": [
+            "вернуть залог за ключ",
+            "оставить залог за ключ"
+          ],
+          "recognize": [
+            "Залог за ключ — сто рублей. «залог за ключ» ne anlama geliyor?",
+            "anahtar depozitosu",
+            "anahtar satış fiyatı",
+            "oda numarası",
+            "Ödünç bir anahtarın iadesine kadar alınan güvence ücreti."
+          ],
+          "recall": [
+            "Anahtar için alınan geçici güvence bedelini adlandır.",
+            "залог за ключ"
+          ],
+          "use": "Görevliye bunun ne zaman iade edileceğini sor."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "взяла",
+          "cue": "aldı"
+        }
+      ],
+      "writing": {
+        "prompt": "Nina'dan anahtar aldığını ve akşam Nina'ya iade edeceğini yaz. Depozitonun iadesini sor.",
+        "sample": "Я взяла ключ у Нины. Вечером я верну ключ Нине. Когда вернут залог за ключ?",
+        "revision": "Anahtarı Nina değil görevli verdi. İadenin muhatabını koru.",
+        "criteria": [
+          "Kimden ve kime bilgisi ayrılıyor.",
+          "Zaman ve ek soru anlaşılır."
+        ]
+      },
+      "input": {
+        "text": "Ира взяла ключ у дежурного. Вечером она вернёт ключ владельцу. Залог за ключ вернут после этого.",
+        "reading": [
+          "Anahtarı kim verdi?",
+          "görevli",
+          "sahibi",
+          "Ira",
+          "взяла ключ у дежурного",
+          "взяла ключ у дежурного"
+        ],
+        "transcript": "Читаем первый пример. Ира взяла ключ у дежурного. Вечером она вернёт ключ владельцу. Залог за ключ вернут после этого.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Anahtar kime iade edilecek?",
+          "sahibine",
+          "Ira'ya",
+          "kütüphaneciye",
+          "вернёт ключ владельцу",
+          "вернёт ключ владельцу"
+        ],
+        "detail": [
+          "Depozito ne zaman geri verilecek?",
+          "iadeden sonra",
+          "hemen",
+          "anahtar alınmadan önce",
+          "Залог за ключ вернут после этого.",
+          "Залог за ключ вернут после этого."
+        ]
+      },
+      "retry": {
+        "text": "Олег взял книгу у Веры. Вера уезжает утром. Олег отдаст её книгу Лене вечером.",
+        "reading": [
+          "Kitabı kimden aldı?",
+          "Vera",
+          "Lena",
+          "Oleg",
+          "взял книгу у Веры",
+          "взял книгу у Веры"
+        ],
+        "transcript": "Читаем другой пример. Олег взял книгу у Веры. Вера уезжает утром. Олег отдаст её книгу Лене вечером.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Kitabı kim teslim alacak?",
+          "Lena",
+          "Vera",
+          "Oleg",
+          "отдаст её книгу Лене",
+          "отдаст её книгу Лене"
+        ],
+        "detail": [
+          "Teslim saati ne?",
+          "akşam",
+          "sabah",
+          "öğle",
+          "Лене вечером.",
+          "Лене вечером."
+        ]
+      },
+      "approach": "sequence",
+      "readingUse": "Bir eşyayı kimden aldığını ve kime geri vereceğini bildir.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Ortak eşyayla ilgili devir notunda kaynağı, alıcıyı ve iade zamanını söyle.",
+      "speakingContext": "daily_conversation",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Bir eşyayı kimden aldığını ve kime geri vereceğini bildir.",
+      "genres": {
+        "reading": "ödünç teslim çizelgesi",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "ru.round-trip-errand",
+      "level": "A2",
+      "outcome": "A2.round-trip-errand",
+      "prerequisite": [
+        "ru.return-journey",
+        "ru.commute-habit"
+      ],
+      "title": "Gidip dönülecek işi planla",
+      "objective": "Tek yönlü kalkışı, biten gidiş dönüşü ve hedef yerini ayrı anlat.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "«Съездить» ve «поехать»",
+        "«Сходить» ile kısa yaya işi"
+      ],
+      "situation": "Gündelik bir iş için kısa süre ayrılıp eve döneceksin. Dönüşlü işi tek yönlü yolculuktan ayır.",
+      "bridge": "«Уехать / приехать» aşamaları ayırır. «Съездить / сходить» kısa işi gidiş dönüş olarak paketler.",
+      "models": [
+        {
+          "phrase": "Я съездил на рынок и уже вернулся. Вечером я поеду в Тулу.",
+          "explanation": "«Поехать» araçla yola çıkmaya, «съездить» bir yere gidip dönme işine odaklanır. «Съездил» geçmiş, «съезжу» gelecek biçimidir."
+        },
+        {
+          "phrase": "Я сходила в аптеку. После обеда я пойду в парк.",
+          "explanation": "Yürüyerek tamamlanan gidiş dönüş için «сходить». «Пойти» yola çıkma anını gösterir. Hedef «в аптеку / в парк» biçimindedir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«Съездить» ve «поехать»",
+          "incorrect": "Я поехал на рынок. (Gidip döndüğünü tek başına belirtmez.)",
+          "correct": "Я съездил на рынок.",
+          "explanation": "«Поехать» araçla yola çıkmaya, «съездить» bir yere gidip dönme işine odaklanır. «Съездил» geçmiş, «съезжу» gelecek biçimidir.",
+          "guided": [
+            [
+              "Я ___ в банк и уже дома. (съездить)",
+              "съездил"
+            ],
+            [
+              "В семь мы ___ в Тулу. (поехать, gelecek)",
+              "поедем"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Lena araçla kente gidip döndü» yaz.",
+              "Лена съездила в город."
+            ],
+            [
+              "«Akşam araçla istasyona yola çıkacağım» yaz.",
+              "Вечером я поеду на вокзал."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Dima öğlen arşive araçla gidip dönecek» yaz.",
+              "Дима съездит в архив в обед."
+            ],
+            [
+              "«Biz dün merkeze araçla gidip döndük» yaz.",
+              "Вчера мы съездили в центр."
+            ]
+          ]
+        },
+        {
+          "label": "«Сходить» ile kısa yaya işi",
+          "incorrect": "Я поехала пешком в парк.",
+          "correct": "Я пошла пешком в парк.",
+          "explanation": "Yürüyerek tamamlanan gidiş dönüş için «сходить». «Пойти» yola çıkma anını gösterir. Hedef «в аптеку / в парк» biçimindedir.",
+          "guided": [
+            [
+              "Я ___ в магазин и вернулась. (сходить)",
+              "сходила"
+            ],
+            [
+              "После обеда я ___ в парк пешком. (пойти)",
+              "пойду"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Ira eczaneye yürüyüp geri döndü» yaz.",
+              "Ира сходила в аптеку."
+            ],
+            [
+              "«Öğleden sonra kütüphaneye yürüyeceğim» yaz. «Пойду» kullan.",
+              "После обеда я пойду в библиотеку."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Oleg komşuya yürüyüp geldi» yaz. «К соседу» kullan.",
+              "Олег сходил к соседу."
+            ],
+            [
+              "«Öğle arasında mağazaya gidip döneceğim» yaz. «Схожу» kullan.",
+              "Я схожу в магазин в обед.",
+              "В обед я схожу в магазин."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "сходить в аптеку",
+        "meaning": "eczaneye yürüyüp dönmek",
+        "example": "Мне нужно сходить в аптеку.",
+        "pronunciation": "сходи́ть в апте́ку",
+        "usage": "Kısa bir işi yürüyerek gidip dönme olarak anlatır.",
+        "collocations": [
+          "быстро сходить в аптеку",
+          "сходить в аптеку утром"
+        ],
+        "recognize": [
+          "Мне нужно сходить в аптеку. «сходить в аптеку» ne anlama geliyor?",
+          "eczaneye yürüyüp dönmek",
+          "eczanelerde çalışmak",
+          "arabaya binmek",
+          "Kısa bir işi yürüyerek gidip dönme olarak anlatır."
+        ],
+        "recall": [
+          "Eczaneye yaya gidip dönmeyi mastarla yaz.",
+          "сходить в аптеку"
+        ],
+        "use": "Bir yakınına eczaneye ne zaman uğrayıp döneceğini söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "успеть к обеду",
+          "meaning": "öğleye yetişmek",
+          "example": "Постараюсь успеть к обеду.",
+          "pronunciation": "успе́ть к обе́ду",
+          "usage": "Öğle vaktine kadar bir işi yetiştirmeyi bildirir.",
+          "collocations": [
+            "успеть к обеду домой",
+            "успеть к обеду на встречу"
+          ],
+          "recognize": [
+            "Постараюсь успеть к обеду. «успеть к обеду» ne anlama geliyor?",
+            "öğleye yetişmek",
+            "öğleden sonra dönmek",
+            "akşam çıkmak",
+            "Öğle vaktine kadar bir işi yetiştirmeyi bildirir."
+          ],
+          "recall": [
+            "Öğle vaktine yetişmek ifadesini mastarla yaz.",
+            "успеть к обеду"
+          ],
+          "use": "Gidiş dönüş işinden ne zamana kadar döneceğini söyle."
+        },
+        {
+          "term": "заехать за документами",
+          "meaning": "araçla belgelere uğramak",
+          "example": "Я заеду за документами по пути.",
+          "pronunciation": "зае́хать за докуме́нтами",
+          "usage": "Yol üzerinde belge almak üzere kısa ziyaret.",
+          "collocations": [
+            "заехать за документами утром",
+            "заехать за документами в офис"
+          ],
+          "recognize": [
+            "Я заеду за документами по пути. «заехать за документами» ne anlama geliyor?",
+            "araçla belgelere uğramak",
+            "evrak göndermek",
+            "evrak saklamak",
+            "Yol üzerinde belge almak üzere kısa ziyaret."
+          ],
+          "recall": [
+            "Yol üstünde evrak almaya uğramayı yaz.",
+            "заехать за документами"
+          ],
+          "use": "Ekibe evrak için hangi noktaya uğrayacağını anlat."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "съездил",
+          "cue": "araçla gidip döndü"
+        }
+      ],
+      "writing": {
+        "prompt": "Ev arkadaşına sabah eczaneye yürüyüp döndüğünü ve akşam araçla istasyona çıkacağını yaz.",
+        "sample": "Утром я сходила в аптеку и вернулась. Вечером я поеду на вокзал.",
+        "revision": "Sabah işi araçla bankaya gidip dönmekti. Yalnız bitmiş işi değiştir.",
+        "criteria": [
+          "Gidiş dönüş ile çıkış ayrılıyor.",
+          "Yer ve saat açık."
+        ]
+      },
+      "input": {
+        "text": "Павел съездил в центр на автобусе и вернулся к обеду. Вера сходила в аптеку пешком. Вечером Павел поедет в Тулу.",
+        "reading": [
+          "Pavel öğleye kadar neredeydi?",
+          "merkeze gidip dönmüştü",
+          "Tula'daydı",
+          "eczanedeydi",
+          "съездил в центр на автобусе и вернулся к обеду",
+          "съездил в центр на автобусе и вернулся к обеду"
+        ],
+        "transcript": "Читаем первый пример. Павел съездил в центр на автобусе и вернулся к обеду. Вера сходила в аптеку пешком. Вечером Павел поедет в Тулу.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Vera nasıl gitti?",
+          "yaya",
+          "otobüs",
+          "tren",
+          "сходила в аптеку пешком",
+          "сходила в аптеку пешком"
+        ],
+        "detail": [
+          "Akşam kim Tula'ya çıkacak?",
+          "Pavel",
+          "Vera",
+          "ikisi",
+          "Вечером Павел поедет в Тулу.",
+          "Вечером Павел поедет в Тулу."
+        ]
+      },
+      "retry": {
+        "text": "Ира уже сходила к соседу. Олег поедет на вокзал в пять. Утром он съездил за документами в офис.",
+        "reading": [
+          "Ira neyi bitirdi?",
+          "komşuya gidip dönmeyi",
+          "istasyona çıkmayı",
+          "evraka uğramayı",
+          "Ира уже сходила к соседу.",
+          "Ира уже сходила к соседу."
+        ],
+        "transcript": "Читаем другой пример. Ира уже сходила к соседу. Олег поедет на вокзал в пять. Утром он съездил за документами в офис.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Oleg istasyona kaçta çıkacak?",
+          "beş",
+          "altı",
+          "yedi",
+          "поедет на вокзал в пять",
+          "поедет на вокзал в пять"
+        ],
+        "detail": [
+          "Oleg sabah niçin ofise gitti?",
+          "belgeler için",
+          "bilet almak için",
+          "komşuyu görmek için",
+          "за документами в офис",
+          "за документами в офис"
+        ]
+      },
+      "approach": "sequence",
+      "readingUse": "Tek yönlü kalkışı, biten gidiş dönüşü ve hedef yerini ayrı anlat.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir arkadaşına tamamlanmış kısa işi ve ardından başlayacak yolculuğu bildir.",
+      "speakingContext": "daily_conversation",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Tek yönlü kalkışı, biten gidiş dönüşü ve hedef yerini ayrı anlat.",
+      "genres": {
+        "reading": "iş ve yol çizelgesi",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "ru.unavailable-stock",
+      "level": "A2",
+      "outcome": "A2.unavailable-stock",
+      "prerequisite": [
+        "ru.numbered-seats",
+        "ru.product-fit"
+      ],
+      "title": "Stokta olmayan seçenekleri belirt",
+      "objective": "Çoğul olumsuzluğu uygun hâlle yaz, müşteriye eldeki benzer seçeneği sun.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "«Нет» ile çoğul ilgi hâli",
+        "Eldeki alternatif ve uyum"
+      ],
+      "situation": "İstenen birkaç renk ve beden kalmamış. Yok olan çeşitlerle eldeki alternatifi ayır.",
+      "bridge": "«Нет» ile tekil nesneyi ve sayı sonrası çoğulu gördün. Şimdi çeşitli stoklarda çoğul yokluk bildir.",
+      "models": [
+        {
+          "phrase": "Нет размеров M и L. Нет чёрных моделей.",
+          "explanation": "Olmayan çeşitleri «нет + çoğul ilgi» ile ver. «Размеры → размеров», «модели → моделей», «чёрные → чёрных»."
+        },
+        {
+          "phrase": "Зато есть синие модели. Могу предложить другую куртку.",
+          "explanation": "«Зато» eldeki alternatifi ekler. «Есть»te isim yalın biçimde kalır. «Предложить» doğrudan nesneyi belirtme hâlinde alır."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«Нет» ile çoğul ilgi hâli",
+          "incorrect": "Нет чёрные модели.",
+          "correct": "Нет чёрных моделей.",
+          "explanation": "Olmayan çeşitleri «нет + çoğul ilgi» ile ver. «Размеры → размеров», «модели → моделей», «чёрные → чёрных».",
+          "guided": [
+            [
+              "Нет больших ___ (размеры).",
+              "размеров"
+            ],
+            [
+              "Нет чёрных ___ (модели).",
+              "моделей"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Küçük bedenler yok» yaz.",
+              "Нет маленьких размеров."
+            ],
+            [
+              "«Beyaz modeller yok» yaz.",
+              "Нет белых моделей."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Kırmızı çantalar yok» yaz. «Сумка → сумок».",
+              "Нет красных сумок."
+            ],
+            [
+              "«Büyük kutular yok» yaz. «Коробка → коробок».",
+              "Нет больших коробок."
+            ]
+          ]
+        },
+        {
+          "label": "Eldeki alternatif ve uyum",
+          "incorrect": "Есть синих моделей. (eldeki stok)",
+          "correct": "Есть синие модели.",
+          "explanation": "«Зато» eldeki alternatifi ekler. «Есть»te isim yalın biçimde kalır. «Предложить» doğrudan nesneyi belirtme hâlinde alır.",
+          "guided": [
+            [
+              "Зато есть ___ модели. (синий, çoğul)",
+              "синие"
+            ],
+            [
+              "Могу предложить ___ куртку. (другой, dişil nesne)",
+              "другую"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Ama mavi çantalar var» yaz. «Зато» kullan.",
+              "Зато есть синие сумки."
+            ],
+            [
+              "«Başka bir kutu önerebilirim» yaz.",
+              "Могу предложить другую коробку.",
+              "Я могу предложить другую коробку."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Ama büyük paketler var» yaz.",
+              "Зато есть большие пакеты."
+            ],
+            [
+              "«Başka bir çanta önerebiliriz» yaz.",
+              "Мы можем предложить другую сумку."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "не осталось в продаже",
+        "meaning": "satışta kalmadı",
+        "example": "Таких пальто не осталось в продаже.",
+        "pronunciation": "не оста́лось в прода́же",
+        "usage": "Bir ürün çeşidinin tükendiğini bildirir.",
+        "collocations": [
+          "не осталось в продаже после акции",
+          "каких моделей не осталось в продаже"
+        ],
+        "recognize": [
+          "Таких пальто не осталось в продаже. «не осталось в продаже» ne anlama geliyor?",
+          "satışta kalmadı",
+          "indirim başladı",
+          "satışta yeni",
+          "Bir ürün çeşidinin tükendiğini bildirir."
+        ],
+        "recall": [
+          "Artık satışta bulunmadığını yaz.",
+          "не осталось в продаже"
+        ],
+        "use": "Bir müşteriye bir rengin tükendiğini bildir."
+      },
+      "additionalWords": [
+        {
+          "term": "похожая модель",
+          "meaning": "benzer model",
+          "example": "У нас есть похожая модель.",
+          "pronunciation": "похо́жая моде́ль",
+          "usage": "İlk seçeneğe benzer alternatif.",
+          "collocations": [
+            "предложить похожую модель",
+            "посмотреть похожую модель"
+          ],
+          "recognize": [
+            "У нас есть похожая модель. «похожая модель» ne anlama geliyor?",
+            "benzer model",
+            "aynı numara",
+            "boş raf",
+            "İlk seçeneğe benzer alternatif."
+          ],
+          "recall": [
+            "İlk ürüne benzeyen modeli adlandır.",
+            "похожая модель"
+          ],
+          "use": "Bir alıcıya benzer bir model öner."
+        },
+        {
+          "term": "нет в наличии",
+          "meaning": "stokta yok",
+          "example": "Этого размера нет в наличии.",
+          "pronunciation": "нет в нали́чии",
+          "usage": "Ürünün şu anda stokta bulunmaması.",
+          "collocations": [
+            "размера нет в наличии",
+            "узнать, чего нет в наличии"
+          ],
+          "recognize": [
+            "Этого размера нет в наличии. «нет в наличии» ne anlama geliyor?",
+            "stokta yok",
+            "bugün stokta",
+            "yarın gelecek",
+            "Ürünün şu anda stokta bulunmaması."
+          ],
+          "recall": [
+            "Stokta olmayan ürün için kalıbı yaz.",
+            "нет в наличии"
+          ],
+          "use": "Bir mağaza mesajında hangi bedenin stokta olmadığını belirt."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "моделей",
+          "cue": "model sözcüğünün çoğul ilgi biçimi"
+        }
+      ],
+      "writing": {
+        "prompt": "Müşteriye siyah modeller ve M bedenler kalmadığını yaz. Mavi modeli alternatif olarak öner.",
+        "sample": "Чёрных моделей и размеров M нет в наличии. Зато есть синие модели. Могу предложить похожую модель.",
+        "revision": "M beden geldi, siyah hâlâ yok. Yalnızca stok satırını güncelle.",
+        "criteria": [
+          "Yokluk çekimi doğru.",
+          "Eldeki alternatif açıkça ayrılıyor."
+        ]
+      },
+      "input": {
+        "text": "Размеров M и L нет в наличии. Чёрных моделей тоже нет. Зато есть синие модели размера S. Можно примерить их сегодня.",
+        "reading": [
+          "Hangi beden var?",
+          "S",
+          "M",
+          "L",
+          "есть синие модели размера S",
+          "есть синие модели размера S"
+        ],
+        "transcript": "Читаем первый пример. Размеров M и L нет в наличии. Чёрных моделей тоже нет. Зато есть синие модели размера S. Можно примерить их сегодня.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Hangi renk yok?",
+          "siyah",
+          "mavi",
+          "hepsi",
+          "Чёрных моделей тоже нет.",
+          "Чёрных моделей тоже нет."
+        ],
+        "detail": [
+          "Bugün ne yapılabilir?",
+          "denemek",
+          "yalnız sipariş vermek",
+          "yalnız iade etmek",
+          "Можно примерить их сегодня.",
+          "Можно примерить их сегодня."
+        ]
+      },
+      "retry": {
+        "text": "Нет красных сумок. Зато есть серые сумки и большие коробки. Новые модели будут в пятницу.",
+        "reading": [
+          "Hangi ürün yok?",
+          "kırmızı çantalar",
+          "gri çantalar",
+          "büyük kutular",
+          "Нет красных сумок.",
+          "Нет красных сумок."
+        ],
+        "transcript": "Читаем другой пример. Нет красных сумок. Зато есть серые сумки и большие коробки. Новые модели будут в пятницу.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Hangi renk var?",
+          "gri",
+          "kırmızı",
+          "yeşil",
+          "есть серые сумки",
+          "есть серые сумки"
+        ],
+        "detail": [
+          "Yeni modeller ne zaman?",
+          "cuma",
+          "salı",
+          "bugün",
+          "в пятницу.",
+          "в пятницу."
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Çoğul olumsuzluğu uygun hâlle yaz, müşteriye eldeki benzer seçeneği sun.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Stok listesinden yok olan iki çeşidi açıkla ve müşteriye uygun bir alternatif sun.",
+      "speakingContext": "daily_conversation",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Çoğul olumsuzluğu uygun hâlle yaz, müşteriye eldeki benzer seçeneği sun.",
+      "genres": {
+        "reading": "stok listesi",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "ru.visit-conditions",
+      "level": "A2",
+      "outcome": "A2.visit-conditions",
+      "prerequisite": [
+        "ru.guest-welcome",
+        "ru.course-choice"
+      ],
+      "title": "Ortak ziyaretin koşullarını teyit et",
+      "objective": "Bir ziyaretin koşulunu, alternatifi ve geçerli olduğu çevre durumunu yaz.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "«При» ile durum çerçevesi",
+        "«В случае» ile yedek adım"
+      ],
+      "situation": "Açık hava gezisi için iki yer var. Etkinliğin değişme koşulunu kaynağa göre açıkla.",
+      "bridge": "«Потому что» gerekçeyi verir. «При …» ve «в случае …» ile koşulu isimle kur.",
+      "models": [
+        {
+          "phrase": "При хорошей погоде встречаемся в саду.",
+          "explanation": "«При» bu bağlamda koşulu bildirir ve bulunma hâli alır. Хорошая погода → при хорошей погоде. «При сильном ветре» benzer."
+        },
+        {
+          "phrase": "В случае дождя зайдём в музей.",
+          "explanation": "«В случае + ilgi hâli» gerçekleşebilecek olayın ardından yedek adımı verir. «Дождь → дождя», «отмена → отмены»."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«При» ile durum çerçevesi",
+          "incorrect": "При хорошая погода встречаемся в саду.",
+          "correct": "При хорошей погоде встречаемся в саду.",
+          "explanation": "«При» bu bağlamda koşulu bildirir ve bulunma hâli alır. Хорошая погода → при хорошей погоде. «При сильном ветре» benzer.",
+          "guided": [
+            [
+              "При сильном ___ (ветер) сад закрыт.",
+              "ветре"
+            ],
+            [
+              "При хорошей ___ (погода) идём в парк.",
+              "погоде"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Hava iyi olursa açık terasta buluşuyoruz» yaz.",
+              "При хорошей погоде встречаемся на открытой террасе."
+            ],
+            [
+              "«Şiddetli rüzgârda atölye içeride» yaz.",
+              "При сильном ветре мастерская в помещении."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Düşük sıcaklıkta içeride kalıyoruz» yaz. «При низкой температуре» kullan.",
+              "При низкой температуре мы остаёмся в помещении."
+            ],
+            [
+              "«Sisli havada bekliyoruz» yaz. «При тумане».",
+              "При тумане мы ждём."
+            ]
+          ]
+        },
+        {
+          "label": "«В случае» ile yedek adım",
+          "incorrect": "В случае дождь зайдём в музей.",
+          "correct": "В случае дождя зайдём в музей.",
+          "explanation": "«В случае + ilgi hâli» gerçekleşebilecek olayın ardından yedek adımı verir. «Дождь → дождя», «отмена → отмены».",
+          "guided": [
+            [
+              "В случае ___ (дождь) останемся дома.",
+              "дождя"
+            ],
+            [
+              "В случае ___ (отмена) сообщим.",
+              "отмены"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Yağmur halinde sinemaya gideceğiz» yaz.",
+              "В случае дождя пойдём в кино."
+            ],
+            [
+              "«Gecikme olursa arayacağız» yaz. «Задержка» kullan.",
+              "В случае задержки мы позвоним.",
+              "В случае задержки позвоним."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Kar halinde bahçeye gitmeyeceğiz» yaz.",
+              "В случае снега мы не пойдём в сад."
+            ],
+            [
+              "«İptal halinde Lena'ya yazacağız» yaz.",
+              "В случае отмены мы напишем Лене."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "при хорошей погоде",
+        "meaning": "hava iyi olduğunda",
+        "example": "При хорошей погоде погуляем.",
+        "pronunciation": "при хоро́шей пого́де",
+        "usage": "Planın güzel hava koşulunda geçerli olduğunu belirtir.",
+        "collocations": [
+          "гулять при хорошей погоде",
+          "встретиться при хорошей погоде"
+        ],
+        "recognize": [
+          "При хорошей погоде погуляем. «при хорошей погоде» ne anlama geliyor?",
+          "hava iyi olduğunda",
+          "kötü havada",
+          "her durumda",
+          "Planın güzel hava koşulunda geçerli olduğunu belirtir."
+        ],
+        "recall": [
+          "Hava iyi olursa anlamındaki söz öbeğini yaz.",
+          "при хорошей погоде"
+        ],
+        "use": "Bir açık hava etkinliğinin iyi havaya bağlı olduğunu söyle."
+      },
+      "additionalWords": [
+        {
+          "term": "в случае отмены",
+          "meaning": "iptal halinde",
+          "example": "В случае отмены напишите нам.",
+          "pronunciation": "в слу́чае отме́ны",
+          "usage": "İptal olursa devreye girecek bir adımdan önce kullanılır.",
+          "collocations": [
+            "позвонить в случае отмены",
+            "сообщить в случае отмены"
+          ],
+          "recognize": [
+            "В случае отмены напишите нам. «в случае отмены» ne anlama geliyor?",
+            "iptal halinde",
+            "saat değişse de",
+            "gezi başlarken",
+            "İptal olursa devreye girecek bir adımdan önce kullanılır."
+          ],
+          "recall": [
+            "İptal olursa anlamındaki ifadeyi yaz.",
+            "в случае отмены"
+          ],
+          "use": "Randevu iptal edilirse kimi arayacağını belirt."
+        },
+        {
+          "term": "перенести встречу в зал",
+          "meaning": "buluşmayı salona taşımak",
+          "example": "В случае дождя перенесём встречу в зал.",
+          "pronunciation": "перенести́ встре́чу в зал",
+          "usage": "Açık hava buluşmasını iç mekâna taşımak.",
+          "collocations": [
+            "решить перенести встречу в зал",
+            "перенести встречу в зал из парка"
+          ],
+          "recognize": [
+            "В случае дождя перенесём встречу в зал. «перенести встречу в зал» ne anlama geliyor?",
+            "buluşmayı salona taşımak",
+            "salonu kapatmak",
+            "buluşmayı iptal etmek",
+            "Açık hava buluşmasını iç mekâna taşımak."
+          ],
+          "recall": [
+            "Buluşmayı kapalı salona taşıma kalıbını yaz.",
+            "перенести встречу в зал"
+          ],
+          "use": "Bir arkadaşına yer değişikliğini ve gerekçesini bildir."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "В случае",
+          "cue": "bir durum meydana geldiğinde"
+        }
+      ],
+      "writing": {
+        "prompt": "İyi havada bahçede, yağmurda salonda buluşulacağını yaz. İptal olursa kimi bilgilendireceğini belirt.",
+        "sample": "При хорошей погоде встречаемся в саду. В случае дождя перенесём встречу в зал. В случае отмены я напишу Оле.",
+        "revision": "Salonu müzeyle değiştir. Diğer koşulları koru.",
+        "criteria": [
+          "Her koşul doğru alternatife bağlı.",
+          "Bilgilendirilecek kişi açık."
+        ]
+      },
+      "input": {
+        "text": "При хорошей погоде встречаемся в саду в два. В случае дождя перенесём встречу в зал. В случае отмены Оля напишет всем.",
+        "reading": [
+          "İyi havada buluşma yeri?",
+          "bahçe",
+          "salon",
+          "müze",
+          "встречаемся в саду",
+          "встречаемся в саду"
+        ],
+        "transcript": "Читаем первый пример. При хорошей погоде встречаемся в саду в два. В случае дождя перенесём встречу в зал. В случае отмены Оля напишет всем.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Yağmurda ne değişir?",
+          "buluşma salona taşınır",
+          "saat değişir",
+          "buluşma kesin iptal",
+          "В случае дождя перенесём встречу в зал.",
+          "В случае дождя перенесём встречу в зал."
+        ],
+        "detail": [
+          "İptalde kim haber verir?",
+          "Olya",
+          "Anna",
+          "görevli",
+          "Оля напишет всем.",
+          "Оля напишет всем."
+        ]
+      },
+      "retry": {
+        "text": "При сильном ветре начнём экскурсию в кафе. В случае закрытия кафе подождём у входа в музей. Начало в три.",
+        "reading": [
+          "Şiddetli rüzgârda başlangıç nerede?",
+          "kafe",
+          "müze içi",
+          "bahçe",
+          "начнём экскурсию в кафе.",
+          "начнём экскурсию в кафе."
+        ],
+        "transcript": "Читаем другой пример. При сильном ветре начнём экскурсию в кафе. В случае закрытия кафе подождём у входа в музей. Начало в три.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Kafe kapanırsa nerede beklenir?",
+          "müze girişi",
+          "kafe içi",
+          "istasyon",
+          "подождём у входа в музей.",
+          "подождём у входа в музей."
+        ],
+        "detail": [
+          "Başlangıç saati?",
+          "üç",
+          "iki",
+          "beş",
+          "Начало в три.",
+          "Начало в три."
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Bir ziyaretin koşulunu, alternatifi ve geçerli olduğu çevre durumunu yaz.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir grup ziyaretine koşullu ana ve yedek plan ver. İptalde yapılacak işi de bildir.",
+      "speakingContext": "daily_conversation",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Bir ziyaretin koşulunu, alternatifi ve geçerli olduğu çevre durumunu yaz.",
+      "genres": {
+        "reading": "etkinlik ilanı",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "ru.unfinished-request",
+      "level": "A2",
+      "outcome": "A2.unfinished-request",
+      "prerequisite": [
+        "ru.delay-explanation",
+        "ru.repair-deadline"
+      ],
+      "title": "Yapamadığın ve yapmamayı seçtiğin işi ayır",
+      "objective": "Kısa devir mesajında engel ile kişisel kararı ayır ve eksik işi aktar.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "«Не смог» ve «не стала»",
+        "«Ещё не» ile açık iş, «уже» ile biten iş"
+      ],
+      "situation": "Ekip iki işin niçin bitmediğini bilmek istiyor. Birinde engel vardı, diğerini bekletmeyi seçtin.",
+      "bridge": "«Пришлось» zorunluluğu anlatır. «Не смог / не стал» yapılmayan işin iki farklı nedenini gösterir.",
+      "models": [
+        {
+          "phrase": "Я не смог открыть файл. Ира не стала печатать старую версию.",
+          "explanation": "«Не смог/смогла» denense de bir engel olduğunu anlatır. «Не стал/стала» eylemi yapmamayı seçtiğini söyler ve çoğunlukla kusurlu görünüş mastarıyla gelir."
+        },
+        {
+          "phrase": "Я уже отправил письмо, но ещё не получил ответ.",
+          "explanation": "«Уже» gerçekleşen bir adımı, «ещё не» şu ana dek gerçekleşmeyeni gösterir. Sonraki işlem için «нужно + mastar» eklenebilir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "«Не смог» ve «не стала»",
+          "incorrect": "Я не стал открыть файл. (sistem arızasına rağmen denendiğinde)",
+          "correct": "Я не смог открыть файл.",
+          "explanation": "«Не смог/смогла» denense de bir engel olduğunu anlatır. «Не стал/стала» eylemi yapmamayı seçtiğini söyler ve çoğunlukla kusurlu görünüş mastarıyla gelir.",
+          "guided": [
+            [
+              "Пароль не работал, я не ___ войти. (erkek)",
+              "смог"
+            ],
+            [
+              "Вера решила подождать и не ___ отправлять файл.",
+              "стала"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Kapıyı açamadım» yaz. Anlatan kadın.",
+              "Я не смогла открыть дверь."
+            ],
+            [
+              "«Oleg eski listeyi göndermemeyi seçti» yaz.",
+              "Олег не стал отправлять старый список."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Marta dosyayı yükleyemedi» yaz.",
+              "Марта не смогла загрузить файл."
+            ],
+            [
+              "«Biz yanlış formu yazdırmamayı seçtik» yaz.",
+              "Мы не стали печатать неправильный бланк."
+            ]
+          ]
+        },
+        {
+          "label": "«Ещё не» ile açık iş, «уже» ile biten iş",
+          "incorrect": "Я уже получил ответ. (hâlâ beklerken)",
+          "correct": "Я ещё не получил ответ.",
+          "explanation": "«Уже» gerçekleşen bir adımı, «ещё не» şu ana dek gerçekleşmeyeni gösterir. Sonraki işlem için «нужно + mastar» eklenebilir.",
+          "guided": [
+            [
+              "Файл готов: я ___ сохранил его.",
+              "уже"
+            ],
+            [
+              "Ответ в работе: мы ___ не получили его.",
+              "ещё"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Zaten yazdım ama henüz yanıt almadım» yaz. Anlatan kadın.",
+              "Я уже написала, но ещё не получила ответ."
+            ],
+            [
+              "«Formu henüz göndermedik» yaz.",
+              "Мы ещё не отправили бланк."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Pavel kodu zaten kontrol etti» yaz.",
+              "Павел уже проверил код."
+            ],
+            [
+              "«Belgeyi henüz basmadım» yaz. Anlatan kadın.",
+              "Я ещё не распечатала документ."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "не удалось войти",
+        "meaning": "giriş yapılamadı",
+        "example": "Мне не удалось войти в кабинет.",
+        "pronunciation": "не удало́сь войти́",
+        "usage": "İzin veya teknik engel nedeniyle içeri girilemediğini bildirir.",
+        "collocations": [
+          "не удалось войти в систему",
+          "не удалось войти с этим паролем"
+        ],
+        "recognize": [
+          "Мне не удалось войти в кабинет. «не удалось войти» ne anlama geliyor?",
+          "giriş yapılamadı",
+          "içeri girmek istemedi",
+          "başvuruyu tamamladı",
+          "İzin veya teknik engel nedeniyle içeri girilemediğini bildirir."
+        ],
+        "recall": [
+          "Bir engel nedeniyle giriş yapılamadığını yaz.",
+          "не удалось войти"
+        ],
+        "use": "Bir görevliye hangi kapının açılmadığını bildir."
+      },
+      "additionalWords": [
+        {
+          "term": "решить подождать",
+          "meaning": "beklemeye karar vermek",
+          "example": "Мы решили подождать до завтра.",
+          "pronunciation": "реши́ть подожда́ть",
+          "usage": "Beklemenin bilinçli seçim olduğunu belirtir.",
+          "collocations": [
+            "решить подождать ответа",
+            "решить подождать до утра"
+          ],
+          "recognize": [
+            "Мы решили подождать до завтра. «решить подождать» ne anlama geliyor?",
+            "beklemeye karar vermek",
+            "hazır olmamak",
+            "acele etmek",
+            "Beklemenin bilinçli seçim olduğunu belirtir."
+          ],
+          "recall": [
+            "Beklemeyi seçme eylemini yaz.",
+            "решить подождать"
+          ],
+          "use": "Ekibe ne zamana kadar beklemeyi seçtiğini bildir."
+        },
+        {
+          "term": "проверить новую версию",
+          "meaning": "yeni sürümü kontrol etmek",
+          "example": "Олег проверит новую версию.",
+          "pronunciation": "прове́рить но́вую ве́рсию",
+          "usage": "Güncellenen belgeyi inceleme adımı.",
+          "collocations": [
+            "попросить проверить новую версию",
+            "сначала проверить новую версию"
+          ],
+          "recognize": [
+            "Олег проверит новую версию. «проверить новую версию» ne anlama geliyor?",
+            "yeni sürümü kontrol etmek",
+            "önceki sürümü silmek",
+            "yeni sürümü yazdırmak",
+            "Güncellenen belgeyi inceleme adımı."
+          ],
+          "recall": [
+            "Güncellenmiş sürümü kontrol etmeyi yaz.",
+            "проверить новую версию"
+          ],
+          "use": "Bir ekip arkadaşından eski belge yerine güncel sürümü kontrol etmesini iste."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "не смог",
+          "cue": "bir engel yüzünden yapamadı"
+        }
+      ],
+      "writing": {
+        "prompt": "Ekip arkadaşına dosyayı açamadığını, eski sürümü yazdırmamayı seçtiğini ve yanıtı hâlâ beklediğini yaz.",
+        "sample": "Я не смогла открыть файл. Я не стала печатать старую версию. Я ещё не получила ответ.",
+        "revision": "Yanıt geldi. Son cümlede biten işi bildir, ilk iki cümlenin gerekçesini koru.",
+        "criteria": [
+          "Engel ve seçim ayrılıyor.",
+          "Yapılan ve bekleyen iş açık."
+        ]
+      },
+      "input": {
+        "text": "Павел не смог открыть файл. Ира решила ждать и не стала печатать старую версию. Олег уже отправил письмо, но ещё не получил ответ.",
+        "reading": [
+          "İş engeli yaşayan kim?",
+          "Pavel",
+          "Ira",
+          "Oleg",
+          "Павел не смог открыть файл.",
+          "Павел не смог открыть файл."
+        ],
+        "transcript": "Читаем первый пример. Павел не смог открыть файл. Ира решила ждать и не стала печатать старую версию. Олег уже отправил письмо, но ещё не получил ответ.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Ira neyi istemli olarak yapmadı?",
+          "eski sürümü basmadı",
+          "e-posta göndermedi",
+          "yanıtı okumadı",
+          "не стала печатать старую версию",
+          "не стала печатать старую версию"
+        ],
+        "detail": [
+          "Oleg neyi bekliyor?",
+          "yanıt",
+          "yeni şifre",
+          "eski belge",
+          "ещё не получил ответ",
+          "ещё не получил ответ"
+        ]
+      },
+      "retry": {
+        "text": "Вера не смогла войти в кабинет. Миша не стал звонить до утра. Лена уже сохранила список, но ещё не проверила его.",
+        "reading": [
+          "Vera ne yapamadı?",
+          "odaya girmek",
+          "listeyi kaydetmek",
+          "telefon etmek",
+          "Вера не смогла войти в кабинет.",
+          "Вера не смогла войти в кабинет."
+        ],
+        "transcript": "Читаем другой пример. Вера не смогла войти в кабинет. Миша не стал звонить до утра. Лена уже сохранила список, но ещё не проверила его.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Misha neyi yapmamayı seçti?",
+          "sabaha kadar aramamak",
+          "listeyi okumamak",
+          "odaya girmemek",
+          "не стал звонить до утра",
+          "не стал звонить до утра"
+        ],
+        "detail": [
+          "Lena'nın açık işi hangisi?",
+          "listeyi kontrol etmek",
+          "listeyi kaydetmek",
+          "telefon etmek",
+          "ещё не проверила его",
+          "ещё не проверила его"
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Kısa devir mesajında engel ile kişisel kararı ayır ve eksik işi aktar.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Devralan birine bir engeli, bilinçli seçimi ve yapılacak sonraki işi açıkla.",
+      "speakingContext": "daily_conversation",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Kısa devir mesajında engel ile kişisel kararı ayır ve eksik işi aktar.",
+      "genres": {
+        "reading": "görev devri notu",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    }
+  ]
+}

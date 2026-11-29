@@ -2,6 +2,7 @@ import { expect, test } from 'vitest'
 import firstWave from '../src/content/packs/ru-mvp2b-first-wave.json'
 import secondWave from '../src/content/packs/ru-mvp2b-second-wave.json'
 import thirdWave from '../src/content/packs/ru-mvp2b-third-wave.json'
+import fourthWave from '../src/content/packs/ru-mvp2b-fourth-wave.json'
 import { catalog, createCatalog, legacyCatalog } from '../src/content/catalog'
 import { measureCurriculum } from '../src/content/curriculum/inventory'
 import { packedLessons } from '../src/content/curriculum/packs'
@@ -19,13 +20,16 @@ const zone = 'Europe/Istanbul'
 const profile: Profile = { id: '6ba455f4-d689-4508-acde-d291449d206d', language: 'ru', estimate: 'A1', target: 'A2',
   minutes: 20, goals: ['general'], days: [1, 2, 3, 4, 5] }
 
-test('Russian expansion preserves legacy assessments, evidence, due dates, access and open drafts in v1–v5 backups', () => {
-  const added = new Set(firstWave.lessons.map(({ id }) => id))
-  const laterWaveIds = new Set([...secondWave.lessons, ...thirdWave.lessons].map(({ id }) => id))
-  const firstWaveCatalog = packedLessons.filter(({ entry }) => !laterWaveIds.has(entry.id))
-  const beforeExpansion = createCatalog(firstWaveCatalog.filter(({ entry }) => !added.has(entry.id)))
+test.each([
+  { wave: 'first', pack: firstWave, later: [secondWave, thirdWave, fourthWave] },
+  { wave: 'fourth', pack: fourthWave, later: [] },
+])('$wave-wave Russian expansion preserves legacy assessments, evidence, due dates, access and open drafts in v1–v5 backups', ({ pack, later }) => {
+  const added = new Set(pack.lessons.map(({ id }) => id))
+  const laterWaveIds = new Set(later.flatMap(({ lessons }) => lessons.map(({ id }) => id)))
+  const candidatePacks = packedLessons.filter(({ entry }) => !laterWaveIds.has(entry.id))
+  const beforeExpansion = createCatalog(candidatePacks.filter(({ entry }) => !added.has(entry.id)))
   const before = beforeExpansion.ru
-  const after = createCatalog(firstWaveCatalog).ru
+  const after = createCatalog(candidatePacks).ru
   expect(after.unit.lessons.filter(({ id }) => !added.has(id))).toEqual(before.unit.lessons)
   expect(after.placement).toEqual(before.placement)
   expect(catalog.en).toEqual(beforeExpansion.en)
@@ -85,6 +89,7 @@ test('Russian expansion preserves legacy assessments, evidence, due dates, acces
     const previousCoverage = measureCurriculum(before).find((row) => row.band === band)!
     const currentCoverage = measureCurriculum(after).find((row) => row.band === band)!
     expect(currentCoverage.listening).toBe(previousCoverage.listening)
-    expect(currentCoverage.scriptPractice - previousCoverage.scriptPractice).toBe(12)
+    expect(currentCoverage.scriptPractice - previousCoverage.scriptPractice)
+      .toBe(pack.lessons.filter(({ level, audioMode }) => level === band && audioMode === 'script-practice').length * 2)
   }
 })

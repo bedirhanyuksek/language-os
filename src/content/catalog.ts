@@ -36,6 +36,7 @@ import vocabularyEsMvp2bFirstWave from './vocabulary-es-mvp2b-first-wave.json' w
 import vocabularyRuMvp2bFirstWave from './vocabulary-ru-mvp2b-first-wave.json' with { type: 'json' }
 import vocabularyMvp2bSecondWave from './vocabulary-mvp2b-second-wave.json' with { type: 'json' }
 import vocabularyMvp2bThirdWave from './vocabulary-mvp2b-third-wave.json' with { type: 'json' }
+import vocabularyMvp2bFourthWave from './vocabulary-mvp2b-fourth-wave.json' with { type: 'json' }
 import vocabularyPilot from './vocabulary-pilot.json' with { type: 'json' }
 
 export function publishCourse(data: unknown): Course {
@@ -110,5 +111,5 @@ export const catalog = createCatalog(packedLessons)
 registerVocabularySenses(catalog, import.meta.env
   ? [...vocabularyPilot, ...vocabularyPhase5, ...vocabularyPhase5Second, ...vocabularyBeginnerCommunication,
       ...vocabularyMvp2bFirstWave, ...vocabularyEsMvp2bFirstWave, ...vocabularyRuMvp2bFirstWave,
-      ...vocabularyMvp2bSecondWave, ...vocabularyMvp2bThirdWave]
+      ...vocabularyMvp2bSecondWave, ...vocabularyMvp2bThirdWave, ...vocabularyMvp2bFourthWave]
   : vocabularyPilot)

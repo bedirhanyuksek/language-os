@@ -1,0 +1,2633 @@
+{
+  "format": 1,
+  "language": "en",
+  "lessons": [
+    {
+      "id": "en.appointment-relay",
+      "level": "B1",
+      "outcome": "B1.appointment-relay",
+      "prerequisite": [
+        "en.relay-request",
+        "en.confirmation-scope"
+      ],
+      "title": "Bir randevu yanıtını ilet",
+      "objective": "Bir başkasının uygunluğunu ve açıklığa kavuşmamış sorusunu aktar.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "whether ile açık evet/hayır sorusunu aktarma",
+        "Yanıtı bekleyen bilgiyi still ile belirtme"
+      ],
+      "situation": "İş arkadaşın tahliye tatbikatının ön görüşmesine katılamayabilir. Yöneticinin yoklama listesine kesinleşmiş ve bekleyen bilgileri geçir.",
+      "bridge": "Dolaylı sorunun içinde düz cümle sırası kullan. Soru hâlâ açıksa yanıtı tahmin etme.",
+      "models": [
+        {
+          "phrase": "Nora asked whether an alternate delegate could attend.",
+          "explanation": "Whether yan cümlesinde özne kipten önce gelir."
+        },
+        {
+          "phrase": "We still need to confirm who will attend.",
+          "explanation": "Still çoğu durumda ana fiilden önce, be fiilinden sonra gelir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "whether ile açık evet/hayır sorusunu aktarma",
+          "incorrect": "Nora asked whether could an alternate delegate attend.",
+          "correct": "Nora asked whether an alternate delegate could attend.",
+          "explanation": "Whether yan cümlesinde özne kipten önce gelir.",
+          "guided": [
+            [
+              "«Can Kai join?» sorusunu «Jin asked» ile aktar.",
+              "Jin asked whether Kai could join."
+            ],
+            [
+              "«Is the booth free?» sorusunu «Rita asked» ile aktar.",
+              "Rita asked whether the booth was free."
+            ]
+          ],
+          "transfer": [
+            [
+              "«Can I call from home?» sorusunu Pete adına «Pete asked» ile aktar.",
+              "Pete asked whether he could call from home."
+            ],
+            [
+              "«Did the printer arrive?» sorusunu «Lina asked» ile aktar.",
+              "Lina asked whether the printer had arrived.",
+              "Lina asked whether the printer arrived."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir klinik için «Is there a ramp?» sorusunu «Sal asked» ile aktar.",
+              "Sal asked whether there was a ramp."
+            ],
+            [
+              "Bir spor salonu için «Do we need a pass?» sorusunu «They asked» ile aktar.",
+              "They asked whether they needed a pass."
+            ]
+          ]
+        },
+        {
+          "label": "Yanıtı bekleyen bilgiyi still ile belirtme",
+          "incorrect": "We need still to confirm who will attend.",
+          "correct": "We still need to confirm who will attend.",
+          "explanation": "Still çoğu durumda ana fiilden önce, be fiilinden sonra gelir.",
+          "guided": [
+            [
+              "«Hâlâ numarayı kontrol etmemiz gerekiyor» yaz.",
+              "We still need to check the number."
+            ],
+            [
+              "«O hâlâ başka bir görevde» yaz.",
+              "She is still on another assignment."
+            ]
+          ],
+          "transfer": [
+            [
+              "«Amir hâlâ bir yanıt bekliyor» yaz.",
+              "Amir is still waiting for a reply."
+            ],
+            [
+              "«Yarın için bir oda bulmamız hâlâ gerekiyor» yaz.",
+              "We still need to find a room for tomorrow."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir tur için «Şoför hâlâ trafikte» yaz.",
+              "The driver is still in traffic."
+            ],
+            [
+              "Bir atölye için «Son tarihi hâlâ teyit etmemiz gerekiyor» yaz.",
+              "We still need to confirm the deadline."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "alternate delegate",
+        "meaning": "yedek temsilci",
+        "example": "An alternate delegate can sign the attendance sheet.",
+        "pronunciation": "AWL-tur-nut DEL-uh-gut",
+        "usage": "Bir toplantıda asıl temsilcinin yerini alan kişi.",
+        "collocations": [
+          "find an alternate delegate",
+          "act as an alternate delegate"
+        ],
+        "recognize": [
+          "An alternate delegate can sign the attendance sheet. «alternate delegate» ne anlama geliyor?",
+          "yedek temsilci",
+          "oturum başkanı",
+          "iptal edilen görüşme",
+          "Bir toplantıda asıl temsilcinin yerini alan kişi."
+        ],
+        "recall": [
+          "«Yedek temsilci» anlamındaki İngilizce ifadeyi yaz.",
+          "alternate delegate"
+        ],
+        "use": "Kulüpte hastalanan bir gönüllü için geçici olarak kimin görev alacağını yaz."
+      },
+      "additionalWords": [
+        {
+          "term": "dial-in details",
+          "meaning": "telefonla katılım bilgileri",
+          "example": "The dial-in details came in a separate email.",
+          "pronunciation": "DY-ul-in DEE-taylz",
+          "usage": "Uzaktan telefon bağlantısı için gerekli numara ve kod gibi bilgiler.",
+          "collocations": [
+            "send the dial-in details",
+            "check the dial-in details"
+          ],
+          "recognize": [
+            "The dial-in details came in a separate email. «dial-in details» ne anlama geliyor?",
+            "telefonla katılım bilgileri",
+            "geri arama saati",
+            "oda numarası",
+            "Uzaktan telefon bağlantısı için gerekli numara ve kod gibi bilgiler."
+          ],
+          "recall": [
+            "«Telefonla katılım bilgileri» ifadesini yaz.",
+            "dial-in details"
+          ],
+          "use": "Kütüphane toplantısına uzaktan katılacak biri için gerekli bilgileri iste."
+        },
+        {
+          "term": "circle back",
+          "meaning": "konuya daha sonra dönmek",
+          "example": "I can circle back once the host replies.",
+          "pronunciation": "SUR-kul bak",
+          "usage": "Bir konuya konuşmada ya da bir takip mesajında geri dönmek.",
+          "collocations": [
+            "circle back tomorrow",
+            "circle back after lunch"
+          ],
+          "recognize": [
+            "I can circle back once the host replies. «circle back» ne anlama geliyor?",
+            "konuya daha sonra dönmek",
+            "görüşmeyi iptal etmek",
+            "bağlantıyı paylaşmak",
+            "Bir konuya konuşmada ya da bir takip mesajında geri dönmek."
+          ],
+          "recall": [
+            "«Konuya daha sonra dönmek» ifadesini yaz.",
+            "circle back"
+          ],
+          "use": "Bir sahne provası için saat kesinleşince konuya döneceğini söyle."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "alternate delegate",
+          "cue": "Toplantıya bir temsilcinin yerine katılan kişi."
+        }
+      ],
+      "writing": {
+        "prompt": "Bir klinik gönüllüsü için cuma görüşmesini ilet. Gönüllü gelebilir. İşaret dili tercümanının uzaktan katılıp katılamayacağını sordu. Klinik henüz bağlantı bilgilerini göndermedi.",
+        "sample": "Ari can attend the clinic meeting on Friday. Ari asked whether the interpreter could join remotely. We still need the dial-in details from the clinic. I can circle back when they reply.",
+        "revision": "Kesinleşmiş zaman ile tercüman sorusunu ayrı cümlelere al.",
+        "criteria": [
+          "Dolaylı soru düz cümle sırasını koruyor.",
+          "Belirsiz katılım onaylanmış gibi aktarılmıyor."
+        ]
+      },
+      "input": {
+        "text": "Nora: I can attend at two on Wednesday. If the safety briefing runs late, may I send an alternate delegate? Pat: Wednesday at two is booked. I will check with security whether another person can sign for your department. I have your room number, but I do not have the dial-in details yet.",
+        "reading": [
+          "Kesinleşen hangisi?",
+          "Çarşamba saat iki",
+          "Başka birinin imzası",
+          "Telefon bağlantısı",
+          "Wednesday at two is booked",
+          "Wednesday at two is booked"
+        ],
+        "transcript": "First source. Nora: I can attend at two on Wednesday. If the safety briefing runs late, may I send an alternate delegate? Pat: Wednesday at two is booked. I will check with security whether another person can sign for your department. I have your room number, but I do not have the dial-in details yet.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Pat neyi kontrol edecek?",
+          "Vekilin imza atıp atamayacağını",
+          "Nora'nın oda numarasını",
+          "Tatbikatın ertesi güne kalıp kalmadığını",
+          "whether another person can sign",
+          "whether another person can sign"
+        ],
+        "detail": [
+          "Hangi bilgi eksik?",
+          "Telefonla katılım bilgileri",
+          "Oda numarası",
+          "Görüşmenin günü",
+          "do not have the dial-in details yet",
+          "do not have the dial-in details yet"
+        ]
+      },
+      "retry": {
+        "text": "Mei: Thursday at noon works for the poster review. Can the design apprentice join as well? Ethan: I have reserved the side room for Thursday at noon. The room seats only four, so I will ask the host about the apprentice. The display cable is already at reception.",
+        "reading": [
+          "Oda hangi zaman için ayrıldı?",
+          "Perşembe öğlen",
+          "Cuma öğlen",
+          "Perşembe akşam",
+          "reserved the side room for Thursday at noon",
+          "reserved the side room for Thursday at noon"
+        ],
+        "transcript": "Different case. Mei: Thursday at noon works for the poster review. Can the design apprentice join as well? Ethan: I have reserved the side room for Thursday at noon. The room seats only four, so I will ask the host about the apprentice. The display cable is already at reception.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Henüz yanıtlanmamış soru hangisi?",
+          "Çırağın katılımı",
+          "Odanın ayrılması",
+          "Kablonun yeri",
+          "I will ask the host about the apprentice",
+          "I will ask the host about the apprentice"
+        ],
+        "detail": [
+          "Kablo nerede?",
+          "Resepsiyonda",
+          "Oturum odasında",
+          "Çırağın yanında",
+          "cable is already at reception",
+          "cable is already at reception"
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Bir başkasının uygunluğunu ve açıklığa kavuşmamış sorusunu aktar.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir komşu toplantısı için bir kişinin gelebileceğini söyle, yanında misafir getirip getiremeyeceği sorusunu aktar ve bağlantı bilgisini iste.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Bir başkasının uygunluğunu ve açıklığa kavuşmamış sorusunu aktar.",
+      "genres": {
+        "reading": "mesaj dizisi",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "en.process-checklist",
+      "level": "B1",
+      "outcome": "B1.process-checklist",
+      "prerequisite": [
+        "en.instruction-handoff"
+      ],
+      "title": "Bir görevin başlangıç ve bitiş kontrolü",
+      "objective": "Bir işlemin öncesini, sonrasını ve yapılması gerekli son kontrolü aktar.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "once + şimdiki zamanla adımı başlatan olay",
+        "Son kontrolü make sure ile bildirme"
+      ],
+      "situation": "Topluluk mutfağındaki bir vardiyayı devrediyorsun. Yeni kişi işi ilk defa yapacak.",
+      "bridge": "Daha önce before ve after ile sırayı gösterdin. Şimdi once + şimdiki zamanla diğer adımı başlatan koşulu ver ve sonuç kontrolünü yaz.",
+      "models": [
+        {
+          "phrase": "Once the hatch is open, clear the counter.",
+          "explanation": "Once, ilk olay gerçekleştiğinde sonraki adımın başlayacağını gösterir. Geleceğe dönük talimatta once yan cümlesi şimdiki zaman, ana cümle emir alabilir."
+        },
+        {
+          "phrase": "Make sure that the record includes the time.",
+          "explanation": "Make sure that sonrasındaki cümle, kontrol edilecek sonucu özne ve fiille belirtir. That kullanılmadan da söylenebilir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "once + şimdiki zamanla adımı başlatan olay",
+          "incorrect": "Once the hatch will be open, clear the counter.",
+          "correct": "Once the hatch is open, clear the counter.",
+          "explanation": "Once, ilk olay gerçekleştiğinde sonraki adımın başlayacağını gösterir. Geleceğe dönük talimatta once yan cümlesi şimdiki zaman, ana cümle emir alabilir.",
+          "guided": [
+            [
+              "Once the light ___ green, start the pump. (turn)",
+              "turns"
+            ],
+            [
+              "Once the printer ___ ready, press the blue button. (be)",
+              "is"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Sayaç durunca numarayı not et» yaz. Once ile başla.",
+              "Once the meter stops, write down the number."
+            ],
+            [
+              "«Makbuz çıkınca müşteriyi ara» yaz. Once ile başla.",
+              "Once the receipt prints, call the customer."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir sergide «Boya kuruyunca çerçeveyi taşı» yaz. Once ile başla.",
+              "Once the paint dries, move the frame."
+            ],
+            [
+              "Bir kafede «Su kaynayınca ocağı kapat» yaz. Once ile başla.",
+              "Once the water boils, turn off the stove."
+            ]
+          ]
+        },
+        {
+          "label": "Son kontrolü make sure ile bildirme",
+          "incorrect": "Make sure that includes the record the time.",
+          "correct": "Make sure that the record includes the time.",
+          "explanation": "Make sure that sonrasındaki cümle, kontrol edilecek sonucu özne ve fiille belirtir. That kullanılmadan da söylenebilir.",
+          "guided": [
+            [
+              "«Make sure that the gate … (be) closed» cümlesini yaz.",
+              "Make sure that the gate is closed."
+            ],
+            [
+              "«Make sure that both names … (appear)» cümlesini yaz.",
+              "Make sure that both names appear."
+            ]
+          ],
+          "transfer": [
+            [
+              "«Işıkların kapalı olduğundan emin ol» yaz.",
+              "Make sure that the lights are off.",
+              "Make sure the lights are off."
+            ],
+            [
+              "«Kutuda etiket olduğundan emin ol» yaz.",
+              "Make sure that the box has a label.",
+              "Make sure the box has a label."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir teknede «Can yeleklerinin kuru olduğundan emin ol» yaz.",
+              "Make sure that the life jackets are dry."
+            ],
+            [
+              "Bir atölyede «Alet çantasının kilitli olduğundan emin ol» yaz.",
+              "Make sure that the toolbox is locked."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "sign-out sheet",
+        "meaning": "ödünç alma kayıt çizelgesi",
+        "example": "Put your name on the sign-out sheet before taking a ladder.",
+        "pronunciation": "SYN-out sheet",
+        "usage": "Ödünç alan kişinin imzaladığı belge.",
+        "collocations": [
+          "complete the sign-out sheet",
+          "check the sign-out sheet"
+        ],
+        "recognize": [
+          "Put your name on the sign-out sheet before taking a ladder. «sign-out sheet» ne anlama geliyor?",
+          "ödünç alma kayıt çizelgesi",
+          "toplantı takvimi",
+          "alarm kılavuzu",
+          "Ödünç alan kişinin imzaladığı belge."
+        ],
+        "recall": [
+          "«Ödünç alma kayıt çizelgesi» ifadesini yaz.",
+          "sign-out sheet"
+        ],
+        "use": "Gönüllüden ödünç aldığı uzatma kablosunu çizelgeye yazmasını iste."
+      },
+      "additionalWords": [
+        {
+          "term": "wipe down",
+          "meaning": "yüzeyi silerek temizlemek",
+          "example": "Wipe down the bench before the next class.",
+          "pronunciation": "WYP down",
+          "usage": "Masa, tezgâh gibi bir yüzeyin tamamını silmek.",
+          "collocations": [
+            "wipe down a table",
+            "wipe down the tray"
+          ],
+          "recognize": [
+            "Wipe down the bench before the next class. «wipe down» ne anlama geliyor?",
+            "yüzeyi silerek temizlemek",
+            "üstünü örtmek",
+            "yerinden kaldırmak",
+            "Masa, tezgâh gibi bir yüzeyin tamamını silmek."
+          ],
+          "recall": [
+            "«Yüzeyi silerek temizlemek» ifadesini yaz.",
+            "wipe down"
+          ],
+          "use": "Doğrama tahtasının temizlenmesi için kısa bir talimat yaz."
+        },
+        {
+          "term": "spare set",
+          "meaning": "yedek takım",
+          "example": "The spare set of keys is in a sealed envelope.",
+          "pronunciation": "SPAIR set",
+          "usage": "Bir grup eşyanın kullanım için ek takımı.",
+          "collocations": [
+            "keep a spare set",
+            "label the spare set"
+          ],
+          "recognize": [
+            "The spare set of keys is in a sealed envelope. «spare set» ne anlama geliyor?",
+            "yedek takım",
+            "son kontrol",
+            "tek kullanımlık kap",
+            "Bir grup eşyanın kullanım için ek takımı."
+          ],
+          "recall": [
+            "«Yedek takım» ifadesini yaz.",
+            "spare set"
+          ],
+          "use": "Bir sahne ekibine yedek mikrofon takımının nerede olduğunu bildir."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "sign-out sheet",
+          "cue": "Bir malzemeyi kimin ödünç aldığına dair çizelge."
+        }
+      ],
+      "writing": {
+        "prompt": "Bir pansiyon mutfağına üç adımlı devir notu yaz. Zemin temizlenmeden çöpü çıkar. Bitirince bezi as. Dış kapının kapandığını kontrol ettir.",
+        "sample": "Before cleaning the floor, take out the rubbish. Once the floor is clean, hang the cloth by the sink. Make sure that the outside door is closed.",
+        "revision": "İlk adımın zamanını ve ikinci adımı başlatan koşulu ayır. Kapanış kontrolünü son cümlede belirt.",
+        "criteria": [
+          "İşi yapacak kişi her iki adımda da aynı.",
+          "Son kontrol gözle doğrulanabilecek bir durumu söylüyor."
+        ]
+      },
+      "input": {
+        "text": "Before taking a knife, put your name on the sign-out sheet by the sink. Once the vegetables are ready, wipe down the cutting board. Leave clean knives in the rack. Make sure that the drawer with the spare set is locked before you go home.",
+        "reading": [
+          "Bıçak almadan önce ne yapılır?",
+          "Ödünç çizelgesine ad yazılır",
+          "Yedek çekmece açılır",
+          "Tezgâh taşınır",
+          "put your name on the sign-out sheet",
+          "put your name on the sign-out sheet"
+        ],
+        "transcript": "First source. Before taking a knife, put your name on the sign-out sheet by the sink. Once the vegetables are ready, wipe down the cutting board. Leave clean knives in the rack. Make sure that the drawer with the spare set is locked before you go home.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Sebzeler hazır olduğunda sırada ne var?",
+          "Tahtayı silmek",
+          "Bıçağı ödünç almak",
+          "Eve gitmek",
+          "Once the vegetables are ready, wipe down the cutting board",
+          "Once the vegetables are ready, wipe down the cutting board"
+        ],
+        "detail": [
+          "Çıkarken ne kontrol edilir?",
+          "Yedek çekmecenin kilidi",
+          "Sebze miktarı",
+          "Lavabonun ışıkları",
+          "the drawer with the spare set is locked",
+          "the drawer with the spare set is locked"
+        ]
+      },
+      "retry": {
+        "text": "Before starting the school projector, move the laptop to the front desk. Once the final slide is off the screen, unplug the cable from the laptop. Leave the cable on the front desk. Make sure that the remote is back in its box beside the door.",
+        "reading": [
+          "Projektörü açmadan önce ne yapılır?",
+          "Bilgisayar ön masaya taşınır",
+          "Kablo çekilir",
+          "Kutu arka sıraya taşınır",
+          "move the laptop to the front desk",
+          "move the laptop to the front desk"
+        ],
+        "transcript": "Different case. Before starting the school projector, move the laptop to the front desk. Once the final slide is off the screen, unplug the cable from the laptop. Leave the cable on the front desk. Make sure that the remote is back in its box beside the door.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Kablo ne zaman çıkarılır?",
+          "Son slayt ekrandan kalkınca",
+          "İlk slayttan önce",
+          "Kutu açıldığında",
+          "Once the final slide is off the screen, unplug the cable",
+          "Once the final slide is off the screen, unplug the cable"
+        ],
+        "detail": [
+          "Kumanda nerede olmalı?",
+          "Kapının yanındaki kutuda",
+          "Bilgisayarın üstünde",
+          "Ön masanın altında",
+          "back in its box beside the door",
+          "back in its box beside the door"
+        ]
+      },
+      "approach": "sequence",
+      "readingUse": "Bir işlemin öncesini, sonrasını ve yapılması gerekli son kontrolü aktar.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Toplantı odasını bir sonraki gruba bırakacak kişiye iki sıralı iş ve bir kapanış kontrolü söyle.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Bir işlemin öncesini, sonrasını ve yapılması gerekli son kontrolü aktar.",
+      "genres": {
+        "reading": "işlem çizelgesi",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "en.practical-feedback",
+      "level": "B1",
+      "outcome": "B1.practical-feedback",
+      "prerequisite": [
+        "en.education-talk",
+        "en.schedule-uncertainty"
+      ],
+      "title": "Uygulanabilir geri bildirim ver",
+      "objective": "Bir uygulamanın yerine somut bir hareket öner ve neyi kolaylaştıracağını belirt.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "Alternatif eylemi instead of + -ing ile önerme",
+        "Amacı so that + özne ve can ile belirtme"
+      ],
+      "situation": "Yeni bir görevlinin teslim notu anlaşılamıyor. Bir sonraki sefer uygulayabileceği küçük bir değişiklik yaz.",
+      "bridge": "Instead of sonrasında eylemi -ing ile belirt. So that sonrasında önerinin kime nasıl yardım edeceğini açıkla.",
+      "models": [
+        {
+          "phrase": "Instead of listing names, group the tasks by room.",
+          "explanation": "Instead of bir alternatif sunar. Eylemin adı olarak -ing kullanılır."
+        },
+        {
+          "phrase": "Put the code first so that guests can find it.",
+          "explanation": "So that ile amaç belirtilir. Sonrasında özne ve can gibi bir kip kullanabilirsin."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "Alternatif eylemi instead of + -ing ile önerme",
+          "incorrect": "Instead of list names, group the tasks by room.",
+          "correct": "Instead of listing names, group the tasks by room.",
+          "explanation": "Instead of bir alternatif sunar. Eylemin adı olarak -ing kullanılır.",
+          "guided": [
+            [
+              "«Instead of … (send) a long email, make a short list» cümlesini tamamla.",
+              "Instead of sending a long email, make a short list."
+            ],
+            [
+              "«Instead of … (print) the notice, pin it online» cümlesini tamamla.",
+              "Instead of printing the notice, pin it online."
+            ]
+          ],
+          "transfer": [
+            [
+              "«Beklemek yerine yardım iste» yaz.",
+              "Instead of waiting, ask for help."
+            ],
+            [
+              "«Adresleri kopyalamak yerine bağlantıyı paylaş» yaz.",
+              "Instead of copying the addresses, share the link."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir oyunda «Yönü tahmin etmek yerine haritayı aç» yaz.",
+              "Instead of guessing the direction, open the map."
+            ],
+            [
+              "Bir büfede «Çorbayı atmak yerine tarihini etiketle» yaz.",
+              "Instead of throwing away the soup, label it with the date."
+            ]
+          ]
+        },
+        {
+          "label": "Amacı so that + özne ve can ile belirtme",
+          "incorrect": "Put the code first so that find it guests.",
+          "correct": "Put the code first so that guests can find it.",
+          "explanation": "So that ile amaç belirtilir. Sonrasında özne ve can gibi bir kip kullanabilirsin.",
+          "guided": [
+            [
+              "«Use big letters so that visitors … (can read) the sign» cümlesini tamamla.",
+              "Use big letters so that visitors can read the sign."
+            ],
+            [
+              "«Put the map online so that we … (can check) the route» cümlesini tamamla.",
+              "Put the map online so that we can check the route."
+            ]
+          ],
+          "transfer": [
+            [
+              "«Resmi gönder ki Mia renkleri karşılaştırabilsin» yaz.",
+              "Send the picture so that Mia can compare the colours.",
+              "Send the picture so that Mia can compare the colors."
+            ],
+            [
+              "«Çantayı açık bırak ki herkes etiketi görebilsin» yaz.",
+              "Leave the bag open so that everyone can see the label."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir müzede «Tarihleri yaz ki öğrenciler olayları sıralayabilsin» yaz.",
+              "Write the dates so that students can order the events."
+            ],
+            [
+              "Bir bakım evinde «Telefonu şarja tak ki gece ekibi kullanabilsin» yaz.",
+              "Charge the phone so that the night team can use it."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "step-by-step guide",
+        "meaning": "adım adım kılavuz",
+        "example": "A step-by-step guide is useful for first-time volunteers.",
+        "pronunciation": "STEP-by-step gyd",
+        "usage": "İşlemi sırayla gösteren kılavuz.",
+        "collocations": [
+          "write a step-by-step guide",
+          "follow a step-by-step guide"
+        ],
+        "recognize": [
+          "A step-by-step guide is useful for first-time volunteers. «step-by-step guide» ne anlama geliyor?",
+          "adım adım kılavuz",
+          "geç teslim notu",
+          "gerçek zamanlı sayaç",
+          "İşlemi sırayla gösteren kılavuz."
+        ],
+        "recall": [
+          "«Adım adım kılavuz» ifadesini yaz.",
+          "step-by-step guide"
+        ],
+        "use": "Yeni sahne görevlilerine bir işlemin adımlarını açıklayacak belgeyi iste."
+      },
+      "additionalWords": [
+        {
+          "term": "miss a step",
+          "meaning": "bir adımı atlamak",
+          "example": "People may miss a step when the instructions are read too quickly.",
+          "pronunciation": "mis uh step",
+          "usage": "İşlemin bir parçasını yanlışlıkla yapmamak.",
+          "collocations": [
+            "easy to miss a step",
+            "check you did not miss a step"
+          ],
+          "recognize": [
+            "People may miss a step when the instructions are read too quickly. «miss a step» ne anlama geliyor?",
+            "bir adımı atlamak",
+            "işi erkenden bitirmek",
+            "düzenli çalışmak",
+            "İşlemin bir parçasını yanlışlıkla yapmamak."
+          ],
+          "recall": [
+            "«Bir adımı atlamak» ifadesini yaz.",
+            "miss a step"
+          ],
+          "use": "Onarım kılavuzunda neden sayıları yazdığını bu ifadeyle açıkla."
+        },
+        {
+          "term": "put into practice",
+          "meaning": "uygulamaya koymak",
+          "example": "The team put the tip into practice during training.",
+          "pronunciation": "put IN-too PRAK-tis",
+          "usage": "Bir fikri ya da öğrenilen şeyi denemek veya kullanmak.",
+          "collocations": [
+            "put advice into practice",
+            "put the idea into practice"
+          ],
+          "recognize": [
+            "The team put the tip into practice during training. «put into practice» ne anlama geliyor?",
+            "uygulamaya koymak",
+            "görevi geri çevirmek",
+            "adımları karıştırmak",
+            "Bir fikri ya da öğrenilen şeyi denemek veya kullanmak."
+          ],
+          "recall": [
+            "«Uygulamaya koymak» ifadesini yaz.",
+            "put into practice"
+          ],
+          "use": "Bir spor antrenmanında aldığın öneriyi ne zaman deneyeceğini yaz."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "step-by-step",
+          "cue": "Eylem sırasını adım adım veren."
+        }
+      ],
+      "writing": {
+        "prompt": "Kütüphanede kullanıcılar çalışma odası rezervasyonunun son adımını unutuyor. Hatırlatmak için nereye ne koyacağını ve bunun kullanıcıya nasıl yardım edeceğini yaz.",
+        "sample": "Instead of sending a second email, put a reminder next to the booking button. Keep the confirmation step in bold so that users can see it before they leave the page.",
+        "revision": "İki seçeneğin farkını somutlaştır ve hatırlatmanın amacını belirt.",
+        "criteria": [
+          "Öneri uygulanabilir bir değişiklik içeriyor.",
+          "Amaç cümlesi doğru kişiye ve eyleme bağlanıyor."
+        ]
+      },
+      "input": {
+        "text": "Leah: Volunteers keep weighing the parcels, then forgetting to record the weights. Milo: Instead of keeping the notebook on the shelf, leave it next to the scale. Put a short step-by-step guide on the wall so that new volunteers can check the order without asking.",
+        "reading": [
+          "Sorun ne?",
+          "Ağırlıklar yazılmıyor",
+          "Terazi bozuk",
+          "Koliler teslim edilmiyor",
+          "forgetting to record the weights",
+          "forgetting to record the weights"
+        ],
+        "transcript": "First source. Leah: Volunteers keep weighing the parcels, then forgetting to record the weights. Milo: Instead of keeping the notebook on the shelf, leave it next to the scale. Put a short step-by-step guide on the wall so that new volunteers can check the order without asking.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Defter nereye götürülmeli?",
+          "Terazinin yanına",
+          "Rafın üstüne",
+          "Duvar panosuna",
+          "leave it next to the scale",
+          "leave it next to the scale"
+        ],
+        "detail": [
+          "Duvardaki kılavuzun amacı ne?",
+          "İş sırasını bağımsız kontrol etmek",
+          "Defteri kilitlemek",
+          "Paketin ağırlığını değiştirmek",
+          "check the order without asking",
+          "check the order without asking"
+        ]
+      },
+      "retry": {
+        "text": "Inez: Customers are queuing near the wrong exit. The notice says to collect orders at the side window, but the important words are on the last line. Ahmed: Put the window number on the first line so that customers can read it from the queue. Instead of moving the window, move the sign.",
+        "reading": [
+          "Yanlış yerde bekleyenler kim?",
+          "Müşteriler",
+          "Çalışanlar",
+          "Kuryeler",
+          "Customers are queuing near the wrong exit",
+          "Customers are queuing near the wrong exit"
+        ],
+        "transcript": "Different case. Inez: Customers are queuing near the wrong exit. The notice says to collect orders at the side window, but the important words are on the last line. Ahmed: Put the window number on the first line so that customers can read it from the queue. Instead of moving the window, move the sign.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "İlk satıra ne konacak?",
+          "Pencere numarası",
+          "Çıkışın kilit kodu",
+          "Son sipariş tarihi",
+          "Put the window number on the first line",
+          "Put the window number on the first line"
+        ],
+        "detail": [
+          "Taşınacak nesne ne?",
+          "Tabela",
+          "Pencere",
+          "Tezgâh",
+          "move the sign",
+          "move the sign"
+        ]
+      },
+      "approach": "dialogue",
+      "readingUse": "Bir uygulamanın yerine somut bir hareket öner ve neyi kolaylaştıracağını belirt.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir fotoğraf atölyesinin katılımcıları dosyaları yanlış yere yüklüyor. Ev sahibine uygulanabilir bir değişiklik ve sebebini söyle.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Bir uygulamanın yerine somut bir hareket öner ve neyi kolaylaştıracağını belirt.",
+      "genres": {
+        "reading": "geri bildirim diyalog",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    },
+    {
+      "id": "en.claim-accountability",
+      "level": "B2",
+      "outcome": "B2.claim-accountability",
+      "prerequisite": [
+        "en.fact-opinion-attribution",
+        "en.confidence-correction"
+      ],
+      "title": "Bir iddiaya kimin ne dediğini yaz",
+      "objective": "Bir kabulü veya reddi atfet ve kayıtların neyi doğruladığını sınırla.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "admit / deny + -ing",
+        "as for ile açık kalan ayrı konuyu belirtme"
+      ],
+      "situation": "Bir vardiya kaydının silindiği söyleniyor. İnceleme notu kişilerin beyanını ve kaydın gösterdiğini ayrı tutmalı.",
+      "bridge": "Admit ve deny sonrasında eylemi -ing biçimiyle ver. As for ile açık kalan ayrı soruya geç.",
+      "models": [
+        {
+          "phrase": "The clerk admitted changing the label.",
+          "explanation": "Admit doing veya admit to doing bir eylemi kabul etmektir. Deny doing ise eylemi reddeder."
+        },
+        {
+          "phrase": "As for the missing form, the record tells us nothing.",
+          "explanation": "As for sonrasında isim öbeği gelir. Birbiriyle ilişkili iki inceleme konusunu ayırabilir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "admit / deny + -ing",
+          "incorrect": "The clerk admitted to change the label.",
+          "correct": "The clerk admitted changing the label.",
+          "explanation": "Admit doing veya admit to doing bir eylemi kabul etmektir. Deny doing ise eylemi reddeder.",
+          "guided": [
+            [
+              "Dan admitted ___ the labels. (change)",
+              "changing"
+            ],
+            [
+              "Eva denied ___ the report. (download)",
+              "downloading"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Görevli kopyayı attığını kabul etti» yaz.",
+              "The clerk admitted throwing away the copy.",
+              "The clerk admitted to throwing away the copy."
+            ],
+            [
+              "«Bekçi kapıyı açtığını reddetti» yaz.",
+              "The guard denied opening the gate."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir klinikte «Asistan saati değiştirdiğini reddetti» yaz.",
+              "The assistant denied changing the time."
+            ],
+            [
+              "Bir kafede «Müdür tarihi yazmadığını kabul etti» yaz.",
+              "The manager admitted not writing down the date.",
+              "The manager admitted to not writing down the date."
+            ]
+          ]
+        },
+        {
+          "label": "as for ile açık kalan ayrı konuyu belirtme",
+          "incorrect": "As for about the missing form, the record tells us nothing.",
+          "correct": "As for the missing form, the record tells us nothing.",
+          "explanation": "As for sonrasında isim öbeği gelir. Birbiriyle ilişkili iki inceleme konusunu ayırabilir.",
+          "guided": [
+            [
+              "___ the missing key, ask reception. (Anahtara gelince)",
+              "As for"
+            ],
+            [
+              "As ___ the access code, nobody has checked it.",
+              "for"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Fotoğrafa gelince, kimse onu incelemedi» yaz.",
+              "As for the photograph, nobody has examined it.",
+              "As for the photo, nobody has examined it."
+            ],
+            [
+              "«Yükleme saatine gelince, elimizde kayıt yok» yaz.",
+              "As for the upload time, we have no record."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir spor salonunda «Yedek kapıya gelince, hâlâ kilitli» yaz.",
+              "As for the side door, it is still locked."
+            ],
+            [
+              "Bir okulda «Dünkü uyarıya gelince, yanlış sınıfa gitti» yaz.",
+              "As for yesterday's notice, it went to the wrong class."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "audit trail",
+        "meaning": "değişikliklerin izini gösteren kayıt",
+        "example": "The audit trail lists each change separately.",
+        "pronunciation": "AW-dit trayl",
+        "usage": "Değişiklikleri sonradan incelemeyi sağlayan kayıt dizisi.",
+        "collocations": [
+          "inspect an audit trail",
+          "preserve the audit trail"
+        ],
+        "recognize": [
+          "The audit trail lists each change separately. «audit trail» ne anlama geliyor?",
+          "değişikliklerin izini gösteren kayıt",
+          "tekrar kullanılan belge",
+          "tutanak başlığı",
+          "Değişiklikleri sonradan incelemeyi sağlayan kayıt dizisi."
+        ],
+        "recall": [
+          "«Değişikliklerin izini gösteren kayıt» ifadesini yaz.",
+          "audit trail"
+        ],
+        "use": "Bir üyelik formu değiştiğinde hangi kaydın korunacağını belirt."
+      },
+      "additionalWords": [
+        {
+          "term": "withdraw a claim",
+          "meaning": "bir iddiayı geri çekmek",
+          "example": "The supervisor withdrew a claim after checking the original schedule.",
+          "pronunciation": "with-DRAW uh klaym",
+          "usage": "Yeni bilgi nedeniyle bir iddiayı artık savunmamak.",
+          "collocations": [
+            "withdraw a claim publicly",
+            "ask someone to withdraw a claim"
+          ],
+          "recognize": [
+            "The supervisor withdrew a claim after checking the original schedule. «withdraw a claim» ne anlama geliyor?",
+            "bir iddiayı geri çekmek",
+            "bir soruyu yinelemek",
+            "bir ayrıntıyı saklamak",
+            "Yeni bilgi nedeniyle bir iddiayı artık savunmamak."
+          ],
+          "recall": [
+            "«Bir iddiayı geri çekmek» ifadesini yaz.",
+            "withdraw a claim"
+          ],
+          "use": "Bir kulübün yanlış aidat suçlamasını ne zaman geri çekeceğini yaz."
+        },
+        {
+          "term": "account for a discrepancy",
+          "meaning": "bir tutarsızlığı açıklamak",
+          "example": "The extra booking may account for a discrepancy in the total.",
+          "pronunciation": "uh-KOUNT for uh dih-SKREP-un-see",
+          "usage": "İki kayıt arasındaki farkın nedenini açıklamak.",
+          "collocations": [
+            "try to account for a discrepancy",
+            "help account for a discrepancy"
+          ],
+          "recognize": [
+            "The extra booking may account for a discrepancy in the total. «account for a discrepancy» ne anlama geliyor?",
+            "bir tutarsızlığı açıklamak",
+            "bir işlemi onaylamak",
+            "bir özet okumak",
+            "İki kayıt arasındaki farkın nedenini açıklamak."
+          ],
+          "recall": [
+            "«Bir tutarsızlığı açıklamak» ifadesini a ile yaz.",
+            "account for a discrepancy"
+          ],
+          "use": "Bir kütüphane rafı ile envanteri arasındaki farkı açıklayabilecek bir kayıt öner."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "audit trail",
+          "cue": "Bir değişikliğin kim tarafından ne zaman yapıldığını gösteren kayıt dizisi."
+        }
+      ],
+      "writing": {
+        "prompt": "Spor salonundaki giriş kaydı hakkında inceleme notu yaz. Görevli kart numarasını düzelttiğini kabul ediyor, geçişi kaldırdığını reddediyor. Değişiklik kaydı geçişin kaldığını gösteriyor. Kâğıt form eksik.",
+        "sample": "The receptionist admitted correcting the card number but denied removing the visit. The audit trail shows the old number being replaced at 08:16 and the same visit remaining visible after the change. The club can withdraw a claim that the receptionist deleted the visit. That conclusion covers the electronic record only. As for the missing paper form, neither the audit trail nor the receptionist's statement accounts for its absence. Please ask the staff who closed the desk last night whether the forms were moved to the new cabinet before we record an explanation.",
+        "revision": "Görevlinin sözlerini ve elektronik kayıttan çıkan sonucu farklı cümlelerde belirt.",
+        "criteria": [
+          "Kabul, ret ve doğrulanmış işlem doğru kişiye veya kaynağa bağlanıyor.",
+          "Kâğıt formun yeri için doğrulanabilir bir takip adımı var."
+        ]
+      },
+      "input": {
+        "text": "The coordinator reported that a handover entry had disappeared. Sal admitted editing the name of the evening volunteer, but denied removing the entry. The audit trail shows a name change at 17:42 and no deletion. A separate export created at 17:00 never contained the entry in the first place. Its filename includes the right date, so the coordinator initially treated it as the final export. The dashboard still lists the entry under the correct date. There is enough evidence to withdraw the claim about the deletion. As for why the early export was attached to the message, the team has not checked the email workflow.",
+        "reading": [
+          "Silme iddiası için hangi karar destekleniyor?",
+          "İddiayı geri çekmek",
+          "Sal'ı sorumlu tutmak",
+          "Tüm kayıtları silmek",
+          "enough evidence to withdraw the claim about the deletion",
+          "enough evidence to withdraw the claim about the deletion"
+        ],
+        "transcript": "First source. The coordinator reported that a handover entry had disappeared. Sal admitted editing the name of the evening volunteer, but denied removing the entry. The audit trail shows a name change at 17:42 and no deletion. A separate export created at 17:00 never contained the entry in the first place. Its filename includes the right date, so the coordinator initially treated it as the final export. The dashboard still lists the entry under the correct date. There is enough evidence to withdraw the claim about the deletion. As for why the early export was attached to the message, the team has not checked the email workflow.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Sal neyi kabul etti?",
+          "Bir adı değiştirdiğini",
+          "Dışa aktarımı yaptığını",
+          "Vardiya satırını sildiğini",
+          "Sal admitted editing the name",
+          "Sal admitted editing the name"
+        ],
+        "detail": [
+          "Hangi süreç hâlâ incelenmedi?",
+          "E-posta iş akışı",
+          "Saat kaydı",
+          "Pano tarihi",
+          "team has not checked the email workflow",
+          "team has not checked the email workflow"
+        ]
+      },
+      "retry": {
+        "text": "The treasurer accused a volunteer of deleting a donation. Mira admitted moving the entry to a different month, but denied deleting it. The donation still appears in the yearly total and in the following month's ledger. As for the missing original receipt, the ledger cannot explain where the paper copy went.",
+        "reading": [
+          "Bağışa ne olmuş?",
+          "Başka bir aya taşınmış",
+          "Toplamdan silinmiş",
+          "İki kez eklenmiş",
+          "moving the entry to a different month",
+          "moving the entry to a different month"
+        ],
+        "transcript": "Different case. The treasurer accused a volunteer of deleting a donation. Mira admitted moving the entry to a different month, but denied deleting it. The donation still appears in the yearly total and in the following month's ledger. As for the missing original receipt, the ledger cannot explain where the paper copy went.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Bağışı yıllık toplamda görebiliyor muyuz?",
+          "Evet",
+          "Hayır",
+          "Metin söylemiyor",
+          "still appears in the yearly total",
+          "still appears in the yearly total"
+        ],
+        "detail": [
+          "Açık kalan soru ne?",
+          "Makbuzun nerede olduğu",
+          "Yıllık toplamın bulunup bulunmadığı",
+          "Kimin konuştuğu",
+          "cannot explain where the paper copy went",
+          "cannot explain where the paper copy went"
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Bir kabulü veya reddi atfet ve kayıtların neyi doğruladığını sınırla.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir dernek saymanından para girişindeki farkı açıklamasını iste ve bir bulguyu açık kalan sorudan ayır.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Bir kabulü veya reddi atfet ve kayıtların neyi doğruladığını sınırla.",
+      "genres": {
+        "reading": "inceleme raporu",
+        "listening": "yazılı prova",
+        "writing": "karar notu"
+      }
+    },
+    {
+      "id": "en.decision-record",
+      "level": "B2",
+      "outcome": "B2.decision-record",
+      "prerequisite": [
+        "en.evidence-brief"
+      ],
+      "title": "Anlaşma ve itirazı karar kaydına geçir",
+      "objective": "Ortak karar, tek taraflı taahhüt ve sürmekte olan itirazı ayır.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "agree to + yalın fiille eylem kararı",
+        "object to + -ing ile itiraz yazma"
+      ],
+      "situation": "Müze gönüllüleri bir sıra yönetimi denemesine karar verdi. Karar kaydını okuyacak biri henüz kimin hangi işi kabul ettiğini bilmiyor.",
+      "bridge": "Agree to + fiil bir eylemi üstlenmeyi, object to + isim veya -ing bir itirazı belirtir.",
+      "models": [
+        {
+          "phrase": "The host agreed to move the desk.",
+          "explanation": "Birinin bir eylemi yapmayı kabul ettiğini agree to do ile belirt."
+        },
+        {
+          "phrase": "I object to moving the desk outside.",
+          "explanation": "Bu to bir edattır. Eylem adı gerekiyorsa -ing gelir. İtiraz tek başına kararın değiştiğini göstermez."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "agree to + yalın fiille eylem kararı",
+          "incorrect": "The host agreed moving the desk.",
+          "correct": "The host agreed to move the desk.",
+          "explanation": "Birinin bir eylemi yapmayı kabul ettiğini agree to do ile belirt.",
+          "guided": [
+            [
+              "Zoe agreed ___ the map. (print)",
+              "to print"
+            ],
+            [
+              "The team agreed ___ the front door open. (keep)",
+              "to keep"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Operatör kontrol listesini güncellemeyi kabul etti» yaz.",
+              "The operator agreed to update the checklist."
+            ],
+            [
+              "«İki kiracı faturaları paylaşmayı kabul etti» yaz.",
+              "Both tenants agreed to share the bills.",
+              "The two tenants agreed to share the bills."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir sergide «Sanatçı çerçeveyi değiştirmeyi kabul etti» yaz.",
+              "The artist agreed to replace the frame."
+            ],
+            [
+              "Bir trende «Daire yolcuları bilgilendirmeyi kabul etti» cümlesinde daire için «the office» kullan.",
+              "The office agreed to inform the passengers."
+            ]
+          ]
+        },
+        {
+          "label": "object to + -ing ile itiraz yazma",
+          "incorrect": "I object to move the desk outside.",
+          "correct": "I object to moving the desk outside.",
+          "explanation": "Bu to bir edattır. Eylem adı gerekiyorsa -ing gelir. İtiraz tek başına kararın değiştiğini göstermez.",
+          "guided": [
+            [
+              "Sam objects ___ the form. (delete)",
+              "to deleting"
+            ],
+            [
+              "Two members objected to ___ the door. (lock)",
+              "locking"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Görevli aramaların kaydedilmesine itiraz etti» yaz.",
+              "The clerk objected to recording the calls."
+            ],
+            [
+              "«Pia, eski kodun paylaşılmasına itiraz etti» yaz.",
+              "Pia objected to sharing the old code."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir konserde «Yapımcı sanatçıların ücretlerinin açıklanmasına itiraz etti» yaz.",
+              "The producer objected to disclosing the artists' fees."
+            ],
+            [
+              "Bir binada «Komşular posta kutularının kaldırılmasına itiraz etti» yaz.",
+              "The neighbours objected to removing the mailboxes.",
+              "The neighbors objected to removing the mailboxes."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "action owner",
+        "meaning": "kararı uygulamakla sorumlu kişi",
+        "example": "The action owner is listed beside the deadline.",
+        "pronunciation": "AK-shun OH-nur",
+        "usage": "Karar tutanağında sonraki işin takibinden sorumlu kişi.",
+        "collocations": [
+          "name an action owner",
+          "confirm the action owner"
+        ],
+        "recognize": [
+          "The action owner is listed beside the deadline. «action owner» ne anlama geliyor?",
+          "kararı uygulamakla sorumlu kişi",
+          "toplantı izleyicisi",
+          "satış temsilcisi",
+          "Karar tutanağında sonraki işin takibinden sorumlu kişi."
+        ],
+        "recall": [
+          "«Kararı uygulamakla sorumlu kişi» ifadesini yaz.",
+          "action owner"
+        ],
+        "use": "Bir çeviri bittiğinde yayımlama işinden kimin sorumlu olduğunu sor."
+      },
+      "additionalWords": [
+        {
+          "term": "leave an item open",
+          "meaning": "bir gündem maddesini açık bırakmak",
+          "example": "We will leave an item open if it needs a separate decision.",
+          "pronunciation": "leev an EYE-tum OH-pun",
+          "usage": "Karar verilmemiş bir maddeyi sonraki değerlendirmeye bırakmak.",
+          "collocations": [
+            "leave an item open until Friday",
+            "leave an item open for discussion"
+          ],
+          "recognize": [
+            "We will leave an item open if it needs a separate decision. «leave an item open» ne anlama geliyor?",
+            "bir gündem maddesini açık bırakmak",
+            "gündemi tamamen kapatmak",
+            "bir ürünü ambalajsız bırakmak",
+            "Karar verilmemiş bir maddeyi sonraki değerlendirmeye bırakmak."
+          ],
+          "recall": [
+            "«Bir gündem maddesini açık bırakmak» ifadesini yaz.",
+            "leave an item open"
+          ],
+          "use": "Bir okul toplantısında maliyeti bilinmeyen madde için takip kararı öner."
+        },
+        {
+          "term": "record a reservation",
+          "meaning": "bir çekinceyi kayda geçirmek",
+          "example": "The chair asked the secretary to record a reservation about staffing.",
+          "pronunciation": "rih-KORD uh rez-ur-VAY-shun",
+          "usage": "Bir öneriyle ilgili itiraz veya tereddüdün tutanakta bulunmasını sağlamak.",
+          "collocations": [
+            "record a reservation about the timing",
+            "formally record a reservation"
+          ],
+          "recognize": [
+            "The chair asked the secretary to record a reservation about staffing. «record a reservation» ne anlama geliyor?",
+            "bir çekinceyi kayda geçirmek",
+            "otel rezervasyonu almak",
+            "kararı yürürlüğe koymak",
+            "Bir öneriyle ilgili itiraz veya tereddüdün tutanakta bulunmasını sağlamak."
+          ],
+          "recall": [
+            "«Bir çekinceyi kayda geçirmek» ifadesini yaz.",
+            "record a reservation"
+          ],
+          "use": "Bir vardiya değişikliğinde güvenlik kaygısının tutanağa girmesini iste."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "action owner",
+          "cue": "Bir kararı uygulamakla sorumlu kişi."
+        }
+      ],
+      "writing": {
+        "prompt": "Kütüphane komitesi iki hafta uzatılmış açılış saatini deneyecek. Bea giriş sayısını raporlamayı kabul etti. Omid mevcut vardiyaları değiştirmeye itiraz etti. Kalıcı uygulama hakkında karar alınmadı. Karar tutanağını yaz.",
+        "sample": "The committee agreed to test longer opening hours for two weeks from 6 May. Bea agreed to count visits during the extra hour and will share the figures at the next meeting. The minutes name Bea as the action owner for that report. Omid objected to changing existing shifts, and his reservation should appear alongside the decision. Staff may volunteer for the extra hour during the trial. There is no decision about adopting the change permanently. Please leave the long-term proposal open until the group has seen the visit counts and discussed staffing.",
+        "revision": "Kişi taahhüdünü, grup kararını ve açık maddeyi ayrı yaz.",
+        "criteria": [
+          "İtirazın hedefi doğru aktarılıyor.",
+          "Her eylemin sorumlusu ya da kararın takip zamanı anlaşılır."
+        ]
+      },
+      "input": {
+        "text": "At Tuesday's meeting, the museum volunteers agreed to trial a queue at the west entrance for two Saturday mornings. Noah agreed to print two direction signs by Friday and was listed as the action owner. Mina objected to moving the accessible seating. She accepted the trial itself, provided the chairs stayed next to the lift. The group therefore kept the seating in its original position and put the signs by the far wall. There was no vote on running the trial on Sundays because the Sunday staff had not been consulted. Put the trial dates in the notice and leave the Sunday question open until the supervisors reply.",
+        "reading": [
+          "Grup neyi kabul etti?",
+          "İki cumartesi sabahı denemeyi",
+          "Pazar uygulamasına geçmeyi",
+          "Koltukları taşımayı",
+          "agreed to trial a queue at the west entrance for two Saturday mornings",
+          "agreed to trial a queue at the west entrance for two Saturday mornings"
+        ],
+        "transcript": "First source. At Tuesday's meeting, the museum volunteers agreed to trial a queue at the west entrance for two Saturday mornings. Noah agreed to print two direction signs by Friday and was listed as the action owner. Mina objected to moving the accessible seating. She accepted the trial itself, provided the chairs stayed next to the lift. The group therefore kept the seating in its original position and put the signs by the far wall. There was no vote on running the trial on Sundays because the Sunday staff had not been consulted. Put the trial dates in the notice and leave the Sunday question open until the supervisors reply.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Levhaları kim hazırlayacak?",
+          "Noah",
+          "Mina",
+          "Pazar ekibi",
+          "Noah agreed to print two direction signs",
+          "Noah agreed to print two direction signs"
+        ],
+        "detail": [
+          "Pazar günleri için ne kararlaştırıldı?",
+          "Karar beklemede",
+          "Deneme hemen başlıyor",
+          "Pazar denemesi iptal",
+          "leave the Sunday question open",
+          "leave the Sunday question open"
+        ]
+      },
+      "retry": {
+        "text": "The committee agreed to lend tools on weekdays for one month. Fatima agreed to keep the sign-out book. Lee objected to lending the electric saw because nobody could test it on return. The committee kept the saw out of the pilot and will decide about weekend opening after checking demand.",
+        "reading": [
+          "Bir ay ne denenecek?",
+          "Hafta içi ödünç verme",
+          "Hafta sonu satış",
+          "Elektrikli testere dağıtma",
+          "agreed to lend tools on weekdays for one month",
+          "agreed to lend tools on weekdays for one month"
+        ],
+        "transcript": "Different case. The committee agreed to lend tools on weekdays for one month. Fatima agreed to keep the sign-out book. Lee objected to lending the electric saw because nobody could test it on return. The committee kept the saw out of the pilot and will decide about weekend opening after checking demand.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Lee neye itiraz etti?",
+          "Testerenin ödünç verilmesine",
+          "Defter tutulmasına",
+          "Bir aylık süreye",
+          "Lee objected to lending the electric saw",
+          "Lee objected to lending the electric saw"
+        ],
+        "detail": [
+          "Hangi karar daha sonra ele alınacak?",
+          "Hafta sonu açılışı",
+          "Defterin sorumlusu",
+          "Testerenin pilotta olup olmayacağı",
+          "will decide about weekend opening after checking demand",
+          "will decide about weekend opening after checking demand"
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Ortak karar, tek taraflı taahhüt ve sürmekte olan itirazı ayır.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir okul kulübünde yeni bir deneme, bir gönüllünün üstlendiği iş ve bir üyenin itirazı için kısa karar özeti ver.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Ortak karar, tek taraflı taahhüt ve sürmekte olan itirazı ayır.",
+      "genres": {
+        "reading": "karar raporu",
+        "listening": "yazılı prova",
+        "writing": "karar notu"
+      }
+    },
+    {
+      "id": "en.option-brief",
+      "level": "B2",
+      "outcome": "B2.option-brief",
+      "prerequisite": [
+        "en.evidence-threshold"
+      ],
+      "title": "Koşullara göre iki tercih öner",
+      "objective": "Aynı hedefi sağlayan seçenekleri tercih dili ve gözlemlenebilir bir koşulla karşılaştır.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "would rather + yalın fiil + than",
+        "would prefer A to B ile somut seçenekleri kıyaslama"
+      ],
+      "situation": "Mahalle derneği yaz etkinliğinin gölgeliklerini kiralama ve satın alma arasında karar verecek.",
+      "bridge": "Would rather sonrasında yalın fiil kullan. Would prefer A to B ile iki isim öbeğini karşılaştır.",
+      "models": [
+        {
+          "phrase": "We would rather rent a tent than buy one.",
+          "explanation": "Aynı özne için her iki eylem yalın fiille yazılır."
+        },
+        {
+          "phrase": "I would prefer a refund to a voucher.",
+          "explanation": "İki isim öbeği arasında to kullanılır. İki eylemi kıyaslamak için bu derste would rather biçimini kullan."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "would rather + yalın fiil + than",
+          "incorrect": "We would rather to rent a tent than to buy one.",
+          "correct": "We would rather rent a tent than buy one.",
+          "explanation": "Aynı özne için her iki eylem yalın fiille yazılır.",
+          "guided": [
+            [
+              "We would ___ take the train than fly. (tercih ederiz)",
+              "rather"
+            ],
+            [
+              "I would rather measure ___ guess. (iki eylemi bağla)",
+              "than"
+            ]
+          ],
+          "transfer": [
+            [
+              "«İki kablo almaktansa birini ödünç almayı tercih ederim» yaz.",
+              "I would rather borrow one cable than buy two."
+            ],
+            [
+              "«Her şeyi yeniden yazmaktansa bir not eklemeyi tercih ederiz» yaz.",
+              "We would rather add a note than rewrite everything."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir gezide «Taksi çağırmaktansa yürümeyi tercih ederim» yaz.",
+              "I would rather walk than call a taxi."
+            ],
+            [
+              "Bir atölyede «Atmaktansa onarmayı tercih ederiz» yaz.",
+              "We would rather repair it than throw it away."
+            ]
+          ]
+        },
+        {
+          "label": "would prefer A to B ile somut seçenekleri kıyaslama",
+          "incorrect": "I would prefer a refund than a voucher.",
+          "correct": "I would prefer a refund to a voucher.",
+          "explanation": "İki isim öbeği arasında to kullanılır. İki eylemi kıyaslamak için bu derste would rather biçimini kullan.",
+          "guided": [
+            [
+              "I would prefer cash ___ a card. (iki ismi bağla)",
+              "to"
+            ],
+            [
+              "Sabit fiyatı tercih et. We would prefer ___ to an hourly rate.",
+              "a fixed price"
+            ]
+          ],
+          "transfer": [
+            [
+              "«İkinci kata zemin katı tercih ederiz» yaz.",
+              "We would prefer the ground floor to the second floor."
+            ],
+            [
+              "«Büyük bir çanta yerine iki küçük çantayı tercih ederim» yaz.",
+              "I would prefer two small bags to one large bag."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir otelde «Çekyat yerine tek kişilik yatağı tercih ederim» yaz.",
+              "I would prefer a single bed to a sofa bed."
+            ],
+            [
+              "Bir iş planında «Telefonda karar yerine yazılı bir karar tercih ederiz» yaz.",
+              "We would prefer a written decision to a decision over the phone."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "upfront cost",
+        "meaning": "işe başlamadan ödenen gider",
+        "example": "The repair has no upfront cost under the warranty.",
+        "pronunciation": "UP-frunt kawst",
+        "usage": "Bir hizmetten yararlanmadan önce ödenen tutar.",
+        "collocations": [
+          "cover the upfront cost",
+          "reduce the upfront cost"
+        ],
+        "recognize": [
+          "The repair has no upfront cost under the warranty. «upfront cost» ne anlama geliyor?",
+          "işe başlamadan ödenen gider",
+          "gecikme cezası",
+          "sezon sonu kârı",
+          "Bir hizmetten yararlanmadan önce ödenen tutar."
+        ],
+        "recall": [
+          "«İşe başlamadan ödenen gider» ifadesini yaz.",
+          "upfront cost"
+        ],
+        "use": "Bir spor kulübü için başlangıç maliyetini hangi kaynağın karşılayacağını belirt."
+      },
+      "additionalWords": [
+        {
+          "term": "break even",
+          "meaning": "maliyeti karşılayıp başa baş çıkmak",
+          "example": "We need twenty bookings to break even.",
+          "pronunciation": "brayk EE-vun",
+          "usage": "Gelirler maliyete eşit olduğunda kullanılır.",
+          "collocations": [
+            "break even by June",
+            "aim to break even"
+          ],
+          "recognize": [
+            "We need twenty bookings to break even. «break even» ne anlama geliyor?",
+            "maliyeti karşılayıp başa baş çıkmak",
+            "fiyatı iki katına çıkarmak",
+            "bütçeyi aşmak",
+            "Gelirler maliyete eşit olduğunda kullanılır."
+          ],
+          "recall": [
+            "«Maliyeti karşılayıp başa baş çıkmak» ifadesini yaz.",
+            "break even"
+          ],
+          "use": "Komşuların ortak kursu hangi kayıt sayısında maliyeti karşılayacak, söyle."
+        },
+        {
+          "term": "lock in a price",
+          "meaning": "fiyatı önceden sabitlemek",
+          "example": "Book by Tuesday to lock in a price for the trip.",
+          "pronunciation": "lok in uh prys",
+          "usage": "Bir fiyatın daha sonra yükselmesini anlaşmayla önlemek.",
+          "collocations": [
+            "lock in a price for one year",
+            "ask to lock in a price"
+          ],
+          "recognize": [
+            "Book by Tuesday to lock in a price for the trip. «lock in a price» ne anlama geliyor?",
+            "fiyatı önceden sabitlemek",
+            "ödemeyi ertelemek",
+            "ürünü değiştirmek",
+            "Bir fiyatın daha sonra yükselmesini anlaşmayla önlemek."
+          ],
+          "recall": [
+            "«Fiyatı önceden sabitlemek» ifadesini belirsiz tanımlıkla yaz.",
+            "lock in a price"
+          ],
+          "use": "Otelden grubunun fiyatını cuma gününe kadar sabitlemesini iste."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "upfront cost",
+          "cue": "İş başlamadan ödenen gider."
+        }
+      ],
+      "writing": {
+        "prompt": "Bir spor kampına bisiklet kiralama veya alma önerisi yaz. Şimdilik tek kamp kesinleşti. Satın almada bir depo ve iki ek kamp gerekiyor. Bugünkü tercih ile kararı yeniden açacak koşulu belirt.",
+        "sample": "We would rather hire the bicycles for the June camp than buy them now. We have one confirmed booking, so hiring gives us a fixed cost and avoids a large upfront cost for the organiser. The supplier can also collect the bicycles at the end of the weekend. I would prefer a written hire quotation to a verbal estimate because it would lock in a price until we confirm the group size. We can reconsider buying if two more camps are confirmed and the caretaker offers secure storage. Then we can compare the annual costs using the same number of bicycles.",
+        "revision": "Koşulun hangi iki belgelendirilebilir olaydan oluştuğunu açık yaz.",
+        "criteria": [
+          "Her tercih uygun dilbilgisiyle somut iki seçeneği bağlıyor.",
+          "Öneri bugün bilinen ihtiyaç ve sonraki kararı ayırıyor."
+        ]
+      },
+      "input": {
+        "text": "Renting six canopies for the summer fair would cost 220 pounds and the supplier would collect them on Sunday. Buying them would cost 480 pounds upfront, but we could reuse them without paying a hire fee. The caretaker can store four canopies at the school. We have nowhere dry for the other two. The upfront cost alone does not settle the question because another event might need them twice this year. The current booking covers just one weekend. For this fair I would rather rent the full set than buy it. If we find secure storage and confirm a second and third booking, we can compare the purchase again.",
+        "reading": [
+          "Bu etkinlik için hangi seçenek öneriliyor?",
+          "Tüm takımı kiralamak",
+          "Altı gölgelik almak",
+          "İki gölgeliği atmak",
+          "I would rather rent the full set than buy it",
+          "I would rather rent the full set than buy it"
+        ],
+        "transcript": "First source. Renting six canopies for the summer fair would cost 220 pounds and the supplier would collect them on Sunday. Buying them would cost 480 pounds upfront, but we could reuse them without paying a hire fee. The caretaker can store four canopies at the school. We have nowhere dry for the other two. The upfront cost alone does not settle the question because another event might need them twice this year. The current booking covers just one weekend. For this fair I would rather rent the full set than buy it. If we find secure storage and confirm a second and third booking, we can compare the purchase again.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Şu anda kaç gölgelik saklanabilir?",
+          "Dört",
+          "Altı",
+          "İki",
+          "caretaker can store four canopies",
+          "caretaker can store four canopies"
+        ],
+        "detail": [
+          "Satın alma hangi durumda tekrar değerlendirilebilir?",
+          "Güvenli depo ve iki ek rezervasyon bulununca",
+          "Sadece tedarikçi pazar günü gelirse",
+          "Fiyat ilk kez yükseldiğinde",
+          "If we find secure storage and confirm a second and third booking",
+          "If we find secure storage and confirm a second and third booking"
+        ]
+      },
+      "retry": {
+        "text": "The newsletter team can print a fixed number of copies at a discount, or order small batches when requests arrive. The discount applies only if all copies are paid for on Monday. A small first run would help the team see which buildings actually request copies. The editor would prefer a small run to an annual commitment until readers confirm their addresses.",
+        "reading": [
+          "İndirim neye bağlı?",
+          "Tüm kopyaları pazartesi ödemeye",
+          "Adresleri cumaya kadar toplamaya",
+          "İlk partiyi iptal etmeye",
+          "paid for on Monday",
+          "paid for on Monday"
+        ],
+        "transcript": "Different case. The newsletter team can print a fixed number of copies at a discount, or order small batches when requests arrive. The discount applies only if all copies are paid for on Monday. A small first run would help the team see which buildings actually request copies. The editor would prefer a small run to an annual commitment until readers confirm their addresses.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Editör hangisini tercih ediyor?",
+          "Küçük ilk parti",
+          "Yıllık taahhüt",
+          "Ücretsiz dağıtım",
+          "prefer a small run to an annual commitment",
+          "prefer a small run to an annual commitment"
+        ],
+        "detail": [
+          "İlk parti neyi öğrenmeye yarar?",
+          "Hangi binalar nüsha istiyor",
+          "Hangi editör izinli",
+          "Hangi ay baskı yok",
+          "see which buildings actually request copies",
+          "see which buildings actually request copies"
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Aynı hedefi sağlayan seçenekleri tercih dili ve gözlemlenebilir bir koşulla karşılaştır.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir okul gösterisinde ödünç alma ve satın alma seçeneklerini tart. Tercihini değiştirecek koşulu karşı tarafa söyle.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Aynı hedefi sağlayan seçenekleri tercih dili ve gözlemlenebilir bir koşulla karşılaştır.",
+      "genres": {
+        "reading": "tedarik değerlendirme raporu",
+        "listening": "yazılı prova",
+        "writing": "karar notu"
+      }
+    },
+    {
+      "id": "en.qualified-endorsement",
+      "level": "B2",
+      "outcome": "B2.qualified-endorsement",
+      "prerequisite": [
+        "en.evidence-brief",
+        "en.confidence-correction"
+      ],
+      "title": "Bir öneriyi sınırlarıyla destekle",
+      "objective": "Bir çekinceyi kabul edip sınırlı bir öneri ve geçersiz çıkarımı açıkça yaz.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "while ile bir çekinceyi kabul etme",
+        "it remains to be seen whether ile açık karar sorusu"
+      ],
+      "situation": "Okul yeni bir çalışma alanı deniyor. Olumlu gözlemi kabul et ve henüz hangi kararın çıkarılamayacağını belirt.",
+      "bridge": "While, bir bulguyu kabul ederken çekinceyi de aktarmana yardımcı olur. It remains to be seen whether, henüz yanıtlanmamış bir karar sorusunu açık bırakır.",
+      "models": [
+        {
+          "phrase": "While the room is bright, it is too noisy for calls.",
+          "explanation": "While ile yan cümlede bir noktayı kabul et. Ana cümle karşı görüşü tek başına taşır."
+        },
+        {
+          "phrase": "It remains to be seen whether demand will continue.",
+          "explanation": "Bu kalıp bir sonucun henüz belli olmadığını bildirir. Whether sonrasında soru sırası yerine özne ve fiil kullan."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "while ile bir çekinceyi kabul etme",
+          "incorrect": "While the room is bright, but it is too noisy for calls.",
+          "correct": "While the room is bright, it is too noisy for calls.",
+          "explanation": "While ile yan cümlede bir noktayı kabul et. Ana cümle karşı görüşü tek başına taşır.",
+          "guided": [
+            [
+              "___ the site is clear, the form is hard to find. (olsa da)",
+              "While"
+            ],
+            [
+              "While the signs ___ large, the arrows are hard to see. (be)",
+              "are"
+            ]
+          ],
+          "transfer": [
+            [
+              "While ile «Rota kısa olsa da durak korunaksız» yaz.",
+              "While the route is short, the stop has no shelter."
+            ],
+            [
+              "While ile «Alan ücretsiz olsa da erişim sınırlı» yaz.",
+              "While the space is free, access is limited."
+            ]
+          ],
+          "delayed": [
+            [
+              "While ile «Depo küçük olsa da araçlar sığıyor» yaz.",
+              "While the shed is small, the tools fit."
+            ],
+            [
+              "While ile «Oda sessiz olsa da merdiven dik» yaz.",
+              "While the room is quiet, the stairs are steep."
+            ]
+          ]
+        },
+        {
+          "label": "it remains to be seen whether ile açık karar sorusu",
+          "incorrect": "It remains to be seen whether will demand continue.",
+          "correct": "It remains to be seen whether demand will continue.",
+          "explanation": "Bu kalıp bir sonucun henüz belli olmadığını bildirir. Whether sonrasında soru sırası yerine özne ve fiil kullan.",
+          "guided": [
+            [
+              "It remains to be seen ___ the costs will fall. (olup olmadığını)",
+              "whether"
+            ],
+            [
+              "Doğru sırayla tamamla. It remains to be seen whether ___. (will / the venue / reopen)",
+              "the venue will reopen"
+            ]
+          ],
+          "transfer": [
+            [
+              "Araçların kışın kullanılabilir olup olmadığının henüz belli olmadığını yaz.",
+              "It remains to be seen whether the vehicles will be usable in winter."
+            ],
+            [
+              "İndirimin işe yarayıp yaramayacağının henüz belli olmadığını yaz.",
+              "It remains to be seen whether the discount will work."
+            ]
+          ],
+          "delayed": [
+            [
+              "İnternet radyosunun dinleyicilerini koruyup korumayacağı henüz belli değil. «The online radio station» ile yaz.",
+              "It remains to be seen whether the online radio station will keep its listeners."
+            ],
+            [
+              "Yeni otobüsün kışın zamanında çalışıp çalışmayacağının henüz belli olmadığını yaz.",
+              "It remains to be seen whether the new bus will run on time in winter."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "provisional approval",
+        "meaning": "geçici onay",
+        "example": "The event has provisional approval while exits are checked.",
+        "pronunciation": "pruh-VIZH-uh-nul uh-PROO-vul",
+        "usage": "Son denetim tamamlanıncaya kadar verilen onay.",
+        "collocations": [
+          "grant provisional approval",
+          "request provisional approval"
+        ],
+        "recognize": [
+          "The event has provisional approval while exits are checked. «provisional approval» ne anlama geliyor?",
+          "geçici onay",
+          "kalıcı muafiyet",
+          "önceki itiraz",
+          "Son denetim tamamlanıncaya kadar verilen onay."
+        ],
+        "recall": [
+          "«Geçici onay» ifadesini yaz.",
+          "provisional approval"
+        ],
+        "use": "Bir bahçe etkinliğinin son denetimden önce hangi onaya ihtiyacı olduğunu yaz."
+      },
+      "additionalWords": [
+        {
+          "term": "carry weight",
+          "meaning": "önem taşımak",
+          "example": "Comments from regular users carry weight in this decision.",
+          "pronunciation": "KA-ree wayt",
+          "usage": "Bir gerekçenin veya görüşün kararı etkileyecek önemi olması.",
+          "collocations": [
+            "carry weight in a review",
+            "carry some weight"
+          ],
+          "recognize": [
+            "Comments from regular users carry weight in this decision. «carry weight» ne anlama geliyor?",
+            "önem taşımak",
+            "ağırlığından vazgeçmek",
+            "kararı kopyalamak",
+            "Bir gerekçenin veya görüşün kararı etkileyecek önemi olması."
+          ],
+          "recall": [
+            "«Önem taşımak» ifadesini yaz.",
+            "carry weight"
+          ],
+          "use": "Bir çalışma alanına karar verirken kullanıcılardan hangi görüşün önemli olduğunu söyle."
+        },
+        {
+          "term": "extend a trial",
+          "meaning": "deneme süresini uzatmak",
+          "example": "The manager asked to extend a trial by one week.",
+          "pronunciation": "ik-STEND uh TRY-ul",
+          "usage": "Geçici uygulamayı değerlendirmek için daha uzun sürdürmek.",
+          "collocations": [
+            "extend a trial by a week",
+            "vote to extend a trial"
+          ],
+          "recognize": [
+            "The manager asked to extend a trial by one week. «extend a trial» ne anlama geliyor?",
+            "deneme süresini uzatmak",
+            "denemeyi iptal etmek",
+            "sonuçları yayımlamak",
+            "Geçici uygulamayı değerlendirmek için daha uzun sürdürmek."
+          ],
+          "recall": [
+            "«Deneme süresini uzatmak» ifadesini a ile yaz.",
+            "extend a trial"
+          ],
+          "use": "Yalnızca yağmursuz günlerde test edilen yol uygulamasını birkaç gün daha denemeyi öner."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "provisional approval",
+          "cue": "Son koşullar karşılanana kadar verilen geçici onay."
+        }
+      ],
+      "writing": {
+        "prompt": "Ücretsiz bisiklet kontrolü ilk pazar doldu. Yakındaki bayram etkinliği katılımı artırmış olabilir. Belediyeye denemeyi sürdürmek ve kalıcı hizmeti değerlendirmek için koşullu görüş ver.",
+        "sample": "While the first Sunday was fully booked, it coincided with a local festival that brought riders to the square. It remains to be seen whether there will be enough demand on an ordinary weekend. I support provisional approval for two more Sundays without events nearby. Please record repeat visits separately from first-time visitors and include any appointments that people request after the slots are full. That information would carry weight in a decision about permanent funding. We can review it at the end of the month before offering an ongoing service.",
+        "revision": "İlk gözlemi kabul ettikten sonra hangi çıkarımın erken olduğunu belirt.",
+        "criteria": [
+          "Önerinin süresi ve son karar ölçütü var.",
+          "Katılımı etkileyen geçici koşul kayda giriyor."
+        ]
+      },
+      "input": {
+        "text": "The school gave provisional approval for a quiet study area next to the main library. During the first week, all eight desks were occupied after lunch. While that shows that the room was useful at that time, it remains to be seen whether another room is needed. Teachers had directed two groups there because the upstairs corridor was being painted. The desks were nearly empty once classes finished and the corridor reopened on Friday. The librarian recommends extending the trial into a normal week, counting voluntary visits at the same times, and postponing any purchase of furniture until those figures are available.",
+        "reading": [
+          "Dolu masalardan hangi sonuç çıkarılamıyor?",
+          "İkinci bir oda gerektiği",
+          "Öğle sonrasında kullanıldığı",
+          "Sekiz masa olduğu",
+          "it remains to be seen whether another room is needed",
+          "it remains to be seen whether another room is needed"
+        ],
+        "transcript": "First source. The school gave provisional approval for a quiet study area next to the main library. During the first week, all eight desks were occupied after lunch. While that shows that the room was useful at that time, it remains to be seen whether another room is needed. Teachers had directed two groups there because the upstairs corridor was being painted. The desks were nearly empty once classes finished and the corridor reopened on Friday. The librarian recommends extending the trial into a normal week, counting voluntary visits at the same times, and postponing any purchase of furniture until those figures are available.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "İki grup neden oraya yönlendirildi?",
+          "Koridor boyandığı için",
+          "Mobilya gelmediği için",
+          "Cuma günü kapandığı için",
+          "the upstairs corridor was being painted",
+          "the upstairs corridor was being painted"
+        ],
+        "detail": [
+          "Satın almadan önce ne yapılacak?",
+          "Normal haftada gönüllü ziyaretleri saymak",
+          "Odayı kalıcı açmak",
+          "Yeni koridoru boyamak",
+          "counting voluntary visits at the same times",
+          "counting voluntary visits at the same times"
+        ]
+      },
+      "retry": {
+        "text": "The new evening bus drew a large crowd on its first night. While the turnout supports extending the pilot, most riders had attended the same concert. It remains to be seen whether that demand continues on ordinary evenings. The operator will count boardings on three nights with no scheduled events before deciding about a permanent service.",
+        "reading": [
+          "İlk gece kalabalığıyla ilişkili olay ne?",
+          "Konser",
+          "Okul açılışı",
+          "Sefer iptali",
+          "most riders had attended the same concert",
+          "most riders had attended the same concert"
+        ],
+        "transcript": "Different case. The new evening bus drew a large crowd on its first night. While the turnout supports extending the pilot, most riders had attended the same concert. It remains to be seen whether that demand continues on ordinary evenings. The operator will count boardings on three nights with no scheduled events before deciding about a permanent service.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Hangi adım makul bulunuyor?",
+          "Pilotun uzatılması",
+          "Kalıcı sefer",
+          "Konser gecelerinin kaldırılması",
+          "the turnout supports extending the pilot",
+          "the turnout supports extending the pilot"
+        ],
+        "detail": [
+          "Hangi geceler sayılacak?",
+          "Etkinlik olmayan üç gece",
+          "Yalnızca konser geceleri",
+          "Açılış gecesi",
+          "three nights with no scheduled events",
+          "three nights with no scheduled events"
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Bir çekinceyi kabul edip sınırlı bir öneri ve geçersiz çıkarımı açıkça yaz.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir kursun ilk haftası dolu. Ücretsiz tanıtımın etkisini belirterek sınırlı bir uzatma öner.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Bir çekinceyi kabul edip sınırlı bir öneri ve geçersiz çıkarımı açıkça yaz.",
+      "genres": {
+        "reading": "öneri raporu",
+        "listening": "yazılı prova",
+        "writing": "karar notu"
+      }
+    },
+    {
+      "id": "en.cost-scenario",
+      "level": "B2",
+      "outcome": "B2.cost-scenario",
+      "prerequisite": [
+        "en.mixed-outcome"
+      ],
+      "title": "Geçmişteki maliyet kararını değerlendir",
+      "objective": "Gerçekleşmeyen önceki eylemi ve kesin ya da olası geçmiş sonucunu ifade et.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "would have ile beklenen geçmiş sonucu kurma",
+        "could have ile geçmişte var olmayan imkânı anlatma"
+      ],
+      "situation": "Atölye son anda oda değiştirdi. Ücretin hangi önceki kararla önlenebileceğini değerlendir.",
+      "bridge": "If + had + ortaç ile gerçekleşmemiş geçmiş koşul, would have ile beklenen, could have ile olası sonuç kur.",
+      "models": [
+        {
+          "phrase": "If we had cancelled earlier, we would have saved the fee.",
+          "explanation": "Geçmişe dönük koşulda if yan cümlesi had + ortaç alır. Sonuç cümlesinde would have + ortaç gelir."
+        },
+        {
+          "phrase": "If we had kept the receipt, we could have asked for a refund.",
+          "explanation": "Could have teklifi ya da fırsatı ifade eder. Bir sonucun kesin gerçekleşeceğini ifade etmez."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "would have ile beklenen geçmiş sonucu kurma",
+          "incorrect": "If we would have cancelled earlier, we would have saved the fee.",
+          "correct": "If we had cancelled earlier, we would have saved the fee.",
+          "explanation": "Geçmişe dönük koşulda if yan cümlesi had + ortaç alır. Sonuç cümlesinde would have + ortaç gelir.",
+          "guided": [
+            [
+              "If we ___ the ticket on Monday, we would have paid less. (buy)",
+              "had bought"
+            ],
+            [
+              "If the door had been open, we ___ on time. (enter)",
+              "would have entered"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Aramış olsaydın duyuruyu duyardın» yaz.",
+              "If you had called, you would have heard the announcement."
+            ],
+            [
+              "«Haritayı okusaydık o durağı kaçırmazdık» yaz.",
+              "If we had read the map, we would not have missed that stop."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Paket cuma gelseydi hafta sonu gönderirdik» yaz.",
+              "If the parcel had arrived on Friday, we would have sent it over the weekend."
+            ],
+            [
+              "«Sözleşmeyi okusaydım ücreti görürdüm» yaz.",
+              "If I had read the contract, I would have seen the fee."
+            ]
+          ]
+        },
+        {
+          "label": "could have ile geçmişte var olmayan imkânı anlatma",
+          "incorrect": "If we had kept the receipt, we could asked for a refund.",
+          "correct": "If we had kept the receipt, we could have asked for a refund.",
+          "explanation": "Could have teklifi ya da fırsatı ifade eder. Bir sonucun kesin gerçekleşeceğini ifade etmez.",
+          "guided": [
+            [
+              "If we ___ earlier, we could have chosen a seat. (arrive)",
+              "had arrived"
+            ],
+            [
+              "If I had saved the number, I ___ the driver. (call)",
+              "could have called"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Oda boş olsaydı orada prova yapabilirdik» yaz.",
+              "If the room had been empty, we could have rehearsed there."
+            ],
+            [
+              "«Yedek lastiği getirseydin onu değiştirebilirdik» yaz.",
+              "If you had brought the spare tyre, we could have changed it.",
+              "If you had brought the spare tire, we could have changed it."
+            ]
+          ],
+          "delayed": [
+            [
+              "«Listeyi kaydetseydik isimleri kontrol edebilirdik» yaz.",
+              "If we had saved the list, we could have checked the names."
+            ],
+            [
+              "«Kutu sağlam olsaydı onu tekrar kullanabilirdik» yaz.",
+              "If the box had been intact, we could have reused it."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "cancellation fee",
+        "meaning": "iptal bedeli",
+        "example": "The hotel added a cancellation fee after noon.",
+        "pronunciation": "kan-suh-LAY-shun fee",
+        "usage": "Bir rezervasyonu iptal etmek için ödenen ücret.",
+        "collocations": [
+          "avoid a cancellation fee",
+          "charge a cancellation fee"
+        ],
+        "recognize": [
+          "The hotel added a cancellation fee after noon. «cancellation fee» ne anlama geliyor?",
+          "iptal bedeli",
+          "üyelik indirimi",
+          "teslimat makbuzu",
+          "Bir rezervasyonu iptal etmek için ödenen ücret."
+        ],
+        "recall": [
+          "«İptal bedeli» ifadesini yaz.",
+          "cancellation fee"
+        ],
+        "use": "Bir kurs için salıdan sonra hangi ücret uygulanacağını yaz."
+      },
+      "additionalWords": [
+        {
+          "term": "waive a charge",
+          "meaning": "bir ücreti almaktan vazgeçmek",
+          "example": "The supplier agreed to waive a charge for moving the booking.",
+          "pronunciation": "wayv uh charj",
+          "usage": "Alınabilecek bir bedeli almamaya karar vermek.",
+          "collocations": [
+            "ask to waive a charge",
+            "agree to waive a charge"
+          ],
+          "recognize": [
+            "The supplier agreed to waive a charge for moving the booking. «waive a charge» ne anlama geliyor?",
+            "bir ücreti almaktan vazgeçmek",
+            "ücreti ikiye katlamak",
+            "ücreti geciktirmek",
+            "Alınabilecek bir bedeli almamaya karar vermek."
+          ],
+          "recall": [
+            "«Bir ücreti almaktan vazgeçmek» ifadesini a ile yaz.",
+            "waive a charge"
+          ],
+          "use": "Bir şikâyete yanıt verirken faturadaki tek bir ücreti almayacağını söyle."
+        },
+        {
+          "term": "absorb the cost",
+          "meaning": "masrafı kendisi karşılamak",
+          "example": "The club absorbed the cost instead of charging participants.",
+          "pronunciation": "ub-ZORB thuh kawst",
+          "usage": "Bir gideri başka kişilere yansıtmadan üstlenmek.",
+          "collocations": [
+            "absorb the cost of repairs",
+            "offer to absorb the cost"
+          ],
+          "recognize": [
+            "The club absorbed the cost instead of charging participants. «absorb the cost» ne anlama geliyor?",
+            "masrafı kendisi karşılamak",
+            "bir ücret talep etmek",
+            "tutarı bölmek",
+            "Bir gideri başka kişilere yansıtmadan üstlenmek."
+          ],
+          "recall": [
+            "«Masrafı kendisi karşılamak» ifadesini yaz.",
+            "absorb the cost"
+          ],
+          "use": "Bir kulübün gecikme ücretini üyelerine yansıtmayacağını yaz."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "cancellation fee",
+          "cue": "Rezervasyon iptalinde alınan bedel."
+        }
+      ],
+      "writing": {
+        "prompt": "Bir gezi cuma değiştirildi. Çarşamba değişiklik ücretsizdi. Aynı gün ayrı bir minibüs ihtimali vardı ama boşluğu doğrulanmadı. Geçmişi ve sonraki kontrol adımını gerekçeli yaz.",
+        "sample": "If we had moved the booking by Wednesday, we would have avoided the cancellation fee. The operator's written terms confirm the deadline and give the amount that applied when we called on Friday. If we had checked other suppliers that morning, we could have asked for a smaller bus. We cannot say that one was available because nobody placed a request. Our club will absorb the cost this time. For the next trip, please check attendance and alternative transport two days before the deadline and write the decision in the booking log.",
+        "revision": "Kesin sonuçla doğrulanmamış seçeneği ayrı ele al.",
+        "criteria": [
+          "Would have ve could have farklı iş görüyor.",
+          "Gelecekteki kontrol tarihi veya bir sorumlu var."
+        ]
+      },
+      "input": {
+        "text": "The craft club moved its Saturday workshop after discovering that the original room had no water supply. The booking terms allowed free cancellation before noon on Wednesday, but the equipment list was checked on Thursday. The club paid a cancellation fee of forty pounds. If we had checked the list on Tuesday, we would have avoided that fee under the written terms. We could also have asked the library about its meeting room, although there is no record that the room was free. The treasurer paid the charge from the club's account. For the next workshop, a volunteer will compare the equipment list with the room description before the free cancellation deadline.",
+        "reading": [
+          "Hangi gider önlenebilirdi?",
+          "Kırk sterlinlik iptal bedeli",
+          "Kütüphane ücreti",
+          "Ekipman bedeli",
+          "we would have avoided that fee under the written terms",
+          "we would have avoided that fee under the written terms"
+        ],
+        "transcript": "First source. The craft club moved its Saturday workshop after discovering that the original room had no water supply. The booking terms allowed free cancellation before noon on Wednesday, but the equipment list was checked on Thursday. The club paid a cancellation fee of forty pounds. If we had checked the list on Tuesday, we would have avoided that fee under the written terms. We could also have asked the library about its meeting room, although there is no record that the room was free. The treasurer paid the charge from the club's account. For the next workshop, a volunteer will compare the equipment list with the room description before the free cancellation deadline.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Kütüphane odası için hangi bilgi eksik?",
+          "Boş olup olmadığı",
+          "Adresi",
+          "Suyu olup olmadığı",
+          "there is no record that the room was free",
+          "there is no record that the room was free"
+        ],
+        "detail": [
+          "Sonraki atölyede kontrol ne zaman yapılacak?",
+          "Ücretsiz iptal son tarihinden önce",
+          "Etkinlikten sonra",
+          "Cumartesi öğleyin",
+          "before the free cancellation deadline",
+          "before the free cancellation deadline"
+        ]
+      },
+      "retry": {
+        "text": "The repair shop ordered a part from overseas. If we had checked the local warehouse first, we would have found the same part on its stock list. We could have asked it to hold the part for collection. However, the warehouse does not guarantee stock until it acknowledges an order. The customer did not pay for the extra shipping.",
+        "reading": [
+          "Yerel listede ne görünüyordu?",
+          "Aynı parça",
+          "Teslimat ücreti",
+          "Müşteri adresi",
+          "same part on its stock list",
+          "same part on its stock list"
+        ],
+        "transcript": "Different case. The repair shop ordered a part from overseas. If we had checked the local warehouse first, we would have found the same part on its stock list. We could have asked it to hold the part for collection. However, the warehouse does not guarantee stock until it acknowledges an order. The customer did not pay for the extra shipping.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Ekip hangi şeyi isteyebilirdi?",
+          "Parçayı ayırmalarını",
+          "Nakliye ücretini iki katına çıkarmalarını",
+          "Teslimatı iptal etmelerini",
+          "asked it to hold the part",
+          "asked it to hold the part"
+        ],
+        "detail": [
+          "Yerel stok ne zaman kesinleşir?",
+          "Depo siparişi onaylayınca",
+          "Liste görüldüğünde",
+          "Müşteri aradığında",
+          "until it acknowledges an order",
+          "until it acknowledges an order"
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Gerçekleşmeyen önceki eylemi ve kesin ya da olası geçmiş sonucunu ifade et.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir etkinlikte kaçırılan ücretsiz değişiklik tarihini ve mümkün olan yedek çözümü yöneticiye açıkla.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Gerçekleşmeyen önceki eylemi ve kesin ya da olası geçmiş sonucunu ifade et.",
+      "genres": {
+        "reading": "maliyet inceleme raporu",
+        "listening": "yazılı prova",
+        "writing": "karar notu"
+      }
+    },
+    {
+      "id": "en.bias-audit",
+      "level": "B2",
+      "outcome": "B2.bias-audit",
+      "prerequisite": [
+        "en.sample-limit",
+        "en.evidence-threshold"
+      ],
+      "title": "Bulguyu kapsamadığı gruba yayma",
+      "objective": "Sayısal eğilimi ve dışarıda kalan grubu farklı nicelik ifadeleriyle raporla.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "hardly any ile çok düşük sayıyı ifade etme",
+        "not every ile genellemeyi sınırlama"
+      ],
+      "situation": "Bir hizmet anketi ağırlıklı olarak öğle vardiyasına ulaştı. Sonucu görüşü alınmayan personele genelleme.",
+      "bridge": "Hardly any çok azı bildirir. Not every tüm kişileri ya da vakaları kapsayan sonucu sınırlar.",
+      "models": [
+        {
+          "phrase": "Hardly any volunteers replied after six.",
+          "explanation": "Hardly any neredeyse hiç demektir. İkinci olumsuzluk eklemeden çoğul veya sayılamayan isimle kullanılır."
+        },
+        {
+          "phrase": "Not every rider received the link.",
+          "explanation": "Every tekil sayılabilir isim alır. Not every, bazı istisnalar olduğunu söyler."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "hardly any ile çok düşük sayıyı ifade etme",
+          "incorrect": "Hardly not any volunteers replied after six.",
+          "correct": "Hardly any volunteers replied after six.",
+          "explanation": "Hardly any neredeyse hiç demektir. İkinci olumsuzluk eklemeden çoğul veya sayılamayan isimle kullanılır.",
+          "guided": [
+            [
+              "___ customers called, so the phone log is almost empty. (Neredeyse hiç)",
+              "Hardly any"
+            ],
+            [
+              "There was hardly ___ milk left.",
+              "any"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Neredeyse hiç gece çalışanı formu doldurmadı» yaz.",
+              "Hardly any night workers filled in the form."
+            ],
+            [
+              "«Neredeyse hiç yağmur yağmadı» yaz.",
+              "Hardly any rain fell."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir toplantı için «Neredeyse hiç komşu oy kullanmadı» yaz.",
+              "Hardly any neighbours voted.",
+              "Hardly any neighbors voted."
+            ],
+            [
+              "Bir pazarda «Neredeyse hiç elma satılmadı» yaz.",
+              "Hardly any apples were sold."
+            ]
+          ]
+        },
+        {
+          "label": "not every ile genellemeyi sınırlama",
+          "incorrect": "Not every riders received the link.",
+          "correct": "Not every rider received the link.",
+          "explanation": "Every tekil sayılabilir isim alır. Not every, bazı istisnalar olduğunu söyler.",
+          "guided": [
+            [
+              "Not every ___ on time. (otobüs geldi)",
+              "bus arrived"
+            ],
+            [
+              "Her üye oylamadı. Not ___ member voted.",
+              "every"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Her öğrenci testi bitirmedi» yaz.",
+              "Not every student finished the test."
+            ],
+            [
+              "«Her kütüphane anketi yayımlamadı» yaz.",
+              "Not every library published the survey."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir parkta «Her kaldırım onarılmadı» yaz.",
+              "Not every path was repaired."
+            ],
+            [
+              "Bir çağrı merkezinde «Her arayan bilgilendirmeyi duymadı» yaz.",
+              "Not every caller heard the announcement."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "response pool",
+        "meaning": "yanıt verenler grubu",
+        "example": "The response pool includes twelve volunteers from the evening shift.",
+        "pronunciation": "rih-SPONS pool",
+        "usage": "Bir ölçüme cevap verenlerin tamamı.",
+        "collocations": [
+          "expand the response pool",
+          "describe the response pool"
+        ],
+        "recognize": [
+          "The response pool includes twelve volunteers from the evening shift. «response pool» ne anlama geliyor?",
+          "yanıt verenler grubu",
+          "kuyruk uzunluğu",
+          "bilet grubu",
+          "Bir ölçüme cevap verenlerin tamamı."
+        ],
+        "recall": [
+          "«Yanıt verenler grubu» ifadesini yaz.",
+          "response pool"
+        ],
+        "use": "Bir etkinlik anketinde kimlerin sesinin daha az duyulduğunu belirt."
+      },
+      "additionalWords": [
+        {
+          "term": "overrepresent",
+          "meaning": "gereğinden yüksek oranda temsil etmek",
+          "example": "The survey can overrepresent early arrivals.",
+          "pronunciation": "oh-vur-rep-rih-ZENT",
+          "usage": "Bir grubu, hedef gruptaki payından daha yüksek oranda göstermek.",
+          "collocations": [
+            "overrepresent frequent users",
+            "overrepresent day staff"
+          ],
+          "recognize": [
+            "The survey can overrepresent early arrivals. «overrepresent» ne anlama geliyor?",
+            "gereğinden yüksek oranda temsil etmek",
+            "örnekleme katılmayı reddetmek",
+            "sonuçları doğrulamak",
+            "Bir grubu, hedef gruptaki payından daha yüksek oranda göstermek."
+          ],
+          "recall": [
+            "«Gereğinden yüksek oranda temsil etmek» fiilini yaz.",
+            "overrepresent"
+          ],
+          "use": "Bir sabah anketinin herkesi neden temsil etmeyebileceğini açıkla."
+        },
+        {
+          "term": "reach nonrespondents",
+          "meaning": "yanıt vermeyenlere ulaşmak",
+          "example": "We can use a brief phone call to reach nonrespondents.",
+          "pronunciation": "reech non-rih-SPON-dunts",
+          "usage": "Önceki çağrıya cevap vermeyen kişilerle temas kurmak.",
+          "collocations": [
+            "try to reach nonrespondents",
+            "find a way to reach nonrespondents"
+          ],
+          "recognize": [
+            "We can use a brief phone call to reach nonrespondents. «reach nonrespondents» ne anlama geliyor?",
+            "yanıt vermeyenlere ulaşmak",
+            "tüm anketleri silmek",
+            "yanıt süresini ölçmek",
+            "Önceki çağrıya cevap vermeyen kişilerle temas kurmak."
+          ],
+          "recall": [
+            "«Yanıt vermeyenlere ulaşmak» ifadesini yaz.",
+            "reach nonrespondents"
+          ],
+          "use": "Bir apartman anketinde ilk ilanı görmeyenlere nasıl ulaşacağını yaz."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "response pool",
+          "cue": "Bir anket veya çağrıya cevap veren kişiler."
+        }
+      ],
+      "writing": {
+        "prompt": "Koşu kulübü raporunda 30 cevap var, yalnız biri hafta sonu üyesinden. Bağlantı salı antrenmanında gösterildi. Sayıların neyi gösterdiğini ve hangi gruba nasıl ulaşılacağını yaz.",
+        "sample": "Thirty members replied, and most supported keeping the current route. Hardly any weekend members answered: the response pool includes only one person from that group. Not every weekend runner attended Tuesday's session, where the coaches displayed the link. The figures describe the people who replied and cannot tell us whether Saturday runners agree. To reach nonrespondents, hand out the same question after the next two weekend runs and leave a paper copy at reception. Report the weekend and Tuesday results separately before changing either route. Readers can then see which groups actually took part.",
+        "revision": "Hangi grubun az temsil edildiğini sayıyla belirt ve sonuç dilini sınırla.",
+        "criteria": [
+          "Örneklem ve tüm üyeler birbirine karışmıyor.",
+          "Takip önerisi ilk çağrının ulaşmadığı gruba gidiyor."
+        ]
+      },
+      "input": {
+        "text": "The canteen survey received forty responses, thirty-six of them from people who work before four. Almost all respondents said that the current closing time suited them. Hardly any evening staff replied, however, and not every evening worker received the invitation. The link appeared on desk computers during a training session that night workers could not attend. The response pool therefore describes the views of the people who answered, not all staff. Ask managers to share a paper version at both handovers. Report the counts by shift next time so that readers can see whether the evening team has had a chance to contribute.",
+        "reading": [
+          "Otuz altı yanıt kimlerden geldi?",
+          "Dörtten önce çalışanlardan",
+          "Gece yöneticilerinden",
+          "İki vardiyadan eşit",
+          "thirty-six of them from people who work before four",
+          "thirty-six of them from people who work before four"
+        ],
+        "transcript": "First source. The canteen survey received forty responses, thirty-six of them from people who work before four. Almost all respondents said that the current closing time suited them. Hardly any evening staff replied, however, and not every evening worker received the invitation. The link appeared on desk computers during a training session that night workers could not attend. The response pool therefore describes the views of the people who answered, not all staff. Ask managers to share a paper version at both handovers. Report the counts by shift next time so that readers can see whether the evening team has had a chance to contribute.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Gece vardiyası niçin az temsil edilmiş olabilir?",
+          "Duyurunun yapıldığı eğitime katılamadı",
+          "Kantin gece açıldı",
+          "Tüm vardiya soruları reddetti",
+          "training session that night workers could not attend",
+          "training session that night workers could not attend"
+        ],
+        "detail": [
+          "Sonraki sayılar nasıl raporlanmalı?",
+          "Vardiyaya göre",
+          "Yalnızca genel toplam olarak",
+          "Yalnızca itirazlara göre",
+          "Report the counts by shift next time",
+          "Report the counts by shift next time"
+        ]
+      },
+      "retry": {
+        "text": "A visitor survey was printed by the ticket machine. Hardly any people who booked by phone answered it. Not every phone customer went past the machine because staff gave those customers their tickets outside. The volunteer team plans to ask both groups the same two questions next week.",
+        "reading": [
+          "Kimlerden çok az yanıt geldi?",
+          "Telefonla yer ayıranlardan",
+          "Makine kullananlardan",
+          "Gönüllülerden",
+          "Hardly any people who booked by phone answered it",
+          "Hardly any people who booked by phone answered it"
+        ],
+        "transcript": "Different case. A visitor survey was printed by the ticket machine. Hardly any people who booked by phone answered it. Not every phone customer went past the machine because staff gave those customers their tickets outside. The volunteer team plans to ask both groups the same two questions next week.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "Neden herkes makinenin önünden geçmedi?",
+          "Bazı biletler dışarıda verildi",
+          "Makine bozuktu",
+          "Biletler ertelendi",
+          "staff gave those customers their tickets outside",
+          "staff gave those customers their tickets outside"
+        ],
+        "detail": [
+          "İki gruba ne yapılacak?",
+          "Aynı iki soru sorulacak",
+          "Farklı biletler verilecek",
+          "Aynı ücret kesilecek",
+          "ask both groups the same two questions",
+          "ask both groups the same two questions"
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Sayısal eğilimi ve dışarıda kalan grubu farklı nicelik ifadeleriyle raporla.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir kütüphane anketinin gündüz ziyaretçilerini neden fazla temsil ettiğini aktar ve sonraki ölçümü öner.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Sayısal eğilimi ve dışarıda kalan grubu farklı nicelik ifadeleriyle raporla.",
+      "genres": {
+        "reading": "anket inceleme raporu",
+        "listening": "yazılı prova",
+        "writing": "karar notu"
+      }
+    },
+    {
+      "id": "en.resolve-terms",
+      "level": "B2",
+      "outcome": "B2.resolve-terms",
+      "prerequisite": [
+        "en.confirmation-scope",
+        "en.consumer-terms"
+      ],
+      "title": "Farklı anlaşılan sözleşme sözcüğünü netleştir",
+      "objective": "Önceki yorumu bildir, kapsamı yeniden ifade et ve uygulamayı teyit ettir.",
+      "audioMode": "script-practice",
+      "grammarStrands": [
+        "I was under the impression that ile önceki yorumu belirtme",
+        "take X to mean Y ile kendi yorumunu açma"
+      ],
+      "situation": "Sözleşmedeki bir sözcüğü iki taraf farklı yorumladı. Ücret veya tarih konusunda karar vermeden yazılı teyit iste.",
+      "bridge": "Be under the impression ile eski yorumunu, take X to mean Y ile metne verdiğin anlamı bildir.",
+      "models": [
+        {
+          "phrase": "I was under the impression that collection was included.",
+          "explanation": "Sabit ifade the alır. That sonrasında önceki yorumunu tam cümleyle yaz."
+        },
+        {
+          "phrase": "I take late arrival to mean after eight.",
+          "explanation": "Take ile yorumlanan sözcükten sonra to mean yazılır. Sonrasında tanım veya örnek gelebilir."
+        }
+      ],
+      "concepts": [
+        {
+          "label": "I was under the impression that ile önceki yorumu belirtme",
+          "incorrect": "I was under impression that collection was included.",
+          "correct": "I was under the impression that collection was included.",
+          "explanation": "Sabit ifade the alır. That sonrasında önceki yorumunu tam cümleyle yaz.",
+          "guided": [
+            [
+              "I was under ___ impression that delivery was free.",
+              "the"
+            ],
+            [
+              "I was under the impression that ___ free. (teslimatın ücretsiz olduğunu)",
+              "delivery was"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Kartın bu ay geçerli olduğunu sanıyordum» yaz.",
+              "I was under the impression that the card was valid this month."
+            ],
+            [
+              "«Depozitonun iade edileceğini sanıyordum» yaz.",
+              "I was under the impression that the deposit would be refunded."
+            ]
+          ],
+          "delayed": [
+            [
+              "Bir tiyatroda «Ön sıranın bize ayrıldığını sanıyordum» yaz.",
+              "I was under the impression that the front row was reserved for us."
+            ],
+            [
+              "Bir otelde «Otoparkın dâhil olduğunu sanıyordum» yaz.",
+              "I was under the impression that parking was included."
+            ]
+          ]
+        },
+        {
+          "label": "take X to mean Y ile kendi yorumunu açma",
+          "incorrect": "I take late arrival mean after eight.",
+          "correct": "I take late arrival to mean after eight.",
+          "explanation": "Take ile yorumlanan sözcükten sonra to mean yazılır. Sonrasında tanım veya örnek gelebilir.",
+          "guided": [
+            [
+              "I take local ___ within the city. (olarak anlıyorum)",
+              "to mean"
+            ],
+            [
+              "I take ___ to mean the standard price. (normal ücret)",
+              "regular rate"
+            ]
+          ],
+          "transfer": [
+            [
+              "«Normal ücret derken standart fiyatı anlıyorum» yaz.",
+              "I take regular rate to mean the standard price."
+            ],
+            [
+              "«Çevrim dışı derken internet bağlantısı olmadığını anlıyorum» yaz.",
+              "I take offline to mean without an internet connection."
+            ]
+          ],
+          "delayed": [
+            [
+              "Otopark için «Gece derken gece yarısından sonrasını anlıyorum» yaz.",
+              "I take overnight to mean after midnight."
+            ],
+            [
+              "Bir girişte «Öncelik derken önce erişim anlıyorum» yaz.",
+              "I take priority to mean access first."
+            ]
+          ]
+        }
+      ],
+      "word": {
+        "term": "business day",
+        "meaning": "iş günü",
+        "example": "The supplier will reply within one business day.",
+        "pronunciation": "BIZ-nis day",
+        "usage": "Kuruluşun çalıştığı gün. Tatil ve hafta sonu koşulları organizasyona göre teyit edilir.",
+        "collocations": [
+          "within one business day",
+          "next business day"
+        ],
+        "recognize": [
+          "The supplier will reply within one business day. «business day» ne anlama geliyor?",
+          "iş günü",
+          "takvim ayı",
+          "olağan vardiya",
+          "Kuruluşun çalıştığı gün. Tatil ve hafta sonu koşulları organizasyona göre teyit edilir."
+        ],
+        "recall": [
+          "«İş günü» ifadesini yaz.",
+          "business day"
+        ],
+        "use": "Resmî tatilin teslimat sayımına katılıp katılmadığını sor."
+      },
+      "additionalWords": [
+        {
+          "term": "spell out the terms",
+          "meaning": "koşulları açıkça yazmak",
+          "example": "The lease spells out the terms for collecting keys.",
+          "pronunciation": "spel out thuh turmz",
+          "usage": "Bir anlaşmanın koşullarını ayrıntıyla ve açıkça anlatmak.",
+          "collocations": [
+            "ask them to spell out the terms",
+            "spell out the terms in writing"
+          ],
+          "recognize": [
+            "The lease spells out the terms for collecting keys. «spell out the terms» ne anlama geliyor?",
+            "koşulları açıkça yazmak",
+            "koşulları kaldırmak",
+            "tarihi öne çekmek",
+            "Bir anlaşmanın koşullarını ayrıntıyla ve açıkça anlatmak."
+          ],
+          "recall": [
+            "«Koşulları açıkça yazmak» ifadesini yaz.",
+            "spell out the terms"
+          ],
+          "use": "Bir salonun temizlik ücretini ve teslim tarihini yazılı olarak açıkça istemek için cümle kur."
+        },
+        {
+          "term": "fall outside the scope",
+          "meaning": "kapsam dışında kalmak",
+          "example": "Changing the wiring would fall outside the scope of this quote.",
+          "pronunciation": "fawl out-SYD thuh skohp",
+          "usage": "Belirtilen hizmete ya da anlaşmaya dâhil olmamak.",
+          "collocations": [
+            "fall outside the scope of the policy",
+            "may fall outside the scope"
+          ],
+          "recognize": [
+            "Changing the wiring would fall outside the scope of this quote. «fall outside the scope» ne anlama geliyor?",
+            "kapsam dışında kalmak",
+            "kesinleşmiş son teslim günü",
+            "anlaşmaya otomatik eklenmek",
+            "Belirtilen hizmete ya da anlaşmaya dâhil olmamak."
+          ],
+          "recall": [
+            "«Kapsam dışında kalmak» ifadesini yaz.",
+            "fall outside the scope"
+          ],
+          "use": "Bir bakım teklifinin boya işini kapsamadığını müşteriye yaz."
+        }
+      ],
+      "receptive": [
+        {
+          "term": "business day",
+          "cue": "Bir kuruluşun işlem yaptığı iş günü."
+        }
+      ],
+      "writing": {
+        "prompt": "Bir çalışma alanı rezervasyonunda “equipment included” yazıyor. Projektörün dâhil olduğunu düşündün. Görevli yalnızca bilgisayar ekranını kastediyor. Projektör ücretini ve bir iş günü önceden iptal koşulunu örnek tarih vererek teyit ettir.",
+        "sample": "I was under the impression that the equipment included a projector because the room description shows one next to the screen. I now understand that the standard booking covers the screen and that the projector may fall outside the scope of the quoted price. Could you spell out the terms for adding it, including the price and whether we need to collect it from reception? I take one business day’s notice to mean that we can cancel a Monday booking by the previous Friday if the office is open. Please confirm the exact cut-off before we pay the balance.",
+        "revision": "Her iki tarafın yorumunu yaz ve pazarlık öncesi örnek tarihle teyit iste.",
+        "criteria": [
+          "Belirsiz terim ve bunun işlemsel sonucu açık.",
+          "Soru, ücret ile iptal süresini birbirine karıştırmıyor."
+        ]
+      },
+      "input": {
+        "text": "A repair agreement reads, “Collection is free within two business days of notice.” I was under the impression that collection meant a courier would collect the tablet from my home. The shop uses collection to mean that customers pick up their own tablets. It says a courier would fall outside the scope of the agreement and cost ten pounds. I take two business days to mean that a notice sent on Thursday allows pickup through Monday when Friday is open and the weekend is excluded. Please confirm whether the clock starts on the day of the notice or on the next business day. We can then discuss the courier without confusing the two issues.",
+        "reading": [
+          "Dükkân collection sözcüğünü nasıl kullanıyor?",
+          "Müşterinin ürünü alması",
+          "Eve kurye gelmesi",
+          "Ürünün iade edilmesi",
+          "customers pick up their own tablets",
+          "customers pick up their own tablets"
+        ],
+        "transcript": "First source. A repair agreement reads, “Collection is free within two business days of notice.” I was under the impression that collection meant a courier would collect the tablet from my home. The shop uses collection to mean that customers pick up their own tablets. It says a courier would fall outside the scope of the agreement and cost ten pounds. I take two business days to mean that a notice sent on Thursday allows pickup through Monday when Friday is open and the weekend is excluded. Please confirm whether the clock starts on the day of the notice or on the next business day. We can then discuss the courier without confusing the two issues.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "On sterlin hangi işlem için isteniyor?",
+          "Kurye",
+          "Ürünün onarımı",
+          "Hafta sonu beklemesi",
+          "a courier would fall outside the scope of the agreement and cost ten pounds",
+          "a courier would fall outside the scope of the agreement and cost ten pounds"
+        ],
+        "detail": [
+          "Yazıda hangi süre ayrıntısı teyit isteniyor?",
+          "Sayımın başladığı gün",
+          "Ayın son günü",
+          "Dükkânın adresi",
+          "whether the clock starts on the day of the notice",
+          "whether the clock starts on the day of the notice"
+        ]
+      },
+      "retry": {
+        "text": "The leaflet offers a discounted “group ticket”. I was under the impression that a group meant anyone arriving together. The booking office says it means six paying visitors on a single booking. Two people in our party have annual passes. Please confirm whether they count towards the group minimum before we pay the balance.",
+        "reading": [
+          "Ofise göre gereken ücretli kişi sayısı nedir?",
+          "Altı",
+          "İki",
+          "Sekiz",
+          "six paying visitors on a single booking",
+          "six paying visitors on a single booking"
+        ],
+        "transcript": "Different case. The leaflet offers a discounted “group ticket”. I was under the impression that a group meant anyone arriving together. The booking office says it means six paying visitors on a single booking. Two people in our party have annual passes. Please confirm whether they count towards the group minimum before we pay the balance.",
+        "preparation": "Metin provasında önce kararı, sonra ayrıntıyı oku.",
+        "main": [
+          "İki kişide ne var?",
+          "Yıllık kart",
+          "Grup makbuzu",
+          "Ücretsiz tur",
+          "Two people in our party have annual passes",
+          "Two people in our party have annual passes"
+        ],
+        "detail": [
+          "Ödeme öncesi hangi ayrıntı soruluyor?",
+          "Kart sahiplerinin alt sınıra sayılması",
+          "Saatin kaç olduğu",
+          "Müze adresi",
+          "whether they count towards the group minimum",
+          "whether they count towards the group minimum"
+        ]
+      },
+      "approach": "contrast",
+      "readingUse": "Önceki yorumu bildir, kapsamı yeniden ifade et ve uygulamayı teyit ettir.",
+      "listeningUse": "Bu yazılı prova dinleme değerlendirmesi üretmez.",
+      "speaking": "Bir spor salonu üyeliğinde “guest access” için iki olası yorumu dile getir ve kaç misafirin hangi gün gelebileceğini teyit ettir.",
+      "speakingContext": "workplace",
+      "recovery": {
+        "reading": "Yanıtı metindeki ilgili satırla karşılaştır.",
+        "main": "İlk olarak isteği ya da kararı bul.",
+        "detail": "Ayrıntıyı doğru kişi veya işlemle eşleştir."
+      },
+      "readingPurpose": "Önceki yorumu bildir, kapsamı yeniden ifade et ve uygulamayı teyit ettir.",
+      "genres": {
+        "reading": "hizmet yazışması",
+        "listening": "yazılı prova",
+        "writing": "muhataba mesaj"
+      }
+    }
+  ]
+}

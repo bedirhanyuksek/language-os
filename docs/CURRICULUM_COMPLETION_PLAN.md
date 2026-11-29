@@ -80,6 +80,21 @@ CEFR'de A1 görevleri somut ihtiyaçları bildirme ve sayılarla basit işlem ya
 
 Kalan dersler EN B1'de aktarımı ve B2'de kanıta dayalı etkileşimi, RU A1'de temel ihtiyaçları ve A2'de hâl, görünüş ve hareketi, ES A1'de temel işlemleri ve A2'de hizmet sorunlarını derinleştirir. İncelenmiş ses ve rubrikle gözden geçirilen açık yanıtlar ayrı kanıt çalışmaları olarak planlanır.
 
+### Dördüncü dalga ve gerçekleşen kapsam
+
+Son dalga **26 ders ve 78 aktif ifade** ekler. Dört dalga toplamı **106 ders ve 452 aktif ifade**, katalog toplamı **253 ders ve 783 aktif ifade**. İlk 636 ifade tahmini yeniden kullanım derinliği ve kapsam denetimi için referans olarak kalır.
+
+| Rota | Ders / ifade | Öğretim ve iletişim görevleri |
+| --- | ---: | --- |
+| EN B1 | 3 / 9 | Yanıt bekleyen dolaylı soruyu iletme, görev tesliminde işlem sırası ve son kontrol, uygulanabilir geri bildirim ve amacı |
+| EN B2 | 7 / 21 | Kabul ve reddi kaynağa bağlama, karar ve itirazı tutanağa geçirme, seçenek tercihi, koşullu destek, geçmiş maliyet kararını değerlendirme, az temsil edilen grubu belirtme, sözleşme terimini teyit etme |
+| RU A1 | 2 / 6 | Misafire yakın ve kibar hitap, hava durumuna göre giysi önerme ve üzerindeki giysiyi belirtme |
+| RU A2 | 6 / 18 | Kişiye hareket ile kişinin yanında bulunma, ödünç veren ve alıcı için hâl seçimi, tamamlanmış gidiş dönüş, stokta olmayan çoğul ürünler, koşula bağlı buluşma ve tamamlanmamış işlem |
+| ES A1 | 3 / 9 | Buluşma tarihi ve saati, yakın ve uzak çoğul nesneleri gösterme, düzensiz şimdiki zamanla görev paylaşma |
+| ES A2 | 5 / 15 | Koşullu iptal ve süre sınırı, gişede gereken belgeler, olumlu emirde bitişik nesne zamiri, geçmiş olay ve arka plan, nazik istek ve alternatif çözüm |
+
+Her derste iki öğretim odağı, dört rehberli, dört yardımsız kontrollü ve en az 24 saat sonra dört gecikmeli madde vardır. Aktif ifadeler geri çağırma ve yeni bir durumda açık üretimle çalışılır. Dinleme metin provası olarak kalır. Doğal ses ve açık üretimin rubrikle değerlendirilmesi için ayrıca kanıt gerekir.
+
 ## Önceki envanter kaydı
 
 Milestone 5 raporu 103 ders ve 144 iletişim hedefi gösteriyordu. Açık 41 hedef, bağlanmış ders bulunmayan envanter maddeleriydi. Bir iletişim hedefinde ders bulunması, bağlantılı gramerin öğretilmesini, söz varlığının yeterliliğini veya bağımsız görevin kalitesini garanti etmez. Örneğin o raporda İngilizce B1 envanterinde 14/14 hedefin dersi vardı, doğal dinleme ve hazırlıksız etkileşim için ayrıca kanıt ve materyal gerekiyordu. [Milestone 5 kapsamı ve simülasyonu](MILESTONE_5_REVIEW_LOAD.md)
