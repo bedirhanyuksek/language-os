@@ -37,7 +37,7 @@ test('Spanish beginner starts with sounds before questions and preserves a separ
   await expect(page.locator('fieldset[id="es.assess.start.g1"]')).toBeVisible()
   await expect.poll(async () => (await stored(page)).placementTrack?.samples).toEqual([])
   await page.getByRole('button', { name: 'Öğretime geç', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Beceri profili', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
   expect((await stored(page)).placementTrack?.samples).toEqual([])
   await page.getByRole('button', { name: 'Günlük planı aç' }).click()
   await expect(page.getByRole('heading', { name: /Selamlaş ve kendini tanıt/ })).toBeVisible()
@@ -106,14 +106,14 @@ test('Spanish adaptive mini placement records independent production and acceler
   await expect.poll(async () => (await stored(page)).placementTrack?.samples
     .find(({ itemId }) => itemId === 'es.assess.a2.vp1')).toMatchObject({ status: 'answered', timing: 'before_teaching', mode: 'text', result: 'correct' })
 
-  for (let index = 0; index < 12 && !(await page.getByRole('heading', { name: 'Beceri profili', exact: true }).count()); index++) {
+  for (let index = 0; index < 12 && !(await page.getByRole('heading', { name: 'Gelişimim', exact: true }).count()); index++) {
     const prior = await page.locator('main .page-heading .eyebrow').textContent()
     const unknown = page.getByRole('button', { name: 'Bilmiyorum', exact: true })
     if (await unknown.count()) await unknown.click()
     else await page.getByRole('button', { name: 'Şimdilik geç', exact: true }).click()
     await expect.poll(() => page.locator('main .page-heading .eyebrow').textContent()).not.toBe(prior)
   }
-  await expect(page.getByRole('heading', { name: 'Beceri profili', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Günlük planı aç' }).click()
   const lesson = catalog.es.unit.lessons[0]
   await expect(page.getByRole('heading', { name: lesson.title, exact: true })).toBeVisible()

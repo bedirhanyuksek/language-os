@@ -116,6 +116,7 @@ for (const failure of ['quota', 'invalid', 'practice'] as const) {
       await expect(page.getByText('Tarih vermeden bir deneyimi anlat.')).toBeVisible()
     } else await expect(page.getByRole('alert')).toContainText(failure === 'quota' ? 'Kullanım sınırına' : 'doğrulanamadı')
     await page.getByRole('button', { name: 'Günlük plana dön' }).click()
+    await page.getByText('Neden bu çalışma?', { exact: true }).click()
     await expect(page.getByText(/öğrenme desteği gerekiyor/)).toBeVisible()
     await page.getByRole('button', { name: 'Pratiğe başla' }).click()
     await expect(page.getByRole('heading', { name: 'Hatanı farklı bir örnekle incele' })).toBeVisible()

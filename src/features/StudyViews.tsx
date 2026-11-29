@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { skillProfile } from '../domain/skill-profile'
 import { activityLabel, dailyProgram } from '../domain/daily-program'
 import { productionRequirements } from '../domain/instruction'
@@ -7,126 +8,92 @@ import { coachingForAnswer } from '../domain/lesson-coaching'
 import { InlineCoaching, LessonHelp } from './TutorPanel'
 import type { Course, Lesson, VocabularyItem } from '../content/schema'
 import { vocabularyIndex } from '../content/vocabulary'
-import { curriculumCoverage } from '../content/curriculum/coverage'
 import { pilotAudioReviewSamplesForLesson, pilotModelForLesson } from '../content/pilot-audio'
 import { modelAudio } from '../content/teaching'
 import { grammarDepth } from '../content/grammar-depth'
 import { mapPlacement } from '../domain/assessment'
-import { levelSchema, type Answer, type ExerciseAttempt, type StudyPlan } from '../domain/model'
+import { type Answer, type ExerciseAttempt, type Skill, type StudyPlan } from '../domain/model'
 import type { ExerciseTask } from '../domain/pedagogy'
-import { bridgeLesson, needsBridge } from '../domain/diagnostic'
-import { dueCards, isUnlocked, masteryFor, routeLessons } from '../domain/progress'
+import { dueCards, masteryFor } from '../domain/progress'
 import { speakingSuccesses } from '../domain/speaking'
 import type { LearningState } from '../domain/state'
-import { goalLabels, languageLabels, languageMarks, pedagogyLabel, skillLabels } from './labels'
+import { goalLabels, languageLabels, skillLabels } from './labels'
 import { AudioPlayer } from './AudioPlayer'
 import { ExerciseForm } from './ExerciseForm'
+import { LearningIcon } from './LearningIcon'
 
-const statusLabels = {
-  not_assessed: 'Başlanabilir', developing: 'Pratik gerekiyor', ready: 'Temel pratik tamam',
-  retained: 'Gecikmeli aktarım gözlendi',
-}
-
-export function Curriculum({ course, state }: { course: Course; state: LearningState }) {
-  const route = new Set(routeLessons(state, course))
-  return <div className="curriculum">
-    {course.unit.lessons.filter((lesson) => lesson !== bridgeLesson(course) || needsBridge(course, state, lesson)).map((lesson, index) => {
-      const eligible = levelSchema.options.indexOf(lesson.objective.level) <= levelSchema.options.indexOf(state.profile.target)
-      const outsideRoute = eligible && !route.has(lesson)
-      const unlocked = eligible && !outsideRoute && isUnlocked(state, course, lesson)
-      const status = masteryFor(state, lesson).status
-      return <div className={unlocked ? 'curriculum-row' : 'curriculum-row locked'} key={lesson.id}>
-        <span className={`step-icon ${unlocked ? 'available' : ''}`} aria-hidden>{String(index + 1).padStart(2, '0')}</span>
-        <div><strong>{lesson.title}</strong><small>{lesson.objective.level} · {lesson.objective.description}</small></div>
-        <span className={`status ${unlocked ? status : ''}`}>{!eligible ? 'Hedef seviyenin üzerinde' : outsideRoute ? 'Başlangıç rotasında' :
-          unlocked ? statusLabels[status] : 'Ön koşul bekliyor'}</span>
-      </div>
-    })}
-  </div>
-}
-
-export function Dashboard({ state, course, program, start, choose, continueLearning }: {
+export function Dashboard({ state, course, program, start, choose, continueLearning, resume, onCenter }: {
   state: LearningState; course: Course; program: ReturnType<typeof dailyProgram>; start: () => void; choose: (task: StudyPlan) => void
   continueLearning: (task: StudyPlan) => void
+  resume?: { title: string; description: string; action: () => void }
+  onCenter: () => void
 }) {
-  const plan = program.current
+  const { current: plan, progress, targetReached, planComplete, continuation, continuationReason, extraAlternative } = program
   const lesson = 'lessonId' in plan ? course.unit.lessons.find(({ id }) => id === plan.lessonId) : undefined
-  const scriptPractice = plan.kind === 'pedagogy' && plan.phase === 'listening' && lesson?.teaching?.audioMode === 'script-practice'
-  const headline = plan.kind === 'pedagogy' ? pedagogyLabel(plan.phase, scriptPractice) : {
-    lesson: lesson?.title, practice: 'Hedefli pratik', speaking: 'Sesli pratik',
-    review: 'Kelime tekrarı', vocabulary: 'Bağımsız kelime çalışması',
+  const phaseTitles = { foundation: 'Önceki konuyu çalış', vocabulary: 'Kelimeleri öğren', reading: 'Okuma',
+    listening: lesson?.teaching?.audioMode === 'script-practice' ? 'Diyalog metni' : 'Dinleme',
+    transfer: 'Yeni bir örnek dene', delayed: 'Öğrendiklerini hatırla', revision: 'Yazını gözden geçir' }
+  const headline = plan.kind === 'pedagogy' ? phaseTitles[plan.phase] : {
+    lesson: lesson?.title, practice: 'Alıştırma', speaking: 'Konuşma', review: 'Kelime tekrarı', vocabulary: 'Yeni kelimeler',
     out_of_scope: 'Hedef seviyende ders yok', rest: 'Dinlenme günü', budget: 'Günlük çalışma sırası',
-    complete: 'Yayımlanan rota sonu', assessment_gap: 'Öğrenme desteği gerekiyor',
-    prerequisite_wait: 'Ön koşul bekleniyor', review_wait: 'Tekrar zamanı gelmedi',
+    complete: 'Rotayı tamamladın', assessment_gap: 'Bu konuya tekrar bak',
+    prerequisite_wait: 'Önceki konu bekliyor', review_wait: 'Tekrar zamanı gelmedi',
   }[plan.kind]
-  const action = { lesson: 'Derse başla', practice: 'Pratiğe başla', speaking: 'Konuşmayı hazırla', review: 'Kelimeleri tekrar et',
-    vocabulary: 'Kelimeleri çalış' }
-  const date = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
-  const { progress, targetReached, planComplete, continuation, continuationReason, extraAlternative } = program
-  const observed = progress.elapsedSeconds
-  const recent = progress.activity.slice(-3).reverse()
-  const activityTitle = ({ kind, itemId }: (typeof recent)[number]) => {
-    if (kind === 'lesson') return course.unit.lessons.find(({ id }) => id === itemId)?.title
-    if (kind === 'speaking') return 'Konuşma uygulaması'
-    const word = vocabularyIndex(course).get(itemId)?.card.term
-    return kind === 'review' ? (word ? `Tekrar · ${word}` : 'Kelime tekrarı') : 'Bağımsız kelime çalışması'
-  }
+  const action = { lesson: 'Derse başla', practice: 'Pratiğe başla', speaking: 'Konuşmayı hazırla',
+    review: 'Kelimeleri tekrar et', vocabulary: 'Kelimeleri çalış', pedagogy: 'Çalışmayı aç' }
+  const canContinue = continuation && 'minutes' in continuation
+  const title = resume?.title ?? (targetReached ? 'Günlük hedef tamamlandı' : planComplete ? 'Günlük plan tamamlandı' : headline)
+  const reason = plan.kind === 'pedagogy' && plan.phase === 'listening' && lesson?.teaching?.audioMode === 'script-practice'
+    ? 'Konuşmacıların görüşlerini metinden karşılaştır ve cevaplarını kontrol et.' : plan.reason
+
   return <>
-    <header className="page-heading"><div><p className="eyebrow">Çalışma alanı</p><h1>Bugünkü plan</h1></div><span className="date">{date}</span></header>
-    <section className="plan-cover">
-      <div>
-        <p className="eyebrow">{languageLabels[course.language]} <span>·</span> {lesson?.objective.level ?? course.level}{'minutes' in plan && <> <span>·</span> {plan.minutes} dk</>}</p>
-        <h2>{targetReached ? 'Günlük hedef tamamlandı' : planComplete ? 'Günlük plan tamamlandı' : headline}</h2>
-        {lesson && <p className="objective">{lesson.objective.description}</p>}
-        <p className="plan-reason">{'minutes' in plan && <strong>Neden bu çalışma? </strong>}{scriptPractice ? 'Konuşmacıların görüşlerini metinden karşılaştır ve cevaplarını kontrol et.' : plan.reason}</p>
-        <p className="plan-budget">Günlük hedef {state.profile.minutes} dk · Tamamlanan tahmini süre {program.used} dk
-          {progress.extraMinutes > 0 && ` · Ek çalışma ${progress.extraMinutes} dk (tahmini)`}</p>
-        {observed !== undefined && <p>Ölçülen etkin süre {Math.floor(observed / 60)} dk {observed % 60} sn</p>}
-        {'minutes' in plan && <button className="light-button" onClick={start}>{plan.kind === 'pedagogy' ? 'Çalışmayı aç' : action[plan.kind]} <span aria-hidden>↗</span></button>}
-        {plan.kind === 'assessment_gap' && <button className="light-button" onClick={start}>Açıklamayı yeniden aç</button>}
-        {continuation && 'minutes' in continuation && <div className="section">
-          <p>Ek çalışma · {activityLabel(continuation)} · Yaklaşık {continuation.minutes} dk</p>
-          <button className="light-button" onClick={() => continueLearning(continuation)}>Öğrenmeye devam et <span aria-hidden>↗</span></button>
-          {extraAlternative && <button className="light-button" onClick={() => continueLearning(extraAlternative)}>
-            {extraAlternative.kind === 'vocabulary' ? 'Ek kelime çalışması' : 'Ek öğrenme etkinliği'}
-          </button>}
-        </div>}
-        {planComplete && !continuation && <p>Şu anda açılabilecek ek çalışma yok. {continuationReason}</p>}
-      </div>
-      <div className="cover-type" aria-hidden="true" lang={course.language}>{languageMarks[course.language]}</div>
-    </section>
-    {recent.length > 0 && <section className="surface section">
-      <h2>Son tamamlanan çalışmalar</h2>
-      <ul>{recent.map((item) => <li key={item.id}>{activityTitle(item)}{item.extraDay && ' · Ek çalışma'}</li>)}</ul>
-    </section>}
-    {!planComplete && <section className="surface section" aria-label="Günlük çalışma sırası">
-      <h2>Bugünkü çalışma sırası</h2>
-      <ol>{program.sequence.filter((item) => 'minutes' in item).map((item, index) => <li key={index}>
-        <strong>{activityLabel(item)}</strong>{'minutes' in item && ` · ${item.minutes} dk`}
-        {index > 0 && <p>{item.reason}</p>}
-      </li>)}{program.conditional.map((block) => <li key={block.label}>
-        <strong>{block.label}</strong> · {block.minutes} dk · Yanıtına bağlı
-        <p>{block.dependency}</p>
-      </li>)}</ol>
-      <p>Sıra ve koşullu adımlar için ayrılan tahmini {program.scheduled} dk · Günlük hedefte kalan {program.remaining} dk</p>
-      <p>Sıradaki adım · {program.next}</p>
-      <p>Her yanıttan sonra kalan sıra güncellenir. Henüz açılmayan adım yanıtına bağlıdır.</p>
-      {program.due > 0 && <p>Vadesi gelen {program.due} kart · Bugün sırada bekleyen {program.deferred} kart. Bekleyen kartların vadesi korunur.</p>}
-      {program.alternatives.map((alternative, index) => <button className="secondary" key={index}
-        onClick={() => choose(alternative)}>{activityLabel(alternative)} ile devam et</button>)}
-    </section>}
-    <section className="section">
-      <div className="section-heading"><div><p className="eyebrow">Yayımlanan dersler</p><h2>{course.unit.title}</h2></div></div>
-      <p>Yayımlanan çalışma düzeyleri {Array.from(new Set(course.unit.lessons.map(({ objective }) => objective.level))).sort().join(', ')}. Her düzeyde seçili kazanımlar bulunur.</p>
-      <Curriculum course={course} state={state} />
-      <details className="surface section">
-        <summary>A1–C2 kapsamı</summary>
-        {curriculumCoverage(course).map(({ level, lessons, function: communication }) => <p key={level}>
-          <strong>{level}</strong> · {lessons.length ? `${lessons.length} yayımlanan ders · Seçili kazanımlar` : 'Yayımlanan ders yok'}<br />
-          <small>Hedef kapsam · {communication}</small>
-        </p>)}
-      </details>
-    </section>
+    <header className="page-heading learning-heading today-heading"><div><h1>Bugünkü plan</h1><p>{languageLabels[course.language]} · Hedef {state.profile.target}</p></div></header>
+    <div className="today-grid">
+      <section className="plan-cover">
+        <div>
+          <p className="today-kicker">{resume ? 'Taslak' : planComplete ? 'Günlük plan' : 'Sıradaki çalışma'}</p>
+          <h2>{title}</h2>
+          {resume ? <p className="today-context">{resume.description}</p> : !planComplete && lesson && plan.kind !== 'lesson' &&
+            <p className="today-context">{lesson.title}</p>}
+          {resume ? <button className="light-button" onClick={resume.action}><LearningIcon name="play" />Kaldığın yerden devam et</button> :
+            canContinue ? <button className="light-button" onClick={() => continueLearning(continuation)}><LearningIcon name="play" />Öğrenmeye devam et</button> :
+              'minutes' in plan ? <button className="light-button" onClick={start}><LearningIcon name="play" />{action[plan.kind]}</button> :
+                plan.kind === 'assessment_gap' && <button className="light-button" onClick={start}>Açıklamayı yeniden aç</button>}
+          {resume && targetReached && <p>Günlük hedef tamamlandı</p>}
+          {!resume && canContinue && <p className="today-context">Sırada {activityLabel(continuation).toLocaleLowerCase('tr')} · Yaklaşık {continuation.minutes} dk</p>}
+          {!resume && !canContinue && 'minutes' in plan && <p className="today-context">Yaklaşık {plan.minutes} dk</p>}
+        </div>
+      </section>
+      <section className="surface today-goal" aria-label="Günlük çalışma özeti">
+        <div className="today-goal-title"><LearningIcon name="target" /><h2>Günlük hedef</h2></div>
+        <p className="plan-budget"><span className="visually-hidden">Günlük hedef </span><strong>{progress.targetUsed} / {state.profile.minutes} dk</strong></p>
+        <progress aria-label="Günlük hedef" value={Math.min(progress.targetUsed, state.profile.minutes)} max={state.profile.minutes} />
+        <dl className="today-summary">
+          <div><dt><LearningIcon name="center" />Vadesi gelen tekrar</dt><dd>{program.due}</dd></div>
+          <div><dt><LearningIcon name="today" />Ölçülen etkin süre</dt><dd>{progress.elapsedSeconds === undefined ? 'Kayıt yok' : formatActiveTime(progress.elapsedSeconds)}</dd></div>
+          {progress.extraMinutes > 0 && <div><dt><LearningIcon name="progress" />Ek çalışma</dt><dd>Yaklaşık {progress.extraMinutes} dk</dd></div>}
+        </dl>
+        <button className="link-button" onClick={onCenter}>Çalışma Merkezi’ne git <LearningIcon name="arrow" /></button>
+      </section>
+    </div>
+    <details className="today-details">
+      <summary>Neden bu çalışma?</summary>
+      <p className="plan-reason">{resume && `Günlük öneri · ${lesson?.title ?? headline}. `}{reason}</p>
+      {planComplete && !canContinue && <p>{continuationReason ?? 'Şu anda açılabilecek ek çalışma yok.'}</p>}
+      {!planComplete && <details aria-label="Günlük çalışma sırası">
+        <summary>Bugünkü çalışma sırası</summary>
+        <ul>{program.sequence.filter((item) => 'minutes' in item).map((item, index) =>
+          <li key={index}>{activityLabel(item)} · {item.minutes} dk</li>)}
+        {program.conditional.map(({ label, minutes }) => <li key={label}>{label} · {minutes} dk · Yanıtına bağlı</li>)}</ul>
+      </details>}
+      {!resume && (program.alternatives.length > 0 || extraAlternative) && <div className="button-row">
+        {program.alternatives.map((alternative, index) => <button className="link-button" key={index}
+          onClick={() => choose(alternative)}>{activityLabel(alternative)} ile devam et</button>)}
+        {extraAlternative && <button className="link-button" onClick={() => continueLearning(extraAlternative)}>
+          {extraAlternative.kind === 'vocabulary' ? 'Ek kelime çalışması' : 'Ek öğrenme etkinliği'}
+        </button>}
+      </div>}
+    </details>
   </>
 }
 
@@ -235,8 +202,8 @@ export function LessonNotes({ lesson, state }: { lesson: Lesson; state: Learning
   </article>
 }
 
-export function LessonResults({ lesson, attempts, onContinue, state }: {
-  lesson: Lesson; attempts: ExerciseAttempt[]; onContinue: () => void; state: LearningState
+export function LessonResults({ lesson, attempts, actions, state }: {
+  lesson: Lesson; attempts: ExerciseAttempt[]; actions: ReactNode; state: LearningState
 }) {
   const exercises = [...lesson.concepts.flatMap(({ variants }) => variants), lesson.production]
   const correct = attempts.filter(({ evidence }) => evidence.outcome === 'correct').length
@@ -264,7 +231,7 @@ export function LessonResults({ lesson, attempts, onContinue, state }: {
         {coaching && <InlineCoaching {...coaching} />}
       </article>
     })}</div>
-    <button className="primary" onClick={onContinue}>Günlük plana dön <span aria-hidden>→</span></button>
+    {actions}
   </>
 }
 
@@ -301,35 +268,160 @@ function evidenceObservationLabel(value: string) {
 }
 
 function evidenceSourceLabel(value: string) {
-  return ({ transcript_assisted: 'Metin yardımıyla', audio_sample: 'Ses örneği', independent_adaptive_sample: 'Bağımsız tarama görevi',
-    unscored_practice: 'Puanlanmayan prova', no_answer: 'Yanıt yok', independent_daily_transfer: 'Bağımsız ders aktarımı',
+  return ({ transcript_assisted: 'Metin yardımıyla', audio_sample: 'Sesli yanıt', independent_adaptive_sample: 'Bağımsız yazılı yanıt',
+    unscored_practice: 'Puanlanmayan çalışma', no_answer: 'Yanıt kaydedilmedi', independent_daily_transfer: 'Bağımsız ders aktarımı',
     support_source_unknown: 'Yardım koşulu bilinmiyor' } as Record<string, string>)[value] ?? value
 }
 
-export function SkillProfile({ state, course, plan, now, onEdit }: { state: LearningState; course: Course; plan: StudyPlan; now: string; onEdit?: () => void }) {
+function learnerResultLabel(value: string) {
+  return ({ Doğru: 'Yanıt doğru', 'Destek gerekiyor': 'Ek pratik gerekiyor', Hatırlandı: 'Hatırlandı',
+    'Tekrar gerekiyor': 'Tekrar gerekiyor', 'İnceleme bekliyor': 'Değerlendirme bekliyor', Gözlem: 'Gözlem kaydedildi' } as Record<string, string>)[value] ?? value
+}
+
+function learnerSupportLabel(value: string) {
+  return ({ 'Ek destek açılmadı': 'Ek ipucu kullanılmadı', 'Yardım bilgisi bilinmiyor': 'Destek bilgisi yok',
+    'Rapor içindeki yardım koşulları': 'Raporlanan destek koşulları' } as Record<string, string>)[value] ?? value
+}
+
+function learnerEvidenceLabel(value: string, skill: Skill) {
+  if (value !== 'Başlangıç örneği') return value
+  return skill === 'writing' ? 'Yazılı yanıt' : skill === 'speaking' ? 'Konuşma yanıtı' : 'Başlangıç yanıtı'
+}
+
+function isStartingAssessmentStage(stage: string) {
+  return stage === 'Eski başlangıç örneği' || stage.startsWith('Öğretim öncesi ·') || stage.startsWith('Öğretim sonrası ·')
+}
+
+function learnerStageLabel(stage: string) {
+  if (stage === 'Eski başlangıç örneği') return 'Başlangıç değerlendirmesi'
+  if (stage.startsWith('Öğretim öncesi ·')) return stage.replace('Öğretim öncesi ·', 'Başlangıç değerlendirmesi ·')
+  if (stage.startsWith('Öğretim sonrası ·')) return stage.replace('Öğretim sonrası ·', 'Öğretim sonrası çalışma ·')
+  if (stage === 'Rehberli kontrollü uygulama' || stage === 'Rehberli tanıma') return 'Rehberli çalışma'
+  return stage
+}
+
+const skillFocus: Record<Skill, string> = {
+  grammar: 'Yapıyı yeni bir bağlamda kullan.',
+  vocabulary: 'İfadeyi ipucu olmadan hatırla.',
+  reading: 'Farklı bir metinde aynı bilgiyi bul.',
+  listening: 'Bir kaydı metinsiz anlamlandır.',
+  writing: 'Metni ölçütlerle gözden geçir.',
+  speaking: 'Bir konuşma örneğini gözden geçir.',
+}
+
+function formatActiveTime(seconds: number) {
+  return seconds >= 60 ? `${Math.floor(seconds / 60)} dk ${seconds % 60} sn` : `${seconds} sn`
+}
+
+export function SkillProfile({ state, course, plan, now, timeZone, onEdit, onSkill, availableSkills }: {
+  state: LearningState; course: Course; plan: StudyPlan; now: string; timeZone: string; onEdit?: () => void
+  onSkill: (skill: Skill) => void; availableSkills: ReadonlySet<Skill>
+}) {
   const writing = state.attempts.filter(({ evidence }) => evidence.skill === 'writing' && evidence.outcome === 'review_required')
   const speaking = state.speakingAssessments.flatMap(({ report }) => speakingSuccesses(report))
   const due = dueCards(state, now)
   const current = 'lessonId' in plan ? course.unit.lessons.find(({ id }) => id === plan.lessonId) : undefined
   const profileEvidence = placementProfileEvidence(state)
+  const recent = state.activity.slice(-5).reverse()
+  const elapsed = state.activity.reduce<number | undefined>((seconds, { elapsedSeconds }) =>
+    elapsedSeconds === undefined ? seconds : (seconds ?? 0) + elapsedSeconds, undefined)
+  const historyDate = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone })
+  const activityNames = { lesson: 'Ders çalışması', vocabulary: 'Kelime çalışması', review: 'Kelime tekrarı', speaking: 'Konuşma provası' }
+  const proposalText = profileEvidence.proposal
+    ? `Bağımsız örneklerle uyumlu başlangıç önerisi · ${profileEvidence.proposal}`
+    : 'Seviye önerisi için henüz yeterli bağımsız örnek yok.'
+
   return <>
-    <header className="page-heading"><div><p className="eyebrow">{languageLabels[state.profile.language]}</p>
-      <h1>Beceri profili</h1><p>Başlangıç örnekleri. Kendi seviye tahminin ölçüm sonucuna katılmaz.</p></div></header>
-    <section className="surface section">
+    <header className="page-heading learning-heading"><div><h1>Gelişimim</h1>
+      <p className="eyebrow progress-language">{languageLabels[state.profile.language]}</p></div></header>
+    <section className="progress-level-summary" aria-label="Başlangıç tahmini ve hedef seviye">
+      <article className="surface progress-level-card">
+        <h2>Başlangıç tahmini</h2>
+        <strong className="progress-level-value">{state.profile.selfEstimateUnknown ? 'Belirtilmedi' : state.profile.estimate}</strong>
+        <p>{state.profile.selfEstimateUnknown
+          ? 'Başlangıç tahmini seçilmedi.'
+          : 'Profilinde seçtiğin tahmin; ölçülmüş sonuç değildir.'}</p>
+      </article>
+      <article className="surface progress-level-card">
+        <h2>Hedef seviyesi</h2>
+        <strong className="progress-level-value">{state.profile.target}</strong>
+        <p>Kişisel çalışma hedefin.</p>
+      </article>
+      <p className="progress-level-proposal" role="status">
+        <LearningIcon name="progress" />
+        <span>{proposalText}</span>
+        {profileEvidence.proposal && <small>Başlangıç görevleri genel yeterlilik ölçümü değildir.</small>}
+      </p>
+    </section>
+    <div className="progress-metrics">
+      <div className="surface"><LearningIcon name="progress" /><span>Çalışma kaydı</span><strong>{state.activity.length}</strong></div>
+      <div className="surface"><LearningIcon name="today" /><span>Ölçülen etkin süre</span><strong className={elapsed === undefined ? 'progress-no-value' : undefined}>{elapsed === undefined ? 'Kaydedilmedi' :
+        formatActiveTime(elapsed)}</strong></div>
+    </div>
+    <section className="section progress-overview" aria-label="Becerilerdeki son çalışmalar"><h2>Beceriler</h2><div className="skill-grid">{skillProfile(state, course, now).map((summary) => {
+      const proposal = profileEvidence.profiles.find(({ skill }) => skill === summary.skill)
+      const latestRecorded = summary.rows.filter(({ at }) => Date.parse(at) <= Date.parse(now)).at(-1)
+      const pending = latestRecorded?.result === 'İnceleme bekliyor' ? latestRecorded : undefined
+      const latestWork = summary.rows.filter(({ at, stage }) => Date.parse(at) <= Date.parse(now) && !isStartingAssessmentStage(stage)).at(-1)
+      const status = proposal?.band ? 'Başlangıç değerlendirmesi' : pending ? 'Değerlendirme bekliyor' :
+        summary.measured ? 'Seviye henüz belirlenmedi' : 'Henüz ölçülmedi'
+      const measurementStyle = pending ? 'learning-chip-pending' : proposal?.band ? 'learning-chip-observed' : ''
+      const displayedRow = latestWork ?? pending
+      const canWork = availableSkills.has(summary.skill)
+      const hasDetails = summary.rows.length > 0 || summary.instruction.length > 0 || Boolean(proposal?.band)
+      const bandDate = proposal?.asOf ? historyDate.format(new Date(proposal.asOf)) : undefined
+      return <article className="surface skill-card" key={summary.skill}>
+        <h3><LearningIcon name={summary.skill} />{skillLabels[summary.skill]}</h3>
+        <p className={`learning-chip ${measurementStyle}`}>{status}</p>
+        {proposal?.band && <p className="skill-band-readout"><strong>{proposal.band}</strong>
+          <span>{proposal.confidence === 'medium' ? 'Orta güven' : 'Düşük güven'}{bandDate && ` · ${bandDate}`}</span></p>}
+        {displayedRow && <p className="skill-latest"><strong>{pending && !latestWork ? 'Bekleyen yanıt' : 'Son çalışma'}</strong>
+          <span>{learnerEvidenceLabel(displayedRow.label, summary.skill)} · {learnerResultLabel(displayedRow.result)}</span>
+          <small>{historyDate.format(new Date(displayedRow.at))}</small></p>}
+        {!displayedRow && !proposal?.band && canWork && <p className="skill-focus">{skillFocus[summary.skill]}</p>}
+        <div className="skill-actions">
+          {canWork && <button className="link-button" onClick={() => onSkill(summary.skill)}
+            aria-label={`${skillLabels[summary.skill]} çalış`}>Çalış <span aria-hidden="true">↗</span></button>}
+          {hasDetails && <details>
+            <summary>Değerlendirme ayrıntıları</summary>
+            <p>{skillFocus[summary.skill]}</p>
+            {proposal?.band && <p>Başlangıç değerlendirmesi · {proposal.band} · {proposal.confidence === 'medium' ? 'Orta' : 'Düşük'} güven · {bandDate}.</p>}
+            {summary.instruction.length > 0 && <p>Öğretim örneğiyle çalışıldı · {summary.instruction.at(-1)}.</p>}
+            {summary.latest.slice().reverse().map((row) => <p key={row.id}><strong>{row.label}</strong><br />
+              {historyDate.format(new Date(row.at))} · {learnerStageLabel(row.stage)} · {learnerResultLabel(row.result)} · {learnerSupportLabel(row.help)}</p>)}
+            {summary.comparison && <p>Bu haftanın eşleşen örnekleri · {summary.comparison.first.result} → {summary.comparison.latest.result}</p>}
+            <p>{summary.next}</p>
+          </details>}
+        </div>
+      </article>
+    })}</div></section>
+    {recent.length > 0 && <details className="surface section progress-history">
+      <summary>Son çalışma kayıtları</summary>
+      <ul>{recent.map((item) => <li key={item.id}>
+        <span>{activityNames[item.kind]}{item.extraDay && ' · Ek çalışma'}</span>
+        <time dateTime={item.at}>{historyDate.format(new Date(item.at))}</time>
+      </li>)}</ul>
+    </details>}
+    <section className="surface section progress-route">
       <h2>Kişisel rota</h2>
-      <p>Hedef {state.profile.target} · Günlük {state.profile.minutes} dk · {state.profile.goals.map((goal) => goalLabels[goal]).join(', ')}</p>
-      {state.profile.selfEstimateUnknown && <p>Seviyen kendi tahmininle belirlenmedi; başlangıç örnekleri yön veriyor.</p>}
+      <p>Günlük {state.profile.minutes} dk · {state.profile.goals.map((goal) => goalLabels[goal]).join(', ')}</p>
       {!!state.profile.prioritySkills?.length && <p>Önceliklerin · {state.profile.prioritySkills.map((skill) => skillLabels[skill]).join(', ')}</p>}
-      <p>{current && <strong>{current.title} · Çalışılan bant {current.objective.level}. </strong>}{plan.reason}</p>
-      <p>CEFR yeterliği için bu örneklerin kanıt gücü sınırlı.</p>
-      {due.length > 0 && <p>Tekrar bekleyen ifadeler: {course.unit.lessons.flatMap(({ vocabulary }) => vocabulary)
-        .filter(({ id }) => due.includes(id)).map(({ term }) => term).join(', ')}</p>}
+      {current && <p><strong>{current.title} · {current.objective.level}</strong></p>}
+      <details><summary>Rota ayrıntıları</summary>
+        <p>{plan.reason}</p>
+      </details>
+      {due.length > 0 && <details><summary>Tekrar bekleyen {due.length} ifade</summary>
+        <ul>{due.flatMap((id) => {
+          const entry = vocabularyIndex(course).get(id)
+          return entry ? [<li key={id} lang={course.language}>{entry.card.term}</li>] : []
+        })}</ul>
+      </details>}
       {onEdit && <button className="secondary" onClick={onEdit}>Hedef ve beceri önceliklerini düzenle</button>}
     </section>
     <details className="surface section profile-evidence">
-      <summary>Gözlenen seviye aralığı ve kaynaklar</summary>
-      <p><strong>{profileEvidence.proposal ? `Örneklerle uyumlu öneri: ${profileEvidence.proposal}` : 'Henüz yeterli bağımsız örnek yok'}</strong></p>
-      <p>Bu öneri, aynı banttaki bağımsız dil bilgisi ve kelime örnekleri ile iki farklı okuma görevi ister. Hedef seviyenden ve öz tahmininden ayrı gösterilir.</p>
+      <summary>Başlangıç değerlendirmesi ayrıntıları</summary>
+      <p><strong>{profileEvidence.proposal ? `Bağımsız örneklerle uyumlu başlangıç önerisi: ${profileEvidence.proposal}` : 'Öneri için henüz yeterli bağımsız örnek yok.'}</strong></p>
+      <p>Bu sınırlı öneri, dil bilgisi, kelime ve okuma görevlerinden gelir. Dinleme, yazma ve konuşma için CEFR bandı henüz ölçülmüyor; hedef seviyen ölçüm sonucuna katılmaz.</p>
       {profileEvidence.evidenceIds.length > 0 && <ul>{profileEvidence.evidenceIds.map((id) => {
         const item = assessmentItem(id.slice(id.lastIndexOf(':') + 1))
         return <li key={id}>{item ? `${skillLabels[item.skill]} · ${item.focus}` : id}</li>
@@ -339,23 +431,7 @@ export function SkillProfile({ state, course, plan, now, onEdit }: { state: Lear
         <strong>{skillLabels[row.skill]} · {row.label}</strong> · {evidenceOutcomeLabel(row.outcome)} · {evidenceObservationLabel(row.observation)} · {evidenceSourceLabel(row.source)} · {new Intl.DateTimeFormat('tr-TR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(row.at))}
       </li>)}</ul>}
     </details>
-    <section className="section"><h2>Becerilerdeki son çalışmalar</h2><div className="skill-grid">{skillProfile(state, course, now).map((summary) => {
-      const proposal = profileEvidence.profiles.find(({ skill }) => skill === summary.skill)
-      return <article className="surface skill-card" key={summary.skill}>
-        <h3>{skillLabels[summary.skill]}</h3>
-        {proposal?.band
-          ? <p><strong>Geçici başlangıç bulgusu · {proposal.band}</strong><br />Güven {proposal.confidence === 'medium' ? 'orta' : 'düşük'} · {proposal.asOf ? new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium' }).format(new Date(proposal.asOf)) : 'tarih yok'}</p>
-          : <p>Geçici başlangıç bulgusu yok · yeterli bağımsız kanıt bekleniyor</p>}
-        {!!proposal?.evidenceIds.length && <p>Örnekler · {proposal.evidenceIds.map((id) => assessmentItem(id.slice(id.lastIndexOf(':') + 1))?.focus ?? id).join(' · ')}</p>}
-        {!summary.measured && <p>Henüz ölçülmedi</p>}
-        {summary.instruction.length > 0 && <p>Öğretim örneğiyle çalışıldı · {summary.instruction.at(-1)}. Bağımsız kullanım ayrıca kontrol edilir.</p>}
-        {summary.latest.map((row) => <p key={row.id}><strong>{row.label}</strong><br />{row.stage} · {row.result} · {row.help}</p>)}
-        <p>Sıradaki ihtiyaç · {summary.next}</p>
-        {summary.comparison ? <p>Son haftanın karşılaştırılabilir örnekleri · {summary.comparison.first.result} → {summary.comparison.latest.result}. Yeni bağlam ve yardım koşulları eşleşiyor.</p>
-          : <p>Haftalık karşılaştırma için eşleşen iki örnek henüz yok.</p>}
-      </article>
-    })}</div></section>
-    <details className="section"><summary>Başlangıç kanıtlarının ayrıntısı</summary>
+    <details className="section"><summary>Önceki başlangıç değerlendirmeleri</summary>
     {!!state.placementHistory?.length && <section className="section">
       <h2>Önceki taramalar</h2><p>Yeni tarama önceki örnekleri ve ders ilerlemeni saklar.</p>
       {state.placementHistory.map((track, index) => <article className="surface skill-card" key={`${track.startedAt}-${index}`}>
@@ -400,7 +476,7 @@ export function SkillProfile({ state, course, plan, now, onEdit }: { state: Lear
       </article>
     })}
     </details>
-    <details className="section"><summary>Uygulamada toplanan kanıtların ayrıntısı</summary>
+    <details className="section"><summary>Öğrenme kayıtları ve değerlendirme ayrıntıları</summary>
       <div className="skill-grid">
         <article className="surface skill-card"><h3>Yazma</h3><p>{writing.length
           ? `${writing.length} inceleme bekleyen yazı · ${writing.filter(({ context }) => context === 'revision').length} revizyon`
@@ -422,7 +498,7 @@ export function SkillProfile({ state, course, plan, now, onEdit }: { state: Lear
       })}</div>
       {state.reviewHistory.length > 0 && <details><summary>Kelime tekrar geçmişi</summary><ul>
         {[...state.reviewHistory].reverse().map(({ cardId, at, result, mode }, index) => <li key={index}>
-          {course.unit.lessons.flatMap(({ vocabulary }) => vocabulary).find(({ id }) => id === cardId)?.term} ·
+          {vocabularyIndex(course).get(cardId)?.card.term ?? cardId} ·
           {' '}{new Intl.DateTimeFormat('tr-TR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(at))} ·
           {' '}{result === 'remembered' ? 'Hatırlandı' : 'Tekrar gerekiyor'} · {mode === 'typed' ? 'Yazılı hatırlama' : 'Öz bildirim'}
         </li>)}

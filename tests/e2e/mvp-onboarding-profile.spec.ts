@@ -12,7 +12,7 @@ const continueUntilPlaced = async (page: Page) => {
     await expect.poll(async () => (await stored(page)).placementTrack?.samples.length ?? 0).toBeGreaterThan(previousCount)
   }
   expect((await stored(page)).placementAt).toBeTruthy()
-  await expect(page.getByRole('heading', { name: 'Beceri profili', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
 }
 
 async function stored(page: Page): Promise<LearningState> {
@@ -54,19 +54,19 @@ test('unknown estimate screening resumes, starts the recommended lesson, and kee
   await expect(page.locator('main fieldset[id="en.assess.start.r1"]')).toBeVisible()
   await continueUntilPlaced(page)
 
-  await expect(page.getByRole('heading', { name: 'Beceri profili', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Dinleme', exact: true }).locator('..')).toContainText('Henüz ölçülmedi')
   await expect(page.getByText('Önceliklerin · Okuma', { exact: true })).toBeVisible()
-  await expect(page.getByText('Başlangıç örnekleri. Kendi seviye tahminin ölçüm sonucuna katılmaz.', { exact: true })).toBeVisible()
-  const evidenceDetails = page.getByText('Gözlenen seviye aralığı ve kaynaklar', { exact: true }).locator('..')
+  await expect(page.getByText('Başlangıç tahmini seçilmedi.', { exact: true })).toBeVisible()
+  const evidenceDetails = page.getByText('Başlangıç değerlendirmesi ayrıntıları', { exact: true }).locator('..')
   await evidenceDetails.locator('summary').click()
   await expect(evidenceDetails).toContainText('Tanışmada kişi ve fiil')
-  await expect(evidenceDetails).toContainText('Yanıt yok')
+  await expect(evidenceDetails).toContainText('Yanıt kaydedilmedi')
   await button(page, 'Bugünkü çalışmaya başla').click()
   const recommendedTitle = catalog.en.unit.lessons.find(({ id }) => id === 'en.identity')!.title
   await expect(page.getByRole('heading', { name: recommendedTitle, exact: true })).toBeVisible()
 
-  await page.getByRole('button', { name: 'Beceri profili', exact: true }).click()
+  await page.getByRole('button', { name: 'Gelişimim', exact: true }).click()
   await button(page, 'Hedef ve beceri önceliklerini düzenle').click()
   await page.getByLabel('Hedef seviyen').selectOption('B1')
   await page.getByLabel('Günlük süre (dk)').fill('25')
@@ -77,7 +77,7 @@ test('unknown estimate screening resumes, starts the recommended lesson, and kee
   await page.reload()
   const state = await stored(page)
   expect(state.profile).toMatchObject({ selfEstimateUnknown: true, target: 'B1', minutes: 25, goals: ['professional', 'exam'], prioritySkills: ['reading', 'listening'] })
-  await page.getByRole('button', { name: 'Beceri profili', exact: true }).click()
+  await page.getByRole('button', { name: 'Gelişimim', exact: true }).click()
   await expect(page.getByText('Önceliklerin · Okuma, Dinleme', { exact: true })).toBeVisible()
 })
 
@@ -95,7 +95,9 @@ test('rescreening archives answered samples and can return to the existing daily
   await expect(page.getByRole('heading', { name: 'Ek değerlendirme', exact: true })).toBeVisible()
   await button(page, 'Daha sonra devam et').click()
   const recommendedTitle = catalog.en.unit.lessons.find(({ id }) => id === 'en.identity')!.title
-  await expect(page.getByRole('heading', { name: recommendedTitle, level: 2, exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Yarım kalan çalışma', exact: true })).toBeVisible()
+  await page.getByText('Neden bu çalışma?', { exact: true }).click()
+  await expect(page.locator('.plan-reason')).toContainText(recommendedTitle)
   const after = await stored(page)
   expect(after.placementAt).toBe(oldPlacementAt)
   expect(after.attempts).toEqual(oldAttempts)

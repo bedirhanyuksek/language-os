@@ -21,14 +21,15 @@ import { StorageAccessError, storageIssue as describeStorageIssue, type StorageI
 import { ExerciseForm } from './ExerciseForm'
 import { SpanishPlacement } from './SpanishPlacement'
 import { languageLabels, skillLabels } from './labels'
+import { LearningIcon } from './LearningIcon'
 import { ProfileForm } from './ProfileForm'
 import { TutorSettings } from './TutorPanel'
 import { Settings } from './Settings'
 import { SpeakingView } from './SpeakingView'
 import { Dashboard, LessonStudy, LessonNotes, LessonResults, ReviewCard, SkillProfile } from './StudyViews'
 import { RoadmapView } from './RoadmapView'
-import { StudyCenter } from './StudyCenter'
-import type { CenterBudget } from '../domain/study-center'
+import { initialCenterSelection, StudyCenter, type CenterSelection } from './StudyCenter'
+import { buildStudyCenter, type CenterBudget } from '../domain/study-center'
 
 type ExtraStudy = Pick<StudyDraft, 'extraDay' | 'extraOrigin' | 'extraBudget'>
 type Screen = (
@@ -147,7 +148,7 @@ function resumeScreen(task: StudyTask): Screen {
 
 
 export function App() {
-  const [centerBudget, setCenterBudget] = useState<CenterBudget>(10)
+  const [centerSelections, setCenterSelections] = useState<Record<string, CenterSelection>>({})
   const [state, setState] = useState<LearningState>()
   const [ready, setReady] = useState(false)
   const [storageIssue, setStorageIssue] = useState<StorageIssue>()
@@ -208,7 +209,7 @@ export function App() {
     setNow(nowISO())
     setScreen(next)
     window.scrollTo(0, 0)
-    mainRef.current?.focus()
+    mainRef.current?.focus({ preventScroll: true })
   }
 
   async function save(work: () => Promise<LearningState | undefined>, after?: (saved: LearningState) => void, missing?: () => void) {
@@ -360,6 +361,18 @@ export function App() {
   } else {
     const program = dailyProgram(state, course, now, timeZone)
     const plan = program.current
+    const profileId = state.profile.id
+    const centerSelection = centerSelections[profileId] ?? initialCenterSelection(state.profile)
+    function changeCenter(patch: Partial<CenterSelection>) {
+      setCenterSelections((current) => ({ ...current, [profileId]: { ...(current[profileId] ?? centerSelection), ...patch } }))
+    }
+    function returnActions(extra: ExtraStudy) {
+      const fromCenter = extra.extraOrigin === 'center'
+      return <div className="button-row">
+        {fromCenter && <button className="primary" onClick={() => go({ type: 'center' })}>Çalışma Merkezi’ne dön</button>}
+        <button className={fromCenter ? 'secondary' : 'primary'} onClick={() => go({ type: 'home' })}>Günlük plana dön</button>
+      </div>
+    }
     const lesson = 'lessonId' in screen ? course.unit.lessons.find(({ id }) => id === screen.lessonId) : undefined
     const speakingSession = lesson && state.speakingSessions.find(({ lessonId }) => lessonId === lesson.id)
 
@@ -390,15 +403,25 @@ export function App() {
         onClick={() => void update((current) => beginPlacementTrack(current, nowISO()), () => go({ type: 'assessment' }))}>
         İsteğe bağlı ek değerlendirmeyi başlat
       </button> : null
-    if (screen.type === 'roadmap') content = <RoadmapView state={state} course={course} plan={plan} />
+    if (screen.type === 'roadmap') content = <RoadmapView key={profileId} state={state} course={course} plan={plan}
+      now={now} timeZone={timeZone} minutes={centerSelection.minutes} onToday={() => go({ type: 'home' })}
+      onTopic={({ id, group, level }) => {
+        changeCenter({ view: 'topic', topicId: id, level, group, query: '', page: 0, activityId: undefined })
+        go({ type: 'center' })
+      }} />
     else if (screen.type === 'center') content = <StudyCenter key={state.profile.id} course={course} state={state} now={now} timeZone={timeZone}
-      minutes={centerBudget} onMinutes={setCenterBudget} onStart={(selected) => start(selected, centerBudget)} />
+      selection={centerSelection} onSelection={changeCenter} onStart={(selected) => start(selected, centerSelection.minutes)} />
     else if (screen.type === 'assessment' && assessment) content = placement(assessment, false)
     else if (screen.type === 'diagnostic' && diagnostic) content = study({ kind: 'diagnostic' }, (session) => <DiagnosticView key={diagnostic.exercise.id}
       state={state} course={course} busy={busy} back={() => go({ type: 'home' })}
       submit={(id, answer, played) => completeStudy(session, (current) => finishDiagnostic(current, course, id, answer, nowISO(), played),
         (saved) => go({ type: nextDiagnostic(course, saved) ? 'diagnostic' : 'skills' }))} />)
-    else if (screen.type === 'skills') content = <><SkillProfile state={state} course={course} plan={plan} now={now} onEdit={() => go({ type: 'settings' })} />
+    else if (screen.type === 'skills') content = <><SkillProfile state={state} course={course} plan={plan} now={now} timeZone={timeZone}
+      availableSkills={new Set(buildStudyCenter(state, course, now, timeZone, centerSelection.minutes).options.flatMap(({ skills }) => skills))}
+      onSkill={(skill) => {
+        changeCenter({ view: 'skill', skill, page: 0, activityId: undefined })
+        go({ type: 'center' })
+      }} onEdit={() => go({ type: 'settings' })} />
       {assessmentAction}
       {diagnostic && <button className="secondary" onClick={() => go({ type: 'diagnostic' })}>Tanılamaya devam et</button>}
       {('minutes' in plan || plan.kind === 'assessment_gap') && <button className="primary" onClick={() => start(plan)}>
@@ -429,10 +452,10 @@ export function App() {
         <LessonStudy key={tasks.map(({ exercise }) => exercise.id).join('|')} tasks={tasks}
           lesson={lesson} state={state} busy={busy}
           onSubmit={(answers) => completeStudy(session, (current) => finishLesson(current, course, lesson, answers, nowISO()),
-            (saved) => go({ type: 'results', lessonId: lesson.id, attempts: saved.attempts.slice(-tasks.length) }))} />
+            (saved) => go({ type: 'results', ...extraStudy(session.draft), lessonId: lesson.id, attempts: saved.attempts.slice(-tasks.length) }))} />
       </>)
     } else if (screen.type === 'results' && lesson) content = <LessonResults lesson={lesson} state={state}
-      attempts={screen.attempts} onContinue={() => go({ type: 'home' })} />
+      attempts={screen.attempts} actions={returnActions(screen)} />
     else if (screen.type === 'pedagogy' && lesson && lesson.pedagogy) {
       const selected = screen.vocabularyCardIds
       content = study({ kind: 'pedagogy', lessonId: lesson.id, phase: screen.phase, ...(selected && { vocabularyCardIds: selected }) }, (session) => {
@@ -440,12 +463,12 @@ export function App() {
         return <PedagogyView course={course} lesson={lesson} phase={screen.phase} tasks={tasks} state={state}
           busy={busy} submit={(answers, listening) => completeStudy(session, (current) =>
             finishPedagogy(current, course, lesson, screen.phase, answers, nowISO(), listening, session.draft.openedAt, selected),
-            (saved) => go({ type: 'pedagogy-results', phase: screen.phase, lessonId: lesson.id,
+            (saved) => go({ type: 'pedagogy-results', ...extraStudy(session.draft), phase: screen.phase, lessonId: lesson.id,
               retryListening: screen.phase === 'listening' && Boolean(receptionTask(state, lesson, 'listening')?.previous.length),
               attempts: listening === 'unavailable' ? [] : saved.attempts.slice(-tasks.length) }))} />
       })
     } else if (screen.type === 'pedagogy-results' && lesson && lesson.pedagogy) {
-      content = <PedagogyResults lesson={lesson} phase={screen.phase} state={state} attempts={screen.attempts} retryListening={screen.retryListening} onContinue={() => go({ type: 'home' })} />
+      content = <PedagogyResults lesson={lesson} phase={screen.phase} state={state} attempts={screen.attempts} retryListening={screen.retryListening} actions={returnActions(screen)} />
     } else if (screen.type === 'vocabulary') {
       const { cardIds } = screen
       content = study({ kind: 'vocabulary', cardIds }, (session) => {
@@ -456,7 +479,7 @@ export function App() {
           <VocabularyPractice language={course.language} card={entry.card} learning={entry.learning} usage={entry.card.grammar}
             tasks={tasks} busy={busy} submit={(answers) => completeStudy(session, (current) =>
               finishPoolVocabulary(current, course, cardIds, answers, nowISO(), timeZone, session.draft.extraDay, session.draft.extraBudget),
-            (saved) => go({ type: 'vocabulary-results', cardIds, attempts: saved.attempts.slice(-tasks.length) }))} />
+            (saved) => go({ type: 'vocabulary-results', ...extraStudy(session.draft), cardIds, attempts: saved.attempts.slice(-tasks.length) }))} />
         </>
       })
     } else if (screen.type === 'vocabulary-results') {
@@ -476,7 +499,7 @@ export function App() {
             <p>{exercise.explanation}</p>
           </article>
         })}
-        <button className="primary" onClick={() => go({ type: 'home' })}>Günlük plana dön</button>
+        {returnActions(screen)}
       </>
     } else if (screen.type === 'review') {
       const entry = vocabularyIndex(course).get(screen.cardIds[screen.index])
@@ -484,7 +507,7 @@ export function App() {
         const { card, learning } = entry
         const afterReview = (draft: StudyDraft) => () => {
           if (screen.index + 1 < screen.cardIds.length) go({ ...screen, ...extraStudy(draft), index: screen.index + 1 })
-          else { go({ type: 'home' }); setNotice('Kelime tekrarları kaydedildi.') }
+          else { go({ type: draft.extraOrigin === 'center' ? 'center' : 'home' }); setNotice('Kelime tekrarları kaydedildi.') }
         }
         content = study({ kind: 'review', cardId: card.id }, (session) => <>
           <header className="page-heading"><div><h1>Kelime tekrarı</h1><p>Kart {screen.index + 1} / {screen.cardIds.length}</p></div></header>
@@ -498,9 +521,9 @@ export function App() {
     } else if (screen.type === 'speaking' && lesson && speakingSession) {
       content = <>{speakingSession.extraDay && <p className="notice">Ek çalışma</p>}
       <SpeakingView key={speakingSession.id} lesson={lesson} session={speakingSession} state={state} plan={plan} busy={busy}
-        onContinue={() => go({ type: 'home' })}
+        actions={returnActions(speakingSession)}
         onSkip={() => update((current) => ({ ...current, skippedSpeaking: [...new Set([...current.skippedSpeaking, lesson.id])] }),
-          () => go({ type: 'home' }))}
+          () => go({ type: speakingSession.extraOrigin === 'center' ? 'center' : 'home' }))}
         onImport={(report) => update((current) => importReport(current, lesson, report, nowISO()),
           () => { window.scrollTo(0, 0); mainRef.current?.focus(); setNotice('Rapor kaydedildi ve günlük plan güncellendi.') })} /></>
     } else {
@@ -511,19 +534,22 @@ export function App() {
         (draft.task.kind !== 'assessment' || draft.task.itemId === assessment?.id))
       const resumeLessonId = resume && 'lessonId' in resume.task ? resume.task.lessonId : undefined
       content = <>
-        {resume && <section className="surface section">
-          <h2>{resume.extraDay ? 'Yarım kalan ek çalışma' : 'Yarım kalan çalışma'}</h2>
-          <p>{resumeLessonId ? course.unit.lessons.find(({ id }) => id === resumeLessonId)?.title :
-            resume.task.kind === 'review' ? 'Kelime tekrarı' : resume.task.kind === 'vocabulary' ? 'Bağımsız kelime çalışması' : 'Başlangıç tanılaması'}
-            {resume.minutes > 0 && ` · Yaklaşık ${resume.minutes} dk`}</p>
-          <p>Kaydedilen adım, taslak ve açtığın desteklerle devam et.</p>
-          <button className="primary" onClick={() => go({ ...resumeScreen(resume.task), ...extraStudy(resume) })}>Devam et</button>
-        </section>}
         {!resume && savedDrafts.some((draft) => !canResume(state, course, draft)) && <p className="notice">Bir taslağın içeriği veya öğretim ön koşulu değişti. Taslak yerel kayıtta ve yedekte korundu; gerekli öğretimden sonra yeniden değerlendirilecek.</p>}
         <Dashboard state={state} course={course} program={program} start={() => start()} choose={start}
-          continueLearning={(task) => start(task, true)} />
-        {assessmentAction}
-        {diagnostic && <button className="link-button" onClick={() => go({ type: 'diagnostic' })}>Tanılamaya devam et</button>}
+          continueLearning={(task) => start(task, true)}
+          onCenter={() => go({ type: 'center' })} resume={resume && {
+            title: resume.extraDay ? 'Yarım kalan ek çalışma' : 'Yarım kalan çalışma',
+            description: resumeLessonId ? course.unit.lessons.find(({ id }) => id === resumeLessonId)?.title ?? '' :
+              resume.task.kind === 'review' ? 'Kelime tekrarı' : resume.task.kind === 'vocabulary' ? 'Bağımsız kelime çalışması' : 'Başlangıç tanılaması',
+            action: () => go({ ...resumeScreen(resume.task), ...extraStudy(resume) }),
+          }} />
+        {(assessmentAction || diagnostic) && <details className="today-details">
+          <summary>Ek değerlendirme</summary>
+          <div className="today-followups">
+            {assessmentAction}
+            {diagnostic && <button className="link-button" onClick={() => go({ type: 'diagnostic' })}>Tanılamaya devam et</button>}
+          </div>
+        </details>}
         {state.speakingAssessments.length > 0 && <details className="section">
           <summary>Kaydedilen konuşma raporları</summary>
           <ul>{[...state.speakingAssessments].reverse().map(({ report }) => <li key={report.sessionId}>
@@ -538,29 +564,32 @@ export function App() {
     }
   }
 
-  return <div className={state ? 'app has-profile' : 'app'}>
+  return <div className={state?.placementAt ? 'app has-profile learning-shell' : state ? 'app has-profile' : 'app'}>
     <a className="skip-link" href="#main">İçeriğe geç</a>
     <header className="topbar">
       <button type="button" className="brand" disabled={busy} onClick={() => go({ type: 'home' })}>
         <img src="/icon.svg" width="30" height="30" alt="" /><span>Language <strong>OS</strong></span>
       </button>
       <nav aria-label="Ana menü">
-        {state && <button disabled={busy || resetting} onClick={() => go({ type: 'home' })} aria-current={screen.type === 'home' ? 'page' : undefined}>Plan</button>}
-        {state?.placementAt && <button className="roadmap-nav" disabled={busy || resetting} onClick={() => go({ type: 'roadmap' })} aria-current={screen.type === 'roadmap' ? 'page' : undefined}>Yol haritam</button>}
-        {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'center' })} aria-current={screen.type === 'center' ? 'page' : undefined}>Çalışma Merkezi</button>}
-        {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'skills' })} aria-current={screen.type === 'skills' ? 'page' : undefined}>Beceri profili</button>}
-        <button disabled={busy || resetting} onClick={() => go({ type: 'settings' })} aria-current={screen.type === 'settings' ? 'page' : undefined}>Ayarlar</button>
+        {state && <button disabled={busy || resetting} onClick={() => go({ type: 'home' })} aria-current={screen.type === 'home' ? 'page' : undefined}><LearningIcon name="today" />Bugün</button>}
+        {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'roadmap' })} aria-current={screen.type === 'roadmap' ? 'page' : undefined} aria-label="Öğrenme Yolum"><LearningIcon name="path" /><span className="nav-full" aria-hidden="true">Öğrenme Yolum</span><span className="nav-short" aria-hidden="true">Yolum</span></button>}
+        {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'center' })} aria-current={screen.type === 'center' ? 'page' : undefined} aria-label="Çalışma Merkezi"><LearningIcon name="center" /><span className="nav-full" aria-hidden="true">Çalışma Merkezi</span><span className="nav-short" aria-hidden="true">Çalışma</span></button>}
+        {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'skills' })} aria-current={screen.type === 'skills' ? 'page' : undefined} aria-label="Gelişimim"><LearningIcon name="progress" /><span className="nav-full" aria-hidden="true">Gelişimim</span><span className="nav-short" aria-hidden="true">Gelişimim</span></button>}
       </nav>
-      {state && !storageIssue && <label className="top-language">Çalışma dili <select aria-label="Çalışma dili"
-        value={newLanguage ?? state.profile.language} disabled={busy || resetting}
-        onChange={(event) => {
-          const language = event.target.value as Language
-          if (language === state.profile.language) go({ type: 'home' })
-          else void save(() => repository.switchLanguage(state.profile.id, language), () => go({ type: 'home' }),
-            () => { go({ type: 'home' }); setNewLanguage(language) })
-        }}>
-        <option value="en">İngilizce</option><option value="ru">Rusça</option><option value="es">İspanyolca</option>
-      </select></label>}
+      <div className="top-utilities">
+        {state && !storageIssue && <label className="top-language">Çalışma dili <select aria-label="Çalışma dili"
+          value={newLanguage ?? state.profile.language} disabled={busy || resetting}
+          onChange={(event) => {
+            const language = event.target.value as Language
+            if (language === state.profile.language) go({ type: 'home' })
+            else void save(() => repository.switchLanguage(state.profile.id, language),
+              (saved) => go({ type: screen.type === 'roadmap' && saved.placementAt ? 'roadmap' : 'home' }),
+              () => { go({ type: 'home' }); setNewLanguage(language) })
+          }}>
+          <option value="en">İngilizce</option><option value="ru">Rusça</option><option value="es">İspanyolca</option>
+        </select></label>}
+        <button disabled={busy || resetting} onClick={() => go({ type: 'settings' })} aria-current={screen.type === 'settings' ? 'page' : undefined}>Ayarlar</button>
+      </div>
     </header>
     <main id="main" tabIndex={-1} ref={mainRef} className={state ? 'workspace' : 'workspace welcome'}>
       {storageIssue && <section className="notice error">

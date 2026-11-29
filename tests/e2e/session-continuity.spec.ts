@@ -18,7 +18,7 @@ test('a Russian placement draft survives reload and the next local day without c
   await page.clock.setFixedTime(new Date('2026-11-14T10:00:00Z'))
   await page.reload()
   await expect(field).toHaveValue('Меня зовут Анна.', { timeout: 3000 })
-  await expect(page.getByRole('button', { name: 'Beceri profili', exact: true })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Gelişimim', exact: true })).toHaveCount(0)
 })
 
 const firstDay = '2026-11-13T10:00:00.000Z'
@@ -84,7 +84,7 @@ async function onboard(page: Page, course: Course, target: string, minutes: stri
     await page.getByRole('button', { name: 'Bilmiyorum', exact: true }).click()
   }
   expect((await stored(page)).placementAt).toBeTruthy()
-  await expect(page.getByRole('heading', { name: 'Beceri profili', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Günlük planı aç', exact: true }).click()
 }
 
@@ -133,6 +133,7 @@ test('Russian A1 at fifteen minutes resumes Kiril repair offline and proceeds to
   for (const [index, { exercise }] of guided.entries()) await fill(page, exercise, index === 0 ? 'xxx' : answer(exercise))
   await submitPractice(page)
   await toPlan(page)
+  await page.getByText('Neden bu çalışma?', { exact: true }).click()
   await expect(page.getByText(/açıklamalı prova ve yeni soru/)).toBeVisible()
   await page.getByRole('button', { name: 'Pratiğe başla' }).click()
   const retry = lessonTasks(await stored(page), kiril)[0].exercise
@@ -146,7 +147,7 @@ test('Russian A1 at fifteen minutes resumes Kiril repair offline and proceeds to
   await context.setOffline(true)
   await page.clock.setFixedTime(new Date(nextDay))
   await page.reload()
-  await page.getByRole('button', { name: 'Devam et', exact: true }).click()
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et', exact: true }).click()
   await expect(field(page, retry.id).getByRole('textbox')).toHaveValue(String(answer(retry)))
   await submitPractice(page)
   await toPlan(page)
@@ -218,7 +219,7 @@ test('English B1 at thirty minutes saves a retry once, teaches words, and record
   const other = await context.newPage()
   await other.clock.setFixedTime(new Date(firstDay))
   await other.goto('/')
-  await other.getByRole('button', { name: 'Devam et', exact: true }).click()
+  await other.getByRole('button', { name: 'Kaldığın yerden devam et', exact: true }).click()
   await expect(field(other, retry.id).getByRole('textbox')).toHaveValue(String(answer(retry)))
   await Promise.all([page, other].map((tab) => tab.locator('form.exercise-form').evaluate((node) => {
     const form = node as HTMLFormElement
@@ -262,7 +263,7 @@ test('English B1 at thirty minutes saves a retry once, teaches words, and record
     }
   }
   await solvePhase(winner, course, 'delayed', nextDay)
-  await winner.getByRole('button', { name: 'Beceri profili', exact: true }).click()
+  await winner.getByRole('button', { name: 'Gelişimim', exact: true }).click()
   await winner.screenshot({ path: test.info().outputPath('skill-profile.png'), fullPage: true })
   await winner.getByText('Derslerde toplanan kanıtlar', { exact: true }).click()
   await expect(winner.getByText(/İlk ve gecikmeli denemeyi karşılaştır/).first()).toBeVisible()
@@ -326,7 +327,7 @@ test('advanced English restores a v2 history, keeps the open draft and rubric th
   await fill(page, lesson.production, draft)
   await saved(page)
   await page.reload()
-  await page.getByRole('button', { name: 'Devam et', exact: true }).click()
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et', exact: true }).click()
   await expect(rubric.locator('..')).toHaveAttribute('open', '')
   await expect(field(page, lesson.production.id).getByRole('textbox')).toHaveValue(draft)
   expect((await stored(page)).attempts.some(({ exerciseId }) => exerciseId === lesson.production.id)).toBe(false)
@@ -340,7 +341,7 @@ test('advanced English restores a v2 history, keeps the open draft and rubric th
   await field(page, 'ru.assess.a1.r1').getByRole('radio', { name: 'КАССА', exact: true }).check()
   await saved(page)
   await page.getByLabel('Çalışma dili').selectOption('en')
-  await page.getByRole('button', { name: 'Devam et', exact: true }).click()
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et', exact: true }).click()
   await expect(field(page, lesson.production.id).getByRole('textbox')).toHaveValue(draft)
   await expect(rubric.locator('..')).toHaveAttribute('open', '')
   await submitPractice(page)

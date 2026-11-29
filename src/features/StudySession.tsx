@@ -85,7 +85,8 @@ export function StudySession({ profileId, definition, cursor, repository, queue,
   const controls = { draft, change, snapshot }
   return <StudyContext.Provider value={controls}>
     {error && <p role="alert" className="notice error">{error}</p>}
-    {draft.extraDay && <p className="notice">Ek çalışma</p>}
+    {!['placement', 'assessment', 'diagnostic'].includes(definition.task.kind) &&
+      <p className="study-origin">{draft.extraDay ? 'Ek çalışma' : 'Bugünkü çalışma'}</p>}
     {children(controls)}
     {draft.revision > 0 && status !== 'error' && <small role="status">{status === 'saved' ? 'Taslak bu cihazda kaydedildi.' : 'Taslak kaydediliyor…'}</small>}
   </StudyContext.Provider>

@@ -1,121 +1,199 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { Course } from '../content/schema'
 import { levelSchema, type CEFRLevel, type Skill, type StudyPlan } from '../domain/model'
 import { buildStudyCenter, centerActivityLabel, centerBudgets, type CenterBudget } from '../domain/study-center'
 import type { LearningState } from '../domain/state'
-import { languageLabels, skillLabels } from './labels'
+import { languageLabels } from './labels'
+import { LearningIcon } from './LearningIcon'
 
-const skills: Skill[] = ['vocabulary', 'grammar', 'reading', 'listening', 'writing', 'speaking']
-const views = [
-  { id: 'recommended', label: 'Önerilen çalışmalar' },
-  { id: 'skill', label: 'Beceriye göre çalışma' },
-  { id: 'topic', label: 'Konuya göre çalışma' },
-] as const
+const skillNames = {
+  vocabulary: 'Kelime', grammar: 'Gramer', speaking: 'Konuşma',
+  listening: 'Dinleme', writing: 'Yazma', reading: 'Okuma',
+} satisfies Record<Skill, string>
+const skills = Object.keys(skillNames) as Skill[]
 const pageSize = 6
+type Option = ReturnType<typeof buildStudyCenter>['options'][number]
 
-export function StudyCenter({ course, state, now, timeZone, minutes, onMinutes, onStart }: {
-  course: Course; state: LearningState; now: string; timeZone: string; minutes: CenterBudget
-  onMinutes: (minutes: CenterBudget) => void
+export type CenterSelection = {
+  view: 'start' | 'recommended' | 'skill' | 'topic'; skill: Skill; level: CEFRLevel
+  group: string; query: string; page: number; minutes: CenterBudget; topicId?: string; activityId?: string
+}
+
+export function initialCenterSelection(profile: LearningState['profile']): CenterSelection {
+  return { view: 'start', skill: 'vocabulary', level: profile.selfEstimateUnknown ? 'A1' : profile.estimate,
+    group: '', query: '', page: 0, minutes: 10 }
+}
+
+function studyPurpose(option: Option) {
+  const { plan } = option
+  if (plan.kind === 'review' || (plan.kind === 'pedagogy' && plan.phase === 'delayed')) return 'Tekrar'
+  if (option.reason.startsWith('Bu konudaki son yanıtlardan') || (plan.kind === 'pedagogy' && plan.phase === 'foundation')) {
+    return 'Eksik konu'
+  }
+  return plan.kind === 'lesson' || plan.kind === 'vocabulary' || (plan.kind === 'pedagogy' && plan.phase === 'vocabulary')
+    ? 'Yeni öğrenme' : 'Pratik'
+}
+
+function optionTitle(option: Option) {
+  return option.plan.kind === 'vocabulary' ? 'Yeni kelimeler' : option.title
+}
+
+export function StudyCenter({ course, state, now, timeZone, selection, onSelection, onStart }: {
+  course: Course; state: LearningState; now: string; timeZone: string; selection: CenterSelection
+  onSelection: (patch: Partial<CenterSelection>) => void
   onStart: (plan: StudyPlan) => void
 }) {
-  const [view, setView] = useState<typeof views[number]['id']>('recommended')
-  const [skill, setSkill] = useState<Skill>('vocabulary')
-  const [level, setLevel] = useState<CEFRLevel>(state.profile.selfEstimateUnknown ? 'A1' : state.profile.estimate)
-  const [group, setGroup] = useState('')
-  const [query, setQuery] = useState('')
-  const [page, setPage] = useState(0)
+  const { view, skill, level, group, query, page, minutes, topicId, activityId } = selection
+  const heading = useRef<HTMLHeadingElement>(null)
+  const chooser = useRef<HTMLButtonElement>(null)
   const [historyLimit, setHistoryLimit] = useState(pageSize)
-  const center = useMemo(() => buildStudyCenter(state, course, now, timeZone, minutes), [state, course, now, timeZone, minutes])
-  const bandTopics = center.topics.filter((topic) => topic.level === level)
+  const maxBudget = centerBudgets[centerBudgets.length - 1]
+  // Browse the activities the existing planner can fit, then resolve the same activity at the chosen duration.
+  const browse = useMemo(() => view === 'start' ? undefined : buildStudyCenter(state, course, now, timeZone, maxBudget),
+    [state, course, now, timeZone, maxBudget, view])
+  const current = useMemo(() => activityId && minutes !== maxBudget ? buildStudyCenter(state, course, now, timeZone, minutes) : browse,
+    [state, course, now, timeZone, minutes, maxBudget, activityId, browse])
+  const selected = activityId ? browse?.options.find(({ id }) => id === activityId) : undefined
+  const ready = selected && current?.options.find(({ id }) => id === activityId)
+  const bandTopics = browse?.topics.filter((topic) => topic.level === level) ?? []
   const groups = [...new Set(bandTopics.map((topic) => topic.group))].sort()
   const search = query.trim().toLocaleLowerCase('tr')
-  const topics = bandTopics.filter((topic) => (!group || topic.group === group) &&
+  const topics = bandTopics.filter((topic) => (!topicId || topic.id === topicId) && (!group || topic.group === group) &&
     (!search || `${topic.title} ${topic.description}`.toLocaleLowerCase('tr').includes(search)))
-  const options = view === 'skill' ? center.options.filter((option) => option.skills.includes(skill)) : center.options
-  const alternatives = center.options.filter((option) => option.plan.minutes <= minutes)
-  const fallback = alternatives.reduce<typeof alternatives[number] | undefined>((shortest, next) =>
-    !shortest || next.plan.minutes < shortest.plan.minutes ? next : shortest, undefined)
-  const visibleHistory = center.history.slice(0, historyLimit)
+  const options = (browse?.options ?? []).filter((option) => view === 'skill' ? option.skills.includes(skill) :
+    view === 'recommended' && ['Eksik konu', 'Tekrar'].includes(studyPurpose(option)))
+  const count = view === 'topic' ? topics.length : options.length
+  const lastPage = Math.max(0, Math.ceil(count / pageSize) - 1)
+  const currentPage = Math.min(page, lastPage)
+  const first = currentPage * pageSize
 
-  function renderOption(option: typeof center.options[number], heading = true) {
-    const label = centerActivityLabel(option.plan, course)
-    return <div className={heading ? 'surface study-center-option' : 'study-center-action'} key={option.id}>
-      {heading && <h3>{option.title}</h3>}
-      <p>{label} · Yaklaşık {option.plan.minutes} dk</p>
-      <p>{option.reason}</p>
-      {option.plan.kind === 'speaking' && <p>Konuşma provası. Kanıt için gözden geçirilmiş bir rapor gerekir.</p>}
-      {option.skills.includes('writing') && <p>Açık yanıtlar inceleme için kaydedilir.</p>}
-      {label === 'Metin provası' && <p>Diyalog metniyle çalışılır. Dinleme sonucu kaydedilmez.</p>}
-      <button className="primary" onClick={() => onStart(option.plan)} aria-label={`Başla · ${option.title} · ${label}`}>Başla</button>
-    </div>
+  function goTo(patch: Partial<CenterSelection>, focus: 'heading' | 'chooser' = 'heading') {
+    onSelection(patch)
+    requestAnimationFrame(() => (focus === 'heading' ? heading : chooser).current?.focus())
   }
 
-  const count = view === 'topic' ? topics.length : options.length
-  const currentPage = Math.min(page, Math.max(0, Math.ceil(count / pageSize) - 1))
-  const first = currentPage * pageSize
+  function renderChoice(option: Option, inTopic = false) {
+    const label = centerActivityLabel(option.plan, course)
+    const title = inTopic ? ({
+      lesson: 'Dersi çalış', practice: 'Alıştırma yap', review: 'Tekrar et', vocabulary: 'Yeni kelimeler', speaking: 'Konuşma provası',
+      pedagogy: option.plan.kind === 'pedagogy' ? ({
+        foundation: 'Önceki konuyu çalış', vocabulary: 'Kelimeleri öğren', transfer: 'Yeni bir örnek dene',
+        delayed: 'Öğrendiklerini hatırla', reading: 'Okuma', listening: label === 'Metin provası' ? 'Metin provası' : 'Dinleme',
+        revision: 'Yazını gözden geçir',
+      })[option.plan.phase] : label,
+    })[option.plan.kind] : optionTitle(option)
+    return <li key={option.id}>
+      <button className="center-option" onClick={() => goTo({ activityId: option.id })}>
+        <span><strong>{title}</strong><small>{studyPurpose(option)}{label === 'Metin provası' && !inTopic ? ' · Metin provası' : ''}</small></span>
+        <span aria-hidden="true">›</span>
+      </button>
+    </li>
+  }
+
   return <div className="study-center">
-    <header className="page-heading"><div>
-      <p className="eyebrow">{languageLabels[course.language]} · Hedef {state.profile.target}</p>
+    <header className="page-heading learning-heading"><div>
       <h1>Çalışma Merkezi</h1>
-      <p>Bir etkinlik seç ve kendi hızında çalış. Ek çalışma günlük hedefinden ayrı kaydedilir.</p>
+      <p>{languageLabels[course.language]} · Ek çalışma</p>
     </div></header>
-    <section className="surface" aria-label="Ek çalışma ayarları">
-      <label className="study-center-field">Ek çalışma süresi
-        <select value={minutes} onChange={(event) => { onMinutes(Number(event.target.value) as CenterBudget); setPage(0) }}>
-          {centerBudgets.map((budget) => <option key={budget} value={budget}>{budget} dakika</option>)}
-        </select>
-      </label>
-      <div className="button-row" aria-label="Çalışma türü">
-        {views.map(({ id, label }) => <button key={id} className={view === id ? 'primary' : 'secondary'}
-          aria-pressed={view === id} onClick={() => { setView(id); setPage(0) }}>{label}</button>)}
-      </div>
-    </section>
-    <section className="section" aria-labelledby="center-options">
-      <h2 id="center-options">{views.find(({ id }) => id === view)!.label}</h2>
-      {view === 'skill' && <div className="button-row" aria-label="Beceriler">
-        {skills.map((id) => <button className={skill === id ? 'primary' : 'secondary'} key={id} aria-pressed={skill === id}
-          onClick={() => { setSkill(id); setPage(0) }}>{skillLabels[id]}</button>)}
+    <div className="center-layout">
+      <section className="center-chooser" aria-labelledby="work-choice-title">
+        <div className="center-chooser-heading">
+          <h2 id="work-choice-title">Ne çalışmak istersin?</h2>
+          <button className="link-button center-topic-link" aria-pressed={view === 'topic'}
+            onClick={() => goTo({ view: 'topic', page: 0, activityId: undefined })}><LearningIcon name="path" />Konu bul</button>
+        </div>
+        <div className="center-choice-grid">
+          <button ref={chooser} className="center-option center-recommended" aria-pressed={view === 'recommended'}
+            onClick={() => goTo({ view: 'recommended', page: 0, activityId: undefined })}>
+            <LearningIcon name="target" /><strong>Eksiklerimi çalış</strong>
+          </button>
+          {skills.map((id) => <button key={id} className="center-option" aria-pressed={view === 'skill' && skill === id}
+            onClick={() => goTo({ view: 'skill', skill: id, page: 0, activityId: undefined })}>
+            <LearningIcon name={id} /><strong>{skillNames[id]}</strong>
+          </button>)}
+        </div>
+      </section>
+      {view !== 'start' && <div className="surface center-panel">
+        <div className="center-panel-heading">
+          <h2 ref={heading} tabIndex={-1} id="center-step-title">
+            {selected ? optionTitle(selected) : view === 'skill' ? skillNames[skill] :
+              view === 'recommended' ? 'Eksiklerimi çalış' : 'Konuya göre çalışma'}
+          </h2>
+          <button className="link-button center-back" onClick={() => selected
+            ? goTo({ activityId: undefined })
+            : goTo({ view: 'start', activityId: undefined }, 'chooser')}>
+            <span aria-hidden="true">‹</span> {selected ? 'Etkinliklere dön' : 'Başka çalışma seç'}
+          </button>
+        </div>
+        {selected ? <section className="center-step" aria-labelledby="center-step-title">
+          <fieldset className="center-duration">
+            <legend>Ek çalışma süresi</legend>
+            <div>{centerBudgets.map((budget) => <label key={budget}>
+              <input type="radio" name="extra-duration" checked={minutes === budget} onChange={() => onSelection({ minutes: budget })} />
+              {budget} dk
+            </label>)}</div>
+          </fieldset>
+          <div className="center-start">
+            {ready ? <p role="status">Yaklaşık {ready.plan.minutes} dk</p> : <p role="status">Bu süreye sığmıyor veya şu anda açık değil.</p>}
+            <button className="primary" disabled={!ready} onClick={() => {
+              if (!ready) return
+              onSelection({ activityId: undefined })
+              onStart(ready.plan)
+            }}><LearningIcon name="play" />Başla</button>
+          </div>
+          <details><summary>Detaylar</summary>
+            <p>{centerActivityLabel(selected.plan, course)}</p>
+            <p>{selected.reason}</p>
+            {selected.plan.kind === 'speaking' && <p>Konuşma provası. Kanıt için gözden geçirilmiş bir rapor gerekir.</p>}
+            {selected.skills.includes('writing') && <p>Açık yanıtlar inceleme için kaydedilir.</p>}
+            {centerActivityLabel(selected.plan, course) === 'Metin provası' && <p>Diyalog metniyle çalışılır. Dinleme sonucu kaydedilmez.</p>}
+          </details>
+        </section> : <section className="center-step" aria-labelledby="center-step-title">
+          {view === 'topic' && (topicId ? <button className="link-button"
+            onClick={() => onSelection({ topicId: undefined, page: 0 })}>Gruptaki tüm konuları göster</button>
+            : <div className="field-grid center-topic-filters">
+              <label>Seviye<select value={level} onChange={(event) => onSelection({ level: event.target.value as CEFRLevel, group: '', page: 0 })}>
+                {levelSchema.options.map((band) => <option key={band}>{band}</option>)}
+              </select></label>
+              <label>Konu grubu<select value={group} onChange={(event) => onSelection({ group: event.target.value, page: 0 })}>
+                <option value="">Tüm gruplar</option>
+                {groups.map((name) => <option key={name}>{name}</option>)}
+              </select></label>
+              <label>Konu ara<input type="search" value={query} onChange={(event) => onSelection({ query: event.target.value, page: 0 })} /></label>
+            </div>)}
+          {!count && <p role="status">{view === 'topic' ? 'Bu seçimle eşleşen konu yok.' :
+            view === 'skill' ? 'Bu beceride şu anda açılabilecek etkinlik yok.' : 'Şu anda bekleyen tekrar veya eksik konu yok.'}</p>}
+          {view === 'topic' ? topics.slice(first, first + pageSize).map((topic) => <article className="center-topic" key={topic.id}>
+            <h3>{topic.title}</h3>
+            {topic.unavailable ? <p>{topic.unavailable}</p> : <ul className="center-list">{topic.options.map((option) => renderChoice(option, true))}</ul>}
+          </article>) : <ul className="center-list">{options.slice(first, first + pageSize).map((option) => renderChoice(option))}</ul>}
+          {count > pageSize && <div className="button-row">
+            <button className="link-button" disabled={currentPage === 0} onClick={() => goTo({ page: currentPage - 1 })}>Önceki</button>
+            <button className="link-button" disabled={currentPage >= lastPage} onClick={() => goTo({ page: currentPage + 1 })}>Sonraki</button>
+            <span>{first + 1}–{Math.min(count, first + pageSize)} / {count}</span>
+          </div>}
+        </section>}
       </div>}
-      {view === 'topic' && <div className="field-grid section">
-        <label>Seviye<select value={level} onChange={(event) => { setLevel(event.target.value as CEFRLevel); setGroup(''); setPage(0) }}>
-          {levelSchema.options.map((band) => <option key={band}>{band}</option>)}
-        </select></label>
-        <label>Konu grubu<select value={group} onChange={(event) => { setGroup(event.target.value); setPage(0) }}>
-          <option value="">Tüm gruplar</option>
-          {groups.map((name) => <option key={name}>{name}</option>)}
-        </select></label>
-        <label>Konu ara<input type="search" value={query} onChange={(event) => { setQuery(event.target.value); setPage(0) }} /></label>
-      </div>}
-      {!count && <div className="surface section" role="status">
-        <p>{view === 'topic' ? 'Bu filtrelerle eşleşen yayımlanmış konu yok.' :
-          view === 'skill' ? `Bu beceride şu anda ${minutes} dakikaya sığan veya ön koşulları tamamlanmış bir etkinlik yok.` :
-            'Şu anda bu süreye sığan ve açılmış bir etkinlik yok. Ön koşullarını veya tekrar zamanlarını günlük plandan görebilirsin.'}</p>
-        {view === 'skill' && skill === 'listening' && <p>Yazılı diyaloglar konu altında metin provası olarak görünür.</p>}
-        {view !== 'recommended' && fallback && <>
-          <p>Bu süreye sığan başka bir çalışma</p>
-          {renderOption(fallback)}
-        </>}
-      </div>}
-      {view === 'topic' ? <div className="study-center-grid section">
-        {topics.slice(first, first + pageSize).map((topic) => <article className="surface study-center-option" key={topic.id}>
-          <p className="eyebrow">{topic.level} · {topic.group}</p><h3>{topic.title}</h3><p>{topic.description}</p>
-          {topic.unavailable ? <p>{topic.unavailable}</p> : topic.options.map((option) => renderOption(option, false))}
-        </article>)}
-      </div> : <div className="study-center-grid section">{options.slice(first, first + pageSize).map((option) => renderOption(option))}</div>}
-      {count > pageSize && <div className="button-row">
-        <button className="secondary" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Önceki</button>
-        <button className="secondary" disabled={first + pageSize >= count} onClick={() => setPage(currentPage + 1)}>Sonraki</button>
-        <span>{first + 1}–{Math.min(count, first + pageSize)} / {count}</span>
-      </div>}
-    </section>
-    <details className="surface section">
+    </div>
+    {state.activity.some(({ extraDay }) => extraDay) && <details className="section">
       <summary>Ek çalışma geçmişi</summary>
-      {visibleHistory.length === 0 ? <p>Henüz tamamlanan ek çalışma yok.</p> :
-        <ul>{visibleHistory.map((item) => <li key={item.id}>
-          <strong>{item.title}</strong> · {new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone }).format(new Date(item.at))} · {item.minutes} dk tahmini
-          {item.elapsedSeconds !== undefined && ` · Ölçülen ${Math.floor(item.elapsedSeconds / 60)} dk ${item.elapsedSeconds % 60} sn`}
-        </li>)}</ul>}
-      {visibleHistory.length < center.history.length && <button className="secondary" onClick={() => setHistoryLimit(historyLimit + pageSize)}>Daha fazla göster</button>}
-    </details>
+      <CenterHistory state={state} course={course} now={now} timeZone={timeZone} limit={historyLimit}
+        existing={browse?.history} onMore={() => setHistoryLimit(historyLimit + pageSize)} />
+    </details>}
   </div>
+}
+
+function CenterHistory({ state, course, now, timeZone, limit, existing, onMore }: {
+  state: LearningState; course: Course; now: string; timeZone: string; limit: number; existing?: ReturnType<typeof buildStudyCenter>['history']; onMore: () => void
+}) {
+  // The selector already maps activity IDs to user-facing titles.
+  const history = useMemo(() => existing ?? buildStudyCenter(state, course, now, timeZone, 5).history, [existing, state, course, now, timeZone])
+  const date = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone })
+  return <>
+    <ul>{history.slice(0, limit).map((item) => <li key={item.id}>
+      <strong>{item.title}</strong> · {date.format(new Date(item.at))} · {item.minutes} dk tahmini
+      {item.elapsedSeconds !== undefined && ` · Ölçülen ${Math.floor(item.elapsedSeconds / 60)} dk ${item.elapsedSeconds % 60} sn`}
+    </li>)}</ul>
+    {history.length > limit && <button className="link-button" onClick={onMore}>Daha fazla göster</button>}
+  </>
 }

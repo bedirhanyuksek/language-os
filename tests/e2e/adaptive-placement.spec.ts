@@ -88,12 +88,15 @@ async function firstLesson(page: Page, language: 'en' | 'ru', lessonId: string, 
 }
 
 async function followup(page: Page) {
+  const collapsed = page.locator('details:not([open]) > summary').filter({ hasText: /^Ek değerlendirme$/ })
+  await expect(collapsed.or(button(page, 'Ek değerlendirmeyi aç')).filter({ visible: true }).first()).toBeVisible()
+  if (await collapsed.isVisible()) await collapsed.click()
   await button(page, 'Ek değerlendirmeyi aç').click()
   await expect(page.getByRole('heading', { name: 'Ek değerlendirme', exact: true })).toBeVisible()
 }
 
 async function finishMini(page: Page) {
-  for (let index = 0; index < 12 && !(await page.getByRole('heading', { name: 'Beceri profili', exact: true }).count()); index++) {
+  for (let index = 0; index < 12 && !(await page.getByRole('heading', { name: 'Gelişimim', exact: true }).count()); index++) {
     const previous = await page.locator('main .page-heading .eyebrow').textContent()
     const unknown = button(page, 'Bilmiyorum')
     if (await unknown.count()) {
@@ -106,7 +109,7 @@ async function finishMini(page: Page) {
     }
     await waitForNextSample(page, previous)
   }
-  await expect(page.getByRole('heading', { name: 'Beceri profili', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
 }
 
 async function activeAssessmentId(page: Page) {
@@ -188,8 +191,8 @@ test('English B1 evidence reaches successful listening, a harder recording, and 
   await answerText(page, 'en.assess.b1.gp1', 'worked')
   await choose(page, 'en.assess.adv.g1')
   await choose(page, 'en.assess.b1.r3')
-  await expect(page.getByRole('heading', { name: 'Beceri profili', exact: true })).toBeVisible()
-  await expect(skill(page, 'Dinleme')).toContainText('Doğru')
+  await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
+  await expect(skill(page, 'Dinleme')).toContainText('Yanıt doğru')
   await expect(skill(page, 'Dinleme')).toContainText('Ses kaydıyla')
   await firstLesson(page, 'en', 'en.experience', since)
 
@@ -210,7 +213,7 @@ test('English B1 evidence reaches successful listening, a harder recording, and 
   await expect(field(page, 'en.assess.b1.l3')).toBeVisible()
   await expect(page.getByText('Taslak bu cihazda kaydedildi.', { exact: true })).toBeVisible()
   await page.reload()
-  await button(page, 'Devam et').click()
+  await button(page, 'Kaldığın yerden devam et').click()
   await expect(page.getByText(item('en.assess.b1.l3').transcript!, { exact: true })).toBeVisible()
   await choose(page, 'en.assess.b1.l3')
   await expect(skill(page, 'Dinleme')).toContainText('Metin yardımıyla')
@@ -218,7 +221,7 @@ test('English B1 evidence reaches successful listening, a harder recording, and 
   await page.reload()
   await followup(page)
   await answerText(page, 'en.assess.b1.g2', 'have worked')
-  await expect(skill(page, 'Dil bilgisi')).toContainText('Öğretim sonrası · Kontrollü üretim · Doğru')
+  await expect(skill(page, 'Dil bilgisi')).toContainText('Öğretim sonrası çalışma · Kontrollü üretim · Yanıt doğru')
   const samples = (await stored(page)).placementTrack!.samples
   expect(samples.find(({ itemId }) => itemId === 'en.assess.b1.l3')).toMatchObject({ mode: 'transcript', timing: 'before_teaching' })
   expect(new Set(samples.map(({ itemId }) => itemId)).size).toBe(samples.length)
@@ -231,7 +234,7 @@ test('English C1 aiming at C2 reaches a source lesson, then leaves original writ
   await choose(page, 'en.assess.adv.v1')
   await expect(page.getByLabel('Değerlendirme sesini dinle')).toBeVisible()
   await button(page, 'Şimdilik geç').click()
-  await expect(skill(page, 'Okuma')).toContainText('Doğru')
+  await expect(skill(page, 'Okuma')).toContainText('Yanıt doğru')
   await firstLesson(page, 'en', 'en.evidence', since)
 
   await fixedDay(page, 2)
@@ -259,7 +262,7 @@ test('English C1 aiming at C2 reaches a source lesson, then leaves original writ
     'I would test the reminder on a second site before expanding it. One library reported fewer late returns, but that change alone cannot tell us whether the reminder caused the decrease.',
   )
   await button(page, 'Yanıtı kaydet').click()
-  await expect(skill(page, 'Yazma')).toContainText('İnceleme bekliyor')
+  await expect(skill(page, 'Yazma')).toContainText('Değerlendirme bekliyor')
   await expect(skill(page, 'Konuşma')).toContainText('Henüz ölçülmedi')
   const state = await stored(page)
   expect(state.attempts).toEqual([])

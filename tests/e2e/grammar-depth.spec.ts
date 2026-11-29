@@ -33,7 +33,7 @@ test('a pre-expansion Russian lesson draft resumes with the new notes and keeps 
   await page.getByLabel('Yedek dosyası').setInputFiles({ name: 'grammar-v5.json', mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify({ schemaVersion: 5, state: { ...prepared, studyDrafts: [draft] } })) })
   await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
-  await page.getByRole('button', { name: 'Devam et', exact: true }).click()
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et', exact: true }).click()
   const guided = page.locator(`fieldset[id="${exercise.id}"]`).getByRole('textbox')
   await expect(guided).toHaveValue(exercise.accepted[0])
   await page.getByRole('button', { name: 'Örneklere dön' }).click()

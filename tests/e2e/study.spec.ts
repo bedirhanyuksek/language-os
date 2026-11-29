@@ -1,5 +1,5 @@
 import { teachWords } from '../teaching-fixture'
-import { teachVocabulary, clearPlannedReviews } from './teaching'
+import { teachVocabulary, clearPlannedReviews, storedLearning } from './teaching'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { catalog } from './catalog-fixture'
 import { restoreLegacy } from './legacy-profile'
@@ -8,7 +8,7 @@ import validReport from '../fixtures/speaking-valid.json' with { type: 'json' }
 import invalidReport from '../fixtures/speaking-invalid.json' with { type: 'json' }
 import type { Exercise } from '../../src/content/schema'
 import { phaseTasks } from '../../src/domain/pedagogy'
-import { finishLesson, finishPedagogy, finishPlacement, lessonTasks } from '../../src/domain/progress'
+import { finishLesson, finishPedagogy, finishPlacement, lessonTasks, masteryFor } from '../../src/domain/progress'
 import { initialState } from '../../src/domain/state'
 import { exportBackup } from '../../src/persistence/repository'
 
@@ -143,7 +143,7 @@ for (const course of [catalog.en, catalog.ru]) {
     await expect(page.getByRole('heading', { name: 'Öğrenme planını kur.' })).toBeVisible()
     await fitsViewport(page)
     await restoreLegacy(page, course, { minutes: 180 }, course.language === 'en' ? { 'en.placement.1': 'have led' } : { 'ru.diagnostic.2': 'Я' })
-    await page.getByRole('button', { name: 'Beceri profili', exact: true }).click()
+    await page.getByRole('button', { name: 'Gelişimim', exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Konuşma', exact: true, level: 3 }).first().locator('..')).toContainText('Henüz ölçülmedi')
     await page.getByRole('button', { name: 'Günlük planı aç' }).click()
     await expect(page.getByText('Neden bu çalışma?')).toBeVisible()
@@ -167,7 +167,7 @@ for (const course of [catalog.en, catalog.ru]) {
       if (index === 5 && course.language === 'en') {
         // Start the next local study day before the first 24-hour review is due.
         await page.clock.setFixedTime(new Date('2026-11-13T21:01:00Z'))
-        await page.getByRole('button', { name: 'Plan', exact: true }).click()
+        await page.getByRole('button', { name: 'Bugün', exact: true }).click()
       }
       await clearPlannedReviews(page, course)
       const p = lesson.pedagogy!
@@ -198,6 +198,7 @@ for (const course of [catalog.en, catalog.ru]) {
       const foundation = p.checks[0].foundation
       if (foundation && course.language === 'en') {
         await practicePhase('Yeni bağlamda üretim', transfers, { [transfers[0].id]: 'have put' })
+        await page.getByText('Neden bu çalışma?', { exact: true }).click()
         await expect(page.getByText(/önceki kazanımda bir eksik/i)).toBeVisible()
         await practicePhase('Ön koşul pratiği', [foundation.exercise])
         await practicePhase('Yeni bağlamda üretim', [p.checks[0].transfer[1]])
@@ -206,6 +207,7 @@ for (const course of [catalog.en, catalog.ru]) {
       if (index === 0 && course.language === 'en' && readingQuestion.kind === 'single') {
         const wrong = readingQuestion.options.find((option) => option !== readingQuestion.accepted)!
         await practicePhase('Okuma', [p.reading.question], { [p.reading.question.id]: wrong })
+        await page.getByText('Neden bu çalışma?', { exact: true }).click()
         await expect(page.getByText(new RegExp(wrong))).toBeVisible()
         await page.getByRole('button', { name: 'Çalışmayı aç' }).click()
         await expect(page.getByRole('heading', { name: 'Farklı bir yolla dene' })).toBeVisible()
@@ -310,12 +312,13 @@ for (const course of [catalog.en, catalog.ru]) {
     }
     await expect(page.getByRole('heading', { name: course.language === 'en' ? 'Bir aksaklığın nasıl başladığını anlat' : 'Yol sor ve yön tarif et' })).toBeVisible()
     await page.clock.setFixedTime(new Date(course.language === 'en' ? '2026-11-15T10:01:00Z' : '2026-11-14T10:01:00Z'))
-    await page.getByRole('button', { name: 'Plan', exact: true }).click()
+    await page.getByRole('button', { name: 'Bugün', exact: true }).click()
     await review(lessons.flatMap(({ pedagogy }) => pedagogy!.vocabulary.map(({ recall }) => recall)))
     for (const { pedagogy } of lessons) await practicePhase('Gecikmeli kazanım kontrolü', pedagogy!.checks.map(({ delayed }) => delayed[0]))
-    await expect(page.getByText('Gecikmeli aktarım gözlendi')).toHaveCount(lessons.length)
-    await page.getByRole('button', { name: 'Beceri profili' }).click()
-    await page.getByText('Uygulamada toplanan kanıtların ayrıntısı', { exact: true }).click()
+    const retained = await storedLearning(page)
+    expect(lessons.map((lesson) => masteryFor(retained, lesson).status)).toEqual(lessons.map(() => 'retained'))
+    await page.getByRole('button', { name: 'Gelişimim' }).click()
+    await page.getByText('Öğrenme kayıtları ve değerlendirme ayrıntıları', { exact: true }).click()
     await expect(page.getByRole('heading', { name: 'Dinleme', level: 3 }).last().locator('..').getByText(course.language === 'en' ? '14 / 14 kesin yanıt doğru' : '12 / 13 kesin yanıt doğru', { exact: true })).toBeVisible()
     await expect(page.getByText(/Tanıma 8 · Aktif hatırlama 8/)).toBeVisible()
     await page.getByText('Derslerde toplanan kanıtlar', { exact: true }).click()
@@ -331,7 +334,8 @@ for (const course of [catalog.en, catalog.ru]) {
       await page.locator('input[type=file]').setInputFiles(await (await download).path())
       await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
       await expect(page.getByRole('status')).toContainText('Yedek geri yüklendi')
-      await expect(page.getByText('Gecikmeli aktarım gözlendi')).toHaveCount(lessons.length)
+      const restored = await storedLearning(page)
+      expect(lessons.map((lesson) => masteryFor(restored, lesson).status)).toEqual(lessons.map(() => 'retained'))
       await page.getByText('Kaydedilen konuşma raporları').click()
       await page.getByRole('button', { name: lessons[0].title, exact: true }).click()
       await expect(page.getByRole('heading', { name: 'Konuşma raporun' })).toBeVisible()
@@ -350,18 +354,20 @@ test('beginner: reading changes the route and listening diagnosis resumes after 
   const bridge = course.unit.lessons.find(({ id }) => id === 'ru.cyrillic')!
   await expect(page.getByRole('heading', { name: bridge.title, exact: true })).toBeVisible()
   const diagnostic = bridge.pedagogy!.diagnostic!
+  await page.getByText('Ek değerlendirme', { exact: true }).click()
   await page.getByRole('button', { name: 'Tanılamaya devam et' }).click()
   await fill(task(page, diagnostic.reading.question), diagnostic.reading.question)
   await page.getByRole('button', { name: 'Örneği kaydet' }).click()
   await expect(page.getByRole('heading', { name: 'Tanılamaya devam et' })).toBeVisible()
   await page.getByRole('button', { name: 'Daha sonra devam et' }).click()
   await page.reload()
+  await page.getByText('Ek değerlendirme', { exact: true }).click()
   await page.getByRole('button', { name: 'Tanılamaya devam et' }).click()
   await expect(task(page, diagnostic.listening.detail)).toHaveCount(0)
   await expect(page.getByText(diagnostic.listening.transcript, { exact: true })).toHaveCount(0)
   await play(page, 'Tanılama kaydını dinle')
   await fill(task(page, diagnostic.listening.detail), diagnostic.listening.detail)
   await page.getByRole('button', { name: 'Örneği kaydet' }).click()
-  await expect(page.getByRole('heading', { name: 'Dinleme', exact: true, level: 3 }).first().locator('..')).toContainText('Doğru')
+  await expect(page.getByRole('heading', { name: 'Dinleme', exact: true, level: 3 }).first().locator('..')).toContainText('Yanıt doğru')
   await expect(page.getByRole('heading', { name: 'Konuşma', exact: true, level: 3 }).first().locator('..')).toContainText('Henüz ölçülmedi')
 })

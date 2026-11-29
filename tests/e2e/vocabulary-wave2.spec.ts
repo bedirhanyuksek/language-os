@@ -35,13 +35,14 @@ for (const language of ['en', 'ru'] as const) {
     await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
 
     if (language === 'en') {
+      await page.getByText('Neden bu çalışma?', { exact: true }).click()
       await page.getByRole('button', { name: /Bağımsız kelime çalışması.*ile devam et/ }).click()
     } else {
       await page.getByRole('button', { name: 'Çalışma Merkezi', exact: true }).click()
-      await page.getByLabel('Ek çalışma süresi').selectOption('5')
-      await page.getByRole('button', { name: 'Beceriye göre çalışma' }).click()
       await page.getByRole('button', { name: 'Kelime', exact: true }).click()
-      await page.getByRole('button', { name: /Başla · Bağımsız kelime çalışması/ }).click()
+      await page.getByRole('button', { name: /^Yeni kelimeler/ }).click()
+      await page.getByRole('radio', { name: '5 dk', exact: true }).check()
+      await page.getByRole('button', { name: 'Başla', exact: true }).click()
     }
 
     await expect(page.getByRole('button', { name: 'Kelimeyi çalış', exact: true })).toBeVisible()

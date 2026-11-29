@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { coachingForAnswer } from '../domain/lesson-coaching'
 import { InlineCoaching } from './TutorPanel'
 import { receptionExercises, type Course, type Lesson, type VocabularyItem } from '../content/schema'
@@ -151,8 +152,8 @@ export function VocabularyPractice({ language, card, learning, usage, audio, tas
   </section>
 }
 
-export function PedagogyResults({ lesson, phase, attempts, onContinue, state, retryListening }: {
-  lesson: Lesson; phase: PedagogyPhase; state: LearningState; attempts: ExerciseAttempt[]; onContinue: () => void; retryListening?: boolean
+export function PedagogyResults({ lesson, phase, attempts, actions, state, retryListening }: {
+  lesson: Lesson; phase: PedagogyPhase; state: LearningState; attempts: ExerciseAttempt[]; actions: ReactNode; retryListening?: boolean
 }) {
   const p = lesson.pedagogy!
   const retry = p.receptionRetry?.listening
@@ -201,7 +202,7 @@ export function PedagogyResults({ lesson, phase, attempts, onContinue, state, re
         <p>{phase === 'reading' ? lesson.teaching.readingUse : lesson.teaching.listeningUse}</p>
         <p>Bu kısa sözlü prova puanlanmaz.</p>
       </article>}
-    <button className="primary" onClick={onContinue}>Günlük plana dön</button>
+    {actions}
   </>
 }
 

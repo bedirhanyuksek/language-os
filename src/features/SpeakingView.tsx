@@ -1,15 +1,15 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { StudyPlan } from '../domain/model'
 import type { Lesson } from '../content/schema'
 import { recurringErrors } from '../domain/progress'
 import { buildSpeakingPrompt, chatGPT, parseSpeakingReport, speakingFocus, speakingCorrections, speakingWordGaps, type SpeakingObservation, type SpeakingReport, type SpeakingSession } from '../domain/speaking'
 import type { LearningState } from '../domain/state'
 
-export function SpeakingView({ lesson, session, state, plan, busy, onImport, onSkip, onContinue }: {
+export function SpeakingView({ lesson, session, state, plan, busy, onImport, onSkip, actions }: {
   lesson: Lesson; session: SpeakingSession; state: LearningState; plan: StudyPlan; busy: boolean
   onImport: (report: SpeakingReport) => Promise<boolean>
   onSkip: () => Promise<boolean>
-  onContinue: () => void
+  actions: ReactNode
 }) {
   const [raw, setRaw] = useState('')
   const [candidate, setCandidate] = useState<SpeakingReport>()
@@ -46,7 +46,7 @@ export function SpeakingView({ lesson, session, state, plan, busy, onImport, onS
       <p>{plan.reason}</p>
       {speakingCorrections(imported).length > 0 && <p>Rapordaki eşleşen dil bilgisi hataları için açıklama ve yeni bağlamda kontrol planlanır.</p>}
       {speakingWordGaps(imported).length > 0 && <p>Rapordaki eşleşen kelimeler ve kalıplar tekrar sırasına alınır.</p>}
-      <button className="primary" onClick={onContinue}>Günlük plana dön</button>
+      {actions}
     </section>
   </>
 
