@@ -34,7 +34,7 @@ function focused(...lessons: Lesson[]): Course {
   return { ...course, unit: { ...course.unit, lessons } }
 }
 
-test('daily targets choose 1, 2, 3, 7 or 14 cards from a sufficiently stocked lesson', () => {
+test('route vocabulary stays in short batches while the daily budget scales', () => {
   const template = starter.pedagogy!.vocabulary[0]
   const vocabulary = Array.from({ length: 16 }, (_, i) => ({ ...starter.vocabulary[0], id: `es.fixture.word.${i}` }))
   const lesson = { ...starter, vocabulary, pedagogy: { ...starter.pedagogy!,
@@ -46,11 +46,15 @@ test('daily targets choose 1, 2, 3, 7 or 14 cards from a sufficiently stocked le
   const fixture = focused(lesson)
   const guided = learner(5, fixture)
   const state = finishLesson(guided, fixture, lesson, sampleAnswers(lessonTasks(guided, lesson)), yesterday)
-  for (const [minutes, count] of [[5, 1], [10, 2], [15, 3], [30, 7], [60, 14]]) {
+  for (const [minutes, count, activityMinutes] of [[5, 1, 3], [10, 2, 4], [15, 3, 5], [30, 3, 5], [60, 3, 5]]) {
     const program = dailyProgram({ ...state, profile: { ...state.profile, minutes } }, fixture, at, zone)
-    expect(program.current).toMatchObject({ kind: 'pedagogy', phase: 'vocabulary', minutes: count + 2 })
-    if (program.current.kind !== 'pedagogy') throw new Error('Expected vocabulary')
+    expect(program.current).toMatchObject({ kind: 'pedagogy', phase: 'vocabulary', minutes: activityMinutes })
+    if (program.current.kind !== 'pedagogy' || program.current.phase !== 'vocabulary' || !program.current.vocabularyCardIds) {
+      throw new Error('Expected a route vocabulary batch')
+    }
     expect(program.current.vocabularyCardIds).toHaveLength(count)
+    expect(program.current.minutes).toBe(2 + program.current.vocabularyCardIds.length)
+    expect(program.current.minutes).toBeLessThanOrEqual(minutes)
     expect(program.scheduled).toBeLessThanOrEqual(minutes)
   }
 
@@ -58,7 +62,12 @@ test('daily targets choose 1, 2, 3, 7 or 14 cards from a sufficiently stocked le
   const reviews = vocabulary.map(({ id }) => ({ cardId: id, introducedAt: yesterday,
     dueAt: at, step: 0, lastResult: 'again' as const, lastAt: yesterday }))
   const loaded = { ...baseline, reviews }
-  expect(vocabularyLoad(loaded, fixture, at, zone, 30).availableNew).toBeLessThan(vocabularyLoad(baseline, fixture, at, zone, 30).availableNew)
+  for (const minutes of [30, 60]) {
+    const loadedAtTarget = { ...loaded, profile: { ...loaded.profile, minutes } }
+    expect(vocabularyLoad(loadedAtTarget, fixture, at, zone, minutes).availableNew)
+      .toBeLessThan(vocabularyLoad({ ...baseline, profile: { ...baseline.profile, minutes } }, fixture, at, zone, minutes).availableNew)
+    expect(dailyPlan(loadedAtTarget, fixture, at, zone).kind).toBe('review')
+  }
   expect(dailyPlan(loaded, fixture, at, zone).kind).toBe('review')
 })
 
@@ -71,11 +80,17 @@ test('a short target selects a fitting unlocked lesson without crossing a prereq
   expect(dailyProgram(learner(10, fixture), fixture, at, zone).current).toMatchObject({ kind: 'lesson', lessonId: long.id })
 })
 
-test('the independent pool offers and saves more than three cards when the target fits', () => {
+test('the independent pool scales to the target while saving only the selected cards', () => {
   const placed = learner(30)
   const state = { ...placed, profile: { ...placed.profile, estimate: 'B1' as const, target: 'B1' as const } }
   const plan = poolVocabularyPlan(state, course, at, zone)!
+  const longPlan = poolVocabularyPlan({ ...state, profile: { ...state.profile, minutes: 60 } }, course, at, zone)!
   expect(plan.cardIds).toHaveLength(7)
+  expect(plan.minutes).toBe(9)
+  expect(plan.minutes).toBeLessThanOrEqual(state.profile.minutes)
+  expect(longPlan.cardIds).toHaveLength(14)
+  expect(longPlan.minutes).toBe(16)
+  expect(longPlan.minutes).toBeLessThanOrEqual(60)
   const saved = finishPoolVocabulary(state, course, plan.cardIds, sampleAnswers(poolVocabularyTasks(course, plan.cardIds)), at, zone)
   expect(saved.attempts.filter(({ context }) => context === 'vocabulary')).toHaveLength(21)
   expect(saved.reviews.every(({ dueAt }) => dueAt === nextDay)).toBe(true)
