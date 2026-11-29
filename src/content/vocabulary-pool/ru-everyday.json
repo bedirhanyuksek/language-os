@@ -1,0 +1,188 @@
+[
+  {
+    "id": "ru.pool-everyday.1",
+    "language": "ru",
+    "lemma": "входной коврик",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "masculine",
+      "genitive": "входного коврика"
+    },
+    "band": "A1",
+    "meaning": "kapı paspası",
+    "example": "Входной коврик лежит у двери.",
+    "usage": "Eril коврик ile uyumlu sıfat входной kullanılır.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Ev veya bina girişinde eşya ve yer tarifi.",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "входно́й ко́врик",
+    "collocations": [
+      "чистый входной коврик",
+      "положить входной коврик"
+    ],
+    "recognition": {
+      "prompt": "«Входной коврик лежит у двери.» Kapının yanında ne var?",
+      "distractors": [
+        "şemsiye standı",
+        "merdiven"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "Kapı paspası anlamındaki Rusça ifadeyi yalın hâlde yaz."
+    },
+    "use": {
+      "prompt": "Komşuna kapı paspasının merdivenin yanında olduğunu yaz.",
+      "sample": "Входной коврик лежит у лестницы.",
+      "criterion": "Paspas ve konumu anlaşılır."
+    },
+    "assessmentRevision": "bff3467e"
+  },
+  {
+    "id": "ru.pool-everyday.2",
+    "language": "ru",
+    "lemma": "запасная батарейка",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "feminine",
+      "accusative": "запасную батарейку"
+    },
+    "band": "A2",
+    "meaning": "yedek pil",
+    "example": "У меня есть запасная батарейка для фонаря.",
+    "usage": "Батарейка dişildir. Belirtme hâlinde запасную батарейку biçimi kullanılır.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Alet veya oyuncak için yedek malzeme isteme.",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking",
+      "writing"
+    ],
+    "pronunciation": "запасна́я батаре́йка",
+    "collocations": [
+      "взять запасную батарейку",
+      "найти запасную батарейку"
+    ],
+    "recognition": {
+      "prompt": "«У меня есть запасная батарейка для фонаря.» Kişinin yanında ne var?",
+      "distractors": [
+        "el feneri kılıfı",
+        "yedek kablo"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "Yedek pil ifadesini Rusça yalın hâlde yaz."
+    },
+    "use": {
+      "prompt": "Bir fotoğraf makinesi için arkadaşından yedek pil iste.",
+      "sample": "У тебя есть запасная батарейка для фотоаппарата?",
+      "criterion": "Yedek pil ve kullanılacağı araç açıkça belirtilir."
+    },
+    "assessmentRevision": "647d7ea4"
+  },
+  {
+    "id": "ru.pool-everyday.3",
+    "language": "ru",
+    "lemma": "камера хранения",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "feminine",
+      "prepositional": "в камере хранения"
+    },
+    "band": "A2",
+    "meaning": "emanet dolabı veya bagaj emaneti",
+    "example": "В аэропорту есть камера хранения.",
+    "usage": "Камера dişil isimdir. «В камеру хранения» yön, «в камере хранения» konum belirtir.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "İstasyonda, havaalanında veya müzede eşya bırakma.",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "ка́мера хране́ния",
+    "collocations": [
+      "сдать сумку в камеру хранения",
+      "найти камеру хранения"
+    ],
+    "recognition": {
+      "prompt": "«На вокзале есть камера хранения.» Yolcular eşyalarıyla ilgili hangi hizmeti bulur?",
+      "distractors": [
+        "bilet iadesi",
+        "kayıp eşya başvurusu"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "Bagaj emaneti için kullanılan Rusça ifadeyi yalın hâlde yaz."
+    },
+    "use": {
+      "prompt": "Müze görevlisine bir sırt çantasını emanet dolabına bırakıp bırakamayacağını sor.",
+      "sample": "Можно оставить рюкзак в камере хранения?",
+      "criterion": "İstek emanet yerini ve bırakılacak eşyayı doğru belirtir."
+    },
+    "assessmentRevision": "ae000cd7"
+  },
+  {
+    "id": "ru.pool-everyday.4",
+    "language": "ru",
+    "lemma": "перенаправить письмо",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "aspect": "perfective",
+      "imperfective": "перенаправлять письмо"
+    },
+    "band": "B1",
+    "meaning": "bir e-postayı başka alıcıya yönlendirmek",
+    "example": "Перенаправьте письмо в отдел продаж.",
+    "usage": "Tamamlanmış eylem için перенаправить. Hedef kişi için кому, bölüm için в + belirtme hâli kullanılabilir.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Yanlış alıcıya giden bir yazışmanın doğru kişiye ulaştırılması.",
+    "goals": [
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "перенапра́вить письмо́",
+    "collocations": [
+      "перенаправить письмо коллеге",
+      "перенаправить письмо в другой отдел"
+    ],
+    "recognition": {
+      "prompt": "«Можете перенаправить письмо в отдел продаж?» Görevli ne istiyor?",
+      "distractors": [
+        "e-postayı silmek",
+        "bir makbuz yazdırmak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "Bir e-postayı başka alıcıya yönlendirmek ifadesini Rusça mastarla yaz."
+    },
+    "use": {
+      "prompt": "İdari asistandan yanlışlıkla sana gelen e-postayı muhasebeciye yönlendirmesini iste.",
+      "sample": "Пожалуйста, перенаправьте это письмо бухгалтеру.",
+      "criterion": "E-posta ve yeni alıcı açıkça belirtilir."
+    },
+    "assessmentRevision": "aeb8a6e8"
+  }
+]

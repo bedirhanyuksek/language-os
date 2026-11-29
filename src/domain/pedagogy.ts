@@ -6,7 +6,7 @@ import type { ExerciseAttempt, PedagogyPhase, StudyPlan } from './model'
 import { phaseMinutes } from './study-session'
 import type { LearningState } from './state'
 import { vocabularyIndex } from '../content/vocabulary'
-import { vocabularyBatchLimit, vocabularyMinutes, type VocabularyLoad } from './vocabulary-load'
+import { vocabularyMinutes, type VocabularyLoad } from './vocabulary-load'
 
 export type ExerciseTask = { exercise: Exercise; conceptId: string; label: string }
 
@@ -147,7 +147,9 @@ export function pedagogyPlan(state: LearningState, course: Course, lesson: Lesso
       .filter(({ prepared, card }) => !prepared && (includeSupplemental || !card.supplemental))
     const selected: string[] = []
     const newSenses = new Set<string>()
-    const limit = Math.min(vocabularyBatchLimit, load.remaining - 2)
+    // Route lesson vocabulary stays in short teaching batches. The larger
+    // adaptive batch is reserved for independent pool practice.
+    const limit = Math.min(3, load.batchSize)
     for (const { card } of candidates) {
       if (selected.length >= limit) break
       const senseId = index.get(card.id)?.senseId ?? card.id

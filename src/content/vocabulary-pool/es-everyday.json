@@ -1,0 +1,186 @@
+[
+  {
+    "id": "es.pool-everyday.1",
+    "language": "es",
+    "lemma": "botella reutilizable",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "feminine",
+      "plural": "botellas reutilizables"
+    },
+    "band": "A1",
+    "meaning": "yeniden kullanılabilir şişe",
+    "example": "Llevo una botella reutilizable al parque.",
+    "usage": "Botella dişildir. Reutilizable eril ve dişil tekilde aynı biçimi alır.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Piknik, okul ve kısa yürüyüş için hazırlık.",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "bo-TE-ya re-u-ti-li-SA-ble",
+    "collocations": [
+      "llenar una botella reutilizable",
+      "llevar una botella reutilizable"
+    ],
+    "recognition": {
+      "prompt": "«Llevo una botella reutilizable al parque.» Kişi ne götürüyor?",
+      "distractors": [
+        "tek kullanımlık bardak",
+        "boş taşıma çantası"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "Yeniden kullanılabilir şişe ifadesini İspanyolca yaz."
+    },
+    "use": {
+      "prompt": "Bir okul gezisine yeniden kullanılabilir bir şişe getireceğini yaz.",
+      "sample": "Voy a llevar una botella reutilizable a la excursión.",
+      "criterion": "Cümle şişeyi ve getirileceği etkinliği belirtir."
+    },
+    "assessmentRevision": "42de094"
+  },
+  {
+    "id": "es.pool-everyday.2",
+    "language": "es",
+    "lemma": "enchufe libre",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "masculine",
+      "plural": "enchufes libres"
+    },
+    "band": "A2",
+    "meaning": "boş priz",
+    "example": "Hay un enchufe libre junto a la ventana.",
+    "usage": "Enchufe erildir. Libre bu bağlamda kullanımda olmayan bir yeri belirtir.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Kafede veya ortak çalışma alanında cihaz şarjı.",
+    "goals": [
+      "professional"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "en-CHU-fe LI-bre",
+    "collocations": [
+      "buscar un enchufe libre",
+      "usar un enchufe libre"
+    ],
+    "recognition": {
+      "prompt": "«¿Hay un enchufe libre cerca de esta mesa?» Kişi ne arıyor?",
+      "distractors": [
+        "ücretsiz masa",
+        "boş pil"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "Boş priz anlamındaki İspanyolca ifadeyi yaz."
+    },
+    "use": {
+      "prompt": "Kütüphane görevlisine dizüstü bilgisayarın için boş priz olup olmadığını sor.",
+      "sample": "¿Hay un enchufe libre para cargar mi portátil?",
+      "criterion": "Priz isteği ve şarj edilecek cihaz anlaşılır."
+    },
+    "assessmentRevision": "ba1fc646"
+  },
+  {
+    "id": "es.pool-everyday.3",
+    "language": "es",
+    "lemma": "consigna de equipaje",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "feminine"
+    },
+    "band": "A2",
+    "meaning": "bagaj emaneti",
+    "example": "La estación tiene una consigna de equipaje.",
+    "usage": "Consigna bu bağlamda bagaj bırakılan yer veya hizmettir ve dişildir.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Yolculuktan önce valiz bırakma ve ücret sorma.",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "kon-SIG-na de e-ki-PA-he",
+    "collocations": [
+      "buscar la consigna de equipaje",
+      "dejar algo en la consigna de equipaje"
+    ],
+    "recognition": {
+      "prompt": "«La consigna de equipaje cierra a las ocho.» Saat sekizde ne kapanıyor?",
+      "distractors": [
+        "bilet gişesi",
+        "araba kiralama bürosu"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "Bagaj emaneti anlamındaki İspanyolca ifadeyi yaz."
+    },
+    "use": {
+      "prompt": "Havaalanı görevlisine bagaj emanetini bir saat kullanmanın fiyatını sor.",
+      "sample": "¿Cuánto cuesta usar la consigna de equipaje durante una hora?",
+      "criterion": "Cümle hizmeti ve süreyi doğru belirtir."
+    },
+    "assessmentRevision": "363d7ab4"
+  },
+  {
+    "id": "es.pool-everyday.4",
+    "language": "es",
+    "lemma": "justificante de pago",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "masculine",
+      "plural": "justificantes de pago"
+    },
+    "band": "B1",
+    "meaning": "ödeme yapıldığını gösteren belge",
+    "example": "Adjunto el justificante de pago del curso.",
+    "usage": "Justificante erildir. Bir ödemenin yapıldığını gösterir ve ücret dökümünden farklı bir belge olabilir.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Ödeme kaydını kuruma veya bir hizmet sağlayıcısına iletme.",
+    "goals": [
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "hus-ti-fi-KAN-te de PA-go",
+    "collocations": [
+      "enviar el justificante de pago",
+      "pedir un justificante de pago"
+    ],
+    "recognition": {
+      "prompt": "«Envíe el justificante de pago para completar el registro.» Kaydı tamamlamak için hangi belge isteniyor?",
+      "distractors": [
+        "kimlik belgesi",
+        "boş başvuru formu"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "Ödeme yapıldığını gösteren belge anlamındaki İspanyolca ifadeyi yaz."
+    },
+    "use": {
+      "prompt": "Bir spor kulübüne üyelik ödemeni gösteren belgeyi e-postaya eklediğini bildir.",
+      "sample": "Les envío adjunto el justificante de pago de la cuota del club.",
+      "criterion": "Mesaj belge türünü ve ödemenin neye ait olduğunu belirtir."
+    },
+    "assessmentRevision": "d9a4e6e9"
+  }
+]

@@ -1,0 +1,1191 @@
+[
+  {
+    "id": "es.pool-foundations-a2.drawer",
+    "language": "es",
+    "lemma": "cajón",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "article": "el cajón",
+      "plural": "los cajones"
+    },
+    "band": "A2",
+    "meaning": "çekmece",
+    "example": "Las tijeras están en el cajón de abajo.",
+    "usage": "Cinsiyet · eril. Artikel · el cajón. Çoğul · los cajones.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ca-JÓN",
+    "collocations": [
+      "abrir el cajón",
+      "un cajón de la cocina"
+    ],
+    "recognition": {
+      "prompt": "“Las tijeras están en el cajón de abajo.” Bu bağlamda «cajón» ne ifade ediyor?",
+      "distractors": [
+        "raf",
+        "dolap kapağı"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«çekmece» için İspanyolca karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşına belgeleri üst çekmeceye koyduğunu bildir. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Puse los documentos en el cajón de arriba.",
+      "criterion": "Hedef ifade «cajón» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "e88a7b69"
+  },
+  {
+    "id": "es.pool-foundations-a2.blanket",
+    "language": "es",
+    "lemma": "manta",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "article": "la manta",
+      "plural": "las mantas"
+    },
+    "band": "A2",
+    "meaning": "battaniye",
+    "example": "Hace frío. Ponte una manta en las piernas.",
+    "usage": "Cinsiyet · dişil. Artikel · la manta. Çoğul · las mantas.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "MAN-ta",
+    "collocations": [
+      "una manta de lana",
+      "tapar con una manta"
+    ],
+    "recognition": {
+      "prompt": "“Hace frío. Ponte una manta en las piernas.” Bu bağlamda «manta» ne ifade ediyor?",
+      "distractors": [
+        "çarşaf",
+        "kalın mont"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«battaniye» için İspanyolca karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Otelde yatağın için ek bir battaniye iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "¿Me puede dar una manta más para la cama?",
+      "criterion": "Hedef ifade «manta» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "2aca5a9f"
+  },
+  {
+    "id": "es.pool-foundations-a2.fridge",
+    "language": "es",
+    "lemma": "nevera",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "article": "la nevera",
+      "plural": "las neveras",
+      "variant": "bölgeye göre refrigerador veya frigorífico"
+    },
+    "band": "A2",
+    "meaning": "buzdolabı",
+    "example": "El queso está en la nevera.",
+    "usage": "Cinsiyet · dişil. Artikel · la nevera. Çoğul · las neveras. Varyant · bölgeye göre refrigerador veya frigorífico.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ne-VE-ra",
+    "collocations": [
+      "abrir la nevera",
+      "guardar algo en la nevera"
+    ],
+    "recognition": {
+      "prompt": "“El queso está en la nevera.” Bu bağlamda «nevera» ne ifade ediyor?",
+      "distractors": [
+        "dondurucu",
+        "mutfak dolabı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«buzdolabı» için İspanyolca karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "frigorífico",
+        "refrigerador"
+      ]
+    },
+    "use": {
+      "prompt": "Arkadaşına salatayı buzdolabına koymasını rica et. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Pon la ensalada en la nevera, por favor.",
+      "criterion": "Hedef ifade «nevera» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "d61bbdb2"
+  },
+  {
+    "id": "es.pool-foundations-a2.soap",
+    "language": "es",
+    "lemma": "jabón",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "article": "el jabón",
+      "plural": "los jabones (kalıplar veya çeşitler)"
+    },
+    "band": "A2",
+    "meaning": "sabun",
+    "example": "No queda jabón en el baño.",
+    "usage": "Cinsiyet · eril. Artikel · el jabón. Çoğul · los jabones (kalıplar veya çeşitler).",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ja-BÓN",
+    "collocations": [
+      "jabón líquido",
+      "una pastilla de jabón"
+    ],
+    "recognition": {
+      "prompt": "“No queda jabón en el baño.” Bu bağlamda «jabón» ne ifade ediyor?",
+      "distractors": [
+        "şampuan",
+        "diş macunu"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«sabun» için İspanyolca karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Pansiyonda ellerini yıkamak için sabun iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "¿Me puede dar jabón para lavarme las manos?",
+      "criterion": "Hedef ifade «jabón» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "e26c495e"
+  },
+  {
+    "id": "es.pool-foundations-a2.discount",
+    "language": "es",
+    "lemma": "descuento",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "article": "el descuento",
+      "plural": "los descuentos"
+    },
+    "band": "A2",
+    "meaning": "fiyat indirimi",
+    "example": "La tienda ofrece un descuento del diez por ciento.",
+    "usage": "Cinsiyet · eril. Artikel · el descuento. Çoğul · los descuentos.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "des-CUEN-to",
+    "collocations": [
+      "un descuento del diez por ciento",
+      "pedir un descuento"
+    ],
+    "recognition": {
+      "prompt": "“La tienda ofrece un descuento del diez por ciento.” Bu bağlamda «descuento» ne ifade ediyor?",
+      "distractors": [
+        "ek ücret",
+        "peşinat"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«fiyat indirimi» için İspanyolca karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Müze gişesinde öğrenci indirimi olup olmadığını sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "¿Hay descuento para estudiantes?",
+      "criterion": "Hedef ifade «descuento» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "63cce4f5"
+  },
+  {
+    "id": "es.pool-foundations-a2.suitcase",
+    "language": "es",
+    "lemma": "maleta",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "article": "la maleta",
+      "plural": "las maletas"
+    },
+    "band": "A2",
+    "meaning": "valiz",
+    "example": "Mi maleta pesa doce kilos.",
+    "usage": "Cinsiyet · dişil. Artikel · la maleta. Çoğul · las maletas.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "ma-LE-ta",
+    "collocations": [
+      "hacer la maleta",
+      "pesar la maleta"
+    ],
+    "recognition": {
+      "prompt": "“Mi maleta pesa doce kilos.” Bu bağlamda «maleta» ne ifade ediyor?",
+      "distractors": [
+        "sırt çantası",
+        "evrak çantası"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«valiz» için İspanyolca karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Otelde valizinin siyah ve küçük olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Mi maleta es negra y pequeña.",
+      "criterion": "Hedef ifade «maleta» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "789b673e"
+  },
+  {
+    "id": "es.pool-foundations-a2.sidewalk",
+    "language": "es",
+    "lemma": "acera",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "article": "la acera",
+      "plural": "las aceras",
+      "variant": "çeşitli bölgelerde vereda veya banqueta"
+    },
+    "band": "A2",
+    "meaning": "yaya kaldırımı",
+    "example": "Los peatones caminan por la acera.",
+    "usage": "Cinsiyet · dişil. Artikel · la acera. Çoğul · las aceras. Varyant · çeşitli bölgelerde vereda veya banqueta.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "a-CE-ra",
+    "collocations": [
+      "caminar por la acera",
+      "una acera estrecha"
+    ],
+    "recognition": {
+      "prompt": "“Los peatones caminan por la acera.” Bu bağlamda «acera» ne ifade ediyor?",
+      "distractors": [
+        "bisiklet yolu",
+        "yaya geçidi"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«yaya kaldırımı» için İspanyolca karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "vereda",
+        "banqueta"
+      ]
+    },
+    "use": {
+      "prompt": "Bir çocuğa kaldırımda yürümesini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Camina por la acera, por favor.",
+      "criterion": "Hedef ifade «acera» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "c41f608"
+  },
+  {
+    "id": "es.pool-foundations-a2.neighbor",
+    "language": "es",
+    "lemma": "vecino",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "article": "el vecino",
+      "plural": "los vecinos",
+      "agreement": "dişil kişi la vecina, las vecinas"
+    },
+    "band": "A2",
+    "meaning": "erkek komşu",
+    "example": "Mi vecino de arriba toca la guitarra.",
+    "usage": "Cinsiyet · eril. Artikel · el vecino. Çoğul · los vecinos. Uyum · dişil kişi la vecina, las vecinas.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Gündelik iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "ve-CI-no",
+    "collocations": [
+      "el vecino de al lado",
+      "saludar al vecino"
+    ],
+    "recognition": {
+      "prompt": "“Mi vecino de arriba toca la guitarra.” Bu bağlamda «vecino» ne ifade ediyor?",
+      "distractors": [
+        "ev sahibi",
+        "iş arkadaşı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«erkek komşu» için İspanyolca karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Yandaki erkek komşunun paketi aldığını yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Mi vecino de al lado recogió el paquete.",
+      "criterion": "Hedef ifade «vecino» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "46d2e42b"
+  },
+  {
+    "id": "es.pool-foundations-a2.bus-stop",
+    "language": "es",
+    "lemma": "parada de autobús",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "dişil baş isim parada",
+      "article": "la parada de autobús",
+      "plural": "las paradas de autobús"
+    },
+    "band": "A2",
+    "meaning": "otobüs durağı",
+    "example": "La parada de autobús está delante del mercado.",
+    "usage": "Cinsiyet · dişil baş isim parada. Artikel · la parada de autobús. Çoğul · las paradas de autobús.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "pa-RA-da de au-to-BÚS",
+    "collocations": [
+      "esperar en la parada de autobús",
+      "buscar una parada de autobús"
+    ],
+    "recognition": {
+      "prompt": "“La parada de autobús está delante del mercado.” Bu bağlamda «parada de autobús» ne ifade ediyor?",
+      "distractors": [
+        "tren istasyonu",
+        "taksi durağı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«otobüs durağı» için İspanyolca karşılığı yaz. İsim öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Bir yayaya en yakın otobüs durağını sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "¿Dónde está la parada de autobús más cercana?",
+      "criterion": "Hedef ifade «parada de autobús» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "4869f268"
+  },
+  {
+    "id": "es.pool-foundations-a2.shopping-basket",
+    "language": "es",
+    "lemma": "cesta de la compra",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "dişil baş isim cesta",
+      "article": "la cesta de la compra",
+      "plural": "las cestas de la compra"
+    },
+    "band": "A2",
+    "meaning": "alışveriş sepeti",
+    "example": "Puse las manzanas en la cesta de la compra.",
+    "usage": "Cinsiyet · dişil baş isim cesta. Artikel · la cesta de la compra. Çoğul · las cestas de la compra.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "CES-ta de la COM-pra",
+    "collocations": [
+      "coger una cesta de la compra",
+      "llenar la cesta de la compra"
+    ],
+    "recognition": {
+      "prompt": "“Puse las manzanas en la cesta de la compra.” Bu bağlamda «cesta de la compra» ne ifade ediyor?",
+      "distractors": [
+        "alışveriş arabası",
+        "bez alışveriş çantası"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«alışveriş sepeti» için İspanyolca karşılığı yaz. İsim öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Market girişinde sepetlerin yerini sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "¿Dónde están las cestas de la compra?",
+      "criterion": "Hedef ifade «cesta de la compra» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "ee56595b"
+  },
+  {
+    "id": "es.pool-foundations-a2.lock",
+    "language": "es",
+    "lemma": "cerradura",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "article": "la cerradura",
+      "plural": "las cerraduras"
+    },
+    "band": "A2",
+    "meaning": "kapı kilidi",
+    "example": "La llave no entra bien en la cerradura.",
+    "usage": "Cinsiyet · dişil. Artikel · la cerradura. Çoğul · las cerraduras.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ce-rra-DU-ra",
+    "collocations": [
+      "cambiar la cerradura",
+      "meter la llave en la cerradura"
+    ],
+    "recognition": {
+      "prompt": "“La llave no entra bien en la cerradura.” Bu bağlamda «cerradura» ne ifade ediyor?",
+      "distractors": [
+        "kapı zili",
+        "kapı kolu"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«kapı kilidi» için İspanyolca karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev sahibine giriş kapısının kilidinin bozulduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "La cerradura de la puerta de entrada está rota.",
+      "criterion": "Hedef ifade «cerradura» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "1dc7f944"
+  },
+  {
+    "id": "es.pool-foundations-a2.crosswalk",
+    "language": "es",
+    "lemma": "paso de peatones",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "eril baş isim paso",
+      "article": "el paso de peatones",
+      "plural": "los pasos de peatones",
+      "variant": "çeşitli bölgelerde cruce peatonal"
+    },
+    "band": "A2",
+    "meaning": "yaya geçidi",
+    "example": "Los niños cruzan por el paso de peatones.",
+    "usage": "Cinsiyet · eril baş isim paso. Artikel · el paso de peatones. Çoğul · los pasos de peatones. Varyant · çeşitli bölgelerde cruce peatonal.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "PA-so de pe-a-TO-nes",
+    "collocations": [
+      "usar un paso de peatones",
+      "cruzar por el paso de peatones"
+    ],
+    "recognition": {
+      "prompt": "“Los niños cruzan por el paso de peatones.” Bu bağlamda «paso de peatones» ne ifade ediyor?",
+      "distractors": [
+        "bisiklet yolu",
+        "yaya kaldırımı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«yaya geçidi» için İspanyolca karşılığı yaz. İsim öbeğini yaz.",
+      "alternatives": [
+        "cruce peatonal"
+      ]
+    },
+    "use": {
+      "prompt": "Birine karşıya geçmek için yaya geçidini kullanmasını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Cruce por el paso de peatones, por favor.",
+      "criterion": "Hedef ifade «paso de peatones» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "d7a9611c"
+  },
+  {
+    "id": "es.pool-foundations-a2.lend",
+    "language": "es",
+    "lemma": "prestar",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "person": "yo presto, tú prestas, él presta",
+      "valency": "prestar algo a alguien"
+    },
+    "band": "A2",
+    "meaning": "ödünç vermek",
+    "example": "Le presté mi paraguas a una amiga.",
+    "usage": "Kişi çekimi · yo presto, tú prestas, él presta. Kullanım · prestar algo a alguien.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Gündelik iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "pres-TAR",
+    "collocations": [
+      "prestar un libro",
+      "prestarle un lápiz a alguien"
+    ],
+    "recognition": {
+      "prompt": "“Le presté mi paraguas a una amiga.” Bu bağlamda «prestar» ne ifade ediyor?",
+      "distractors": [
+        "ödünç almak",
+        "kiralamak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«ödünç vermek» için İspanyolca karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına cumaya kadar bisikletini ödünç vermeyi teklif et. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Te puedo prestar mi bici hasta el viernes.",
+      "criterion": "Hedef ifade «prestar» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "64aa21"
+  },
+  {
+    "id": "es.pool-foundations-a2.look-for",
+    "language": "es",
+    "lemma": "buscar",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "person": "yo busco, tú buscas, él busca",
+      "past": "yo busqué",
+      "valency": "buscar + nesne"
+    },
+    "band": "A2",
+    "meaning": "aramak",
+    "example": "Busco un hotel cerca de la estación.",
+    "usage": "Kişi çekimi · yo busco, tú buscas, él busca. Geçmiş · yo busqué. Kullanım · buscar + nesne.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "bus-CAR",
+    "collocations": [
+      "buscar trabajo",
+      "buscar una dirección"
+    ],
+    "recognition": {
+      "prompt": "“Busco un hotel cerca de la estación.” Bu bağlamda «buscar» ne ifade ediyor?",
+      "distractors": [
+        "bulmak",
+        "ayırtmak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«aramak» için İspanyolca karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Bir yayaya en yakın eczaneyi aradığını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Busco la farmacia más cercana.",
+      "criterion": "Hedef ifade «buscar» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "e52a000d"
+  },
+  {
+    "id": "es.pool-foundations-a2.cross",
+    "language": "es",
+    "lemma": "cruzar",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "person": "yo cruzo, tú cruzas, él cruza",
+      "past": "yo crucé",
+      "valency": "cruzar + calle / plaza / puente"
+    },
+    "band": "A2",
+    "meaning": "bir yerin karşısına geçmek",
+    "example": "Vamos a cruzar la calle por el paso de peatones.",
+    "usage": "Kişi çekimi · yo cruzo, tú cruzas, él cruza. Geçmiş · yo crucé. Kullanım · cruzar + calle / plaza / puente.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "cru-ZAR",
+    "collocations": [
+      "cruzar la calle",
+      "cruzar el puente"
+    ],
+    "recognition": {
+      "prompt": "“Vamos a cruzar la calle por el paso de peatones.” Bu bağlamda «cruzar» ne ifade ediyor?",
+      "distractors": [
+        "dönmek",
+        "yol boyunca yürümek"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«bir yerin karşısına geçmek» için İspanyolca karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Bir turiste karşıya geçip meydana gitmesini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Cruce la calle y siga hasta la plaza.",
+      "criterion": "Hedef ifade «cruzar» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "9c6d48e1"
+  },
+  {
+    "id": "es.pool-foundations-a2.weigh",
+    "language": "es",
+    "lemma": "pesar",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "person": "yo peso, tú pesas, él pesa",
+      "valency": "tartma anlamında pesar + nesne, ağırlık bildirme anlamında nesnesiz"
+    },
+    "band": "A2",
+    "meaning": "tartmak",
+    "example": "La dependienta pesa los tomates en la balanza.",
+    "usage": "Kişi çekimi · yo peso, tú pesas, él pesa. Kullanım · tartma anlamında pesar + nesne, ağırlık bildirme anlamında nesnesiz.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "pe-SAR",
+    "collocations": [
+      "pesar la fruta",
+      "pesar el equipaje"
+    ],
+    "recognition": {
+      "prompt": "“La dependienta pesa los tomates en la balanza.” Bu bağlamda «pesar» ne ifade ediyor?",
+      "distractors": [
+        "saymak",
+        "paketlemek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«tartmak» için İspanyolca karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Pazarcıdan elindeki armutları tartmasını iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "¿Puede pesar estas peras, por favor?",
+      "criterion": "Hedef ifade «pesar» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "2fde941"
+  },
+  {
+    "id": "es.pool-foundations-a2.get-off-the-bus",
+    "language": "es",
+    "lemma": "bajarse del autobús",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "person": "me bajo, te bajas, se baja",
+      "valency": "de + ulaşım aracı"
+    },
+    "band": "A2",
+    "meaning": "otobüsten inmek",
+    "example": "Nos bajamos del autobús frente al museo.",
+    "usage": "Kişi çekimi · me bajo, te bajas, se baja. Kullanım · de + ulaşım aracı.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "ba-JAR-se del au-to-BÚS",
+    "collocations": [
+      "bajarse del autobús en la plaza",
+      "bajarse del autobús por la puerta trasera"
+    ],
+    "recognition": {
+      "prompt": "“Nos bajamos del autobús frente al museo.” Bu bağlamda «bajarse del autobús» ne ifade ediyor?",
+      "distractors": [
+        "otobüse binmek",
+        "başka otobüse aktarma yapmak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«otobüsten inmek» için İspanyolca karşılığı yaz. Fiil öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına bir sonraki durakta otobüsten ineceğinizi söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Nos vamos a bajar del autobús en la próxima parada.",
+      "criterion": "Hedef ifade «bajarse del autobús» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "a4151a21"
+  },
+  {
+    "id": "es.pool-foundations-a2.make-the-bed",
+    "language": "es",
+    "lemma": "hacer la cama",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "person": "yo hago la cama, tú haces la cama",
+      "past": "hice la cama",
+      "valency": "bu anlamda la cama belirli artikelle kullanılır"
+    },
+    "band": "A2",
+    "meaning": "yatağı toplamak",
+    "example": "Hago la cama antes de desayunar.",
+    "usage": "Kişi çekimi · yo hago la cama, tú haces la cama. Geçmiş · hice la cama. Kullanım · bu anlamda la cama belirli artikelle kullanılır.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ha-CER la CA-ma",
+    "collocations": [
+      "hacer la cama por la mañana",
+      "terminar de hacer la cama"
+    ],
+    "recognition": {
+      "prompt": "“Hago la cama antes de desayunar.” Bu bağlamda «hacer la cama» ne ifade ediyor?",
+      "distractors": [
+        "çarşafı yıkamak",
+        "yatağa girmek"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«yatağı toplamak» için İspanyolca karşılığı yaz. Fiil öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşına misafir odasındaki yatağı topladığını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Ya hice la cama del cuarto de invitados.",
+      "criterion": "Hedef ifade «hacer la cama» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "628095a6"
+  },
+  {
+    "id": "es.pool-foundations-a2.go-pick-up",
+    "language": "es",
+    "lemma": "recoger a alguien",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "person": "yo recojo, tú recoges",
+      "valency": "kişiden önce a, doğrudan zamirle lo/la recojo"
+    },
+    "band": "A2",
+    "meaning": "birini bulunduğu yerden almak",
+    "example": "Voy a recoger a mi hijo en el colegio.",
+    "usage": "Kişi çekimi · yo recojo, tú recoges. Kullanım · kişiden önce a, doğrudan zamirle lo/la recojo.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Hizmet ve randevu",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "re-co-GER a AL-guien",
+    "collocations": [
+      "recoger a un niño del colegio",
+      "ir a recoger a alguien"
+    ],
+    "recognition": {
+      "prompt": "“Voy a recoger a mi hijo en el colegio.” Bu bağlamda «recoger a alguien» ne ifade ediyor?",
+      "distractors": [
+        "birini bir yere bırakmak",
+        "birini uğurlamak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«birini bulunduğu yerden almak» için İspanyolca karşılığı yaz. Fiil öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına onu istasyondan alacağını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Te recojo en la estación a las seis.",
+      "criterion": "Hedef ifade «recoger a alguien» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "26a7fc8b"
+  },
+  {
+    "id": "es.pool-foundations-a2.comfortable",
+    "language": "es",
+    "lemma": "cómodo",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "agreement": "cómoda, cómodos, cómodas",
+      "valency": "ser cómodo eşya için, estar cómodo kişi için"
+    },
+    "band": "A2",
+    "meaning": "rahat",
+    "example": "El sillón de la sala es cómodo.",
+    "usage": "Uyum · cómoda, cómodos, cómodas. Kullanım · ser cómodo eşya için, estar cómodo kişi için.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "CÓ-mo-do",
+    "collocations": [
+      "un sillón cómodo",
+      "zapatos cómodos"
+    ],
+    "recognition": {
+      "prompt": "“El sillón de la sala es cómodo.” Bu bağlamda «cómodo» ne ifade ediyor?",
+      "distractors": [
+        "sağlam",
+        "sert"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«rahat» için İspanyolca karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Otelde yatağın rahat olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "La cama es muy cómoda.",
+      "criterion": "Hedef ifade «cómodo» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "4e2074e8"
+  },
+  {
+    "id": "es.pool-foundations-a2.crowded",
+    "language": "es",
+    "lemma": "lleno",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "agreement": "llena, llenos, llenas",
+      "valency": "estar lleno de + içerik, yolcu bağlamında estar lleno"
+    },
+    "band": "A2",
+    "meaning": "dolu, yer kalmamış",
+    "example": "El autobús está lleno. Tomemos el siguiente.",
+    "usage": "Uyum · llena, llenos, llenas. Kullanım · estar lleno de + içerik, yolcu bağlamında estar lleno.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "LLE-no",
+    "collocations": [
+      "un autobús lleno",
+      "lleno de gente"
+    ],
+    "recognition": {
+      "prompt": "“El autobús está lleno. Tomemos el siguiente.” Bu bağlamda «lleno» ne ifade ediyor?",
+      "distractors": [
+        "geç kalmış",
+        "boş"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«dolu, yer kalmamış» için İspanyolca karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir kafedeki masaların dolu olduğunu arkadaşına haber ver. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Todas las mesas están llenas.",
+      "criterion": "Hedef ifade «lleno» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "d162b92a"
+  },
+  {
+    "id": "es.pool-foundations-a2.straight-ahead",
+    "language": "es",
+    "lemma": "todo recto",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "valency": "ir / seguir + todo recto"
+    },
+    "band": "A2",
+    "meaning": "dümdüz ileri",
+    "example": "Siga todo recto hasta el semáforo.",
+    "usage": "Kullanım · ir / seguir + todo recto.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "TO-do REC-to",
+    "collocations": [
+      "ir todo recto",
+      "seguir todo recto"
+    ],
+    "recognition": {
+      "prompt": "“Siga todo recto hasta el semáforo.” Bu bağlamda «todo recto» ne ifade ediyor?",
+      "distractors": [
+        "hemen sağa",
+        "geri dönerek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«dümdüz ileri» için İspanyolca karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Bir yayaya fırına kadar dümdüz gitmesini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Siga todo recto hasta la panadería.",
+      "criterion": "Hedef ifade «todo recto» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "80d01b3d"
+  },
+  {
+    "id": "es.pool-foundations-a2.on-foot",
+    "language": "es",
+    "lemma": "a pie",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "valency": "ir / llegar + a pie"
+    },
+    "band": "A2",
+    "meaning": "yürüyerek, yaya olarak",
+    "example": "Voy a pie a la oficina.",
+    "usage": "Kullanım · ir / llegar + a pie.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "a PIE",
+    "collocations": [
+      "ir a pie",
+      "llegar a pie"
+    ],
+    "recognition": {
+      "prompt": "“Voy a pie a la oficina.” Bu bağlamda «a pie» ne ifade ediyor?",
+      "distractors": [
+        "bisikletle",
+        "otobüsle"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«yürüyerek, yaya olarak» için İspanyolca karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına istasyondan otele yürüyerek gidebileceğinizi söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Podemos llegar al hotel a pie desde la estación.",
+      "criterion": "Hedef ifade «a pie» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "f3f088b9"
+  },
+  {
+    "id": "es.pool-foundations-a2.could-you-repeat",
+    "language": "es",
+    "lemma": "¿Puede repetirlo?",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "usted ile kibar rica",
+      "valency": "lo daha önce söylenen bilgiyi temsil eder"
+    },
+    "band": "A2",
+    "meaning": "Bunu tekrar edebilir misiniz?",
+    "example": "No he oído el número. ¿Puede repetirlo?",
+    "usage": "Hitap / kullanım · usted ile kibar rica. Kullanım · lo daha önce söylenen bilgiyi temsil eder.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Gündelik iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "PUE-de re-pe-TIR-lo",
+    "collocations": [
+      "¿Puede repetirlo, por favor?",
+      "Perdone, ¿puede repetirlo?"
+    ],
+    "recognition": {
+      "prompt": "“No he oído el número. ¿Puede repetirlo?” Bu bağlamda «¿Puede repetirlo?» ne ifade ediyor?",
+      "distractors": [
+        "Daha yüksek sesle konuşabilir misiniz?",
+        "Bunu yazabilir misiniz?"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«Bunu tekrar edebilir misiniz?» için İspanyolca karşılığı yaz. Sözlü iletişim kalıbını yaz."
+    },
+    "use": {
+      "prompt": "Telefonda verilen adresi duyamadın. Yeniden söylenmesini iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Perdone, ¿puede repetirlo?",
+      "criterion": "Hedef ifade «¿Puede repetirlo?» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "b23fac19"
+  },
+  {
+    "id": "es.pool-foundations-a2.just-looking",
+    "language": "es",
+    "lemma": "Solo estoy mirando",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "satıcıya kibar gündelik yanıt",
+      "valency": "estar + mirando şu anda yapılan işi bildirir"
+    },
+    "band": "A2",
+    "meaning": "Sadece bakıyorum",
+    "example": "Gracias, solo estoy mirando.",
+    "usage": "Hitap / kullanım · satıcıya kibar gündelik yanıt. Kullanım · estar + mirando şu anda yapılan işi bildirir.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "SO-lo es-TOY mi-RAN-do",
+    "collocations": [
+      "Gracias, solo estoy mirando.",
+      "Por ahora solo estoy mirando."
+    ],
+    "recognition": {
+      "prompt": "“Gracias, solo estoy mirando.” Bu bağlamda «Solo estoy mirando» ne ifade ediyor?",
+      "distractors": [
+        "Hemen satın alıyorum",
+        "Başka beden arıyorum"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«Sadece bakıyorum» için İspanyolca karşılığı yaz. Sözlü iletişim kalıbını yaz."
+    },
+    "use": {
+      "prompt": "Dükkânda yardım teklif eden satıcıya henüz sadece baktığını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "No, gracias. Solo estoy mirando.",
+      "criterion": "Hedef ifade «Solo estoy mirando» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "7ad61f2"
+  }
+]

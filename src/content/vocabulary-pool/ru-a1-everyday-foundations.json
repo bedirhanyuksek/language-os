@@ -1,0 +1,1182 @@
+[
+  {
+    "id": "ru.pool-foundations-a1.kitchen",
+    "language": "ru",
+    "lemma": "кухня",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animate": "cansız",
+      "plural": "ку́хни",
+      "case": "на ку́хне (konum)"
+    },
+    "band": "A1",
+    "meaning": "mutfak",
+    "example": "Чашки стоят на кухне.",
+    "usage": "Cinsiyet · dişil. Canlılık · cansız. Çoğul · ку́хни. Hâl / edat · на ку́хне (konum).",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ку́хня",
+    "collocations": [
+      "ма́ленькая ку́хня",
+      "пойти́ на ку́хню"
+    ],
+    "recognition": {
+      "prompt": "“Чашки стоят на кухне.” Bu bağlamda «кухня» ne ifade ediyor?",
+      "distractors": [
+        "banyo",
+        "oturma odası"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«mutfak» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşına yeni masanın mutfakta olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Новый стол стоит на кухне.",
+      "criterion": "Hedef ifade «кухня» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "fd3a2de"
+  },
+  {
+    "id": "ru.pool-foundations-a1.window",
+    "language": "ru",
+    "lemma": "окно",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "nötr",
+      "animate": "cansız",
+      "plural": "о́кна",
+      "case": "у окна́"
+    },
+    "band": "A1",
+    "meaning": "pencere",
+    "example": "Поставь стул у окна.",
+    "usage": "Cinsiyet · nötr. Canlılık · cansız. Çoğul · о́кна. Hâl / edat · у окна́.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "окно́",
+    "collocations": [
+      "откры́ть окно́",
+      "сиде́ть у окна́"
+    ],
+    "recognition": {
+      "prompt": "“Поставь стул у окна.” Bu bağlamda «окно» ne ifade ediyor?",
+      "distractors": [
+        "kapı",
+        "balkon"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«pencere» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Komşuna yatak odasında iki pencere olduğunu yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "В спальне два окна.",
+      "criterion": "Hedef ifade «окно» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "e2e42a91"
+  },
+  {
+    "id": "ru.pool-foundations-a1.fridge",
+    "language": "ru",
+    "lemma": "холодильник",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "plural": "холоди́льники",
+      "case": "в холоди́льнике"
+    },
+    "band": "A1",
+    "meaning": "buzdolabı",
+    "example": "Молоко стоит в холодильнике.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Çoğul · холоди́льники. Hâl / edat · в холоди́льнике.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "холоди́льник",
+    "collocations": [
+      "откры́ть холоди́льник",
+      "поста́вить в холоди́льник"
+    ],
+    "recognition": {
+      "prompt": "“Молоко стоит в холодильнике.” Bu bağlamda «холодильник» ne ifade ediyor?",
+      "distractors": [
+        "fırın",
+        "mutfak dolabı"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«buzdolabı» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşına peyniri buzdolabına koymasını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Положи сыр в холодильник.",
+      "criterion": "Hedef ifade «холодильник» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "ac3f8334"
+  },
+  {
+    "id": "ru.pool-foundations-a1.towel",
+    "language": "ru",
+    "lemma": "полотенце",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "nötr",
+      "animate": "cansız",
+      "plural": "полоте́нца",
+      "case": "без полоте́нца"
+    },
+    "band": "A1",
+    "meaning": "havlu",
+    "example": "Чистое полотенце висит в ванной.",
+    "usage": "Cinsiyet · nötr. Canlılık · cansız. Çoğul · полоте́нца. Hâl / edat · без полоте́нца.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "полоте́нце",
+    "collocations": [
+      "чи́стое полоте́нце",
+      "взять полоте́нце"
+    ],
+    "recognition": {
+      "prompt": "“Чистое полотенце висит в ванной.” Bu bağlamda «полотенце» ne ifade ediyor?",
+      "distractors": [
+        "bornoz",
+        "banyo paspası"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«havlu» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Spor salonu resepsiyonundan temiz havlu iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Можно чистое полотенце, пожалуйста?",
+      "criterion": "Hedef ifade «полотенце» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "27b221c8"
+  },
+  {
+    "id": "ru.pool-foundations-a1.kettle",
+    "language": "ru",
+    "lemma": "чайник",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "plural": "ча́йники",
+      "case": "налить воду в чайник"
+    },
+    "band": "A1",
+    "meaning": "su ısıtmak veya çay demlemek için kullanılan çaydanlık",
+    "example": "Я поставил чайник на плиту.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Çoğul · ча́йники. Hâl / edat · налить воду в чайник.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ча́йник",
+    "collocations": [
+      "электри́ческий ча́йник",
+      "поста́вить ча́йник на плиту́"
+    ],
+    "recognition": {
+      "prompt": "“Я поставил чайник на плиту.” Bu bağlamda «чайник» ne ifade ediyor?",
+      "distractors": [
+        "tencere",
+        "termos"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«su ısıtmak veya çay demlemek için kullanılan çaydanlık» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşından çaydanlığa biraz su koymasını iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Налей, пожалуйста, воды в чайник.",
+      "criterion": "Hedef ifade «чайник» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "c2f975b4"
+  },
+  {
+    "id": "ru.pool-foundations-a1.cup",
+    "language": "ru",
+    "lemma": "чашка",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animate": "cansız",
+      "plural": "ча́шки",
+      "case": "из ча́шки"
+    },
+    "band": "A1",
+    "meaning": "fincan",
+    "example": "На столе стоят две чашки.",
+    "usage": "Cinsiyet · dişil. Canlılık · cansız. Çoğul · ча́шки. Hâl / edat · из ча́шки.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ча́шка",
+    "collocations": [
+      "ча́шка ко́фе",
+      "мыть ча́шку"
+    ],
+    "recognition": {
+      "prompt": "“На столе стоят две чашки.” Bu bağlamda «чашка» ne ifade ediyor?",
+      "distractors": [
+        "tabak",
+        "kâse"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«fincan» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Misafirine kahve için temiz bir fincan vereceğini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Я дам тебе чистую чашку для кофе.",
+      "criterion": "Hedef ifade «чашка» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "e483d"
+  },
+  {
+    "id": "ru.pool-foundations-a1.bread",
+    "language": "ru",
+    "lemma": "хлеб",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "case": "кусок хле́ба"
+    },
+    "band": "A1",
+    "meaning": "ekmek",
+    "example": "Я купил свежий хлеб к ужину.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Hâl / edat · кусок хле́ба.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "хлеб",
+    "collocations": [
+      "све́жий хлеб",
+      "кусо́к хле́ба"
+    ],
+    "recognition": {
+      "prompt": "“Я купил свежий хлеб к ужину.” Bu bağlamda «хлеб» ne ifade ediyor?",
+      "distractors": [
+        "un",
+        "çörek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«ekmek» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Dükkânda taze ekmek olup olmadığını sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "У вас есть свежий хлеб?",
+      "criterion": "Hedef ifade «хлеб» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "60466c50"
+  },
+  {
+    "id": "ru.pool-foundations-a1.cheese",
+    "language": "ru",
+    "lemma": "сыр",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "case": "кусок сы́ра"
+    },
+    "band": "A1",
+    "meaning": "peynir",
+    "example": "Купи сыр для бутербродов.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Hâl / edat · кусок сы́ра.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "сыр",
+    "collocations": [
+      "твёрдый сыр",
+      "кусо́к сы́ра"
+    ],
+    "recognition": {
+      "prompt": "“Купи сыр для бутербродов.” Bu bağlamda «сыр» ne ifade ediyor?",
+      "distractors": [
+        "süzme peynir",
+        "tereyağı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«peynir» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Pazarcıdan iki yüz gram peynir iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Дайте, пожалуйста, двести граммов сыра.",
+      "criterion": "Hedef ifade «сыр» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "490c1538"
+  },
+  {
+    "id": "ru.pool-foundations-a1.bus",
+    "language": "ru",
+    "lemma": "автобус",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "plural": "авто́бусы",
+      "case": "на авто́бусе"
+    },
+    "band": "A1",
+    "meaning": "otobüs",
+    "example": "Мы едем в центр на автобусе.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Çoğul · авто́бусы. Hâl / edat · на авто́бусе.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "авто́бус",
+    "collocations": [
+      "ждать авто́бус",
+      "пое́хать на авто́бусе"
+    ],
+    "recognition": {
+      "prompt": "“Мы едем в центр на автобусе.” Bu bağlamda «автобус» ne ifade ediyor?",
+      "distractors": [
+        "tramvay",
+        "minibüs"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«otobüs» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına istasyona otobüsle gideceğini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Я поеду на вокзал на автобусе.",
+      "criterion": "Hedef ifade «автобус» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "c23e8d3c"
+  },
+  {
+    "id": "ru.pool-foundations-a1.ticket",
+    "language": "ru",
+    "lemma": "билет",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "plural": "биле́ты",
+      "case": "биле́т на + belirtme"
+    },
+    "band": "A1",
+    "meaning": "bilet",
+    "example": "Я купила билет на поезд.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Çoğul · биле́ты. Hâl / edat · биле́т на + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "биле́т",
+    "collocations": [
+      "купи́ть биле́т",
+      "биле́т на по́езд"
+    ],
+    "recognition": {
+      "prompt": "“Я купила билет на поезд.” Bu bağlamda «билет» ne ifade ediyor?",
+      "distractors": [
+        "yolculuk kartı",
+        "fiş"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bilet» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Kalkacak otobüs için iki bilet iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Два билета на автобус, пожалуйста.",
+      "criterion": "Hedef ifade «билет» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "28a77056"
+  },
+  {
+    "id": "ru.pool-foundations-a1.wash",
+    "language": "ru",
+    "lemma": "мыть",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmemiş",
+      "pair": "вымыть",
+      "person": "я мо́ю, ты мо́ешь",
+      "case": "мыть + belirtme"
+    },
+    "band": "A1",
+    "meaning": "yıkamak",
+    "example": "Я мою руки перед едой.",
+    "usage": "Görünüş · bitmemiş. Görünüş eşi · вымыть. Kişi çekimi · я мо́ю, ты мо́ешь. Hâl / edat · мыть + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "мыть",
+    "collocations": [
+      "мыть ру́ки",
+      "мыть посу́ду"
+    ],
+    "recognition": {
+      "prompt": "“Я мою руки перед едой.” Bu bağlamda «мыть» ne ifade ediyor?",
+      "distractors": [
+        "kurulamak",
+        "doldurmak"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«yıkamak» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Yemekten sonra her zaman bardakları yıkadığını yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "После обеда я всегда мою стаканы.",
+      "criterion": "Hedef ifade «мыть» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "f64547f2"
+  },
+  {
+    "id": "ru.pool-foundations-a1.close",
+    "language": "ru",
+    "lemma": "закрыть",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "закрыва́ть",
+      "person": "я закро́ю, ты закро́ешь",
+      "case": "закрыть + belirtme"
+    },
+    "band": "A1",
+    "meaning": "kapatmak",
+    "example": "Закрой дверь, пожалуйста.",
+    "usage": "Görünüş · bitmiş. Görünüş eşi · закрыва́ть. Kişi çekimi · я закро́ю, ты закро́ешь. Hâl / edat · закрыть + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "закры́ть",
+    "collocations": [
+      "закры́ть окно́",
+      "закры́ть дверь"
+    ],
+    "recognition": {
+      "prompt": "“Закрой дверь, пожалуйста.” Bu bağlamda «закрыть» ne ifade ediyor?",
+      "distractors": [
+        "kilitlemek",
+        "açmak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«kapatmak» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşından pencereyi kapatmasını iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Закрой окно, пожалуйста.",
+      "criterion": "Hedef ifade «закрыть» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "ed8482fe"
+  },
+  {
+    "id": "ru.pool-foundations-a1.wait",
+    "language": "ru",
+    "lemma": "ждать",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmemiş",
+      "pair": "подожда́ть (bir süre beklemek)",
+      "person": "я жду, ты ждёшь",
+      "case": "ждать автобус / ждать ответа"
+    },
+    "band": "A1",
+    "meaning": "beklemek",
+    "example": "Я жду автобус на остановке.",
+    "usage": "Görünüş · bitmemiş. Görünüş eşi · подожда́ть (bir süre beklemek). Kişi çekimi · я жду, ты ждёшь. Hâl / edat · ждать автобус / ждать ответа.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "ждать",
+    "collocations": [
+      "ждать авто́бус",
+      "ждать отве́та"
+    ],
+    "recognition": {
+      "prompt": "“Я жду автобус на остановке.” Bu bağlamda «ждать» ne ifade ediyor?",
+      "distractors": [
+        "karşılamak",
+        "aramak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«beklemek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına müze kapısında onu beklediğini yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Я жду тебя у входа в музей.",
+      "criterion": "Hedef ifade «ждать» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "b698649d"
+  },
+  {
+    "id": "ru.pool-foundations-a1.buy",
+    "language": "ru",
+    "lemma": "купить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "покупа́ть",
+      "person": "я куплю́, ты ку́пишь",
+      "case": "купить + belirtme"
+    },
+    "band": "A1",
+    "meaning": "satın almak",
+    "example": "Мне нужно купить хлеб.",
+    "usage": "Görünüş · bitmiş. Görünüş eşi · покупа́ть. Kişi çekimi · я куплю́, ты ку́пишь. Hâl / edat · купить + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "купи́ть",
+    "collocations": [
+      "купи́ть молоко́",
+      "купи́ть биле́т"
+    ],
+    "recognition": {
+      "prompt": "“Мне нужно купить хлеб.” Bu bağlamda «купить» ne ifade ediyor?",
+      "distractors": [
+        "satmak",
+        "ödünç almak"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«satın almak» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşına akşam yemeği için süt alacağını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Я куплю молоко к ужину.",
+      "criterion": "Hedef ifade «купить» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "975f871b"
+  },
+  {
+    "id": "ru.pool-foundations-a1.choose",
+    "language": "ru",
+    "lemma": "выбрать",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "выбира́ть",
+      "person": "я вы́беру, ты вы́берешь",
+      "case": "выбрать что veya выбрать из"
+    },
+    "band": "A1",
+    "meaning": "seçmek",
+    "example": "Выбери один цвет.",
+    "usage": "Görünüş · bitmiş. Görünüş eşi · выбира́ть. Kişi çekimi · я вы́беру, ты вы́берешь. Hâl / edat · выбрать что veya выбрать из.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "вы́брать",
+    "collocations": [
+      "вы́брать цвет",
+      "вы́брать из двух"
+    ],
+    "recognition": {
+      "prompt": "“Выбери один цвет.” Bu bağlamda «выбрать» ne ifade ediyor?",
+      "distractors": [
+        "ölçmek",
+        "değiştirmek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«seçmek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına raftan bir kitap seçmesini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Выбери одну книгу с полки.",
+      "criterion": "Hedef ifade «выбрать» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "6cb17d30"
+  },
+  {
+    "id": "ru.pool-foundations-a1.clean",
+    "language": "ru",
+    "lemma": "чистый",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "agreement": "чи́стая, чи́стое, чи́стые"
+    },
+    "band": "A1",
+    "meaning": "temiz",
+    "example": "На столе чистая чашка.",
+    "usage": "Uyum · чи́стая, чи́стое, чи́стые.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "чи́стый",
+    "collocations": [
+      "чи́стая ча́шка",
+      "чи́стое полоте́нце"
+    ],
+    "recognition": {
+      "prompt": "“На столе чистая чашка.” Bu bağlamda «чистый» ne ifade ediyor?",
+      "distractors": [
+        "kuru",
+        "boş"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«temiz» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Misafirine lavabonun yanında temiz bir havlu olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "У раковины висит чистое полотенце.",
+      "criterion": "Hedef ifade «чистый» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "9c0749f"
+  },
+  {
+    "id": "ru.pool-foundations-a1.warm",
+    "language": "ru",
+    "lemma": "тёплый",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "agreement": "тёплая, тёплое, тёплые"
+    },
+    "band": "A1",
+    "meaning": "ılık veya sıcak tutan",
+    "example": "Возьми тёплую куртку.",
+    "usage": "Uyum · тёплая, тёплое, тёплые.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "тёплый",
+    "collocations": [
+      "тёплая ку́ртка",
+      "тёплая вода́"
+    ],
+    "recognition": {
+      "prompt": "“Возьми тёплую куртку.” Bu bağlamda «тёплый» ne ifade ediyor?",
+      "distractors": [
+        "hafif",
+        "kuru"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«ılık veya sıcak tutan» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Komşuna sürahide ılık su olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "В кувшине тёплая вода.",
+      "criterion": "Hedef ifade «тёплый» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "e6889ecf"
+  },
+  {
+    "id": "ru.pool-foundations-a1.empty",
+    "language": "ru",
+    "lemma": "пустой",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "agreement": "пуста́я, пусто́е, пусты́е"
+    },
+    "band": "A1",
+    "meaning": "boş",
+    "example": "Эта бутылка пустая.",
+    "usage": "Uyum · пуста́я, пусто́е, пусты́е.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "пусто́й",
+    "collocations": [
+      "пуста́я буты́лка",
+      "пусто́й стака́н"
+    ],
+    "recognition": {
+      "prompt": "“Эта бутылка пустая.” Bu bağlamda «пустой» ne ifade ediyor?",
+      "distractors": [
+        "kırık",
+        "kirli"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«boş» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşına boş kutunun balkonda olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Пустая коробка на балконе.",
+      "criterion": "Hedef ifade «пустой» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "89707ee9"
+  },
+  {
+    "id": "ru.pool-foundations-a1.early",
+    "language": "ru",
+    "lemma": "рано",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "degree": "ра́ньше",
+      "valency": "вставать / прийти + рано"
+    },
+    "band": "A1",
+    "meaning": "erken",
+    "example": "В будни я встаю рано.",
+    "usage": "Karşılaştırma · ра́ньше. Kullanım · вставать / прийти + рано.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ра́но",
+    "collocations": [
+      "ра́но встава́ть",
+      "прийти́ ра́но"
+    ],
+    "recognition": {
+      "prompt": "“В будни я встаю рано.” Bu bağlamda «рано» ne ifade ediyor?",
+      "distractors": [
+        "zamanında",
+        "geç"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«erken» için Rusça karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına istasyona erken varacağını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Я рано приеду на вокзал.",
+      "criterion": "Hedef ifade «рано» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "72a1db9d"
+  },
+  {
+    "id": "ru.pool-foundations-a1.nearby",
+    "language": "ru",
+    "lemma": "рядом",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "case": "рядом с + araç hâli"
+    },
+    "band": "A1",
+    "meaning": "yakında, hemen yanında",
+    "example": "Аптека рядом с домом.",
+    "usage": "Hâl / edat · рядом с + araç hâli.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "ря́дом",
+    "collocations": [
+      "жить ря́дом",
+      "ря́дом с до́мом"
+    ],
+    "recognition": {
+      "prompt": "“Аптека рядом с домом.” Bu bağlamda «рядом» ne ifade ediyor?",
+      "distractors": [
+        "karşısında",
+        "uzakta"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«yakında, hemen yanında» için Rusça karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Birine durağın okulun yanında olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Остановка рядом со школой.",
+      "criterion": "Hedef ifade «рядом» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "24ed4ef6"
+  },
+  {
+    "id": "ru.pool-foundations-a1.always",
+    "language": "ru",
+    "lemma": "всегда",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "valency": "fiille birlikte sıklık belirtir"
+    },
+    "band": "A1",
+    "meaning": "her zaman",
+    "example": "Она всегда пьёт чай утром.",
+    "usage": "Kullanım · fiille birlikte sıklık belirtir.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "всегда́",
+    "collocations": [
+      "всегда́ помога́ть",
+      "всегда́ спеши́ть"
+    ],
+    "recognition": {
+      "prompt": "“Она всегда пьёт чай утром.” Bu bağlamda «всегда» ne ifade ediyor?",
+      "distractors": [
+        "genellikle",
+        "bazen"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«her zaman» için Rusça karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına okula her zaman yürüyerek gittiğini yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Я всегда хожу в школу пешком.",
+      "criterion": "Hedef ifade «всегда» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "bcd57c7"
+  },
+  {
+    "id": "ru.pool-foundations-a1.just-looking",
+    "language": "ru",
+    "lemma": "Я только смотрю",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "satıcıya kibarca henüz yardım gerekmediğini bildirme",
+      "valency": "только anlamı sınırlar"
+    },
+    "band": "A1",
+    "meaning": "Sadece bakıyorum",
+    "example": "Спасибо, я только смотрю.",
+    "usage": "Hitap / kullanım · satıcıya kibarca henüz yardım gerekmediğini bildirme. Kullanım · только anlamı sınırlar.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "Я то́лько смотрю́",
+    "collocations": [
+      "Спаси́бо, я то́лько смотрю́.",
+      "Нет, спаси́бо, я то́лько смотрю́."
+    ],
+    "recognition": {
+      "prompt": "“Спасибо, я только смотрю.” Bu bağlamda «Я только смотрю» ne ifade ediyor?",
+      "distractors": [
+        "Hemen satın alıyorum",
+        "Bir şey arıyorum"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«Sadece bakıyorum» için Rusça karşılığı yaz. Sözlü iletişim kalıbını yaz."
+    },
+    "use": {
+      "prompt": "Bir dükkânda yardım teklif eden satıcıya henüz sadece baktığını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Нет, спасибо. Я только смотрю.",
+      "criterion": "Hedef ifade «Я только смотрю» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "3ffbf958"
+  },
+  {
+    "id": "ru.pool-foundations-a1.where-is-the-stop",
+    "language": "ru",
+    "lemma": "Где остановка?",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "nötr yol sorusu",
+      "variant": "Где ближайшая остановка?"
+    },
+    "band": "A1",
+    "meaning": "Durak nerede?",
+    "example": "Где остановка? Мне нужен автобус номер пять.",
+    "usage": "Hitap / kullanım · nötr yol sorusu. Varyant · Где ближайшая остановка?.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "Где остано́вка?",
+    "collocations": [
+      "Где ближа́йшая остано́вка?",
+      "Извини́те, где остано́вка?"
+    ],
+    "recognition": {
+      "prompt": "“Где остановка? Мне нужен автобус номер пять.” Bu bağlamda «Где остановка?» ne ifade ediyor?",
+      "distractors": [
+        "Otobüs ne zaman geliyor?",
+        "Bu otobüs nereye gidiyor?"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«Durak nerede?» için Rusça karşılığı yaz. Sözlü iletişim kalıbını yaz."
+    },
+    "use": {
+      "prompt": "Bir yayaya otobüs durağını sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Извините, где остановка?",
+      "criterion": "Hedef ifade «Где остановка?» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "ab5d5e98"
+  },
+  {
+    "id": "ru.pool-foundations-a1.have-breakfast",
+    "language": "ru",
+    "lemma": "завтракать",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmemiş",
+      "pair": "поза́втракать",
+      "person": "я за́втракаю, ты за́втракаешь"
+    },
+    "band": "A1",
+    "meaning": "kahvaltı etmek",
+    "example": "Я завтракаю дома в семь.",
+    "usage": "Görünüş · bitmemiş. Görünüş eşi · поза́втракать. Kişi çekimi · я за́втракаю, ты за́втракаешь.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "за́втракать",
+    "collocations": [
+      "за́втракать до́ма",
+      "за́втракать вме́сте"
+    ],
+    "recognition": {
+      "prompt": "“Я завтракаю дома в семь.” Bu bağlamda «завтракать» ne ifade ediyor?",
+      "distractors": [
+        "akşam yemeği yemek",
+        "yemek hazırlamak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«kahvaltı etmek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Pazar günleri ailecek saat dokuzda kahvaltı ettiğinizi yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "По воскресеньям мы завтракаем в девять.",
+      "criterion": "Hedef ifade «завтракать» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "ad49b45c"
+  },
+  {
+    "id": "ru.pool-foundations-a1.a-glass-of-water",
+    "language": "ru",
+    "lemma": "стакан воды",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "eril baş isim стакан",
+      "plural": "стака́ны воды́",
+      "case": "воды́ ilgi hâli"
+    },
+    "band": "A1",
+    "meaning": "bir bardak su",
+    "example": "Она выпила стакан воды.",
+    "usage": "Cinsiyet · eril baş isim стакан. Çoğul · стака́ны воды́. Hâl / edat · воды́ ilgi hâli.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "стака́н воды́",
+    "collocations": [
+      "вы́пить стака́н воды́",
+      "попроси́ть стака́н воды́"
+    ],
+    "recognition": {
+      "prompt": "“Она выпила стакан воды.” Bu bağlamda «стакан воды» ne ifade ediyor?",
+      "distractors": [
+        "bir şişe su",
+        "bir fincan çay"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir bardak su» için Rusça karşılığı yaz. İsim öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Lokantada bir bardak su rica et. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Можно стакан воды, пожалуйста?",
+      "criterion": "Hedef ifade «стакан воды» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "434fc8c8"
+  }
+]

@@ -1,0 +1,1243 @@
+[
+  {
+    "id": "ru.pool-wave2-b1.navyk",
+    "language": "ru",
+    "lemma": "навык",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animacy": "cansız",
+      "plural": "на́выки",
+      "case": "на́вык + tamlayan"
+    },
+    "band": "B1",
+    "meaning": "uygulamayla kazanılan beceri",
+    "example": "Курс помогает развить навыки общения.",
+    "usage": "Cinsiyet: eril · Canlılık: cansız · Çoğul: на́выки · Hâl ve kullanım: на́вык + tamlayan.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "на́вык",
+    "collocations": [
+      "развивать навыки",
+      "навыки общения"
+    ],
+    "recognition": {
+      "prompt": "“Курс помогает развить навыки общения.” Bu bağlamda «навык» ne ifade ediyor?",
+      "distractors": [
+        "ilgi alanı",
+        "görev"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«uygulamayla kazanılan beceri» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "умение"
+      ]
+    },
+    "use": {
+      "prompt": "Bir iş için hangi yazı becerisinin gerektiğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Для этой работы нужны хорошие навыки письма.",
+      "criterion": "«навык» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "a8ca9a0"
+  },
+  {
+    "id": "ru.pool-wave2-b1.sovet",
+    "language": "ru",
+    "lemma": "совет",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animacy": "cansız",
+      "plural": "сове́ты",
+      "case": "сове́т по + yönelme"
+    },
+    "band": "B1",
+    "meaning": "tavsiye, öğüt",
+    "example": "Спасибо за совет о том, как подготовиться к встрече.",
+    "usage": "Cinsiyet: eril · Canlılık: cansız · Çoğul: сове́ты · Hâl ve kullanım: сове́т по + yönelme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "сове́т",
+    "collocations": [
+      "дать совет",
+      "спросить совета"
+    ],
+    "recognition": {
+      "prompt": "“Спасибо за совет о том, как подготовиться к встрече.” Bu bağlamda «совет» ne ifade ediyor?",
+      "distractors": [
+        "talimat",
+        "uyarı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«tavsiye, öğüt» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir eğitmenden sınava hazırlanma konusunda bir tavsiye iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Не могли бы вы дать мне совет по подготовке к экзамену?",
+      "criterion": "«совет» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "abcd7a62"
+  },
+  {
+    "id": "ru.pool-wave2-b1.uspekh",
+    "language": "ru",
+    "lemma": "успех",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animacy": "cansız",
+      "plural": "успе́хи",
+      "case": "успе́х в + bulunma"
+    },
+    "band": "B1",
+    "meaning": "başarı",
+    "example": "Мы добились успеха благодаря поддержке коллег.",
+    "usage": "Cinsiyet: eril · Canlılık: cansız · Çoğul: успе́хи · Hâl ve kullanım: успе́х в + bulunma.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "успе́х",
+    "collocations": [
+      "добиться успеха",
+      "успех проекта"
+    ],
+    "recognition": {
+      "prompt": "“Мы добились успеха благодаря поддержке коллег.” Bu bağlamda «успех» ne ifade ediyor?",
+      "distractors": [
+        "ilerleme",
+        "deneme"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«başarı» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir arkadaşını projesinin başarısından dolayı kutla. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Поздравляю тебя с успехом проекта!",
+      "criterion": "«успех» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "72b17604"
+  },
+  {
+    "id": "ru.pool-wave2-b1.zadacha",
+    "language": "ru",
+    "lemma": "задача",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animacy": "cansız",
+      "plural": "зада́чи",
+      "case": "спра́виться с зада́чей"
+    },
+    "band": "B1",
+    "meaning": "çözülmesi ya da yapılması gereken görev",
+    "example": "Наша первая задача — проверить все адреса.",
+    "usage": "Cinsiyet: dişil · Canlılık: cansız · Çoğul: зада́чи · Hâl ve kullanım: спра́виться с зада́чей.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "зада́ча",
+    "collocations": [
+      "решить задачу",
+      "выполнить задачу"
+    ],
+    "recognition": {
+      "prompt": "“Наша первая задача — проверить все адреса.” Bu bağlamda «задача» ne ifade ediyor?",
+      "distractors": [
+        "amaç",
+        "çözüm"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«çözülmesi ya da yapılması gereken görev» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ekibe bugün yapılacak ilk görevi bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Сегодня наша главная задача — подготовить документы.",
+      "criterion": "«задача» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c91bbf52"
+  },
+  {
+    "id": "ru.pool-wave2-b1.rezultat",
+    "language": "ru",
+    "lemma": "результат",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animacy": "cansız",
+      "plural": "результа́ты",
+      "case": "результа́т + tamlayan"
+    },
+    "band": "B1",
+    "meaning": "sonuç",
+    "example": "Результаты опроса будут готовы в пятницу.",
+    "usage": "Cinsiyet: eril · Canlılık: cansız · Çoğul: результа́ты · Hâl ve kullanım: результа́т + tamlayan.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "результа́т",
+    "collocations": [
+      "результат проверки",
+      "получить результат"
+    ],
+    "recognition": {
+      "prompt": "“Результаты опроса будут готовы в пятницу.” Bu bağlamda «результат» ne ifade ediyor?",
+      "distractors": [
+        "yöntem",
+        "neden"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«sonuç» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "итог"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibinden kontrol sonucunu sana bildirmesini iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Сообщите мне результат проверки, пожалуйста.",
+      "criterion": "«результат» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "565f481d"
+  },
+  {
+    "id": "ru.pool-wave2-b1.predlozhit",
+    "language": "ru",
+    "lemma": "предложить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "предлага́ть",
+      "person": "предложу́, предло́жишь",
+      "case": "belirtme veya mastar; alıcı yönelme"
+    },
+    "band": "B1",
+    "meaning": "bir fikir veya seçenek önermek",
+    "example": "Олег предложил начать встречу позже.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: предлага́ть · Çekim: предложу́, предло́жишь · Hâl ve kullanım: belirtme veya mastar; alıcı yönelme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "предложи́ть",
+    "collocations": [
+      "предложить вариант",
+      "предложить перенести встречу"
+    ],
+    "recognition": {
+      "prompt": "“Олег предложил начать встречу позже.” Bu bağlamda «предложить» ne ifade ediyor?",
+      "distractors": [
+        "talep etmek",
+        "kabul etmek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bir fikir veya seçenek önermek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Çalışma grubu için başka bir buluşma yeri öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Я хочу предложить другое место для встречи.",
+      "criterion": "«предложить» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "bd00de3"
+  },
+  {
+    "id": "ru.pool-wave2-b1.izbegat",
+    "language": "ru",
+    "lemma": "избегать",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmemiş",
+      "pair": "избежа́ть",
+      "person": "избега́ю, избега́ешь",
+      "case": "tamlayan"
+    },
+    "band": "B1",
+    "meaning": "kaçınmak",
+    "example": "Он старается избегать споров на работе.",
+    "usage": "Görünüş: bitmemiş · Görünüş eşi: избежа́ть · Çekim: избега́ю, избега́ешь · Hâl ve kullanım: tamlayan.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "избега́ть",
+    "collocations": [
+      "избегать ошибок",
+      "избегать споров"
+    ],
+    "recognition": {
+      "prompt": "“Он старается избегать споров на работе.” Bu bağlamda «избегать» ne ifade ediyor?",
+      "distractors": [
+        "ertelemek",
+        "azaltmak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«kaçınmak» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Sınav yazısında hangi hatadan kaçınmaya çalıştığını söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Я стараюсь избегать повторов в тексте.",
+      "criterion": "«избегать» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "f72337e"
+  },
+  {
+    "id": "ru.pool-wave2-b1.razvivat",
+    "language": "ru",
+    "lemma": "развивать",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmemiş",
+      "pair": "разви́ть",
+      "person": "развива́ю, развива́ешь",
+      "case": "belirtme"
+    },
+    "band": "B1",
+    "meaning": "bir beceriyi geliştirmek",
+    "example": "Она развивает навыки общения на работе.",
+    "usage": "Görünüş: bitmemiş · Görünüş eşi: разви́ть · Çekim: развива́ю, развива́ешь · Hâl ve kullanım: belirtme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "развива́ть",
+    "collocations": [
+      "развивать навык",
+      "развивать память"
+    ],
+    "recognition": {
+      "prompt": "“Она развивает навыки общения на работе.” Bu bağlamda «развивать» ne ifade ediyor?",
+      "distractors": [
+        "ölçmek",
+        "hatırlamak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir beceriyi geliştirmek» için Rusça karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "совершенствовать"
+      ]
+    },
+    "use": {
+      "prompt": "Dil kursunda geliştirmek istediğin yeteneği belirt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "На курсе я хочу развивать навыки письма.",
+      "criterion": "«развивать» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "422a92f4"
+  },
+  {
+    "id": "ru.pool-wave2-b1.vystupit",
+    "language": "ru",
+    "lemma": "выступить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "выступа́ть",
+      "person": "вы́ступлю, вы́ступишь",
+      "case": "перед + araç; с + araç"
+    },
+    "band": "B1",
+    "meaning": "dinleyici önünde konuşma yapmak",
+    "example": "Студент выступил с докладом на семинаре.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: выступа́ть · Çekim: вы́ступлю, вы́ступишь · Hâl ve kullanım: перед + araç; с + araç.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "вы́ступить",
+    "collocations": [
+      "выступить с докладом",
+      "выступить перед группой"
+    ],
+    "recognition": {
+      "prompt": "“Студент выступил с докладом на семинаре.” Bu bağlamda «выступить» ne ifade ediyor?",
+      "distractors": [
+        "dinlemek",
+        "toplantıyı düzenlemek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«dinleyici önünde konuşma yapmak» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Bir etkinlikte hangi konuda konuşma yapacağını söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "На встрече я выступлю с докладом о школьном проекте.",
+      "criterion": "«выступить» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "fcae6afa"
+  },
+  {
+    "id": "ru.pool-wave2-b1.otkazatsya",
+    "language": "ru",
+    "lemma": "отказаться",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "отка́зываться",
+      "person": "откажу́сь, отка́жешься",
+      "case": "от + tamlayan veya mastar"
+    },
+    "band": "B1",
+    "meaning": "bir teklifi geri çevirmek, vazgeçmek",
+    "example": "Она отказалась от поездки из-за работы.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: отка́зываться · Çekim: откажу́сь, отка́жешься · Hâl ve kullanım: от + tamlayan veya mastar.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "отказа́ться",
+    "collocations": [
+      "отказаться от предложения",
+      "отказаться от участия"
+    ],
+    "recognition": {
+      "prompt": "“Она отказалась от поездки из-за работы.” Bu bağlamda «отказаться» ne ifade ediyor?",
+      "distractors": [
+        "ertelemek",
+        "kabul etmek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bir teklifi geri çevirmek, vazgeçmek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına tatil teklifini neden geri çevirdiğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Я отказался от поездки, потому что не могу взять отпуск.",
+      "criterion": "«отказаться» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "89e54c7"
+  },
+  {
+    "id": "ru.pool-wave2-b1.uverennyy",
+    "language": "ru",
+    "lemma": "уверенный",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "forms": "уве́ренная, уве́ренное, уве́ренные",
+      "case": "уве́ренный в себе́; в + bulunma"
+    },
+    "band": "B1",
+    "meaning": "kendine güvenen",
+    "example": "После практики он стал увереннее в себе.",
+    "usage": "Biçimler: уве́ренная, уве́ренное, уве́ренные · Hâl ve kullanım: уве́ренный в себе́; в + bulunma.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "уве́ренный",
+    "collocations": [
+      "уверенный человек",
+      "уверенный в себе"
+    ],
+    "recognition": {
+      "prompt": "“После практики он стал увереннее в себе.” Bu bağlamda «уверенный» ne ifade ediyor?",
+      "distractors": [
+        "rahatlamış",
+        "istekli"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«kendine güvenen» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Sunumlardan sonra kendine daha çok güvendiğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "После нескольких презентаций я стал увереннее в себе.",
+      "criterion": "«уверенный» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "2b1bafb2"
+  },
+  {
+    "id": "ru.pool-wave2-b1.sposobnyy",
+    "language": "ru",
+    "lemma": "способный",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "forms": "спосо́бная, спосо́бное, спосо́бные",
+      "case": "к + yönelme veya mastar"
+    },
+    "band": "B1",
+    "meaning": "bir şeyi yapabilecek yetenekte",
+    "example": "Он способен решить эту задачу сам.",
+    "usage": "Biçimler: спосо́бная, спосо́бное, спосо́бные · Hâl ve kullanım: к + yönelme veya mastar.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "спосо́бный",
+    "collocations": [
+      "способный студент",
+      "способный работать один"
+    ],
+    "recognition": {
+      "prompt": "“Он способен решить эту задачу сам.” Bu bağlamda «способный» ne ifade ediyor?",
+      "distractors": [
+        "müsait",
+        "gönüllü"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir şeyi yapabilecek yetenekte» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Kendi başına işi bitirebilecek birini ekibe öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Лена способна закончить отчёт без помощи.",
+      "criterion": "«способный» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "cc1c2e64"
+  },
+  {
+    "id": "ru.pool-wave2-b1.samostoyatelno",
+    "language": "ru",
+    "lemma": "самостоятельно",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "çoğunlukla fiilden sonra da kullanılabilir"
+    },
+    "band": "B1",
+    "meaning": "bağımsız olarak, yardım almadan",
+    "example": "Студенты выполнили задание самостоятельно.",
+    "usage": "Konum: çoğunlukla fiilden sonra da kullanılabilir.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş ve eğitimde iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "самостоя́тельно",
+    "collocations": [
+      "работать самостоятельно",
+      "решить самостоятельно"
+    ],
+    "recognition": {
+      "prompt": "“Студенты выполнили задание самостоятельно.” Bu bağlamda «самостоятельно» ne ifade ediyor?",
+      "distractors": [
+        "gönüllü olarak",
+        "birlikte"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bağımsız olarak, yardım almadan» için Rusça karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz.",
+      "alternatives": [
+        "без помощи"
+      ]
+    },
+    "use": {
+      "prompt": "Bir görevde yardım almadan çalışabileceğini belirt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Я могу подготовить список самостоятельно.",
+      "criterion": "«самостоятельно» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "d01bf8db"
+  },
+  {
+    "id": "ru.pool-wave2-b1.simptom",
+    "language": "ru",
+    "lemma": "симптом",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animacy": "cansız",
+      "plural": "симпто́мы",
+      "case": "о симпто́мах"
+    },
+    "band": "B1",
+    "meaning": "hastalık belirtisi",
+    "example": "Врач спросил, когда появились первые симптомы.",
+    "usage": "Cinsiyet: eril · Canlılık: cansız · Çoğul: симпто́мы · Hâl ve kullanım: о симпто́мах.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "симпто́м",
+    "collocations": [
+      "описать симптомы",
+      "симптом болезни"
+    ],
+    "recognition": {
+      "prompt": "“Врач спросил, когда появились первые симптомы.” Bu bağlamda «симптом» ne ifade ediyor?",
+      "distractors": [
+        "teşhis",
+        "tedavi"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«hastalık belirtisi» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "признак"
+      ]
+    },
+    "use": {
+      "prompt": "Doktora belirtilerin gece arttığını söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Ночью симптомы усиливаются.",
+      "criterion": "«симптом» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "b195f0a1"
+  },
+  {
+    "id": "ru.pool-wave2-b1.strakhovka",
+    "language": "ru",
+    "lemma": "страховка",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animacy": "cansız",
+      "plural": "страхо́вки",
+      "case": "по страхо́вке",
+      "register": "страхование daha resmî süreç adı"
+    },
+    "band": "B1",
+    "meaning": "gündelik dilde sigorta veya sigorta poliçesi",
+    "example": "Перед поездкой мы оформили страховку.",
+    "usage": "Cinsiyet: dişil · Canlılık: cansız · Çoğul: страхо́вки · Hâl ve kullanım: по страхо́вке · Kullanım: страхование daha resmî süreç adı.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "страхо́вка",
+    "collocations": [
+      "оформить страховку",
+      "медицинская страховка"
+    ],
+    "recognition": {
+      "prompt": "“Перед поездкой мы оформили страховку.” Bu bağlamda «страховка» ne ifade ediyor?",
+      "distractors": [
+        "garanti belgesi",
+        "izin belgesi"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«gündelik dilde sigorta veya sigorta poliçesi» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "страховой полис"
+      ]
+    },
+    "use": {
+      "prompt": "Sigorta poliçenin kayıp eşyayı kapsayıp kapsamadığını sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Моя страховка покрывает потерю багажа?",
+      "criterion": "«страховка» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c2a526df"
+  },
+  {
+    "id": "ru.pool-wave2-b1.zaderzhka",
+    "language": "ru",
+    "lemma": "задержка",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animacy": "cansız",
+      "plural": "заде́ржки",
+      "case": "из-за заде́ржки"
+    },
+    "band": "B1",
+    "meaning": "gecikme",
+    "example": "Из-за задержки рейса мы опоздали на поезд.",
+    "usage": "Cinsiyet: dişil · Canlılık: cansız · Çoğul: заде́ржки · Hâl ve kullanım: из-за заде́ржки.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "заде́ржка",
+    "collocations": [
+      "задержка рейса",
+      "небольшая задержка"
+    ],
+    "recognition": {
+      "prompt": "“Из-за задержки рейса мы опоздали на поезд.” Bu bağlamda «задержка» ne ifade ediyor?",
+      "distractors": [
+        "iptal",
+        "aktarma"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«gecikme» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Yolcuya on dakikalık bir gecikme olduğunu bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Будет задержка на десять минут.",
+      "criterion": "«задержка» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "85183153"
+  },
+  {
+    "id": "ru.pool-wave2-b1.zhaloba",
+    "language": "ru",
+    "lemma": "жалоба",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animacy": "cansız",
+      "plural": "жа́лобы",
+      "case": "жа́лоба на + belirtme"
+    },
+    "band": "B1",
+    "meaning": "şikâyet, resmî itiraz bildirimi",
+    "example": "Жильцы подали жалобу на шум.",
+    "usage": "Cinsiyet: dişil · Canlılık: cansız · Çoğul: жа́лобы · Hâl ve kullanım: жа́лоба на + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "жа́лоба",
+    "collocations": [
+      "подать жалобу",
+      "жалоба на шум"
+    ],
+    "recognition": {
+      "prompt": "“Жильцы подали жалобу на шум.” Bu bağlamda «жалоба» ne ifade ediyor?",
+      "distractors": [
+        "talep",
+        "özür"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«şikâyet, resmî itiraz bildirimi» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Otel müdürüne gürültü hakkında şikâyette bulunmak istediğini yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Я хочу подать жалобу на шум в коридоре.",
+      "criterion": "«жалоба» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "6a387b5d"
+  },
+  {
+    "id": "ru.pool-wave2-b1.vyzdorovet",
+    "language": "ru",
+    "lemma": "выздороветь",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "выздора́вливать",
+      "person": "вы́здоровею, вы́здоровеешь"
+    },
+    "band": "B1",
+    "meaning": "hastalıktan iyileşmek",
+    "example": "Он выздоровел и вернулся на работу.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: выздора́вливать · Çekim: вы́здоровею, вы́здоровеешь.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "вы́здороветь",
+    "collocations": [
+      "полностью выздороветь",
+      "быстро выздороветь"
+    ],
+    "recognition": {
+      "prompt": "“Он выздоровел и вернулся на работу.” Bu bağlamda «выздороветь» ne ifade ediyor?",
+      "distractors": [
+        "hastalanmak",
+        "birini tedavi etmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«hastalıktan iyileşmek» için Rusça karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "поправиться"
+      ]
+    },
+    "use": {
+      "prompt": "Bir arkadaşına iyileştiğini ve buluşabileceğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Я уже выздоровел и могу встретиться завтра.",
+      "criterion": "«выздороветь» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "9988af89"
+  },
+  {
+    "id": "ru.pool-wave2-b1.zamenit",
+    "language": "ru",
+    "lemma": "заменить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "заменя́ть",
+      "person": "заменю́, заме́нишь",
+      "case": "değişen nesne belirtme; yenisi araç veya на + belirtme"
+    },
+    "band": "B1",
+    "meaning": "bir şeyin yerine başkasını koymak",
+    "example": "Мастер заменил сломанную деталь новой.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: заменя́ть · Çekim: заменю́, заме́нишь · Hâl ve kullanım: değişen nesne belirtme; yenisi araç veya на + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "замени́ть",
+    "collocations": [
+      "заменить батарейку",
+      "заменить деталь"
+    ],
+    "recognition": {
+      "prompt": "“Мастер заменил сломанную деталь новой.” Bu bağlamda «заменить» ne ifade ediyor?",
+      "distractors": [
+        "tamir etmek",
+        "geri göndermek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir şeyin yerine başkasını koymak» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Görevliye bozuk kilidin değiştirilmesi gerektiğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Нужно заменить сломанный замок новым.",
+      "criterion": "«заменить» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c14df71c"
+  },
+  {
+    "id": "ru.pool-wave2-b1.otmenit",
+    "language": "ru",
+    "lemma": "отменить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "отменя́ть",
+      "person": "отменю́, отме́нишь",
+      "case": "belirtme"
+    },
+    "band": "B1",
+    "meaning": "iptal etmek",
+    "example": "Встречу отменили из-за болезни.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: отменя́ть · Çekim: отменю́, отме́нишь · Hâl ve kullanım: belirtme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "отмени́ть",
+    "collocations": [
+      "отменить встречу",
+      "отменить рейс"
+    ],
+    "recognition": {
+      "prompt": "“Встречу отменили из-за болезни.” Bu bağlamda «отменить» ne ifade ediyor?",
+      "distractors": [
+        "ertelemek",
+        "teyit etmek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«iptal etmek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Kliniğe cuma randevunu iptal etmek istediğini bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Я хочу отменить запись на пятницу.",
+      "criterion": "«отменить» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "5749c1d8"
+  },
+  {
+    "id": "ru.pool-wave2-b1.vremennyy",
+    "language": "ru",
+    "lemma": "временный",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "forms": "вре́менная, вре́менное, вре́менные",
+      "usage": "kalıcı olmayan"
+    },
+    "band": "B1",
+    "meaning": "geçici",
+    "example": "Мы нашли временное решение проблемы.",
+    "usage": "Biçimler: вре́менная, вре́менное, вре́менные · Kullanım: kalıcı olmayan.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "вре́менный",
+    "collocations": [
+      "временная работа",
+      "временное решение"
+    ],
+    "recognition": {
+      "prompt": "“Мы нашли временное решение проблемы.” Bu bağlamda «временный» ne ifade ediyor?",
+      "distractors": [
+        "kalıcı",
+        "isteğe bağlı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«geçici» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir ziyaretçiye giriş değişikliğinin geçici olduğunu belirt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Вход со двора — это временное решение.",
+      "criterion": "«временный» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "b824aa78"
+  },
+  {
+    "id": "ru.pool-wave2-b1.podkhodyashchiy",
+    "language": "ru",
+    "lemma": "подходящий",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "forms": "подходя́щая, подходя́щее, подходя́щие",
+      "case": "для + tamlayan"
+    },
+    "band": "B1",
+    "meaning": "amaca uygun, elverişli",
+    "example": "Мы нашли подходящее место для занятия.",
+    "usage": "Biçimler: подходя́щая, подходя́щее, подходя́щие · Hâl ve kullanım: для + tamlayan.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "подходя́щий",
+    "collocations": [
+      "подходящее время",
+      "подходящее место"
+    ],
+    "recognition": {
+      "prompt": "“Мы нашли подходящее место для занятия.” Bu bağlamda «подходящий» ne ifade ediyor?",
+      "distractors": [
+        "yaygın",
+        "zorunlu"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«amaca uygun, elverişli» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz.",
+      "alternatives": [
+        "пригодный"
+      ]
+    },
+    "use": {
+      "prompt": "Eğitmene bu kaynağın başlayanlar için uygun olup olmadığını sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Это подходящая книга для начинающих?",
+      "criterion": "«подходящий» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "9249878d"
+  },
+  {
+    "id": "ru.pool-wave2-b1.zaranee",
+    "language": "ru",
+    "lemma": "заранее",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "işi bildiren fiilden önce veya sonra"
+    },
+    "band": "B1",
+    "meaning": "önceden",
+    "example": "Билеты лучше купить заранее.",
+    "usage": "Konum: işi bildiren fiilden önce veya sonra.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "зара́нее",
+    "collocations": [
+      "заказать заранее",
+      "предупредить заранее"
+    ],
+    "recognition": {
+      "prompt": "“Билеты лучше купить заранее.” Bu bağlamda «заранее» ne ifade ediyor?",
+      "distractors": [
+        "son anda",
+        "kapıda"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«önceden» için Rusça karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz.",
+      "alternatives": [
+        "заблаговременно"
+      ]
+    },
+    "use": {
+      "prompt": "Arkadaşlarına salonu önceden ayırtmaları gerektiğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Забронируйте зал заранее, пожалуйста.",
+      "criterion": "«заранее» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "3ca08a86"
+  },
+  {
+    "id": "ru.pool-wave2-b1.nakonets",
+    "language": "ru",
+    "lemma": "наконец",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "bu zaman anlamında genelde virgülle ayrılmaz"
+    },
+    "band": "B1",
+    "meaning": "sonunda, nihayet",
+    "example": "После трёх звонков мы наконец получили ответ.",
+    "usage": "Konum: bu zaman anlamında genelde virgülle ayrılmaz.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "наконе́ц",
+    "collocations": [
+      "наконец найти",
+      "наконец приехать"
+    ],
+    "recognition": {
+      "prompt": "“После трёх звонков мы наконец получили ответ.” Bu bağlamda «наконец» ne ifade ediyor?",
+      "distractors": [
+        "hemen",
+        "bu sırada"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«sonunda, nihayet» için Rusça karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz.",
+      "alternatives": [
+        "в конце концов"
+      ]
+    },
+    "use": {
+      "prompt": "Uzun arayıştan sonra eşyayı bulduğunuzu anlat. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Мы наконец нашли сумку в кафе.",
+      "criterion": "«наконец» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "d244c699"
+  },
+  {
+    "id": "ru.pool-wave2-b1.kak-vy-dumaete",
+    "language": "ru",
+    "lemma": "Как вы думаете?",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "pattern": "Как вы думаете, + soru; Как ты думаешь? samimi"
+    },
+    "band": "B1",
+    "meaning": "sizce nasıl, ne düşünüyorsunuz?",
+    "example": "Мы можем поехать раньше. Как вы думаете?",
+    "usage": "Kalıp: Как вы думаете, + soru; Как ты думаешь? samimi.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Sağlık, seyahat ve çözüm üretme",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing",
+      "speaking"
+    ],
+    "pronunciation": "Как вы ду́маете?",
+    "collocations": [
+      "как вы думаете, стоит ли",
+      "как вы думаете, когда"
+    ],
+    "recognition": {
+      "prompt": "“Мы можем поехать раньше. Как вы думаете?” Bu bağlamda «Как вы думаете?» ne ifade ediyor?",
+      "distractors": [
+        "neye karar verdiniz",
+        "ne zaman öğrendiniz"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«sizce nasıl, ne düşünüyorsunuz?» için Rusça karşılığı yaz. Öğrendiğin iletişim kalıbını yaz.",
+      "alternatives": [
+        "что вы думаете",
+        "как ты думаешь"
+      ]
+    },
+    "use": {
+      "prompt": "Bir iş arkadaşına fiyatı düşürmenin faydalı olup olmadığını sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Как вы думаете, стоит снизить цену?",
+      "criterion": "«Как вы думаете?» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "13099695"
+  }
+]

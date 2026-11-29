@@ -38,6 +38,23 @@ import vocabularyMvp2bSecondWave from './vocabulary-mvp2b-second-wave.json' with
 import vocabularyMvp2bThirdWave from './vocabulary-mvp2b-third-wave.json' with { type: 'json' }
 import vocabularyMvp2bFourthWave from './vocabulary-mvp2b-fourth-wave.json' with { type: 'json' }
 import vocabularyPilot from './vocabulary-pilot.json' with { type: 'json' }
+import englishPool from './vocabulary-pool/en-everyday.json' with { type: 'json' }
+import russianPool from './vocabulary-pool/ru-everyday.json' with { type: 'json' }
+import spanishPool from './vocabulary-pool/es-everyday.json' with { type: 'json' }
+import englishEverydayA1 from './vocabulary-pool/en-a1-everyday-foundations.json' with { type: 'json' }
+import englishErrandsA2 from './vocabulary-pool/en-a2-errands-and-travel.json' with { type: 'json' }
+import russianEverydayA1 from './vocabulary-pool/ru-a1-everyday-foundations.json' with { type: 'json' }
+import russianErrandsA2 from './vocabulary-pool/ru-a2-errands-and-travel.json' with { type: 'json' }
+import spanishEverydayA1 from './vocabulary-pool/es-a1-everyday-foundations.json' with { type: 'json' }
+import spanishErrandsA2 from './vocabulary-pool/es-a2-errands-and-travel.json' with { type: 'json' }
+import englishWave2A1 from './vocabulary-pool/en-a1-wave2.json' with { type: 'json' }
+import englishWave2A2 from './vocabulary-pool/en-a2-wave2.json' with { type: 'json' }
+import englishWave2B1 from './vocabulary-pool/en-b1-wave2.json' with { type: 'json' }
+import englishWave2B2 from './vocabulary-pool/en-b2-wave2.json' with { type: 'json' }
+import russianWave2A1 from './vocabulary-pool/ru-a1-wave2.json' with { type: 'json' }
+import russianWave2A2 from './vocabulary-pool/ru-a2-wave2.json' with { type: 'json' }
+import russianWave2B1 from './vocabulary-pool/ru-b1-wave2.json' with { type: 'json' }
+import russianWave2B2 from './vocabulary-pool/ru-b2-wave2.json' with { type: 'json' }
 
 export function publishCourse(data: unknown): Course {
   const course = courseSchema.parse(data)
@@ -107,9 +124,17 @@ export function createCatalog(packs: typeof packedLessons): Record<Language, Cou
 }
 
 export const catalog = createCatalog(packedLessons)
+// Append packages here so browser and raw Node consumers resolve the same pool cards.
+const poolSenses = [
+  ...englishPool, ...englishEverydayA1, ...englishErrandsA2,
+  ...russianPool, ...russianEverydayA1, ...russianErrandsA2,
+  ...spanishPool, ...spanishEverydayA1, ...spanishErrandsA2,
+  ...englishWave2A1, ...englishWave2A2, ...englishWave2B1, ...englishWave2B2,
+  ...russianWave2A1, ...russianWave2A2, ...russianWave2B1, ...russianWave2B2,
+]
 // The raw Node catalog used by Playwright fixtures has no Vite pack loader.
 registerVocabularySenses(catalog, import.meta.env
   ? [...vocabularyPilot, ...vocabularyPhase5, ...vocabularyPhase5Second, ...vocabularyBeginnerCommunication,
       ...vocabularyMvp2bFirstWave, ...vocabularyEsMvp2bFirstWave, ...vocabularyRuMvp2bFirstWave,
-      ...vocabularyMvp2bSecondWave, ...vocabularyMvp2bThirdWave, ...vocabularyMvp2bFourthWave]
-  : vocabularyPilot)
+      ...vocabularyMvp2bSecondWave, ...vocabularyMvp2bThirdWave, ...vocabularyMvp2bFourthWave, ...poolSenses]
+  : [...vocabularyPilot, ...poolSenses])

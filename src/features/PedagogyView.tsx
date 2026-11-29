@@ -1,6 +1,6 @@
 import { coachingForAnswer } from '../domain/lesson-coaching'
 import { InlineCoaching } from './TutorPanel'
-import { receptionExercises, type Course, type Lesson } from '../content/schema'
+import { receptionExercises, type Course, type Lesson, type VocabularyItem } from '../content/schema'
 import type { Answer, ExerciseAttempt, Language, PedagogyPhase } from '../domain/model'
 import { receptionTask, type ExerciseTask } from '../domain/pedagogy'
 import { pendingSpeakingCorrections } from '../domain/speaking'
@@ -31,7 +31,6 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
   const activeCardId = tasks[Math.floor(step / 4) * 3]?.conceptId
   const card = phase === 'vocabulary' ? lesson.vocabulary.find(({ id }) => id === activeCardId) : undefined
   const entry = p.vocabulary.find(({ cardId }) => cardId === card?.id)
-  const vocabStep = step % 4
   const audio = { kind: 'synthesis' as const, locale: audioLocales[p.language], rate: .85 }
 
   async function next(answers: Record<string, Answer>) {
@@ -96,18 +95,9 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
         {plays > 0 && tasks.length > 1 && <p className="section">İlk dinlemede ana fikre, tekrar dinlerken ayrıntıya odaklan.</p>}
       </>}
     </section>}
-    {phase === 'vocabulary' && card && entry && vocabStep === 0 && <article className="surface section word-card">
-      <h2 lang={p.language}>{card.term}</h2><p>{card.meaning} · {card.partOfSpeech}</p>
-      <p lang={p.language}>{entry.pronunciation}</p><blockquote lang={p.language}>{card.example}</blockquote>
-      <p>{card.context}</p><ul>{entry.collocations.map((value) => <li key={value} lang={p.language}>{value}</li>)}</ul>
-      {lesson.teaching?.vocabulary.filter(({ cardId }) => cardId === card.id).map(({ cardId, usage }) => <p key={cardId}>{usage}</p>)}
-      <AudioPlayer key={card.id} audio={entry.audio ?? audio} text={card.example} label="Örneği dinle" />
-      <div className="button-row"><button className="primary" onClick={() => session.change({ step: step + 1, supports: { wordInstruction: true } })}>Kelimeyi çalış</button></div>
-    </article>}
-    {phase === 'vocabulary' && card && vocabStep > 0 && <section className="section">
-      <ExerciseForm key={step} tasks={[tasks[(Math.floor(step / 4) * 3) + vocabStep - 1]]}
-        language={p.language} busy={busy} submitLabel="Yanıtı kaydet" onSubmit={next} />
-    </section>}
+    {phase === 'vocabulary' && card && entry && <VocabularyPractice language={p.language} card={card} learning={entry}
+      usage={lesson.teaching?.vocabulary.find(({ cardId }) => cardId === card.id)?.usage}
+      audio={entry.audio ?? audio} tasks={tasks} busy={busy} submit={submit} />}
     {phase === 'listening' && !scriptPractice && plays > step && step < tasks.length && <section className="section">
       <ExerciseForm key={step} tasks={[tasks[step]]} language={p.language} busy={busy} submitLabel={step === tasks.length - 1 ? 'Yanıtları değerlendir' : 'Ana fikri kaydet'} onSubmit={next} />
     </section>}
@@ -128,6 +118,37 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
         initialAnswers={phase === 'revision' && draft && p.revision ? { [p.revision.id]: draft.answer } : undefined} />
     </section>}
   </>
+}
+
+type WordLearning = NonNullable<Lesson['pedagogy']>['vocabulary'][number]
+
+export function VocabularyPractice({ language, card, learning, usage, audio, tasks, busy, submit }: {
+  language: Language; card: VocabularyItem; learning: WordLearning; usage?: string; audio?: WordLearning['audio']
+  tasks: ExerciseTask[]; busy: boolean; submit: (answers: Record<string, Answer>) => Promise<boolean>
+}) {
+  const { draft, change } = useStudySession()
+  const { step, answers: collected } = draft
+  const stepInCard = step % 4
+  if (!stepInCard) return <article className="surface section word-card">
+    <h2 lang={language}>{card.term}</h2><p>{card.meaning} · {card.partOfSpeech}</p>
+    <p lang={language}>{learning.pronunciation}</p><blockquote lang={language}>{card.example}</blockquote>
+    <p>{card.context}</p><ul>{learning.collocations.map((value) => <li key={value} lang={language}>{value}</li>)}</ul>
+    {usage && <p>{usage}</p>}
+    {audio && <AudioPlayer key={card.id} audio={audio} text={card.example} label="Örneği dinle" />}
+    <div className="button-row"><button className="primary" onClick={() =>
+      change({ step: step + 1, supports: { wordInstruction: true } })}>Kelimeyi çalış</button></div>
+  </article>
+
+  const task = tasks[Math.floor(step / 4) * 3 + stepInCard - 1]
+  if (!task) return null
+  return <section className="section">
+    <ExerciseForm key={step} tasks={[task]} language={language} busy={busy} submitLabel="Yanıtı kaydet" onSubmit={async (answers) => {
+      const all = { ...collected, ...answers }
+      if (Object.keys(all).length === tasks.length) return submit(all)
+      change({ answers: all, step: step + 1 })
+      return true
+    }} />
+  </section>
 }
 
 export function PedagogyResults({ lesson, phase, attempts, onContinue, state, retryListening }: {

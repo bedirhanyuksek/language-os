@@ -1,0 +1,1191 @@
+[
+  {
+    "id": "ru.pool-foundations-a2.suitcase",
+    "language": "ru",
+    "lemma": "чемодан",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "plural": "чемода́ны",
+      "case": "в чемода́не"
+    },
+    "band": "A2",
+    "meaning": "valiz",
+    "example": "Мой чемодан стоит около входа.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Çoğul · чемода́ны. Hâl / edat · в чемода́не.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "чемода́н",
+    "collocations": [
+      "собра́ть чемода́н",
+      "тяжёлый чемода́н"
+    ],
+    "recognition": {
+      "prompt": "“Мой чемодан стоит около входа.” Bu bağlamda «чемодан» ne ifade ediyor?",
+      "distractors": [
+        "sırt çantası",
+        "el çantası"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«valiz» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Görevliye valizinin siyah olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Мой чемодан чёрный.",
+      "criterion": "Hedef ifade «чемодан» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "41dd21b3"
+  },
+  {
+    "id": "ru.pool-foundations-a2.stairs",
+    "language": "ru",
+    "lemma": "лестница",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animate": "cansız",
+      "plural": "ле́стницы",
+      "case": "по ле́стнице"
+    },
+    "band": "A2",
+    "meaning": "merdiven",
+    "example": "Поднимитесь по лестнице на второй этаж.",
+    "usage": "Cinsiyet · dişil. Canlılık · cansız. Çoğul · ле́стницы. Hâl / edat · по ле́стнице.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "ле́стница",
+    "collocations": [
+      "спуска́ться по ле́стнице",
+      "деревя́нная ле́стница"
+    ],
+    "recognition": {
+      "prompt": "“Поднимитесь по лестнице на второй этаж.” Bu bağlamda «лестница» ne ifade ediyor?",
+      "distractors": [
+        "asansör",
+        "yürüyen bant"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«merdiven» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Otel görevlisine merdivenin nerede olduğunu sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Скажите, пожалуйста, где лестница?",
+      "criterion": "Hedef ifade «лестница» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "e2d048f6"
+  },
+  {
+    "id": "ru.pool-foundations-a2.queue",
+    "language": "ru",
+    "lemma": "очередь",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animate": "cansız",
+      "plural": "о́череди",
+      "case": "в о́череди"
+    },
+    "band": "A2",
+    "meaning": "bekleme sırası, kuyruk",
+    "example": "У кассы длинная очередь.",
+    "usage": "Cinsiyet · dişil. Canlılık · cansız. Çoğul · о́череди. Hâl / edat · в о́череди.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "о́чередь",
+    "collocations": [
+      "стоя́ть в о́череди",
+      "дли́нная о́чередь"
+    ],
+    "recognition": {
+      "prompt": "“У кассы длинная очередь.” Bu bağlamda «очередь» ne ifade ediyor?",
+      "distractors": [
+        "ödeme masası",
+        "randevu listesi"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bekleme sırası, kuyruk» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Birine kuyrukta kimin son olduğunu sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Кто последний в очереди?",
+      "criterion": "Hedef ifade «очередь» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "6b30af59"
+  },
+  {
+    "id": "ru.pool-foundations-a2.discount",
+    "language": "ru",
+    "lemma": "скидка",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animate": "cansız",
+      "plural": "ски́дки",
+      "case": "ски́дка на + belirtme"
+    },
+    "band": "A2",
+    "meaning": "fiyat indirimi",
+    "example": "На эти ботинки действует скидка.",
+    "usage": "Cinsiyet · dişil. Canlılık · cansız. Çoğul · ски́дки. Hâl / edat · ски́дка на + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "ски́дка",
+    "collocations": [
+      "купи́ть со ски́дкой",
+      "ски́дка на о́бувь"
+    ],
+    "recognition": {
+      "prompt": "“На эти ботинки действует скидка.” Bu bağlamda «скидка» ne ifade ediyor?",
+      "distractors": [
+        "ek ücret",
+        "peşinat"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«fiyat indirimi» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Kasada öğrenci indirimi olup olmadığını sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "У вас есть скидка для студентов?",
+      "criterion": "Hedef ifade «скидка» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "26ce7c8c"
+  },
+  {
+    "id": "ru.pool-foundations-a2.bag",
+    "language": "ru",
+    "lemma": "пакет",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "plural": "паке́ты",
+      "case": "паке́т для + ilgi hâli"
+    },
+    "band": "A2",
+    "meaning": "poşet",
+    "example": "Положите яблоки в бумажный пакет.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Çoğul · паке́ты. Hâl / edat · паке́т для + ilgi hâli.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "паке́т",
+    "collocations": [
+      "бума́жный паке́т",
+      "паке́т для проду́ктов"
+    ],
+    "recognition": {
+      "prompt": "“Положите яблоки в бумажный пакет.” Bu bağlamda «пакет» ne ifade ediyor?",
+      "distractors": [
+        "karton kutu",
+        "alışveriş sepeti"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«poşet» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Kasadan malları taşımak için büyük bir poşet iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Можно большой пакет, пожалуйста?",
+      "criterion": "Hedef ifade «пакет» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "82bfd6f4"
+  },
+  {
+    "id": "ru.pool-foundations-a2.receipt",
+    "language": "ru",
+    "lemma": "чек",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "plural": "че́ки",
+      "case": "без че́ка"
+    },
+    "band": "A2",
+    "meaning": "alışveriş fişi",
+    "example": "Вот ваш чек. Проверьте сумму.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Çoğul · че́ки. Hâl / edat · без че́ка.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "чек",
+    "collocations": [
+      "потеря́ть чек",
+      "прове́рить чек"
+    ],
+    "recognition": {
+      "prompt": "“Вот ваш чек. Проверьте сумму.” Bu bağlamda «чек» ne ifade ediyor?",
+      "distractors": [
+        "fiyat etiketi",
+        "banka kartı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«alışveriş fişi» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Satıcıya fişini bulamadığını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Не могу найти чек.",
+      "criterion": "Hedef ifade «чек» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "cd66e912"
+  },
+  {
+    "id": "ru.pool-foundations-a2.trip",
+    "language": "ru",
+    "lemma": "поездка",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animate": "cansız",
+      "plural": "пое́здки",
+      "case": "пое́здка в + belirtme"
+    },
+    "band": "A2",
+    "meaning": "yolculuk",
+    "example": "Поездка в город заняла час.",
+    "usage": "Cinsiyet · dişil. Canlılık · cansız. Çoğul · пое́здки. Hâl / edat · пое́здка в + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "пое́здка",
+    "collocations": [
+      "по́сле пое́здки",
+      "пое́здка на по́езде"
+    ],
+    "recognition": {
+      "prompt": "“Поездка в город заняла час.” Bu bağlamda «поездка» ne ifade ediyor?",
+      "distractors": [
+        "gezinti molası",
+        "aktarma"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«yolculuk» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına trenle yolculuğun iki saat sürdüğünü yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Поездка на поезде заняла два часа.",
+      "criterion": "Hedef ifade «поездка» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "4ee6537d"
+  },
+  {
+    "id": "ru.pool-foundations-a2.lock",
+    "language": "ru",
+    "lemma": "замок",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animate": "cansız",
+      "plural": "замки́",
+      "case": "ключ от замка́"
+    },
+    "band": "A2",
+    "meaning": "kapı kilidi",
+    "example": "Этот ключ не подходит к замку.",
+    "usage": "Cinsiyet · eril. Canlılık · cansız. Çoğul · замки́. Hâl / edat · ключ от замка́.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "замо́к",
+    "collocations": [
+      "откры́ть замо́к",
+      "ключ от замка́"
+    ],
+    "recognition": {
+      "prompt": "“Этот ключ не подходит к замку.” Bu bağlamda «замок» ne ifade ediyor?",
+      "distractors": [
+        "kapı zili",
+        "kapı kolu"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«kapı kilidi» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev sahibine kapı kilidinin bozulduğunu bildir. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Замок на входной двери сломался.",
+      "criterion": "Hedef ifade «замок» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "78da6d62"
+  },
+  {
+    "id": "ru.pool-foundations-a2.waiting-time",
+    "language": "ru",
+    "lemma": "время ожидания",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "nötr baş isim время",
+      "case": "вре́мени ожида́ния"
+    },
+    "band": "A2",
+    "meaning": "bekleme süresi",
+    "example": "Время ожидания у врача — около двадцати минут.",
+    "usage": "Cinsiyet · nötr baş isim время. Hâl / edat · вре́мени ожида́ния.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Hizmet ve randevu",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "вре́мя ожида́ния",
+    "collocations": [
+      "сократи́ть вре́мя ожида́ния",
+      "сре́днее вре́мя ожида́ния"
+    ],
+    "recognition": {
+      "prompt": "“Время ожидания у врача — около двадцати минут.” Bu bağlamda «время ожидания» ne ifade ediyor?",
+      "distractors": [
+        "görüşme süresi",
+        "açılış saati"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bekleme süresi» için Rusça karşılığı yaz. İsim öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Bir telefon hattında tahmini bekleme süresini sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Какое сейчас время ожидания на линии?",
+      "criterion": "Hedef ifade «время ожидания» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "6530a21b"
+  },
+  {
+    "id": "ru.pool-foundations-a2.round-trip-ticket",
+    "language": "ru",
+    "lemma": "билет туда и обратно",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "eril baş isim билет",
+      "plural": "биле́ты туда́ и обра́тно"
+    },
+    "band": "A2",
+    "meaning": "gidiş dönüş bileti",
+    "example": "Я купил билет туда и обратно на субботу.",
+    "usage": "Cinsiyet · eril baş isim билет. Çoğul · биле́ты туда́ и обра́тно.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "биле́т туда́ и обра́тно",
+    "collocations": [
+      "купи́ть биле́т туда́ и обра́тно",
+      "це́на биле́та туда́ и обра́тно"
+    ],
+    "recognition": {
+      "prompt": "“Я купил билет туда и обратно на субботу.” Bu bağlamda «билет туда и обратно» ne ifade ediyor?",
+      "distractors": [
+        "tek yön bileti",
+        "haftalık ulaşım kartı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«gidiş dönüş bileti» için Rusça karşılığı yaz. İsim öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Gişeden pazar günü için gidiş dönüş bileti iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Дайте, пожалуйста, билет туда и обратно на воскресенье.",
+      "criterion": "Hedef ifade «билет туда и обратно» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "25328c02"
+  },
+  {
+    "id": "ru.pool-foundations-a2.bus-route",
+    "language": "ru",
+    "lemma": "автобусный маршрут",
+    "partOfSpeech": "isim öbeği",
+    "forms": {
+      "gender": "eril baş isim маршрут",
+      "plural": "авто́бусные маршру́ты"
+    },
+    "band": "A2",
+    "meaning": "otobüs güzergâhı",
+    "example": "Этот автобусный маршрут проходит через центр.",
+    "usage": "Cinsiyet · eril baş isim маршрут. Çoğul · авто́бусные маршру́ты.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "авто́бусный маршру́т",
+    "collocations": [
+      "но́вый авто́бусный маршру́т",
+      "ка́рта авто́бусных маршру́тов"
+    ],
+    "recognition": {
+      "prompt": "“Этот автобусный маршрут проходит через центр.” Bu bağlamda «автобусный маршрут» ne ifade ediyor?",
+      "distractors": [
+        "bilet bölgesi",
+        "otobüs saati"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«otobüs güzergâhı» için Rusça karşılığı yaz. İsim öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Turizm bürosuna havaalanına giden bir otobüs güzergâhı olup olmadığını sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Есть автобусный маршрут до аэропорта?",
+      "criterion": "Hedef ifade «автобусный маршрут» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "de01b865"
+  },
+  {
+    "id": "ru.pool-foundations-a2.loan",
+    "language": "ru",
+    "lemma": "одолжить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "ода́лживать",
+      "person": "я одолжу́, ты одолжи́шь",
+      "case": "одолжить кому что"
+    },
+    "band": "A2",
+    "meaning": "ödünç vermek",
+    "example": "Я одолжила соседке зонт до вечера.",
+    "usage": "Görünüş · bitmiş. Görünüş eşi · ода́лживать. Kişi çekimi · я одолжу́, ты одолжи́шь. Hâl / edat · одолжить кому что.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Gündelik iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "одолжи́ть",
+    "collocations": [
+      "одолжи́ть дру́гу кни́гу",
+      "одолжи́ть зонт"
+    ],
+    "recognition": {
+      "prompt": "“Я одолжила соседке зонт до вечера.” Bu bağlamda «одолжить» ne ifade ediyor?",
+      "distractors": [
+        "ödünç almak",
+        "satmak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«ödünç vermek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına cumaya kadar kitabını ödünç verebileceğini yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Я могу одолжить тебе книгу до пятницы.",
+      "criterion": "Hedef ifade «одолжить» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "8761ff69"
+  },
+  {
+    "id": "ru.pool-foundations-a2.put",
+    "language": "ru",
+    "lemma": "положить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "класть",
+      "person": "я положу́, ты поло́жишь",
+      "case": "положить что куда"
+    },
+    "band": "A2",
+    "meaning": "bir şeyi bir yere koymak",
+    "example": "Я положил ключи в верхний ящик.",
+    "usage": "Görünüş · bitmiş. Görünüş eşi · класть. Kişi çekimi · я положу́, ты поло́жишь. Hâl / edat · положить что куда.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "положи́ть",
+    "collocations": [
+      "положи́ть в су́мку",
+      "положи́ть на стол"
+    ],
+    "recognition": {
+      "prompt": "“Я положил ключи в верхний ящик.” Bu bağlamda «положить» ne ifade ediyor?",
+      "distractors": [
+        "yerinden almak",
+        "bir yere asmak"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«bir şeyi bir yere koymak» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşından mektubu masanın üstüne koymasını iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Положи письмо на стол, пожалуйста.",
+      "criterion": "Hedef ifade «положить» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "4d688d75"
+  },
+  {
+    "id": "ru.pool-foundations-a2.look-for",
+    "language": "ru",
+    "lemma": "искать",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmemiş",
+      "pair": "найти́ (aramayı başarıyla sonuçlandırmak)",
+      "person": "я ищу́, ты и́щешь",
+      "case": "искать + belirtme"
+    },
+    "band": "A2",
+    "meaning": "aramak",
+    "example": "Я ищу ближайшую аптеку.",
+    "usage": "Görünüş · bitmemiş. Görünüş eşi · найти́ (aramayı başarıyla sonuçlandırmak). Kişi çekimi · я ищу́, ты и́щешь. Hâl / edat · искать + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "иска́ть",
+    "collocations": [
+      "иска́ть о́стано́вку",
+      "иска́ть ключи́"
+    ],
+    "recognition": {
+      "prompt": "“Я ищу ближайшую аптеку.” Bu bağlamda «искать» ne ifade ediyor?",
+      "distractors": [
+        "geçmek",
+        "bulmak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«aramak» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Bir yayaya otobüs durağını aradığını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Я ищу автобусную остановку.",
+      "criterion": "Hedef ifade «искать» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "f4ead654"
+  },
+  {
+    "id": "ru.pool-foundations-a2.pay",
+    "language": "ru",
+    "lemma": "платить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmemiş",
+      "pair": "заплати́ть",
+      "person": "я плачу́, ты пла́тишь",
+      "case": "платить за + belirtme"
+    },
+    "band": "A2",
+    "meaning": "ödemek",
+    "example": "В этом кафе можно платить картой.",
+    "usage": "Görünüş · bitmemiş. Görünüş eşi · заплати́ть. Kişi çekimi · я плачу́, ты пла́тишь. Hâl / edat · платить за + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "плати́ть",
+    "collocations": [
+      "плати́ть ка́ртой",
+      "плати́ть за прое́зд"
+    ],
+    "recognition": {
+      "prompt": "“В этом кафе можно платить картой.” Bu bağlamda «платить» ne ifade ediyor?",
+      "distractors": [
+        "para üstü almak",
+        "indirim istemek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«ödemek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Bir gişede nakit ödeyip ödeyemeyeceğini sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Можно платить наличными?",
+      "criterion": "Hedef ifade «платить» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "ad45d07c"
+  },
+  {
+    "id": "ru.pool-foundations-a2.weigh",
+    "language": "ru",
+    "lemma": "взвесить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "взве́шивать",
+      "person": "я взве́шу, ты взве́сишь",
+      "case": "взвесить + belirtme"
+    },
+    "band": "A2",
+    "meaning": "tartmak",
+    "example": "На стойке нужно взвесить багаж.",
+    "usage": "Görünüş · bitmiş. Görünüş eşi · взве́шивать. Kişi çekimi · я взве́шу, ты взве́сишь. Hâl / edat · взвесить + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "взве́сить",
+    "collocations": [
+      "взве́сить про́дукты",
+      "взве́сить чемода́н"
+    ],
+    "recognition": {
+      "prompt": "“На стойке нужно взвесить багаж.” Bu bağlamda «взвесить» ne ifade ediyor?",
+      "distractors": [
+        "saymak",
+        "paketlemek"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«tartmak» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Pazarcıdan elmaları tartmasını iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Взвесьте, пожалуйста, эти яблоки.",
+      "criterion": "Hedef ifade «взвесить» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "db897527"
+  },
+  {
+    "id": "ru.pool-foundations-a2.to-change-at",
+    "language": "ru",
+    "lemma": "пересесть на",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "переса́живаться на",
+      "person": "я переся́ду, ты переся́дешь",
+      "case": "на + belirtme"
+    },
+    "band": "A2",
+    "meaning": "başka bir araca aktarma yapmak",
+    "example": "У вокзала нужно пересесть на автобус.",
+    "usage": "Görünüş · bitmiş. Görünüş eşi · переса́живаться на. Kişi çekimi · я переся́ду, ты переся́дешь. Hâl / edat · на + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "пересе́сть на",
+    "collocations": [
+      "пересе́сть на трамва́й",
+      "пересе́сть на авто́бус"
+    ],
+    "recognition": {
+      "prompt": "“У вокзала нужно пересесть на автобус.” Bu bağlamda «пересесть на» ne ifade ediyor?",
+      "distractors": [
+        "araçtan inip yürümek",
+        "aynı araçta kalmak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«başka bir araca aktarma yapmak» için Rusça karşılığı yaz. Fiil öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına merkezde tramvaya aktarma yapacağınızı yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "В центре мы пересядем на трамвай.",
+      "criterion": "Hedef ifade «пересесть на» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "c02bee25"
+  },
+  {
+    "id": "ru.pool-foundations-a2.free-seat-request",
+    "language": "ru",
+    "lemma": "занять место",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "занима́ть ме́сто",
+      "person": "я займу́, ты займёшь",
+      "case": "занять + belirtme"
+    },
+    "band": "A2",
+    "meaning": "bir koltuğa geçip o yeri almak",
+    "example": "Можно занять место у окна?",
+    "usage": "Görünüş · bitmiş. Görünüş eşi · занима́ть ме́сто. Kişi çekimi · я займу́, ты займёшь. Hâl / edat · занять + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "заня́ть ме́сто",
+    "collocations": [
+      "заня́ть ме́сто у окна́",
+      "заня́ть ме́сто в пе́рвом ряду́"
+    ],
+    "recognition": {
+      "prompt": "“Можно занять место у окна?” Bu bağlamda «занять место» ne ifade ediyor?",
+      "distractors": [
+        "koltuğu boşaltmak",
+        "koltuk değiştirmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir koltuğa geçip o yeri almak» için Rusça karşılığı yaz. Fiil öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Trende birinin yanındaki boş yere oturmak için izin iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Можно занять это место?",
+      "criterion": "Hedef ifade «занять место» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "c303d317"
+  },
+  {
+    "id": "ru.pool-foundations-a2.wide",
+    "language": "ru",
+    "lemma": "широкий",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "agreement": "широ́кая, широ́кое, широ́кие",
+      "degree": "ши́ре"
+    },
+    "band": "A2",
+    "meaning": "geniş, eni büyük",
+    "example": "Здесь широкий проход. Коляска проедет.",
+    "usage": "Uyum · широ́кая, широ́кое, широ́кие. Karşılaştırma · ши́ре.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "широ́кий",
+    "collocations": [
+      "широ́кий прохо́д",
+      "широ́кое окно́"
+    ],
+    "recognition": {
+      "prompt": "“Здесь широкий проход. Коляска проедет.” Bu bağlamda «широкий» ne ifade ediyor?",
+      "distractors": [
+        "dar",
+        "düz"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«geniş, eni büyük» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına bu odanın geniş bir penceresi olduğunu yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "В этой комнате широкое окно.",
+      "criterion": "Hedef ifade «широкий» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "fe523e00"
+  },
+  {
+    "id": "ru.pool-foundations-a2.cheap",
+    "language": "ru",
+    "lemma": "дешёвый",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "agreement": "дешёвая, дешёвое, дешёвые",
+      "degree": "деше́вле"
+    },
+    "band": "A2",
+    "meaning": "ucuz",
+    "example": "Это дешёвый билет на утренний поезд.",
+    "usage": "Uyum · дешёвая, дешёвое, дешёвые. Karşılaştırma · деше́вле.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "дешёвый",
+    "collocations": [
+      "дешёвый биле́т",
+      "дешёвая су́мка"
+    ],
+    "recognition": {
+      "prompt": "“Это дешёвый билет на утренний поезд.” Bu bağlamda «дешёвый» ne ifade ediyor?",
+      "distractors": [
+        "ücretsiz",
+        "pahalı"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«ucuz» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir mağazada daha ucuz bir çanta olup olmadığını sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Есть сумка дешевле?",
+      "criterion": "Hedef ifade «дешёвый» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "f60d3c06"
+  },
+  {
+    "id": "ru.pool-foundations-a2.convenient",
+    "language": "ru",
+    "lemma": "удобный",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "agreement": "удо́бная, удо́бное, удо́бные",
+      "degree": "удо́бнее"
+    },
+    "band": "A2",
+    "meaning": "uygun veya rahat",
+    "example": "Это удобное время для звонка.",
+    "usage": "Uyum · удо́бная, удо́бное, удо́бные. Karşılaştırma · удо́бнее.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Hizmet ve randevu",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "удо́бный",
+    "collocations": [
+      "удо́бное вре́мя",
+      "удо́бное ме́сто"
+    ],
+    "recognition": {
+      "prompt": "“Это удобное время для звонка.” Bu bağlamda «удобный» ne ifade ediyor?",
+      "distractors": [
+        "gerekli",
+        "erken"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«uygun veya rahat» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir klinik görevlisine daha uygun bir saat olup olmadığını sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Есть более удобное время для приёма?",
+      "criterion": "Hedef ifade «удобный» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "ee0a7a02"
+  },
+  {
+    "id": "ru.pool-foundations-a2.on-foot",
+    "language": "ru",
+    "lemma": "пешком",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "valency": "идти / ходить + пешком"
+    },
+    "band": "A2",
+    "meaning": "yürüyerek",
+    "example": "Я хожу на работу пешком.",
+    "usage": "Kullanım · идти / ходить + пешком.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "пешко́м",
+    "collocations": [
+      "идти́ пешко́м",
+      "дойти́ пешко́м"
+    ],
+    "recognition": {
+      "prompt": "“Я хожу на работу пешком.” Bu bağlamda «пешком» ne ifade ediyor?",
+      "distractors": [
+        "otobüsle",
+        "bisikletle"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«yürüyerek» için Rusça karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına istasyondan otele yürüyerek gidebileceğinizi söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Мы можем дойти до гостиницы пешком.",
+      "criterion": "Hedef ifade «пешком» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "de8fd247"
+  },
+  {
+    "id": "ru.pool-foundations-a2.soon",
+    "language": "ru",
+    "lemma": "скоро",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "valency": "gelecekte yakın zaman bildirir"
+    },
+    "band": "A2",
+    "meaning": "yakında, kısa süre sonra",
+    "example": "Поезд скоро отправится.",
+    "usage": "Kullanım · gelecekte yakın zaman bildirir.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ско́ро",
+    "collocations": [
+      "ско́ро прийти́",
+      "ско́ро уви́деться"
+    ],
+    "recognition": {
+      "prompt": "“Поезд скоро отправится.” Bu bağlamda «скоро» ne ifade ediyor?",
+      "distractors": [
+        "zamanında",
+        "çoktan"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«yakında, kısa süre sonra» için Rusça karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Bir arkadaşına kısa süre sonra eve döneceğini yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Я скоро вернусь домой.",
+      "criterion": "Hedef ifade «скоро» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "2caa459b"
+  },
+  {
+    "id": "ru.pool-foundations-a2.do-you-have-a-smaller-one",
+    "language": "ru",
+    "lemma": "У вас есть поменьше?",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "satıcıya kibarca daha küçük boy sorma",
+      "valency": "поменьше karşılaştırma bildirir, eşya bağlamdan anlaşılır"
+    },
+    "band": "A2",
+    "meaning": "Daha küçüğü var mı?",
+    "example": "Эта коробка слишком большая. У вас есть поменьше?",
+    "usage": "Hitap / kullanım · satıcıya kibarca daha küçük boy sorma. Kullanım · поменьше karşılaştırma bildirir, eşya bağlamdan anlaşılır.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "У вас есть поме́ньше?",
+    "collocations": [
+      "Извини́те, у вас есть поме́ньше?",
+      "А у вас есть поме́ньше?"
+    ],
+    "recognition": {
+      "prompt": "“Эта коробка слишком большая. У вас есть поменьше?” Bu bağlamda «У вас есть поменьше?» ne ifade ediyor?",
+      "distractors": [
+        "Aynısı başka renkte var mı?",
+        "Bir tane daha var mı?"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«Daha küçüğü var mı?» için Rusça karşılığı yaz. Sözlü iletişim kalıbını yaz."
+    },
+    "use": {
+      "prompt": "Mağazada büyük gelen bir valizi gösterip daha küçüğünü sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Этот чемодан слишком большой. У вас есть поменьше?",
+      "criterion": "Hedef ifade «У вас есть поменьше?» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "8e98a2e3"
+  },
+  {
+    "id": "ru.pool-foundations-a2.could-you-repeat",
+    "language": "ru",
+    "lemma": "Повторите, пожалуйста",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "kibar veya çoğul hitap",
+      "valency": "повторить + belirtme"
+    },
+    "band": "A2",
+    "meaning": "Lütfen tekrar edin",
+    "example": "Я не расслышала номер. Повторите, пожалуйста.",
+    "usage": "Hitap / kullanım · kibar veya çoğul hitap. Kullanım · повторить + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Gündelik iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "Повтори́те, пожа́луйста",
+    "collocations": [
+      "Повтори́те, пожа́луйста, но́мер.",
+      "Ещё раз повтори́те, пожа́луйста."
+    ],
+    "recognition": {
+      "prompt": "“Я не расслышала номер. Повторите, пожалуйста.” Bu bağlamda «Повторите, пожалуйста» ne ifade ediyor?",
+      "distractors": [
+        "Lütfen biraz bekleyin",
+        "Lütfen daha yavaş konuşun"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«Lütfen tekrar edin» için Rusça karşılığı yaz. Sözlü iletişim kalıbını yaz."
+    },
+    "use": {
+      "prompt": "Telefonla adresi duyamadın. Yeniden söylenmesini iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Повторите, пожалуйста, адрес.",
+      "criterion": "Hedef ifade «Повторите, пожалуйста» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "40e23bbc"
+  }
+]

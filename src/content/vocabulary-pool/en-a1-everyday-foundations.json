@@ -1,0 +1,1167 @@
+[
+  {
+    "id": "en.pool-foundations-a1.kitchen",
+    "language": "en",
+    "lemma": "kitchen",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılabilir",
+      "plural": "kitchens"
+    },
+    "band": "A1",
+    "meaning": "mutfak",
+    "example": "Our kitchen has a small window.",
+    "usage": "Sayılabilirlik · sayılabilir. Çoğul · kitchens.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈkɪtʃɪn",
+    "collocations": [
+      "a small kitchen",
+      "clean the kitchen"
+    ],
+    "recognition": {
+      "prompt": "“Our kitchen has a small window.” Bu bağlamda «kitchen» ne ifade ediyor?",
+      "distractors": [
+        "banyo",
+        "oturma odası"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«mutfak» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşına tabakların hangi odada olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "The plates are in the kitchen.",
+      "criterion": "Hedef ifade «kitchen» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "20372f38"
+  },
+  {
+    "id": "en.pool-foundations-a1.towel",
+    "language": "en",
+    "lemma": "towel",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılabilir",
+      "plural": "towels"
+    },
+    "band": "A1",
+    "meaning": "havlu",
+    "example": "There is a clean towel beside the bath.",
+    "usage": "Sayılabilirlik · sayılabilir. Çoğul · towels.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈtaʊəl",
+    "collocations": [
+      "a wet towel",
+      "hang up a towel"
+    ],
+    "recognition": {
+      "prompt": "“There is a clean towel beside the bath.” Bu bağlamda «towel» ne ifade ediyor?",
+      "distractors": [
+        "banyo paspası",
+        "yastık kılıfı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«havlu» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Spor salonu görevlisinden duş için temiz bir havlu iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Could I have a clean towel for the shower?",
+      "criterion": "Hedef ifade «towel» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "36073c6d"
+  },
+  {
+    "id": "en.pool-foundations-a1.pillow",
+    "language": "en",
+    "lemma": "pillow",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılabilir",
+      "plural": "pillows"
+    },
+    "band": "A1",
+    "meaning": "yastık",
+    "example": "The pillow on this bed is soft.",
+    "usage": "Sayılabilirlik · sayılabilir. Çoğul · pillows.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈpɪləʊ",
+    "collocations": [
+      "a soft pillow",
+      "an extra pillow"
+    ],
+    "recognition": {
+      "prompt": "“The pillow on this bed is soft.” Bu bağlamda «pillow» ne ifade ediyor?",
+      "distractors": [
+        "battaniye",
+        "çarşaf"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«yastık» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Otelde yatağın için bir tane daha yastık iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Can I have another pillow for the bed?",
+      "criterion": "Hedef ifade «pillow» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "378616d5"
+  },
+  {
+    "id": "en.pool-foundations-a1.mirror",
+    "language": "en",
+    "lemma": "mirror",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılabilir",
+      "plural": "mirrors"
+    },
+    "band": "A1",
+    "meaning": "ayna",
+    "example": "Sam looks in the mirror before leaving.",
+    "usage": "Sayılabilirlik · sayılabilir. Çoğul · mirrors.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈmɪrə",
+    "collocations": [
+      "a bathroom mirror",
+      "look in the mirror"
+    ],
+    "recognition": {
+      "prompt": "“Sam looks in the mirror before leaving.” Bu bağlamda «mirror» ne ifade ediyor?",
+      "distractors": [
+        "pencere",
+        "resim çerçevesi"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«ayna» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Yeni evinde koridorda bir ayna olduğunu yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "There is a mirror in the hall.",
+      "criterion": "Hedef ifade «mirror» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "a5e499d4"
+  },
+  {
+    "id": "en.pool-foundations-a1.stairs",
+    "language": "en",
+    "lemma": "stairs",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "bu kullanımda çoğul",
+      "case": "go up/down the stairs"
+    },
+    "band": "A1",
+    "meaning": "merdiven basamakları",
+    "example": "Take the stairs to the first floor.",
+    "usage": "Sayılabilirlik · bu kullanımda çoğul. Hâl / edat · go up/down the stairs.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "steəz",
+    "collocations": [
+      "go up the stairs",
+      "walk down the stairs"
+    ],
+    "recognition": {
+      "prompt": "“Take the stairs to the first floor.” Bu bağlamda «stairs» ne ifade ediyor?",
+      "distractors": [
+        "asansör",
+        "koridor"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«merdiven basamakları» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev sahibine merdivenleri kullanacağını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "I'll take the stairs to the second floor.",
+      "criterion": "Hedef ifade «stairs» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "f2d16e4a"
+  },
+  {
+    "id": "en.pool-foundations-a1.bread",
+    "language": "en",
+    "lemma": "bread",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılamaz",
+      "valency": "a loaf of bread, a piece of bread"
+    },
+    "band": "A1",
+    "meaning": "ekmek",
+    "example": "I buy bread at the bakery in the morning.",
+    "usage": "Sayılabilirlik · sayılamaz. Kullanım · a loaf of bread, a piece of bread.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "bred",
+    "collocations": [
+      "fresh bread",
+      "a slice of bread"
+    ],
+    "recognition": {
+      "prompt": "“I buy bread at the bakery in the morning.” Bu bağlamda «bread» ne ifade ediyor?",
+      "distractors": [
+        "un",
+        "tereyağı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«ekmek» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşına çorbayla yenmek üzere ekmek almasını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Can you buy some bread to have with the soup?",
+      "criterion": "Hedef ifade «bread» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "d9d1b32f"
+  },
+  {
+    "id": "en.pool-foundations-a1.sugar",
+    "language": "en",
+    "lemma": "sugar",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "bu gıda anlamında sayılamaz",
+      "valency": "a spoonful of sugar"
+    },
+    "band": "A1",
+    "meaning": "şeker",
+    "example": "I put one spoonful of sugar in my tea.",
+    "usage": "Sayılabilirlik · bu gıda anlamında sayılamaz. Kullanım · a spoonful of sugar.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "ˈʃʊɡə",
+    "collocations": [
+      "brown sugar",
+      "add sugar"
+    ],
+    "recognition": {
+      "prompt": "“I put one spoonful of sugar in my tea.” Bu bağlamda «sugar» ne ifade ediyor?",
+      "distractors": [
+        "tuz",
+        "tarçın"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«şeker» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir kafede kahvene şeker istemediğini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "No sugar in my coffee, please.",
+      "criterion": "Hedef ifade «sugar» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "a31bddb9"
+  },
+  {
+    "id": "en.pool-foundations-a1.ticket",
+    "language": "en",
+    "lemma": "ticket",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılabilir",
+      "plural": "tickets"
+    },
+    "band": "A1",
+    "meaning": "bilet",
+    "example": "I bought a ticket at the station.",
+    "usage": "Sayılabilirlik · sayılabilir. Çoğul · tickets.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "ˈtɪkɪt",
+    "collocations": [
+      "buy a ticket",
+      "show your ticket"
+    ],
+    "recognition": {
+      "prompt": "“I bought a ticket at the station.” Bu bağlamda «ticket» ne ifade ediyor?",
+      "distractors": [
+        "seyahat kartı",
+        "yol haritası"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bilet» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Otobüs şoföründen iki bilet iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Two tickets, please.",
+      "criterion": "Hedef ifade «ticket» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "2c1d23db"
+  },
+  {
+    "id": "en.pool-foundations-a1.map",
+    "language": "en",
+    "lemma": "map",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılabilir",
+      "plural": "maps"
+    },
+    "band": "A1",
+    "meaning": "harita",
+    "example": "The map shows the streets near the hotel.",
+    "usage": "Sayılabilirlik · sayılabilir. Çoğul · maps.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "mæp",
+    "collocations": [
+      "a city map",
+      "look at a map"
+    ],
+    "recognition": {
+      "prompt": "“The map shows the streets near the hotel.” Bu bağlamda «map» ne ifade ediyor?",
+      "distractors": [
+        "yol levhası",
+        "saat çizelgesi"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«harita» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Turizm bürosundan şehir haritası iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Can I have a map of the city?",
+      "criterion": "Hedef ifade «map» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "c12b43f5"
+  },
+  {
+    "id": "en.pool-foundations-a1.key",
+    "language": "en",
+    "lemma": "key",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılabilir",
+      "plural": "keys"
+    },
+    "band": "A1",
+    "meaning": "anahtar",
+    "example": "Put the key on the table when you come in.",
+    "usage": "Sayılabilirlik · sayılabilir. Çoğul · keys.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "kiː",
+    "collocations": [
+      "a house key",
+      "lose a key"
+    ],
+    "recognition": {
+      "prompt": "“Put the key on the table when you come in.” Bu bağlamda «key» ne ifade ediyor?",
+      "distractors": [
+        "kapı kolu",
+        "kilit"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«anahtar» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Birine ev anahtarının çantanda olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "My house key is in my bag.",
+      "criterion": "Hedef ifade «key» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "9063698"
+  },
+  {
+    "id": "en.pool-foundations-a1.wash",
+    "language": "en",
+    "lemma": "wash",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "washes",
+      "past": "washed",
+      "participle": "washed",
+      "valency": "wash + nesne"
+    },
+    "band": "A1",
+    "meaning": "yıkamak",
+    "example": "I wash my hands before dinner.",
+    "usage": "Üçüncü tekil · washes. Geçmiş · washed. Ortaç · washed. Kullanım · wash + nesne.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "wɒʃ",
+    "collocations": [
+      "wash your hands",
+      "wash the dishes"
+    ],
+    "recognition": {
+      "prompt": "“I wash my hands before dinner.” Bu bağlamda «wash» ne ifade ediyor?",
+      "distractors": [
+        "kurulamak",
+        "taramak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«yıkamak» için İngilizce karşılığı yaz. Fiili yalın biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Mutfakta bir çocuğa elmayı yemeden yıkamasını söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Wash the apple before you eat it.",
+      "criterion": "Hedef ifade «wash» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "4063a4a"
+  },
+  {
+    "id": "en.pool-foundations-a1.choose",
+    "language": "en",
+    "lemma": "choose",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "chooses",
+      "past": "chose",
+      "participle": "chosen",
+      "valency": "choose + nesne veya choose between"
+    },
+    "band": "A1",
+    "meaning": "seçmek",
+    "example": "You can choose a red bag or a blue one.",
+    "usage": "Üçüncü tekil · chooses. Geçmiş · chose. Ortaç · chosen. Kullanım · choose + nesne veya choose between.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "tʃuːz",
+    "collocations": [
+      "choose a colour",
+      "choose between two things"
+    ],
+    "recognition": {
+      "prompt": "“You can choose a red bag or a blue one.” Bu bağlamda «choose» ne ifade ediyor?",
+      "distractors": [
+        "değiştirmek",
+        "paketlemek"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«seçmek» için İngilizce karşılığı yaz. Fiili yalın biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına iki pasta arasından birini seçmesini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Choose one of these two cakes.",
+      "criterion": "Hedef ifade «choose» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "d815ee8b"
+  },
+  {
+    "id": "en.pool-foundations-a1.carry",
+    "language": "en",
+    "lemma": "carry",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "carries",
+      "past": "carried",
+      "participle": "carried",
+      "valency": "carry + nesne"
+    },
+    "band": "A1",
+    "meaning": "taşımak",
+    "example": "I carry my laptop to class in this bag.",
+    "usage": "Üçüncü tekil · carries. Geçmiş · carried. Ortaç · carried. Kullanım · carry + nesne.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈkæri",
+    "collocations": [
+      "carry a bag",
+      "carry a box"
+    ],
+    "recognition": {
+      "prompt": "“I carry my laptop to class in this bag.” Bu bağlamda «carry» ne ifade ediyor?",
+      "distractors": [
+        "göndermek",
+        "ödünç vermek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«taşımak» için İngilizce karşılığı yaz. Fiili yalın biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir komşuya kutuyu kapıya kadar taşıyabileceğini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "I can carry the box to your door.",
+      "criterion": "Hedef ifade «carry» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "1b199896"
+  },
+  {
+    "id": "en.pool-foundations-a1.close",
+    "language": "en",
+    "lemma": "close",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "closes",
+      "past": "closed",
+      "participle": "closed",
+      "valency": "close + nesne"
+    },
+    "band": "A1",
+    "meaning": "kapatmak",
+    "example": "Please close the door when you leave.",
+    "usage": "Üçüncü tekil · closes. Geçmiş · closed. Ortaç · closed. Kullanım · close + nesne.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "kləʊz",
+    "collocations": [
+      "close the door",
+      "close the window"
+    ],
+    "recognition": {
+      "prompt": "“Please close the door when you leave.” Bu bağlamda «close» ne ifade ediyor?",
+      "distractors": [
+        "kilitlemek",
+        "itmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«kapatmak» için İngilizce karşılığı yaz. Fiili yalın biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "İçeri yağmur girdiğini görüyorsun. Birinden pencereyi kapatmasını iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Could you close the window, please?",
+      "criterion": "Hedef ifade «close» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "b571ef4c"
+  },
+  {
+    "id": "en.pool-foundations-a1.wait",
+    "language": "en",
+    "lemma": "wait",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "waits",
+      "past": "waited",
+      "participle": "waited",
+      "valency": "wait for + kişi veya nesne"
+    },
+    "band": "A1",
+    "meaning": "beklemek",
+    "example": "We wait here for the bus every morning.",
+    "usage": "Üçüncü tekil · waits. Geçmiş · waited. Ortaç · waited. Kullanım · wait for + kişi veya nesne.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "weɪt",
+    "collocations": [
+      "wait for the bus",
+      "wait outside"
+    ],
+    "recognition": {
+      "prompt": "“We wait here for the bus every morning.” Bu bağlamda «wait» ne ifade ediyor?",
+      "distractors": [
+        "yolculuk etmek",
+        "sıra almak"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«beklemek» için İngilizce karşılığı yaz. Fiili yalın biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Gezi arkadaşına otel girişinde onu beklediğini yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "I'm waiting for you at the hotel entrance.",
+      "criterion": "Hedef ifade «wait» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "2ffe28ac"
+  },
+  {
+    "id": "en.pool-foundations-a1.bring",
+    "language": "en",
+    "lemma": "bring",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "brings",
+      "past": "brought",
+      "participle": "brought",
+      "valency": "bring + nesne (+ to + hedef)"
+    },
+    "band": "A1",
+    "meaning": "getirmek",
+    "example": "Please bring a chair to the kitchen.",
+    "usage": "Üçüncü tekil · brings. Geçmiş · brought. Ortaç · brought. Kullanım · bring + nesne (+ to + hedef).",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Gündelik iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "brɪŋ",
+    "collocations": [
+      "bring a chair",
+      "bring something to a meeting"
+    ],
+    "recognition": {
+      "prompt": "“Please bring a chair to the kitchen.” Bu bağlamda «bring» ne ifade ediyor?",
+      "distractors": [
+        "götürmek",
+        "satın almak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«getirmek» için İngilizce karşılığı yaz. Fiili yalın biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşından buluşmaya bir bardak getirmesini iste. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Can you bring a glass to the picnic?",
+      "criterion": "Hedef ifade «bring» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "f34cb3b4"
+  },
+  {
+    "id": "en.pool-foundations-a1.clean",
+    "language": "en",
+    "lemma": "clean",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "degree": "cleaner, cleanest",
+      "valency": "clean + isim veya be clean"
+    },
+    "band": "A1",
+    "meaning": "temiz",
+    "example": "These cups are clean. Take one.",
+    "usage": "Karşılaştırma · cleaner, cleanest. Kullanım · clean + isim veya be clean.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "kliːn",
+    "collocations": [
+      "a clean plate",
+      "a clean room"
+    ],
+    "recognition": {
+      "prompt": "“These cups are clean. Take one.” Bu bağlamda «clean» ne ifade ediyor?",
+      "distractors": [
+        "kuru",
+        "boş"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«temiz» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ev arkadaşına masadaki tabakların temiz olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "The plates on the table are clean.",
+      "criterion": "Hedef ifade «clean» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "742378fb"
+  },
+  {
+    "id": "en.pool-foundations-a1.empty",
+    "language": "en",
+    "lemma": "empty",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "degree": "emptier, emptiest",
+      "valency": "empty + isim veya be empty"
+    },
+    "band": "A1",
+    "meaning": "boş",
+    "example": "The glass is empty. Do you want more water?",
+    "usage": "Karşılaştırma · emptier, emptiest. Kullanım · empty + isim veya be empty.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ev ve günlük ihtiyaçlar",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈempti",
+    "collocations": [
+      "an empty bottle",
+      "an empty seat"
+    ],
+    "recognition": {
+      "prompt": "“The glass is empty. Do you want more water?” Bu bağlamda «empty» ne ifade ediyor?",
+      "distractors": [
+        "kirli",
+        "kırık"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«boş» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına dolabın içindeki boş kutuyu kullanabileceğini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "You can use the empty box in the cupboard.",
+      "criterion": "Hedef ifade «empty» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "5eb4a56a"
+  },
+  {
+    "id": "en.pool-foundations-a1.ready",
+    "language": "en",
+    "lemma": "ready",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "valency": "ready for + isim, ready to + fiil"
+    },
+    "band": "A1",
+    "meaning": "hazır",
+    "example": "Dinner is ready, so please come to the table.",
+    "usage": "Kullanım · ready for + isim, ready to + fiil.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈredi",
+    "collocations": [
+      "ready to leave",
+      "ready for school"
+    ],
+    "recognition": {
+      "prompt": "“Dinner is ready, so please come to the table.” Bu bağlamda «ready» ne ifade ediyor?",
+      "distractors": [
+        "gecikmiş",
+        "sıcak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«hazır» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Telefonla servis görevlisine çıkmaya hazır olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "I'm ready to leave now.",
+      "criterion": "Hedef ifade «ready» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "b2f12dc1"
+  },
+  {
+    "id": "en.pool-foundations-a1.near",
+    "language": "en",
+    "lemma": "near",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "degree": "nearer, nearest",
+      "valency": "very near, quite near"
+    },
+    "band": "A1",
+    "meaning": "yakında, yakına",
+    "example": "The pharmacy is very near.",
+    "usage": "Karşılaştırma · nearer, nearest. Kullanım · very near, quite near.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Ulaşım ve yön",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "speaking"
+    ],
+    "pronunciation": "nɪə",
+    "collocations": [
+      "very near",
+      "quite near"
+    ],
+    "recognition": {
+      "prompt": "“The pharmacy is very near.” Bu bağlamda «near» ne ifade ediyor?",
+      "distractors": [
+        "dışarıda",
+        "uzakta"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«yakında, yakına» için İngilizce karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Bir ziyaretçiye otelin çok yakında olduğunu söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Your hotel is very near.",
+      "criterion": "Hedef ifade «near» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "7f22a804"
+  },
+  {
+    "id": "en.pool-foundations-a1.early",
+    "language": "en",
+    "lemma": "early",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "degree": "earlier, earliest",
+      "valency": "get up / arrive + early"
+    },
+    "band": "A1",
+    "meaning": "erken",
+    "example": "I get up early on workdays.",
+    "usage": "Karşılaştırma · earlier, earliest. Kullanım · get up / arrive + early.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈɜːli",
+    "collocations": [
+      "get up early",
+      "arrive early"
+    ],
+    "recognition": {
+      "prompt": "“I get up early on workdays.” Bu bağlamda «early» ne ifade ediyor?",
+      "distractors": [
+        "zamanında",
+        "geç"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«erken» için İngilizce karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Diş hekimi randevuna erken geleceğini yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "I'll arrive early for my appointment.",
+      "criterion": "Hedef ifade «early» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "2698c75b"
+  },
+  {
+    "id": "en.pool-foundations-a1.always",
+    "language": "en",
+    "lemma": "always",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "valency": "ana fiilden önce, be fiilinden sonra"
+    },
+    "band": "A1",
+    "meaning": "her zaman",
+    "example": "I always take the same bus to work.",
+    "usage": "Kullanım · ana fiilden önce, be fiilinden sonra.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈɔːlweɪz",
+    "collocations": [
+      "always take the bus",
+      "always be welcome"
+    ],
+    "recognition": {
+      "prompt": "“I always take the same bus to work.” Bu bağlamda «always» ne ifade ediyor?",
+      "distractors": [
+        "genellikle",
+        "ara sıra"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«her zaman» için İngilizce karşılığı yaz. Zarfı yaz."
+    },
+    "use": {
+      "prompt": "Eve dönerken her zaman kardeşini aradığını yaz. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "I always call my brother on my way home.",
+      "criterion": "Hedef ifade «always» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "42d5aa28"
+  },
+  {
+    "id": "en.pool-foundations-a1.how-much-is-it",
+    "language": "en",
+    "lemma": "How much is it?",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "gündelik fiyat sorusu",
+      "valency": "it ile daha önce gösterilen tek ürüne gönderim"
+    },
+    "band": "A1",
+    "meaning": "Fiyatı ne kadar?",
+    "example": "I like this hat. How much is it?",
+    "usage": "Hitap / kullanım · gündelik fiyat sorusu. Kullanım · it ile daha önce gösterilen tek ürüne gönderim.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Alışveriş ve yemek",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "haʊ mʌtʃ ɪz ɪt",
+    "collocations": [
+      "How much is it in total?",
+      "How much is it with delivery?"
+    ],
+    "recognition": {
+      "prompt": "“I like this hat. How much is it?” Bu bağlamda «How much is it?» ne ifade ediyor?",
+      "distractors": [
+        "Hangi renkte?",
+        "Bunu nerede bulabilirim?"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«Fiyatı ne kadar?» için İngilizce karşılığı yaz. Sözlü iletişim kalıbını yaz."
+    },
+    "use": {
+      "prompt": "Bir pazarda bir kupayı göster ve fiyatını sor. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "I like this cup. How much is it?",
+      "criterion": "Hedef ifade «How much is it?» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "42d836a8"
+  },
+  {
+    "id": "en.pool-foundations-a1.wait-a-minute",
+    "language": "en",
+    "lemma": "wait a minute",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "gündelik, please ile yumuşatılır",
+      "valency": "wait + a minute"
+    },
+    "band": "A1",
+    "meaning": "bir dakika bekle",
+    "example": "Wait a minute, please. I need to find my key.",
+    "usage": "Hitap / kullanım · gündelik, please ile yumuşatılır. Kullanım · wait + a minute.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Gündelik iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "speaking"
+    ],
+    "pronunciation": "weɪt ə ˈmɪnɪt",
+    "collocations": [
+      "wait a minute, please",
+      "just wait a minute"
+    ],
+    "recognition": {
+      "prompt": "“Wait a minute, please. I need to find my key.” Bu bağlamda «wait a minute» ne ifade ediyor?",
+      "distractors": [
+        "bir dakika önce",
+        "biraz daha hızlı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«bir dakika bekle» için İngilizce karşılığı yaz. Sözlü iletişim kalıbını yaz."
+    },
+    "use": {
+      "prompt": "Kasiyere kartını aradığını ve biraz beklemesini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "Wait a minute, please. My card is in my bag.",
+      "criterion": "Hedef ifade «wait a minute» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "18f1b522"
+  },
+  {
+    "id": "en.pool-foundations-a1.have-breakfast",
+    "language": "en",
+    "lemma": "have breakfast",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "third": "has breakfast",
+      "past": "had breakfast",
+      "valency": "genel anlamda artikel kullanılmaz"
+    },
+    "band": "A1",
+    "meaning": "kahvaltı etmek",
+    "example": "We have breakfast at seven before school.",
+    "usage": "Üçüncü tekil · has breakfast. Geçmiş · had breakfast. Kullanım · genel anlamda artikel kullanılmaz.",
+    "revision": 1,
+    "change": "MVP-3C ilk bağımsız söz varlığı genişlemesi",
+    "links": [],
+    "context": "Günlük rutin ve zaman",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "hæv ˈbrekfəst",
+    "collocations": [
+      "have breakfast at home",
+      "have breakfast together"
+    ],
+    "recognition": {
+      "prompt": "“We have breakfast at seven before school.” Bu bağlamda «have breakfast» ne ifade ediyor?",
+      "distractors": [
+        "alışveriş yapmak",
+        "öğle yemeği yemek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«kahvaltı etmek» için İngilizce karşılığı yaz. Fiil öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Pazar günü ailenle saat dokuzda kahvaltı ettiğini söyle. Öğrendiğin sözcüğü veya kalıbı kullan.",
+      "sample": "I have breakfast with my family at nine on Sundays.",
+      "criterion": "Hedef ifade «have breakfast» verilen duruma uygun kullanılıyor."
+    },
+    "assessmentRevision": "3654598b"
+  }
+]

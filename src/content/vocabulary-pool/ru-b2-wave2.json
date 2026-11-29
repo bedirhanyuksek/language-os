@@ -1,0 +1,1249 @@
+[
+  {
+    "id": "ru.pool-wave2-b2.ogranichenie",
+    "language": "ru",
+    "lemma": "ограничение",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "nötr",
+      "animacy": "cansız",
+      "plural": "ограниче́ния",
+      "case": "ограниче́ние на + belirtme"
+    },
+    "band": "B2",
+    "meaning": "seçenekleri kısıtlayan koşul veya sınır",
+    "example": "Новое ограничение касается ночных рейсов.",
+    "usage": "Cinsiyet: nötr · Canlılık: cansız · Çoğul: ограниче́ния · Hâl ve kullanım: ограниче́ние на + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ограниче́ние",
+    "collocations": [
+      "ввести ограничение",
+      "учесть ограничения"
+    ],
+    "recognition": {
+      "prompt": "“Новое ограничение касается ночных рейсов.” Bu bağlamda «ограничение» ne ifade ediyor?",
+      "distractors": [
+        "öncelik",
+        "hedef"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«seçenekleri kısıtlayan koşul veya sınır» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Plan yaparken bütçe sınırını da hesaba katmayı öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Нужно учесть ограничения бюджета.",
+      "criterion": "«ограничение» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c9c00b85"
+  },
+  {
+    "id": "ru.pool-wave2-b2.soglasie",
+    "language": "ru",
+    "lemma": "согласие",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "nötr",
+      "animacy": "cansız",
+      "count": "bu anlamda genellikle sayılamaz",
+      "case": "согла́сие на + belirtme"
+    },
+    "band": "B2",
+    "meaning": "bir işlem için rıza, izin",
+    "example": "Перед записью мы получили согласие участников.",
+    "usage": "Cinsiyet: nötr · Canlılık: cansız · Sayılabilirlik: bu anlamda genellikle sayılamaz · Hâl ve kullanım: согла́сие на + belirtme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "согла́сие",
+    "collocations": [
+      "получить согласие",
+      "письменное согласие"
+    ],
+    "recognition": {
+      "prompt": "“Перед записью мы получили согласие участников.” Bu bağlamda «согласие» ne ifade ediyor?",
+      "distractors": [
+        "imza",
+        "veri kaydı"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bir işlem için rıza, izin» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "разрешение"
+      ]
+    },
+    "use": {
+      "prompt": "Fotoğrafları paylaşmadan önce rıza alınmasını iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Получите согласие родителей, прежде чем публиковать фотографии.",
+      "criterion": "«согласие» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "e1def0fc"
+  },
+  {
+    "id": "ru.pool-wave2-b2.nekhvatka",
+    "language": "ru",
+    "lemma": "нехватка",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "dişil",
+      "animacy": "cansız",
+      "case": "нехва́тка + tamlayan"
+    },
+    "band": "B2",
+    "meaning": "ihtiyaca yetecek miktarın olmaması",
+    "example": "Из-за нехватки сотрудников отдел открылся позже.",
+    "usage": "Cinsiyet: dişil · Canlılık: cansız · Hâl ve kullanım: нехва́тка + tamlayan.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "нехва́тка",
+    "collocations": [
+      "нехватка времени",
+      "нехватка сотрудников"
+    ],
+    "recognition": {
+      "prompt": "“Из-за нехватки сотрудников отдел открылся позже.” Bu bağlamda «нехватка» ne ifade ediyor?",
+      "distractors": [
+        "fazlalık",
+        "pahalılık"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«ihtiyaca yetecek miktarın olmaması» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "недостаток",
+        "дефицит"
+      ]
+    },
+    "use": {
+      "prompt": "Projede gecikmenin nedenini zaman yetersizliğiyle açıkla. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Срок пришлось перенести из-за нехватки времени.",
+      "criterion": "«нехватка» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "43f50e01"
+  },
+  {
+    "id": "ru.pool-wave2-b2.posledstvie",
+    "language": "ru",
+    "lemma": "последствие",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "nötr",
+      "animacy": "cansız",
+      "plural": "после́дствия",
+      "case": "после́дствие + tamlayan"
+    },
+    "band": "B2",
+    "meaning": "bir olayın ardından ortaya çıkan etki veya sonuç",
+    "example": "Нам нужно понять последствия новых правил для клиентов.",
+    "usage": "Cinsiyet: nötr · Canlılık: cansız · Çoğul: после́дствия · Hâl ve kullanım: после́дствие + tamlayan.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "после́дствие",
+    "collocations": [
+      "последствия решения",
+      "избежать последствий"
+    ],
+    "recognition": {
+      "prompt": "“Нам нужно понять последствия новых правил для клиентов.” Bu bağlamda «последствие» ne ifade ediyor?",
+      "distractors": [
+        "başlangıç koşulu",
+        "gerekçe"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir olayın ardından ortaya çıkan etki veya sonuç» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ekibe kararın uzun vadeli sonuçlarını tartışmayı öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Давайте обсудим долгосрочные последствия этого решения.",
+      "criterion": "«последствие» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c9e6ed79"
+  },
+  {
+    "id": "ru.pool-wave2-b2.kompromiss",
+    "language": "ru",
+    "lemma": "компромисс",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animacy": "cansız",
+      "plural": "компроми́ссы",
+      "case": "компроми́сс ме́жду + araç"
+    },
+    "band": "B2",
+    "meaning": "tarafların tavizlerle bulduğu uzlaşma",
+    "example": "Стороны нашли компромисс по срокам поставки.",
+    "usage": "Cinsiyet: eril · Canlılık: cansız · Çoğul: компроми́ссы · Hâl ve kullanım: компроми́сс ме́жду + araç.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "компроми́сс",
+    "collocations": [
+      "найти компромисс",
+      "идти на компромисс"
+    ],
+    "recognition": {
+      "prompt": "“Стороны нашли компромисс по срокам поставки.” Bu bağlamda «компромисс» ne ifade ediyor?",
+      "distractors": [
+        "şartname",
+        "itiraz"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«tarafların tavizlerle bulduğu uzlaşma» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Maliyet konusunda tarafların bir uzlaşma bulduğunu bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Нам удалось найти компромисс по стоимости проекта.",
+      "criterion": "«компромисс» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "cdbcd86b"
+  },
+  {
+    "id": "ru.pool-wave2-b2.prioritet",
+    "language": "ru",
+    "lemma": "приоритет",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animacy": "cansız",
+      "plural": "приорите́ты",
+      "case": "отдава́ть приорите́т + yönelme"
+    },
+    "band": "B2",
+    "meaning": "öncelik",
+    "example": "Для команды безопасность остаётся главным приоритетом.",
+    "usage": "Cinsiyet: eril · Canlılık: cansız · Çoğul: приорите́ты · Hâl ve kullanım: отдава́ть приорите́т + yönelme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "приорите́т",
+    "collocations": [
+      "главный приоритет",
+      "определить приоритеты"
+    ],
+    "recognition": {
+      "prompt": "“Для команды безопасность остаётся главным приоритетом.” Bu bağlamda «приоритет» ne ifade ediyor?",
+      "distractors": [
+        "ayrıntı",
+        "son tarih"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«öncelik» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "первоочередная задача"
+      ]
+    },
+    "use": {
+      "prompt": "Toplantıda bu hafta hangi işin öncelikli olduğunu söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "На этой неделе наш приоритет — устранить неполадки.",
+      "criterion": "«приоритет» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "e4fd092f"
+  },
+  {
+    "id": "ru.pool-wave2-b2.obosnovat",
+    "language": "ru",
+    "lemma": "обосновать",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "обосно́вывать",
+      "person": "обосну́ю, обосну́ешь",
+      "case": "belirtme; dayanak araç hâlinde de verilebilir"
+    },
+    "band": "B2",
+    "meaning": "bir görüşü veya kararı gerekçelendirmek",
+    "example": "Автор попытался обосновать свой вывод данными опроса.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: обосно́вывать · Çekim: обосну́ю, обосну́ешь · Hâl ve kullanım: belirtme; dayanak araç hâlinde de verilebilir.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "обоснова́ть",
+    "collocations": [
+      "обосновать решение",
+      "обосновать вывод"
+    ],
+    "recognition": {
+      "prompt": "“Автор попытался обосновать свой вывод данными опроса.” Bu bağlamda «обосновать» ne ifade ediyor?",
+      "distractors": [
+        "varsaymak",
+        "reddetmek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bir görüşü veya kararı gerekçelendirmek» için Rusça karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "аргументировать"
+      ]
+    },
+    "use": {
+      "prompt": "Ek masrafın nasıl gerekçelendirilebileceğini raporda sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Какими данными можно обосновать дополнительные расходы?",
+      "criterion": "«обосновать» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "699ffee8"
+  },
+  {
+    "id": "ru.pool-wave2-b2.soglasovat",
+    "language": "ru",
+    "lemma": "согласовать",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "согласо́вывать",
+      "person": "согласу́ю, согласу́ешь",
+      "case": "nesne belirtme; с + araç"
+    },
+    "band": "B2",
+    "meaning": "bir işin ayrıntılarını ilgili tarafla mutabakata vararak belirlemek",
+    "example": "Нам осталось согласовать сроки с поставщиком.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: согласо́вывать · Çekim: согласу́ю, согласу́ешь · Hâl ve kullanım: nesne belirtme; с + araç.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "согласова́ть",
+    "collocations": [
+      "согласовать сроки",
+      "согласовать условия"
+    ],
+    "recognition": {
+      "prompt": "“Нам осталось согласовать сроки с поставщиком.” Bu bağlamda «согласовать» ne ifade ediyor?",
+      "distractors": [
+        "tek taraflı duyurmak",
+        "iptal etmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir işin ayrıntılarını ilgili tarafla mutabakata vararak belirlemek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Yayın tarihini başka bir ekiple ortaklaşa belirlemeyi öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Давайте сначала согласуем дату публикации с редакцией.",
+      "criterion": "«согласовать» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "415868b8"
+  },
+  {
+    "id": "ru.pool-wave2-b2.vnedrit",
+    "language": "ru",
+    "lemma": "внедрить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "внедря́ть",
+      "person": "внедрю́, внедри́шь",
+      "case": "belirtme"
+    },
+    "band": "B2",
+    "meaning": "yeni bir yöntemi veya sistemi uygulamaya sokmak",
+    "example": "Школа решила внедрить новую систему записи.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: внедря́ть · Çekim: внедрю́, внедри́шь · Hâl ve kullanım: belirtme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "внедри́ть",
+    "collocations": [
+      "внедрить технологию",
+      "внедрить систему"
+    ],
+    "recognition": {
+      "prompt": "“Школа решила внедрить новую систему записи.” Bu bağlamda «внедрить» ne ifade ediyor?",
+      "distractors": [
+        "tasarlamak",
+        "askıya almak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«yeni bir yöntemi veya sistemi uygulamaya sokmak» için Rusça karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "ввести"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibinin yeni kayıt sistemini yazın uygulayacağını duyur. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Летом мы внедрим новую систему регистрации.",
+      "criterion": "«внедрить» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c8ae67bf"
+  },
+  {
+    "id": "ru.pool-wave2-b2.vydelit",
+    "language": "ru",
+    "lemma": "выделить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "выделя́ть",
+      "person": "вы́делю, вы́делишь",
+      "case": "kaynak belirtme; на + belirtme; alıcı yönelme"
+    },
+    "band": "B2",
+    "meaning": "bir iş için kaynak ayırmak, tahsis etmek",
+    "example": "Город выделил средства на ремонт библиотеки.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: выделя́ть · Çekim: вы́делю, вы́делишь · Hâl ve kullanım: kaynak belirtme; на + belirtme; alıcı yönelme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "вы́делить",
+    "collocations": [
+      "выделить средства",
+      "выделить время"
+    ],
+    "recognition": {
+      "prompt": "“Город выделил средства на ремонт библиотеки.” Bu bağlamda «выделить» ne ifade ediyor?",
+      "distractors": [
+        "harcamak",
+        "tasarruf etmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir iş için kaynak ayırmak, tahsis etmek» için Rusça karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "предоставить"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibe son kontrol için bir saat ayırmayı öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Предлагаю выделить час на итоговую проверку.",
+      "criterion": "«выделить» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "bf96e7c9"
+  },
+  {
+    "id": "ru.pool-wave2-b2.vozrazit",
+    "language": "ru",
+    "lemma": "возразить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "возража́ть",
+      "person": "возражу́, возрази́шь",
+      "case": "kişiye yönelme; на + belirtme veya что cümlesi"
+    },
+    "band": "B2",
+    "meaning": "karşı görüş bildirmek, itiraz etmek",
+    "example": "Она возразила, что сроки нереальны.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: возража́ть · Çekim: возражу́, возрази́шь · Hâl ve kullanım: kişiye yönelme; на + belirtme veya что cümlesi.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "возрази́ть",
+    "collocations": [
+      "возразить коллеге",
+      "возразить на замечание"
+    ],
+    "recognition": {
+      "prompt": "“Она возразила, что сроки нереальны.” Bu bağlamda «возразить» ne ifade ediyor?",
+      "distractors": [
+        "onaylamak",
+        "teyit istemek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«karşı görüş bildirmek, itiraz etmek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Toplantıda bütçenin yeterli olduğu görüşüne gerekçeli itiraz ettiğini aktar. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Я возразил, что выделенных средств не хватит.",
+      "criterion": "«возразить» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "8c75239d"
+  },
+  {
+    "id": "ru.pool-wave2-b2.osushchestvimyy",
+    "language": "ru",
+    "lemma": "осуществимый",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "forms": "осуществи́мая, осуществи́мое, осуществи́мые",
+      "short": "осуществи́м, осуществи́ма, осуществи́мо, осуществи́мы"
+    },
+    "band": "B2",
+    "meaning": "koşullar elverirse gerçekleştirilebilir",
+    "example": "Проект осуществим, если мы найдём помещение.",
+    "usage": "Biçimler: осуществи́мая, осуществи́мое, осуществи́мые · Kısa biçim: осуществи́м, осуществи́ма, осуществи́мо, осуществи́мы.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "осуществи́мый",
+    "collocations": [
+      "осуществимый план",
+      "технически осуществимый"
+    ],
+    "recognition": {
+      "prompt": "“Проект осуществим, если мы найдём помещение.” Bu bağlamda «осуществимый» ne ifade ediyor?",
+      "distractors": [
+        "kârlı",
+        "acil"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«koşullar elverirse gerçekleştirilebilir» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz.",
+      "alternatives": [
+        "выполнимый",
+        "реализуемый"
+      ]
+    },
+    "use": {
+      "prompt": "Yeterli zamanla planın gerçekleştirilebilir olacağını söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Если нам дадут ещё неделю, этот план осуществим.",
+      "criterion": "«осуществимый» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "6a6102c4"
+  },
+  {
+    "id": "ru.pool-wave2-b2.nadyozhnyy",
+    "language": "ru",
+    "lemma": "надёжный",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "forms": "надёжная, надёжное, надёжные",
+      "comparative": "надёжнее"
+    },
+    "band": "B2",
+    "meaning": "güvenilir, güvenilebilecek",
+    "example": "Нам нужен надёжный источник информации о расходах.",
+    "usage": "Biçimler: надёжная, надёжное, надёжные · Karşılaştırma: надёжнее.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kurumlar, müzakere ve çözüm",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "надёжный",
+    "collocations": [
+      "надёжный источник",
+      "надёжный способ"
+    ],
+    "recognition": {
+      "prompt": "“Нам нужен надёжный источник информации о расходах.” Bu bağlamda «надёжный» ne ifade ediyor?",
+      "distractors": [
+        "yaygın",
+        "kolay"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«güvenilir, güvenilebilecek» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Toplantıda güvenilir bir bilgi kaynağı öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Официальный отчёт — надёжный источник данных.",
+      "criterion": "«надёжный» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "f175d6a2"
+  },
+  {
+    "id": "ru.pool-wave2-b2.dokazatelstvo",
+    "language": "ru",
+    "lemma": "доказательство",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "nötr",
+      "animacy": "cansız",
+      "plural": "доказа́тельства",
+      "case": "доказа́тельство + tamlayan"
+    },
+    "band": "B2",
+    "meaning": "bir iddianın doğruluğunu gösteren kanıt",
+    "example": "Одного совпадения недостаточно для доказательства связи.",
+    "usage": "Cinsiyet: nötr · Canlılık: cansız · Çoğul: доказа́тельства · Hâl ve kullanım: доказа́тельство + tamlayan.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "доказа́тельство",
+    "collocations": [
+      "представить доказательство",
+      "убедительное доказательство"
+    ],
+    "recognition": {
+      "prompt": "“Одного совпадения недостаточно для доказательства связи.” Bu bağlamda «доказательство» ne ifade ediyor?",
+      "distractors": [
+        "varsayım",
+        "kişisel görüş"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«bir iddianın doğruluğunu gösteren kanıt» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir toplantıda gecikme iddiasını destekleyen kanıtın eksik olduğunu belirt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "У нас пока нет доказательств того, что сбой вызвал задержку.",
+      "criterion": "«доказательство» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "30b52ba5"
+  },
+  {
+    "id": "ru.pool-wave2-b2.raskhozhdenie",
+    "language": "ru",
+    "lemma": "расхождение",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "nötr",
+      "animacy": "cansız",
+      "plural": "расхожде́ния",
+      "case": "расхожде́ние ме́жду + araç"
+    },
+    "band": "B2",
+    "meaning": "iki bilgi veya kayıt arasındaki uyuşmazlık",
+    "example": "Мы обнаружили расхождение между счетами и отчётом.",
+    "usage": "Cinsiyet: nötr · Canlılık: cansız · Çoğul: расхожде́ния · Hâl ve kullanım: расхожде́ние ме́жду + araç.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "расхожде́ние",
+    "collocations": [
+      "обнаружить расхождение",
+      "расхождение в данных"
+    ],
+    "recognition": {
+      "prompt": "“Мы обнаружили расхождение между счетами и отчётом.” Bu bağlamda «расхождение» ne ifade ediyor?",
+      "distractors": [
+        "ortak nokta",
+        "yazım kuralı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«iki bilgi veya kayıt arasındaki uyuşmazlık» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "несоответствие"
+      ]
+    },
+    "use": {
+      "prompt": "İki belgede yazan tarihlerin uyuşmadığını bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "В датах двух документов есть расхождение.",
+      "criterion": "«расхождение» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "9d565fa3"
+  },
+  {
+    "id": "ru.pool-wave2-b2.ushcherb",
+    "language": "ru",
+    "lemma": "ущерб",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "eril",
+      "animacy": "cansız",
+      "count": "çoğunlukla tekil",
+      "case": "уще́рб + yönelme"
+    },
+    "band": "B2",
+    "meaning": "zarar, kayıp",
+    "example": "Поломка нанесла ущерб имуществу компании.",
+    "usage": "Cinsiyet: eril · Canlılık: cansız · Sayılabilirlik: çoğunlukla tekil · Hâl ve kullanım: уще́рб + yönelme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "уще́рб",
+    "collocations": [
+      "нанести ущерб",
+      "возместить ущерб"
+    ],
+    "recognition": {
+      "prompt": "“Поломка нанесла ущерб имуществу компании.” Bu bağlamda «ущерб» ne ifade ediyor?",
+      "distractors": [
+        "tedbir",
+        "kazanç"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«zarar, kayıp» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "вред"
+      ]
+    },
+    "use": {
+      "prompt": "Kurumdan kazada oluşan zararı karşılamasını iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Просим возместить ущерб, причинённый аварией.",
+      "criterion": "«ущерб» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "726e9816"
+  },
+  {
+    "id": "ru.pool-wave2-b2.dopushchenie",
+    "language": "ru",
+    "lemma": "допущение",
+    "partOfSpeech": "isim",
+    "forms": {
+      "gender": "nötr",
+      "animacy": "cansız",
+      "plural": "допуще́ния",
+      "case": "допуще́ние о + bulunma; что cümlesi"
+    },
+    "band": "B2",
+    "meaning": "analizde geçici olarak kabul edilen varsayım",
+    "example": "В расчётах было допущение, что поток клиентов не вырастет.",
+    "usage": "Cinsiyet: nötr · Canlılık: cansız · Çoğul: допуще́ния · Hâl ve kullanım: допуще́ние о + bulunma; что cümlesi.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "допуще́ние",
+    "collocations": [
+      "ключевое допущение",
+      "проверить допущение"
+    ],
+    "recognition": {
+      "prompt": "“В расчётах было допущение, что поток клиентов не вырастет.” Bu bağlamda «допущение» ne ifade ediyor?",
+      "distractors": [
+        "kanıt",
+        "ölçüm"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«analizde geçici olarak kabul edilen varsayım» için Rusça karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "предположение"
+      ]
+    },
+    "use": {
+      "prompt": "Bir tahminde sabit fiyat varsayımının olduğunu ekibe bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Наш прогноз основан на допущении, что цены не изменятся.",
+      "criterion": "«допущение» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "ae6993dd"
+  },
+  {
+    "id": "ru.pool-wave2-b2.otsenit",
+    "language": "ru",
+    "lemma": "оценить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "оце́нивать",
+      "person": "оценю́, оце́нишь",
+      "case": "belirtme"
+    },
+    "band": "B2",
+    "meaning": "etkiyi, riski veya değeri değerlendirmek",
+    "example": "Специалисты оценили риск до начала работ.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: оце́нивать · Çekim: оценю́, оце́нишь · Hâl ve kullanım: belirtme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "оцени́ть",
+    "collocations": [
+      "оценить риск",
+      "оценить последствия"
+    ],
+    "recognition": {
+      "prompt": "“Специалисты оценили риск до начала работ.” Bu bağlamda «оценить» ne ifade ediyor?",
+      "distractors": [
+        "önceden bildirmek",
+        "onaylamak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«etkiyi, riski veya değeri değerlendirmek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Ekibe önce değişikliğin müşterilere etkisini değerlendirmeyi öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Сначала нужно оценить последствия для клиентов.",
+      "criterion": "«оценить» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "e3469b1"
+  },
+  {
+    "id": "ru.pool-wave2-b2.priznat",
+    "language": "ru",
+    "lemma": "признать",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "признава́ть",
+      "person": "призна́ю, призна́ешь",
+      "case": "belirtme veya что cümlesi"
+    },
+    "band": "B2",
+    "meaning": "bir durumu veya hatayı kabul etmek",
+    "example": "Руководитель признал, что данные были неполными.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: признава́ть · Çekim: призна́ю, призна́ешь · Hâl ve kullanım: belirtme veya что cümlesi.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "призна́ть",
+    "collocations": [
+      "признать ошибку",
+      "признать проблему"
+    ],
+    "recognition": {
+      "prompt": "“Руководитель признал, что данные были неполными.” Bu bağlamda «признать» ne ifade ediyor?",
+      "distractors": [
+        "gizlemek",
+        "itiraz etmek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bir durumu veya hatayı kabul etmek» için Rusça karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Müşteriye randevu tarihini yanlış yazdığını kabul eden bir mesaj yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Мы признаём, что указали неверную дату встречи.",
+      "criterion": "«признать» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "83285b04"
+  },
+  {
+    "id": "ru.pool-wave2-b2.isklyuchit",
+    "language": "ru",
+    "lemma": "исключить",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "aspect": "bitmiş",
+      "pair": "исключа́ть",
+      "person": "исключу́, исклю́чишь",
+      "case": "belirtme"
+    },
+    "band": "B2",
+    "meaning": "bir ihtimali elemek",
+    "example": "Проверка позволила исключить ошибку в расчётах.",
+    "usage": "Görünüş: bitmiş · Görünüş eşi: исключа́ть · Çekim: исключу́, исклю́чишь · Hâl ve kullanım: belirtme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "исклю́чить",
+    "collocations": [
+      "исключить ошибку",
+      "исключить возможность"
+    ],
+    "recognition": {
+      "prompt": "“Проверка позволила исключить ошибку в расчётах.” Bu bağlamda «исключить» ne ifade ediyor?",
+      "distractors": [
+        "varsaymak",
+        "olasılığı doğrulamak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bir ihtimali elemek» için Rusça karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "отбросить"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibe bağlantı sorununu henüz eleyemediğini bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Пока нельзя исключить проблему со связью.",
+      "criterion": "«исключить» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "2c867c"
+  },
+  {
+    "id": "ru.pool-wave2-b2.dvusmyslennyy",
+    "language": "ru",
+    "lemma": "двусмысленный",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "forms": "двусмы́сленная, двусмы́сленное, двусмы́сленные",
+      "short": "двусмы́слен, двусмы́сленна, двусмы́сленно, двусмы́сленны"
+    },
+    "band": "B2",
+    "meaning": "birden fazla anlama çekilebilen",
+    "example": "Из-за двусмысленной формулировки люди поняли правило по-разному.",
+    "usage": "Biçimler: двусмы́сленная, двусмы́сленное, двусмы́сленные · Kısa biçim: двусмы́слен, двусмы́сленна, двусмы́сленно, двусмы́сленны.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "двусмы́сленный",
+    "collocations": [
+      "двусмысленная фраза",
+      "двусмысленная формулировка"
+    ],
+    "recognition": {
+      "prompt": "“Из-за двусмысленной формулировки люди поняли правило по-разному.” Bu bağlamda «двусмысленный» ne ifade ediyor?",
+      "distractors": [
+        "kesin",
+        "ayrıntılı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«birden fazla anlama çekilebilen» için Rusça karşılığı yaz. Sıfatı sözlük biçimiyle yaz.",
+      "alternatives": [
+        "неоднозначный"
+      ]
+    },
+    "use": {
+      "prompt": "Bir iş arkadaşına talimatın hangi açıdan muğlak olduğunu söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Фраза о сроках двусмысленная: неясно, какой день имеется в виду.",
+      "criterion": "«двусмысленный» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "9c13f7b4"
+  },
+  {
+    "id": "ru.pool-wave2-b2.svoevremenno",
+    "language": "ru",
+    "lemma": "своевременно",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "fiili niteler; resmî bildirimlerde yaygın"
+    },
+    "band": "B2",
+    "meaning": "zamanında, gereken zamanda",
+    "example": "Важно своевременно предупредить клиентов об изменениях.",
+    "usage": "Konum: fiili niteler; resmî bildirimlerde yaygın.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "своевре́менно",
+    "collocations": [
+      "своевременно сообщить",
+      "своевременно принять меры"
+    ],
+    "recognition": {
+      "prompt": "“Важно своевременно предупредить клиентов об изменениях.” Bu bağlamda «своевременно» ne ifade ediyor?",
+      "distractors": [
+        "son anda",
+        "bazen"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«zamanında, gereken zamanda» için Rusça karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz.",
+      "alternatives": [
+        "вовремя"
+      ]
+    },
+    "use": {
+      "prompt": "Bir tedarikçiden gecikme olursa zamanında haber vermesini iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Просим своевременно сообщить нам о возможной задержке.",
+      "criterion": "«своевременно» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "b3c858ba"
+  },
+  {
+    "id": "ru.pool-wave2-b2.nezavisimo-ot",
+    "language": "ru",
+    "lemma": "независимо от",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "case": "от + tamlayan; независимо от того, как + cümle"
+    },
+    "band": "B2",
+    "meaning": "…’dan bağımsız olarak, … ne olursa olsun",
+    "example": "Условия одинаковы независимо от способа оплаты.",
+    "usage": "Hâl ve kullanım: от + tamlayan; независимо от того, как + cümle.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "незави́симо от",
+    "collocations": [
+      "независимо от возраста",
+      "независимо от результата"
+    ],
+    "recognition": {
+      "prompt": "“Условия одинаковы независимо от способа оплаты.” Bu bağlamda «независимо от» ne ifade ediyor?",
+      "distractors": [
+        "sayesinde",
+        "yalnızca koşuluyla"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«…’dan bağımsız olarak, … ne olursa olsun» için Rusça karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz.",
+      "alternatives": [
+        "вне зависимости от"
+      ]
+    },
+    "use": {
+      "prompt": "Bütün katılımcılara deneyimden bağımsız olarak aynı kuralın uygulandığını belirt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Правило действует для всех участников независимо от их опыта.",
+      "criterion": "«независимо от» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "92e544bb"
+  },
+  {
+    "id": "ru.pool-wave2-b2.pri-neobkhodimosti",
+    "language": "ru",
+    "lemma": "при необходимости",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "case": "при + bulunma; anlamca если потребуется"
+    },
+    "band": "B2",
+    "meaning": "gerekirse, ihtiyaç hâlinde",
+    "example": "При необходимости мы можем перенести встречу.",
+    "usage": "Hâl ve kullanım: при + bulunma; anlamca если потребуется.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "при необходи́мости",
+    "collocations": [
+      "при необходимости уточнить",
+      "при необходимости изменить"
+    ],
+    "recognition": {
+      "prompt": "“При необходимости мы можем перенести встречу.” Bu bağlamda «при необходимости» ne ifade ediyor?",
+      "distractors": [
+        "her durumda",
+        "önceden"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«gerekirse, ihtiyaç hâlinde» için Rusça karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz.",
+      "alternatives": [
+        "если нужно",
+        "если потребуется"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibe gerekirse teslim planını değiştirebileceğinizi yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "При необходимости мы изменим график доставки.",
+      "criterion": "«при необходимости» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "924cd316"
+  },
+  {
+    "id": "ru.pool-wave2-b2.pravilno-li-ya-ponimayu-chto",
+    "language": "ru",
+    "lemma": "Правильно ли я понимаю, что…?",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "pattern": "ли dolaylı teyit sorusu; что ardından yeniden ifade edilen içerik"
+    },
+    "band": "B2",
+    "meaning": "doğru mu anlıyorum, … öyle mi?",
+    "example": "Правильно ли я понимаю, что новый срок — пятница?",
+    "usage": "Kalıp: ли dolaylı teyit sorusu; что ardından yeniden ifade edilen içerik.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Kanıt, risk ve karmaşık iletişim",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing",
+      "speaking"
+    ],
+    "pronunciation": "Прави́льно ли я понима́ю, что…?",
+    "collocations": [
+      "правильно ли я понимаю, что сроки изменились",
+      "правильно ли я понимаю, что оплата уже поступила"
+    ],
+    "recognition": {
+      "prompt": "“Правильно ли я понимаю, что новый срок — пятница?” Bu bağlamda «Правильно ли я понимаю, что…?» ne ifade ediyor?",
+      "distractors": [
+        "ne yapmamı önerirsiniz",
+        "bunu açıklamak ister misiniz"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«doğru mu anlıyorum, … öyle mi?» için Rusça karşılığı yaz. Öğrendiğin iletişim kalıbını yaz.",
+      "alternatives": [
+        "я правильно понимаю что",
+        "правильно я понимаю что"
+      ]
+    },
+    "use": {
+      "prompt": "İş arkadaşından asıl teslimin ertelendiğini doğru anlayıp anlamadığını teyit et. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Правильно ли я понимаю, что основную поставку отложили?",
+      "criterion": "«Правильно ли я понимаю, что…?» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "bd7f1553"
+  }
+]

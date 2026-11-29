@@ -364,3 +364,8 @@ audio { display: block; width: 100%; max-width: 520px; margin-block: 16px; }
 .spanish-keyboard button { min-width: 44px; min-height: 44px; padding: 8px; }
 .cyrillic-keyboard-row button { touch-action: manipulation; }
 .cyrillic-keyboard-row button[aria-pressed="true"] { border-color: var(--blue); color: var(--blue); background: var(--paper); }
+
+.study-center-field { display: grid; gap: 8px; width: min(100%, 220px); }
+.study-center-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.study-center-option { overflow-wrap: anywhere; }
+.study-center-action { border-top: 1px solid var(--rule); margin-top: 12px; padding-top: 8px; }

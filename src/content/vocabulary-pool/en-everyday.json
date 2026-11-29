@@ -1,0 +1,188 @@
+[
+  {
+    "id": "en.pool-everyday.1",
+    "language": "en",
+    "lemma": "reusable bottle",
+    "partOfSpeech": "noun phrase",
+    "forms": {
+      "plural": "reusable bottles"
+    },
+    "band": "A1",
+    "meaning": "yeniden kullanılabilir şişe",
+    "example": "Bring a reusable bottle to the picnic.",
+    "usage": "Sağlam bir şişeyi birçok kez doldurabileceğini belirtir.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Piknikte ve günlük yolculukta içecek hazırlığı.",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ree-YOO-zuh-bul BOT-ul",
+    "collocations": [
+      "fill a reusable bottle",
+      "carry a reusable bottle"
+    ],
+    "recognition": {
+      "prompt": "How are you cutting down on plastic? “I carry a reusable bottle.” Hangi nesneyi taşıyor?",
+      "distractors": [
+        "tek kullanımlık bardak",
+        "kâğıt poşet"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "Yeniden kullanılabilir şişe ifadesini İngilizce yaz."
+    },
+    "use": {
+      "prompt": "Bir yürüyüş grubuna herkesin yeniden kullanılabilir şişe getirmesini isteyen bir mesaj yaz.",
+      "sample": "Please bring a reusable bottle for the walk.",
+      "criterion": "Mesaj şişeyi ve yürüyüş için getirme isteğini açıkça belirtir."
+    },
+    "assessmentRevision": "a5a734e8"
+  },
+  {
+    "id": "en.pool-everyday.2",
+    "language": "en",
+    "lemma": "platform change",
+    "partOfSpeech": "noun phrase",
+    "forms": {
+      "plural": "platform changes"
+    },
+    "band": "A2",
+    "meaning": "peron değişikliği",
+    "example": "There is a platform change for the 16:40 train.",
+    "usage": "Trenin kalkış ya da varış peronu değiştiğinde kullanılır.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "İstasyonda yolcu bilgilendirme ve kısa mesaj.",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "reading",
+      "writing"
+    ],
+    "pronunciation": "PLAT-form chaynj",
+    "collocations": [
+      "announce a platform change",
+      "check for a platform change"
+    ],
+    "recognition": {
+      "prompt": "“Check the board for a platform change.” Panoda neyi kontrol ediyorsun?",
+      "distractors": [
+        "bilet fiyatı",
+        "sefer iptali"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "Bir trenin kalkış peronunun değişmesine verilen İngilizce adı yaz."
+    },
+    "use": {
+      "prompt": "Bir arkadaşına Leeds treninin artık ikinci perondan kalktığını kısa mesajla bildir.",
+      "sample": "There is a platform change for the Leeds train. It now leaves from platform two.",
+      "criterion": "Yeni peron ve değişiklik bilgisi mesajda birlikte yer alır."
+    },
+    "assessmentRevision": "ea14abf9"
+  },
+  {
+    "id": "en.pool-everyday.3",
+    "language": "en",
+    "lemma": "spare charger",
+    "partOfSpeech": "noun phrase",
+    "forms": {
+      "plural": "spare chargers"
+    },
+    "band": "A2",
+    "meaning": "yedek şarj cihazı",
+    "example": "I keep a spare charger in my desk drawer.",
+    "usage": "Spare ihtiyaca karşı hazır tutulan ek aracı niteler.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Bir cihazın pili bittiğinde iş arkadaşından yardım isteme.",
+    "goals": [
+      "professional"
+    ],
+    "useSkills": [
+      "speaking",
+      "writing"
+    ],
+    "pronunciation": "spair CHAR-jur",
+    "collocations": [
+      "carry a spare charger",
+      "borrow a spare charger"
+    ],
+    "recognition": {
+      "prompt": "“My phone is dead. Is there a spare charger here?” Kişi ne istiyor?",
+      "distractors": [
+        "yedek pil",
+        "uzatma kablosu"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "Yedek şarj cihazı anlamındaki İngilizce ifadeyi yaz."
+    },
+    "use": {
+      "prompt": "Konferanstaki görevliye bir yedek şarj cihazı ödünç alıp alamayacağını sor.",
+      "sample": "Do you have a spare charger I could borrow during the talk?",
+      "criterion": "Cümle ödünç alma isteğini ve doğru aracı bildirir."
+    },
+    "assessmentRevision": "6fa676ff"
+  },
+  {
+    "id": "en.pool-everyday.4",
+    "language": "en",
+    "lemma": "itemised bill",
+    "partOfSpeech": "noun phrase",
+    "forms": {
+      "plural": "itemised bills",
+      "variant": "itemized bill"
+    },
+    "band": "B1",
+    "meaning": "kalem kalem dökümü olan hesap",
+    "example": "Could you send an itemised bill for the repairs?",
+    "usage": "Her mal veya hizmet için alınan bedeli tek tek gösteren hesap. Amerikan yazımı itemized bill.",
+    "revision": 1,
+    "change": "MVP-3A ilk bağımsız kelime paketi",
+    "links": [],
+    "context": "Bir ücretin kaynağını servis veya otelden yazılı sorma.",
+    "goals": [
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "EYE-tuh-mized bil",
+    "collocations": [
+      "request an itemised bill",
+      "check an itemised bill"
+    ],
+    "recognition": {
+      "prompt": "“The total looks high. Ask for an itemised bill.” Nasıl bir hesap isteniyor?",
+      "distractors": [
+        "yalnızca toplamı gösteren fiş",
+        "ön ödeme belgesi"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "Her ücretin ayrı ayrı göründüğü hesabı İngilizce yaz.",
+      "alternatives": [
+        "itemized bill"
+      ]
+    },
+    "use": {
+      "prompt": "Otelden konaklama ve kahvaltı ücretlerini ayrı gösteren hesabı iste.",
+      "sample": "Could you email an itemised bill showing the room and breakfast charges separately?",
+      "criterion": "Muhatap ve ayrı gösterilecek ücretler açıkça belirtilir."
+    },
+    "assessmentRevision": "79df8657"
+  }
+]

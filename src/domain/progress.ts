@@ -5,14 +5,15 @@ import { placementEntry } from './adaptive-placement'
 import { assess } from './assessment'
 import { wordsPrepared } from './instruction'
 import { answerSchema, levelSchema, type Answer, type ErrorRecord, type ExerciseAttempt, type Skill, type LearningGoal, type SkillMastery, type StudyPlan, type PedagogyPhase } from './model'
-import { phaseMinutes } from './study-session'
+import { phaseMinutes, vocabularyCardLimit } from './study-session'
 import { dayMs, scheduleReview } from './review'
 import { reportSchema, validateSpeakingReport, pendingSpeakingCorrections, speakingFocus, speakingSuccesses, speakingWordGaps, type SpeakingReport, type SpeakingSession } from './speaking'
 import type { LearningState, StudySession } from './state'
-import { vocabularyIndex } from '../content/vocabulary'
-import { vocabularyLoad, vocabularyMinutes } from './vocabulary-load'
+import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
+import { selectPoolCards, vocabularyLoad, vocabularyMinutes } from './vocabulary-load'
 
 type AnsweredExercise = { exercise: Exercise; conceptId: string }
+const continuationMinutes = 15
 export type { ExerciseTask } from './pedagogy'
 
 function recordAttempts(
@@ -125,8 +126,10 @@ export function lessonTasks(state: LearningState, lesson: Lesson): ExerciseTask[
   return tasks.length ? tasks : guidedRetries
 }
 
-function spend(state: LearningState, kind: StudySession['kind'], itemId: string, minutes: number, now: string): LearningState {
-  const session = { id: `${state.profile.id}.study.${state.activity.length + 1}`, kind, itemId, at: now, minutes }
+function spend(state: LearningState, kind: StudySession['kind'], itemId: string, minutes: number, now: string,
+  extraDay?: string, extraOrigin?: StudySession['extraOrigin']): LearningState {
+  const session = { id: `${state.profile.id}.study.${state.activity.length + 1}`, kind, itemId, at: now, minutes,
+    ...(extraDay && { extraDay }), ...(extraOrigin && { extraOrigin }) }
   return { ...state, activity: [...state.activity, session] }
 }
 
@@ -212,6 +215,48 @@ export function finishTypedReview(state: LearningState, course: Course, cardId: 
   return finishReview(state, cardId, gradeVocabularyRecall(exercise, answer, course.language), now, answer.trim())
 }
 
+export function poolVocabularyTasks(course: Course, cardIds: readonly string[]): ExerciseTask[] {
+  const pool = vocabularyPool(course)
+  if (!cardIds.length || cardIds.length > vocabularyCardLimit ||
+      new Set(cardIds).size !== cardIds.length || cardIds.some((id) => !pool.has(id))) return []
+  return cardIds.flatMap((conceptId) => {
+    const { recognize, recall, use } = pool.get(conceptId)!.learning
+    return [
+      { conceptId, exercise: recognize, label: 'Anlamı tanı' },
+      { conceptId, exercise: recall, label: 'İfadeyi yazılı hatırla' },
+      { conceptId, exercise: use, label: 'Yeni durumda kendi cümleni kur' },
+    ]
+  })
+}
+
+export function poolVocabularyPlan(state: LearningState, course: Course, now: string, timeZone: string,
+  reserved = 0, requested?: readonly string[], extra: boolean | number = false): Extract<StudyPlan, { kind: 'vocabulary' }> | undefined {
+  if (!state.placementAt || !vocabularyPool(course).size || state.reviews.some(({ dueAt }) => dueAt <= now)) return
+  const weekday = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short' }).format(new Date(now))
+  if (!extra && !state.profile.days.includes(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday))) return
+  const remaining = (typeof extra === 'number' ? extra : extra ? continuationMinutes :
+    state.profile.minutes - dailyStudyProgress(state, now, timeZone).targetUsed) - reserved
+  if (remaining < vocabularyMinutes(1)) return
+  const cardIds = selectPoolCards(state, course, now, vocabularyLoad(state, course, now, timeZone, remaining, Boolean(extra)), requested)
+  if (!cardIds.length || requested && cardIds.length !== requested.length) return
+  return { kind: 'vocabulary', cardIds, minutes: vocabularyMinutes(cardIds.length),
+    reason: 'Seviyene ve çalışma önceliklerine uygun ifadeleri tanı, hatırla ve yeni bir cümlede kullan.' }
+}
+
+export function finishPoolVocabulary(state: LearningState, course: Course, cardIds: readonly string[],
+  answers: Record<string, Answer>, now: string, timeZone: string, extraDay?: string, extraBudget?: number): LearningState {
+  const plan = poolVocabularyPlan(state, course, now, timeZone, 0, cardIds, extraBudget ?? Boolean(extraDay))
+  const tasks = poolVocabularyTasks(course, cardIds)
+  if (!plan || !tasks.length || Object.keys(answers).length !== tasks.length) {
+    throw new Error('Kelime grubu veya bugünkü çalışma bütçesi değişti.')
+  }
+  const attempts = recordAttempts(state, tasks, answers, now, 'vocabulary', course.version)
+  const dueAt = new Date(Date.parse(now) + dayMs).toISOString()
+  return spend({ ...state, attempts: [...state.attempts, ...attempts],
+    reviews: [...state.reviews, ...cardIds.map((cardId) => ({ cardId, step: 0, dueAt, introducedAt: now }))],
+  }, 'vocabulary', cardIds[0], plan.minutes, now, extraDay)
+}
+
 export function recurringErrors(state: LearningState, lesson: Lesson): ErrorRecord[] {
   return lesson.concepts.flatMap(({ id, label }) => {
     const incorrect = state.attempts.filter((attempt) => attempt.conceptId === id && attempt.evidence.outcome === 'incorrect')
@@ -221,13 +266,18 @@ export function recurringErrors(state: LearningState, lesson: Lesson): ErrorReco
   })
 }
 
-export function beginSpeaking(state: LearningState, lesson: Lesson, now: string, sessionId: string): LearningState {
+export function beginSpeaking(state: LearningState, lesson: Lesson, now: string, sessionId: string, extraDay?: string,
+  extraOrigin?: SpeakingSession['extraOrigin']): LearningState {
   if (!lesson.speaking || !wordsPrepared(state, lesson) || !state.attempts.some((attempt) => attempt.lessonId === lesson.id)) {
     throw new Error('Konuşma görevini açmak için önce dersi tamamla.')
   }
-  if (state.speakingSessions.some((session) => session.lessonId === lesson.id)) return state
+  const existing = state.speakingSessions.find((session) => session.lessonId === lesson.id)
+  if (existing) return extraDay && !existing.extraDay
+    ? { ...state, speakingSessions: state.speakingSessions.map((session) => session === existing ? { ...session, extraDay, extraOrigin } : session) }
+    : state
   const session: SpeakingSession = {
     id: sessionId, lessonId: lesson.id, language: state.profile.language, target: state.profile.target, createdAt: now,
+    ...(extraDay && { extraDay }), ...(extraOrigin && { extraOrigin }),
   }
   return { ...state, speakingSessions: [...state.speakingSessions, session] }
 }
@@ -250,7 +300,7 @@ export function importReport(state: LearningState, lesson: Lesson, candidate: Sp
         : card),
       ...newCards.map(({ id }) => ({ cardId: id, introducedAt: now, dueAt: now, step: 0 })),
     ],
-  }, 'speaking', session.id, 5, now)
+  }, 'speaking', session.id, 5, now, session.extraDay, session.extraOrigin)
 }
 
 export function isUnlocked(state: LearningState, course: Course, lesson: Lesson): boolean {
@@ -268,10 +318,35 @@ export function dueCards(state: LearningState, now: string): string[] {
 }
 
 export function dailyMinutes(state: LearningState, now: string, timeZone: string) {
-  const formatter = new Intl.DateTimeFormat('en-CA', { timeZone, dateStyle: 'short' })
-  const today = formatter.format(new Date(now))
-  return state.activity.filter(({ at }) => formatter.format(new Date(at)) === today)
-    .reduce((sum, { minutes }) => sum + minutes, 0)
+  const { targetMinutes, extraMinutes } = dailyStudyProgress(state, now, timeZone)
+  return targetMinutes + extraMinutes
+}
+
+export function dailyStudyProgress(state: LearningState, now: string, timeZone: string) {
+  const formatter = new Intl.DateTimeFormat('sv-SE', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
+  const day = formatter.format(new Date(now))
+  const timestamp = Date.parse(now)
+  const activity = state.activity.filter(({ at }) => {
+    const date = new Date(at)
+    return date.getTime() <= timestamp && formatter.format(date) === day
+  })
+  let targetMinutes = 0
+  let targetElapsedSeconds = 0
+  let extraMinutes = 0
+  let elapsedSeconds: number | undefined
+  for (const item of activity) {
+    if (item.extraDay) extraMinutes += item.minutes
+    else {
+      targetMinutes += item.minutes
+      targetElapsedSeconds += item.elapsedSeconds ?? 0
+    }
+    if (item.elapsedSeconds !== undefined) elapsedSeconds = (elapsedSeconds ?? 0) + item.elapsedSeconds
+  }
+  const continued = state.activity.some(({ extraDay, extraOrigin, at }) => !extraOrigin && extraDay === day && Date.parse(at) <= timestamp) ||
+    (state.studyDrafts ?? []).some(({ extraDay, extraOrigin, openedAt }) => !extraOrigin && extraDay === day && Date.parse(openedAt) <= timestamp) ||
+    state.speakingSessions.some(({ extraDay, extraOrigin, createdAt }) => !extraOrigin && extraDay === day && Date.parse(createdAt) <= timestamp)
+  const targetUsed = Math.max(targetMinutes, Math.floor(targetElapsedSeconds / 60))
+  return { day, activity, targetMinutes, targetUsed, extraMinutes, elapsedSeconds, continued }
 }
 
 export function needsEnglishStarter(state: LearningState) {
@@ -316,24 +391,9 @@ export function rankEligibleLessons(lessons: Lesson[], prioritySkills: Skill[], 
   return [...lessons].sort((a, b) => misses(b) - misses(a) || goalWeight(b) - goalWeight(a) || priorityWeight(a) - priorityWeight(b))
 }
 
-export function dailyPlan(state: LearningState, course: Course, now: string, timeZone: string, includeReviews = true): StudyPlan {
-  const today = new Date(now)
-  const date = new Intl.DateTimeFormat('en-CA', { timeZone, dateStyle: 'short' })
-  const weekday = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short' }).format(today)
-  if (!state.profile.days.includes(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday))) {
-    return { kind: 'rest', reason: 'Bugün çalışma takviminde dinlenme günü. İlerlemen sıradaki çalışma gününe taşınır.' }
-  }
-  const used = dailyMinutes(state, now, timeZone)
-  const available = state.profile.minutes - used
-  const load = vocabularyLoad(state, course, now, timeZone, available)
-  let deferredVocabulary = false
-  const planPedagogy = (lesson: Lesson, ready: boolean) => {
-    const plan = pedagogyPlan(state, course, lesson, now, ready, load)
-    if (!plan && load.availableNew === 0 && pedagogyPlan(state, course, lesson, now, ready)?.phase === 'vocabulary') {
-      deferredVocabulary = true
-    }
-    return plan
-  }
+type RouteStudyPlan = Exclude<StudyPlan, { kind: 'vocabulary' }>
+
+export function studyRouteAccess(state: LearningState, course: Course) {
   const eligible = routeLessons(state, course)
   const starter = eligible.find(({ id }) => id === 'en.identity')
   const starterPending = starter && !['ready', 'retained'].includes(masteryFor(state, starter).status)
@@ -342,7 +402,44 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     !['ready', 'retained'].includes(masteryFor(state, bridge).status)
   const unlocked = eligible.filter((lesson) => isUnlocked(state, course, lesson) &&
     (starterPending ? lesson === starter : !bridgePending || lesson === bridge || (course.language === 'en' && lesson.objective.level === 'A1')))
-  let task: StudyPlan | undefined
+  return { eligible, unlocked, bridge, entryBlocker: starterPending ? starter : bridgePending ? bridge : undefined }
+}
+
+type ExtraStudyOptions = { minutes: number; lessonId?: string; reviewOnly?: true; access?: ReturnType<typeof studyRouteAccess> }
+
+export function dailyPlan(state: LearningState, course: Course, now: string, timeZone: string, includeReviews = true,
+  extra: boolean | ExtraStudyOptions = false): RouteStudyPlan {
+  const today = new Date(now)
+  const date = new Intl.DateTimeFormat('en-CA', { timeZone, dateStyle: 'short' })
+  const weekday = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short' }).format(today)
+  if (!extra && !state.profile.days.includes(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday))) {
+    return { kind: 'rest', reason: 'Bugün çalışma takviminde dinlenme günü. İlerlemen sıradaki çalışma gününe taşınır.' }
+  }
+  const selection = typeof extra === 'object' ? extra : undefined
+  const available = selection?.minutes ?? (extra ? continuationMinutes : state.profile.minutes - dailyStudyProgress(state, now, timeZone).targetUsed)
+  const load = vocabularyLoad(state, course, now, timeZone, available, Boolean(extra))
+  let deferredByTime = false
+  const fits = (plan: RouteStudyPlan | undefined) => {
+    if (plan && 'minutes' in plan && plan.minutes > available) {
+      deferredByTime = true
+      return
+    }
+    return plan
+  }
+  let deferredVocabulary = false
+  const planPedagogy = (lesson: Lesson, ready: boolean) => {
+    const plan = pedagogyPlan(state, course, lesson, now, ready, load)
+    if (!plan && load.availableNew === 0 && pedagogyPlan(state, course, lesson, now, ready)?.phase === 'vocabulary') {
+      deferredVocabulary = true
+    }
+    return plan
+  }
+  const access = selection?.access ?? studyRouteAccess(state, course)
+  const { bridge } = access
+  const selectedLesson = (lesson: Lesson) => !selection?.reviewOnly && (!selection?.lessonId || lesson.id === selection.lessonId)
+  const eligible = selection ? access.eligible.filter(selectedLesson) : access.eligible
+  const unlocked = selection ? access.unlocked.filter(selectedLesson) : access.unlocked
+  let task: RouteStudyPlan | undefined
   const developingLessons = unlocked.filter((lesson) => masteryFor(state, lesson).status === 'developing')
   const pausedToday = (lesson: Lesson) => lesson.concepts.some(({ id }) => {
     const recent = state.attempts.filter(({ at, conceptId, context }) => conceptId === id &&
@@ -350,7 +447,7 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     return recent.length === 3 && recent.every(({ evidence }) => evidence.outcome === 'incorrect')
   })
   let assessmentGap: Lesson | undefined
-  let guidedRetry: StudyPlan | undefined
+  let guidedRetry: RouteStudyPlan | undefined
   for (const developing of developingLessons) {
     const vocabularyWasDeferred = deferredVocabulary
     const tasks = lessonTasks(state, developing)
@@ -364,17 +461,21 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     if (!task && tasks.length) {
       const repeated = !onlyProduction && tasks.every(({ exercise }) => state.attempts.some(({ context, lessonId, exerciseId }) =>
         context === 'lesson' && lessonId === developing.id && exerciseId === exercise.id))
-      const practice: StudyPlan = { kind: 'practice', lessonId: developing.id, minutes: onlyProduction ? 3 : developing.minutes,
+      const practice: RouteStudyPlan = { kind: 'practice', lessonId: developing.id, minutes: onlyProduction ? 3 : developing.minutes,
         reason: onlyProduction ? 'Rehberli pratiği tamamladın. Şimdi öğrendiğin yapıyla kendi mesajını yaz.'
           : repeated ? 'Bu yapı için öğrenme desteği gerekiyor. Açıklamayı incele ve rehberli örneği yeniden dene.'
             : `Önceki yanıtın için açıklamalı prova ve yeni soru. Çalışılacak konular ${tasks.map(({ label }) => label).join(', ')}.` }
       if (repeated) {
-        if (!pausedToday(developing)) guidedRetry ??= practice
+        if (!pausedToday(developing)) guidedRetry ??= fits(practice)
         continue
       }
       task = practice
     }
-    if (task && !pausedToday(developing)) break
+    if (task && !pausedToday(developing)) {
+      task = fits(task)
+      if (task) break
+      continue
+    }
     if (!task && !vocabularyWasDeferred && !deferredVocabulary) assessmentGap ??= developing
     task = undefined
   }
@@ -401,6 +502,7 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
         task = { kind: 'speaking', lessonId: lesson.id, minutes: 5,
           reason: `${state.speakingAssessments.length ? '' : 'Henüz konuşma raporun yok. '} ${speakingFocus(state, lesson).reason}`.trim() }
       }
+      task = fits(task)
       if (task) break
     }
   }
@@ -413,19 +515,22 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
       state.profile.prioritySkills ?? [], state.profile.goals, misses)
     const hasCourseProgress = state.attempts.some(({ context }) => context === 'lesson' || context === 'transfer')
     const completedRescreen = state.placementTrack?.origin === 'existing' && Boolean(state.placementTrack.completedAt)
-    const next = choices.find(({ id }) => id === entry?.id && (!hasCourseProgress || completedRescreen) &&
-      !state.attempts.some(({ lessonId, context }) => lessonId === id && (context === 'lesson' || context === 'transfer'))) ?? choices[0]
-    if (next && canAccelerate(state, course, next)) task = planPedagogy(next, false)
-    else if (next) task = { kind: 'lesson', lessonId: next.id, minutes: next.minutes,
-      reason: next.id === entry?.id ? entry.reason : next === bridge ? 'Tarama, kısa bir temel çalışmanın sonraki görevleri kolaylaştırabileceğini gösterdi.' : misses(next) ? 'Başlangıç taramasında bu kazanım için çalışma fırsatı görüldü.'
-        : next.prerequisites.length ? 'Ön koşullar tamamlandı ve sıradaki kazanım açıldı.' : 'Başlangıç ünitesinin ilk kazanımı.' }
+    const entryChoice = choices.find(({ id }) => id === entry?.id && (!hasCourseProgress || completedRescreen) &&
+      !state.attempts.some(({ lessonId, context }) => lessonId === id && (context === 'lesson' || context === 'transfer')))
+    for (const next of entryChoice ? [entryChoice, ...choices.filter((lesson) => lesson !== entryChoice)] : choices) {
+      task = fits(canAccelerate(state, course, next) ? planPedagogy(next, false) :
+        { kind: 'lesson', lessonId: next.id, minutes: next.minutes,
+          reason: next.id === entry?.id ? entry.reason : next === bridge ? 'Tarama, kısa bir temel çalışmanın sonraki görevleri kolaylaştırabileceğini gösterdi.' : misses(next) ? 'Başlangıç taramasında bu kazanım için çalışma fırsatı görüldü.'
+            : next.prerequisites.length ? 'Ön koşullar tamamlandı ve sıradaki kazanım açıldı.' : 'Başlangıç ünitesinin ilk kazanımı.' })
+      if (task) break
+    }
   }
   task ??= guidedRetry
   const cards = dueCards(state, now)
   // A five-minute assignment can consume the whole session. Under sustained pressure,
   // alternate with a review-focused study day so neither queue is starved.
   let reviewFocus = false
-  if (state.profile.minutes === 5 && cards.length >= 10) {
+  if (!extra && state.profile.minutes === 5 && cards.length >= 10) {
     const todayKey = date.format(today)
     const previous = state.activity.filter(({ at }) => date.format(new Date(at)) !== todayKey)
     const lastActivity = previous.at(-1)
@@ -443,7 +548,7 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
   const costs = phase ? continuationCosts[phase] ?? [3, 3] : [0, 0]
   const followOn = state.profile.minutes >= 15 ? costs[state.profile.minutes >= 30 ? 1 : 0] : 0
   const reserve = reserved + (reserved && reserved + followOn <= available ? followOn : 0)
-  const reviewedToday = state.activity.filter(({ kind, at }) => kind === 'review' && date.format(new Date(at)) === date.format(today)).length
+  const reviewedToday = state.activity.filter(({ kind, at, extraDay }) => kind === 'review' && !extraDay && date.format(new Date(at)) === date.format(today)).length
   const failures = state.reviews.filter(({ dueAt, lastResult }) => dueAt <= now && lastResult === 'again').length
   // A recovery horizon limits today's queue while preserving every deferred due date.
   const reportCards = new Map<string, number>()
@@ -454,7 +559,8 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     }
   }
   const recoveryQuota = Math.ceil((cards.length + reviewedToday) / 2) + failures
-  const reviewSlots = Math.min(available - reserve, state.profile.minutes <= 5 || !task ? available : Math.max(reportCards.size, recoveryQuota - reviewedToday))
+  const reviewSlots = Math.min(available - reserve, selection?.reviewOnly ? Math.max(1, Math.floor(available / 2)) : extra ? 5 :
+    state.profile.minutes <= 5 || !task ? available : Math.max(reportCards.size, recoveryQuota - reviewedToday))
   if (includeReviews && cards.length && reviewSlots > 0) {
     const failed = new Set(state.reviews.filter(({ lastResult }) => lastResult === 'again').map(({ cardId }) => cardId))
     const cardIds = cards.sort((a, b) => (reportCards.get(b) ?? 0) - (reportCards.get(a) ?? 0) || Number(failed.has(b)) - Number(failed.has(a))).slice(0, reviewSlots)
@@ -478,17 +584,18 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
         ? 'Hatırlama zamanı gelen kelimelerin bir kısmını çalış. Kalan süre sıradaki çalışma için ayrıldı.'
         : 'Hatırlama zamanı gelen kelimeleri çalış.' }
   }
-  if ((task && 'minutes' in task && task.minutes > available) || (cards.length && available <= 0)) {
-    return { kind: 'budget', reason: 'Bugünkü süreye yeni çalışma sığmıyor. Çalışma sırası kaydedildi.' }
+  if (!task && (deferredByTime || (cards.length && available <= 0))) {
+    return { kind: 'budget', limit: 'time', reason: 'Sıradaki çalışma günlük hedefte kalan süreye sığmıyor.' }
   }
   if (task) return assessmentGap
     ? { ...task, reason: `Önceki kazanım için yeni değerlendirme örneği kalmadı. ${task.reason}` }
     : task
-  if (deferredVocabulary) return { kind: 'budget', reason: 'Yeni kelimeler için bugünkü süre veya çalışma yükü sınırına ulaştın. Kalan kelimeler sırada.' }
+  if (deferredVocabulary) return { kind: 'budget', limit: available < vocabularyMinutes(1) ? 'time' : 'vocabulary',
+    reason: 'Yeni kelimeler için bugünkü süre veya çalışma yükü sınırına ulaştın. Kalan kelimeler sırada.' }
   if (assessmentGap) return { kind: 'assessment_gap', lessonId: assessmentGap.id,
     reason: 'Bu kazanım için yeni bağımsız örnek kalmadı. Açıklamayı yeniden çalışabilir veya uygun diğer çalışmalara dönebilirsin.' }
   if (unlocked.some((lesson) => masteryFor(state, lesson).status === 'developing')) {
-    return { kind: 'budget', reason: 'Bugünkü onarım çalışmasına ara ver. Başka bir örnekle sonraki çalışma gününde devam edebilirsin.' }
+    return { kind: 'budget', limit: 'repair', reason: 'Bugünkü onarım çalışmasına ara ver. Başka bir örnekle sonraki çalışma gününde devam edebilirsin.' }
   }
   if (!eligible.length) {
     return { kind: 'out_of_scope', reason: `Bu dildeki başlangıç ünitesi ${course.level} düzeyinde. Hedefini Ayarlar’dan güncelleyebilirsin.` }

@@ -1,0 +1,2395 @@
+[
+  {
+    "id": "en.pool-wave2-a2.dentist",
+    "language": "en",
+    "lemma": "dentist",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "dentists"
+    },
+    "band": "A2",
+    "meaning": "diş hekimi",
+    "example": "I need to see a dentist about this tooth.",
+    "usage": "Çoğul: dentists.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈdentɪst",
+    "collocations": [
+      "go to the dentist",
+      "see a dentist"
+    ],
+    "recognition": {
+      "prompt": "“I need to see a dentist about this tooth.” Bu bağlamda «dentist» ne ifade ediyor?",
+      "distractors": [
+        "eczacı",
+        "cerrah"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«diş hekimi» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir arkadaşına yarın diş randevun olduğunu söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'm seeing the dentist tomorrow morning.",
+      "criterion": "«dentist» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "bc3133d9"
+  },
+  {
+    "id": "en.pool-wave2-a2.headache",
+    "language": "en",
+    "lemma": "headache",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "headaches",
+      "pattern": "have a headache"
+    },
+    "band": "A2",
+    "meaning": "baş ağrısı",
+    "example": "I've got a headache after that long drive.",
+    "usage": "Çoğul: headaches · Kalıp: have a headache.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈhedeɪk",
+    "collocations": [
+      "a bad headache",
+      "have a headache"
+    ],
+    "recognition": {
+      "prompt": "“I've got a headache after that long drive.” Bu bağlamda «headache» ne ifade ediyor?",
+      "distractors": [
+        "diş ağrısı",
+        "karın ağrısı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«baş ağrısı» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Öğretmenine derse niçin ara vermek istediğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I have a headache. Could I take a break?",
+      "criterion": "«headache» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "4ed70284"
+  },
+  {
+    "id": "en.pool-wave2-a2.medicine",
+    "language": "en",
+    "lemma": "medicine",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "genel kullanımda sayılamaz; tür olarak çoğulu medicines"
+    },
+    "band": "A2",
+    "meaning": "ilaç",
+    "example": "Take the medicine with a meal.",
+    "usage": "Sayılabilirlik: genel kullanımda sayılamaz; tür olarak çoğulu medicines.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈmedsn",
+    "collocations": [
+      "take medicine",
+      "cough medicine"
+    ],
+    "recognition": {
+      "prompt": "“Take the medicine with a meal.” Bu bağlamda «medicine» ne ifade ediyor?",
+      "distractors": [
+        "tedavi",
+        "reçete"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«ilaç» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Eczacıya ilacı yemekle birlikte alıp alamayacağını sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Should I take this medicine with food?",
+      "criterion": "«medicine» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "75b5f79a"
+  },
+  {
+    "id": "en.pool-wave2-a2.temperature",
+    "language": "en",
+    "lemma": "temperature",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "temperatures",
+      "pattern": "take someone's temperature"
+    },
+    "band": "A2",
+    "meaning": "vücut sıcaklığı",
+    "example": "The nurse took my temperature before the examination.",
+    "usage": "Çoğul: temperatures · Kalıp: take someone's temperature.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈtemprətʃər",
+    "collocations": [
+      "take a temperature",
+      "body temperature"
+    ],
+    "recognition": {
+      "prompt": "“The nurse took my temperature before the examination.” Bu bağlamda «temperature» ne ifade ediyor?",
+      "distractors": [
+        "nabız",
+        "tansiyon"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«vücut sıcaklığı» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Çocuğunun vücut sıcaklığını ölçtüğünü doktora anlat. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I took her temperature at home.",
+      "criterion": "«temperature» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "405f1f5"
+  },
+  {
+    "id": "en.pool-wave2-a2.cough",
+    "language": "en",
+    "lemma": "cough",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "coughs"
+    },
+    "band": "A2",
+    "meaning": "öksürük",
+    "example": "I've had a dry cough for three days.",
+    "usage": "Çoğul: coughs.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "kɒf",
+    "collocations": [
+      "a dry cough",
+      "have a cough"
+    ],
+    "recognition": {
+      "prompt": "“I've had a dry cough for three days.” Bu bağlamda «cough» ne ifade ediyor?",
+      "distractors": [
+        "hapşırık",
+        "baş dönmesi"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«öksürük» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Eczacıya gece artan öksürüğünden söz et. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I have a cough that gets worse at night.",
+      "criterion": "«cough» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "2c3b264"
+  },
+  {
+    "id": "en.pool-wave2-a2.accident",
+    "language": "en",
+    "lemma": "accident",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "accidents"
+    },
+    "band": "A2",
+    "meaning": "kaza",
+    "example": "There was a small accident outside the shop.",
+    "usage": "Çoğul: accidents.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈæksɪdənt",
+    "collocations": [
+      "a road accident",
+      "have an accident"
+    ],
+    "recognition": {
+      "prompt": "“There was a small accident outside the shop.” Bu bağlamda «accident» ne ifade ediyor?",
+      "distractors": [
+        "arıza",
+        "trafik sıkışıklığı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«kaza» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir arkadaşına geç kalmana yol açan trafik kazasını bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'm late because there was a road accident.",
+      "criterion": "«accident» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "f207eef8"
+  },
+  {
+    "id": "en.pool-wave2-a2.hurt",
+    "language": "en",
+    "lemma": "hurt",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "hurts",
+      "past": "hurt",
+      "participle": "hurt",
+      "pattern": "ağrıyan yer özne olabilir"
+    },
+    "band": "A2",
+    "meaning": "acı vermek, ağrımak",
+    "example": "My knee hurts when I run.",
+    "usage": "Üçüncü tekil: hurts · Geçmiş: hurt · Üçüncü biçim: hurt · Kalıp: ağrıyan yer özne olabilir.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "hɜːt",
+    "collocations": [
+      "my back hurts",
+      "it hurts to bend"
+    ],
+    "recognition": {
+      "prompt": "“My knee hurts when I run.” Bu bağlamda «hurt» ne ifade ediyor?",
+      "distractors": [
+        "kaşınmak",
+        "şişmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«acı vermek, ağrımak» için İngilizce karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "ache"
+      ]
+    },
+    "use": {
+      "prompt": "Bir hemşireye elinin hangi harekette ağrıdığını söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "My hand hurts when I write.",
+      "criterion": "«hurt» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "a2ab1807"
+  },
+  {
+    "id": "en.pool-wave2-a2.rest",
+    "language": "en",
+    "lemma": "rest",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "rests",
+      "past": "rested",
+      "pattern": "rest after + etkinlik"
+    },
+    "band": "A2",
+    "meaning": "dinlenmek",
+    "example": "Let's rest before we climb any higher.",
+    "usage": "Üçüncü tekil: rests · Geçmiş: rested · Kalıp: rest after + etkinlik.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "rest",
+    "collocations": [
+      "rest for an hour",
+      "rest after a walk"
+    ],
+    "recognition": {
+      "prompt": "“Let's rest before we climb any higher.” Bu bağlamda «rest» ne ifade ediyor?",
+      "distractors": [
+        "uykuya dalmak",
+        "yürümek"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«dinlenmek» için İngilizce karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına uzun yolculuktan sonra dinleneceğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'll rest for a while when we get to the hotel.",
+      "criterion": "«rest» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c4141684"
+  },
+  {
+    "id": "en.pool-wave2-a2.recover",
+    "language": "en",
+    "lemma": "recover",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "recovers",
+      "past": "recovered",
+      "pattern": "recover from + hastalık veya kaza"
+    },
+    "band": "A2",
+    "meaning": "iyileşmek, toparlanmak",
+    "example": "She stayed home to recover from the flu.",
+    "usage": "Üçüncü tekil: recovers · Geçmiş: recovered · Kalıp: recover from + hastalık veya kaza.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "rɪˈkʌvər",
+    "collocations": [
+      "recover from a cold",
+      "recover quickly"
+    ],
+    "recognition": {
+      "prompt": "“She stayed home to recover from the flu.” Bu bağlamda «recover» ne ifade ediyor?",
+      "distractors": [
+        "hastalanmak",
+        "tedavi etmek"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«iyileşmek, toparlanmak» için İngilizce karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "get better"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibine hastalıktan sonra toparlanıp işe döndüğünü bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I've recovered from the flu and can come in tomorrow.",
+      "criterion": "«recover» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "34ec5674"
+  },
+  {
+    "id": "en.pool-wave2-a2.healthy",
+    "language": "en",
+    "lemma": "healthy",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "comparative": "healthier",
+      "superlative": "healthiest"
+    },
+    "band": "A2",
+    "meaning": "sağlıklı",
+    "example": "Walking is a healthy way to get to work.",
+    "usage": "Karşılaştırma: healthier · En üstünlük: healthiest.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈhelθi",
+    "collocations": [
+      "healthy food",
+      "stay healthy"
+    ],
+    "recognition": {
+      "prompt": "“Walking is a healthy way to get to work.” Bu bağlamda «healthy» ne ifade ediyor?",
+      "distractors": [
+        "hasta",
+        "tok"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«sağlıklı» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Öğle arasında daha sağlıklı bir yemek öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Let's get something healthy for lunch.",
+      "criterion": "«healthy» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "d5d0d912"
+  },
+  {
+    "id": "en.pool-wave2-a2.sick",
+    "language": "en",
+    "lemma": "sick",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "comparative": "sicker",
+      "register": "feel sick Britanya İngilizcesinde mide bulantısını da anlatabilir"
+    },
+    "band": "A2",
+    "meaning": "hasta, rahatsız",
+    "example": "Two people in our office are off sick today.",
+    "usage": "Karşılaştırma: sicker · Kullanım: feel sick Britanya İngilizcesinde mide bulantısını da anlatabilir.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "sɪk",
+    "collocations": [
+      "feel sick",
+      "be off sick"
+    ],
+    "recognition": {
+      "prompt": "“Two people in our office are off sick today.” Bu bağlamda «sick» ne ifade ediyor?",
+      "distractors": [
+        "yorgun",
+        "yaralı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«hasta, rahatsız» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz.",
+      "alternatives": [
+        "ill"
+      ]
+    },
+    "use": {
+      "prompt": "İş arkadaşına bugün hasta olduğunu ve evde kalacağını yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'm sick today, so I'll stay home.",
+      "criterion": "«sick» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "2d815bac"
+  },
+  {
+    "id": "en.pool-wave2-a2.carefully",
+    "language": "en",
+    "lemma": "carefully",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "tarz zarfı; nesneden sonra kullanılabilir"
+    },
+    "band": "A2",
+    "meaning": "dikkatlice",
+    "example": "Please read the label carefully.",
+    "usage": "Konum: tarz zarfı; nesneden sonra kullanılabilir.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Sağlık ve hizmet",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈkeəfəli",
+    "collocations": [
+      "read carefully",
+      "drive carefully"
+    ],
+    "recognition": {
+      "prompt": "“Please read the label carefully.” Bu bağlamda «carefully» ne ifade ediyor?",
+      "distractors": [
+        "sessizce",
+        "yavaşça"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«dikkatlice» için İngilizce karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Birine kaygan yolda dikkatli yürümesini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Walk carefully. The pavement is wet.",
+      "criterion": "«carefully» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "e9c199f"
+  },
+  {
+    "id": "en.pool-wave2-a2.journey",
+    "language": "en",
+    "lemma": "journey",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "journeys",
+      "usage": "kat edilen yol ve süre vurgulanır"
+    },
+    "band": "A2",
+    "meaning": "bir yerden bir yere yolculuk",
+    "example": "The journey from the airport took an hour.",
+    "usage": "Çoğul: journeys · Kullanım: kat edilen yol ve süre vurgulanır.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈdʒɜːni",
+    "collocations": [
+      "a long journey",
+      "a two-hour journey"
+    ],
+    "recognition": {
+      "prompt": "“The journey from the airport took an hour.” Bu bağlamda «journey» ne ifade ediyor?",
+      "distractors": [
+        "gezi planı",
+        "aktarma"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bir yerden bir yere yolculuk» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Trenle eve dönüşün süresini arkadaşına söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "It was a three-hour train journey home.",
+      "criterion": "«journey» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "4ff8a6dd"
+  },
+  {
+    "id": "en.pool-wave2-a2.flight",
+    "language": "en",
+    "lemma": "flight",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "flights"
+    },
+    "band": "A2",
+    "meaning": "uçak seferi",
+    "example": "Our flight leaves just after lunch.",
+    "usage": "Çoğul: flights.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "flaɪt",
+    "collocations": [
+      "book a flight",
+      "a direct flight"
+    ],
+    "recognition": {
+      "prompt": "“Our flight leaves just after lunch.” Bu bağlamda «flight» ne ifade ediyor?",
+      "distractors": [
+        "feribot seferi",
+        "havaalanı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«uçak seferi» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Rezervasyon görevlisine direkt uçuş olup olmadığını sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Is there a direct flight to Izmir?",
+      "criterion": "«flight» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "4dabec86"
+  },
+  {
+    "id": "en.pool-wave2-a2.airport",
+    "language": "en",
+    "lemma": "airport",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "airports"
+    },
+    "band": "A2",
+    "meaning": "havaalanı",
+    "example": "We arrived at the airport early.",
+    "usage": "Çoğul: airports.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈeəpɔːt",
+    "collocations": [
+      "at the airport",
+      "get to the airport"
+    ],
+    "recognition": {
+      "prompt": "“We arrived at the airport early.” Bu bağlamda «airport» ne ifade ediyor?",
+      "distractors": [
+        "tren istasyonu",
+        "liman"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«havaalanı» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına havaalanına nasıl gideceğini bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'll take the bus to the airport.",
+      "criterion": "«airport» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "bd3a73d"
+  },
+  {
+    "id": "en.pool-wave2-a2.bridge",
+    "language": "en",
+    "lemma": "bridge",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "bridges"
+    },
+    "band": "A2",
+    "meaning": "köprü",
+    "example": "The bus crosses the bridge over the river.",
+    "usage": "Çoğul: bridges.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "brɪdʒ",
+    "collocations": [
+      "cross a bridge",
+      "a stone bridge"
+    ],
+    "recognition": {
+      "prompt": "“The bus crosses the bridge over the river.” Bu bağlamda «bridge» ne ifade ediyor?",
+      "distractors": [
+        "tünel",
+        "kaldırım"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«köprü» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Birine karşı kıyıya geçeceği yeri tarif et. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Cross the bridge beside the park.",
+      "criterion": "«bridge» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "8cbba3d8"
+  },
+  {
+    "id": "en.pool-wave2-a2.entrance",
+    "language": "en",
+    "lemma": "entrance",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "entrances",
+      "pattern": "entrance to + yer"
+    },
+    "band": "A2",
+    "meaning": "giriş, giriş yeri",
+    "example": "Please meet me at the main entrance.",
+    "usage": "Çoğul: entrances · Kalıp: entrance to + yer.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈentrəns",
+    "collocations": [
+      "main entrance",
+      "at the entrance"
+    ],
+    "recognition": {
+      "prompt": "“Please meet me at the main entrance.” Bu bağlamda «entrance» ne ifade ediyor?",
+      "distractors": [
+        "çıkış",
+        "bekleme alanı"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«giriş, giriş yeri» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Sergide yan girişi kullanmaları gerektiğini gruba söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Use the side entrance for the exhibition.",
+      "criterion": "«entrance» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "e07da74b"
+  },
+  {
+    "id": "en.pool-wave2-a2.reception",
+    "language": "en",
+    "lemma": "reception",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "bu anlamda sayılamaz; at reception"
+    },
+    "band": "A2",
+    "meaning": "resepsiyon, karşılama masası",
+    "example": "You can leave the key at reception.",
+    "usage": "Sayılabilirlik: bu anlamda sayılamaz; at reception.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "rɪˈsepʃn",
+    "collocations": [
+      "hotel reception",
+      "ask at reception"
+    ],
+    "recognition": {
+      "prompt": "“You can leave the key at reception.” Bu bağlamda «reception» ne ifade ediyor?",
+      "distractors": [
+        "yemek salonu",
+        "danışma telefonu"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«resepsiyon, karşılama masası» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "front desk"
+      ]
+    },
+    "use": {
+      "prompt": "Misafire oda anahtarını nereden alacağını bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "You can get your key from reception.",
+      "criterion": "«reception» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "36f1cecf"
+  },
+  {
+    "id": "en.pool-wave2-a2.delay",
+    "language": "en",
+    "lemma": "delay",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "delays",
+      "pattern": "delay of + süre"
+    },
+    "band": "A2",
+    "meaning": "gecikme",
+    "example": "There's a delay of twenty minutes on this line.",
+    "usage": "Çoğul: delays · Kalıp: delay of + süre.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "dɪˈleɪ",
+    "collocations": [
+      "a short delay",
+      "a delay of ten minutes"
+    ],
+    "recognition": {
+      "prompt": "“There's a delay of twenty minutes on this line.” Bu bağlamda «delay» ne ifade ediyor?",
+      "distractors": [
+        "iptal",
+        "durak değişikliği"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«gecikme» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir yolcuya kısa bir gecikme olduğunu bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "There's a short delay because of the rain.",
+      "criterion": "«delay» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c8a25928"
+  },
+  {
+    "id": "en.pool-wave2-a2.arrive",
+    "language": "en",
+    "lemma": "arrive",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "arrives",
+      "past": "arrived",
+      "pattern": "arrive at + nokta; arrive in + şehir veya ülke"
+    },
+    "band": "A2",
+    "meaning": "varmak",
+    "example": "We arrived at the hotel after dark.",
+    "usage": "Üçüncü tekil: arrives · Geçmiş: arrived · Kalıp: arrive at + nokta; arrive in + şehir veya ülke.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "əˈraɪv",
+    "collocations": [
+      "arrive on time",
+      "arrive at the station"
+    ],
+    "recognition": {
+      "prompt": "“We arrived at the hotel after dark.” Bu bağlamda «arrive» ne ifade ediyor?",
+      "distractors": [
+        "ayrılmak",
+        "yola çıkmak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«varmak» için İngilizce karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına istasyona kaçta varacağını bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'll arrive at the station at noon.",
+      "criterion": "«arrive» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "f8abbecd"
+  },
+  {
+    "id": "en.pool-wave2-a2.leave",
+    "language": "en",
+    "lemma": "leave",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "leaves",
+      "past": "left",
+      "participle": "left",
+      "pattern": "leave for + gidilecek yer"
+    },
+    "band": "A2",
+    "meaning": "ayrılmak, hareket etmek",
+    "example": "The last bus leaves at eleven.",
+    "usage": "Üçüncü tekil: leaves · Geçmiş: left · Üçüncü biçim: left · Kalıp: leave for + gidilecek yer.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "liːv",
+    "collocations": [
+      "leave the house",
+      "leave for work"
+    ],
+    "recognition": {
+      "prompt": "“The last bus leaves at eleven.” Bu bağlamda «leave» ne ifade ediyor?",
+      "distractors": [
+        "varmak",
+        "beklemek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«ayrılmak, hareket etmek» için İngilizce karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "depart"
+      ]
+    },
+    "use": {
+      "prompt": "Evden çıkış saatinle ilgili not bırak. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I need to leave the house by seven.",
+      "criterion": "«leave» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "ccdfa48f"
+  },
+  {
+    "id": "en.pool-wave2-a2.reach",
+    "language": "en",
+    "lemma": "reach",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "reaches",
+      "past": "reached",
+      "pattern": "reach + yer; araya to gelmez"
+    },
+    "band": "A2",
+    "meaning": "bir yere ulaşmak",
+    "example": "We reached the village before dark.",
+    "usage": "Üçüncü tekil: reaches · Geçmiş: reached · Kalıp: reach + yer; araya to gelmez.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "riːtʃ",
+    "collocations": [
+      "reach the top",
+      "reach the station"
+    ],
+    "recognition": {
+      "prompt": "“We reached the village before dark.” Bu bağlamda «reach» ne ifade ediyor?",
+      "distractors": [
+        "bir yerden ayrılmak",
+        "bir yeri geçmek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bir yere ulaşmak» için İngilizce karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "get to"
+      ]
+    },
+    "use": {
+      "prompt": "Haber vermeni isteyen birine limana varınca arayacağını yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'll call when I reach the port.",
+      "criterion": "«reach» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "fcb483d2"
+  },
+  {
+    "id": "en.pool-wave2-a2.turn",
+    "language": "en",
+    "lemma": "turn",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "turns",
+      "past": "turned",
+      "pattern": "turn left/right; turn into + sokak"
+    },
+    "band": "A2",
+    "meaning": "dönmek, yön değiştirmek",
+    "example": "Turn right at the end of the road.",
+    "usage": "Üçüncü tekil: turns · Geçmiş: turned · Kalıp: turn left/right; turn into + sokak.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "tɜːn",
+    "collocations": [
+      "turn left",
+      "turn at the lights"
+    ],
+    "recognition": {
+      "prompt": "“Turn right at the end of the road.” Bu bağlamda «turn» ne ifade ediyor?",
+      "distractors": [
+        "karşıya geçmek",
+        "dümdüz gitmek"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«dönmek, yön değiştirmek» için İngilizce karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Bir yayayı kütüphanenin solundaki sokağa yönlendir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Turn left just after the library.",
+      "criterion": "«turn» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "dd337bb6"
+  },
+  {
+    "id": "en.pool-wave2-a2.direct",
+    "language": "en",
+    "lemma": "direct",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "comparison": "bu seyahat anlamında çoğunlukla derecelenmez"
+    },
+    "band": "A2",
+    "meaning": "aktarmasız, doğrudan",
+    "example": "Is there a direct train to York?",
+    "usage": "Derece: bu seyahat anlamında çoğunlukla derecelenmez.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "dəˈrekt",
+    "collocations": [
+      "a direct flight",
+      "a direct train"
+    ],
+    "recognition": {
+      "prompt": "“Is there a direct train to York?” Bu bağlamda «direct» ne ifade ediyor?",
+      "distractors": [
+        "günübirlik",
+        "tek yön"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«aktarmasız, doğrudan» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Yolcuya aktarma gerektirmeyen bir otobüs öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Take the direct bus to the airport.",
+      "criterion": "«direct» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c7e22160"
+  },
+  {
+    "id": "en.pool-wave2-a2.abroad",
+    "language": "en",
+    "lemma": "abroad",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "at/in/to almadan travel/live abroad"
+    },
+    "band": "A2",
+    "meaning": "yurtdışında, yurtdışına",
+    "example": "My brother is studying abroad this year.",
+    "usage": "Konum: at/in/to almadan travel/live abroad.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "əˈbrɔːd",
+    "collocations": [
+      "travel abroad",
+      "study abroad"
+    ],
+    "recognition": {
+      "prompt": "“My brother is studying abroad this year.” Bu bağlamda «abroad» ne ifade ediyor?",
+      "distractors": [
+        "şehir dışında",
+        "ev dışında"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«yurtdışında, yurtdışına» için İngilizce karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Bir arkadaşına ilk kez yurtdışına çıkacağını söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'm going abroad for the first time next month.",
+      "criterion": "«abroad» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "dfb01329"
+  },
+  {
+    "id": "en.pool-wave2-a2.on-foot",
+    "language": "en",
+    "lemma": "on foot",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "pattern": "go/travel on foot; by foot daha az yaygın"
+    },
+    "band": "A2",
+    "meaning": "yürüyerek, yaya olarak",
+    "example": "It's ten minutes on foot from here.",
+    "usage": "Kalıp: go/travel on foot; by foot daha az yaygın.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ɒn fʊt",
+    "collocations": [
+      "go on foot",
+      "ten minutes on foot"
+    ],
+    "recognition": {
+      "prompt": "“It's ten minutes on foot from here.” Bu bağlamda «on foot» ne ifade ediyor?",
+      "distractors": [
+        "bisikletle",
+        "otobüsle"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«yürüyerek, yaya olarak» için İngilizce karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına parka araç kullanmadan nasıl gittiğini bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I got to the park on foot.",
+      "criterion": "«on foot» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "a760d26f"
+  },
+  {
+    "id": "en.pool-wave2-a2.could-i-have-the-bill",
+    "language": "en",
+    "lemma": "Could I have the bill?",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "restoranda kibar; ABD İngilizcesinde check yaygın"
+    },
+    "band": "A2",
+    "meaning": "hesabı alabilir miyim?",
+    "example": "Could I have the bill, please? We're in a hurry.",
+    "usage": "Kullanım: restoranda kibar; ABD İngilizcesinde check yaygın.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Seyahat ve konaklama",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing",
+      "speaking"
+    ],
+    "pronunciation": "kʊd aɪ hæv ðə bɪl",
+    "collocations": [
+      "could I have the bill please",
+      "could I have the bill for this table"
+    ],
+    "recognition": {
+      "prompt": "“Could I have the bill, please? We're in a hurry.” Bu bağlamda «Could I have the bill?» ne ifade ediyor?",
+      "distractors": [
+        "menüyü alabilir miyim",
+        "kartla ödeyebilir miyim"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«hesabı alabilir miyim?» için İngilizce karşılığı yaz. Öğrendiğin iletişim kalıbını yaz.",
+      "alternatives": [
+        "can I have the bill",
+        "could I have the check",
+        "can I have the check"
+      ]
+    },
+    "use": {
+      "prompt": "Yemeğini bitiren müşteri olarak garsondan hesabı iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Hello, could I have the bill for this table, please?",
+      "criterion": "«Could I have the bill?» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "6b91aaad"
+  },
+  {
+    "id": "en.pool-wave2-a2.address",
+    "language": "en",
+    "lemma": "address",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "addresses"
+    },
+    "band": "A2",
+    "meaning": "posta adresi",
+    "example": "Write your address on the envelope.",
+    "usage": "Çoğul: addresses.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "əˈdres",
+    "collocations": [
+      "home address",
+      "write an address"
+    ],
+    "recognition": {
+      "prompt": "“Write your address on the envelope.” Bu bağlamda «address» ne ifade ediyor?",
+      "distractors": [
+        "posta kodu",
+        "telefon numarası"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«posta adresi» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir teslimat için ofisin posta adresini sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Could you send me the office address?",
+      "criterion": "«address» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "4cf48ef9"
+  },
+  {
+    "id": "en.pool-wave2-a2.email",
+    "language": "en",
+    "lemma": "email",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "emails",
+      "variant": "e-mail yazımı da kullanılır"
+    },
+    "band": "A2",
+    "meaning": "e-posta iletisi",
+    "example": "I sent you an email about the new date.",
+    "usage": "Çoğul: emails · Varyant: e-mail yazımı da kullanılır.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈiːmeɪl",
+    "collocations": [
+      "send an email",
+      "an email from a colleague"
+    ],
+    "recognition": {
+      "prompt": "“I sent you an email about the new date.” Bu bağlamda «email» ne ifade ediyor?",
+      "distractors": [
+        "mektup",
+        "duyuru panosu"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«e-posta iletisi» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "e-mail"
+      ]
+    },
+    "use": {
+      "prompt": "Kurs tarihinin değiştiğini e-postayla öğrendiğini belirt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I got an email saying the course starts on Monday.",
+      "criterion": "«email» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "b41633d0"
+  },
+  {
+    "id": "en.pool-wave2-a2.meeting",
+    "language": "en",
+    "lemma": "meeting",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "meetings"
+    },
+    "band": "A2",
+    "meaning": "toplantı",
+    "example": "We have a team meeting on Tuesdays.",
+    "usage": "Çoğul: meetings.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈmiːtɪŋ",
+    "collocations": [
+      "attend a meeting",
+      "a team meeting"
+    ],
+    "recognition": {
+      "prompt": "“We have a team meeting on Tuesdays.” Bu bağlamda «meeting» ne ifade ediyor?",
+      "distractors": [
+        "ders",
+        "mülakat"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«toplantı» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "İş arkadaşına toplantının kaçta başlayacağını yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "The staff meeting starts at ten.",
+      "criterion": "«meeting» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "a7afad8b"
+  },
+  {
+    "id": "en.pool-wave2-a2.office",
+    "language": "en",
+    "lemma": "office",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "offices"
+    },
+    "band": "A2",
+    "meaning": "ofis, büro",
+    "example": "Her office is on the third floor.",
+    "usage": "Çoğul: offices.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈɒfɪs",
+    "collocations": [
+      "work in an office",
+      "the main office"
+    ],
+    "recognition": {
+      "prompt": "“Her office is on the third floor.” Bu bağlamda «office» ne ifade ediyor?",
+      "distractors": [
+        "toplantı salonu",
+        "depo"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«ofis, büro» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir ziyaretçiye ofisinin konumunu yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "My office is opposite the lift.",
+      "criterion": "«office» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "50b4f5e5"
+  },
+  {
+    "id": "en.pool-wave2-a2.course",
+    "language": "en",
+    "lemma": "course",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "courses",
+      "pattern": "course in/on + konu"
+    },
+    "band": "A2",
+    "meaning": "kurs, eğitim programı",
+    "example": "This course runs for six weeks.",
+    "usage": "Çoğul: courses · Kalıp: course in/on + konu.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "kɔːs",
+    "collocations": [
+      "take a course",
+      "a language course"
+    ],
+    "recognition": {
+      "prompt": "“This course runs for six weeks.” Bu bağlamda «course» ne ifade ediyor?",
+      "distractors": [
+        "sınav",
+        "öğrenci kulübü"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«kurs, eğitim programı» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Bir arkadaşına ilk yardım kursuna gittiğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'm taking a first-aid course on Saturdays.",
+      "criterion": "«course» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "1ad7c935"
+  },
+  {
+    "id": "en.pool-wave2-a2.exam",
+    "language": "en",
+    "lemma": "exam",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "exams",
+      "variant": "examination daha resmî"
+    },
+    "band": "A2",
+    "meaning": "sınav",
+    "example": "I have an exam in history next week.",
+    "usage": "Çoğul: exams · Varyant: examination daha resmî.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ɪɡˈzæm",
+    "collocations": [
+      "take an exam",
+      "pass an exam"
+    ],
+    "recognition": {
+      "prompt": "“I have an exam in history next week.” Bu bağlamda «exam» ne ifade ediyor?",
+      "distractors": [
+        "ödev",
+        "ders"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«sınav» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "examination"
+      ]
+    },
+    "use": {
+      "prompt": "Sınavın hangi gün olduğunu kurs arkadaşına sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "What day is the maths exam?",
+      "criterion": "«exam» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "3486f612"
+  },
+  {
+    "id": "en.pool-wave2-a2.mistake",
+    "language": "en",
+    "lemma": "mistake",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "mistakes",
+      "pattern": "make a mistake"
+    },
+    "band": "A2",
+    "meaning": "hata, yanlış",
+    "example": "There is a mistake in this address.",
+    "usage": "Çoğul: mistakes · Kalıp: make a mistake.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "mɪˈsteɪk",
+    "collocations": [
+      "make a mistake",
+      "correct a mistake"
+    ],
+    "recognition": {
+      "prompt": "“There is a mistake in this address.” Bu bağlamda «mistake» ne ifade ediyor?",
+      "distractors": [
+        "tahmin",
+        "değişiklik"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«hata, yanlış» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "error"
+      ]
+    },
+    "use": {
+      "prompt": "Gönderdiğin mesajdaki tarih hatasını kabul et. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I made a mistake in the date I sent you.",
+      "criterion": "«mistake» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "3168a040"
+  },
+  {
+    "id": "en.pool-wave2-a2.reason",
+    "language": "en",
+    "lemma": "reason",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "reasons",
+      "pattern": "reason for + isim; reason why + cümle"
+    },
+    "band": "A2",
+    "meaning": "sebep, neden",
+    "example": "What was the reason for the change?",
+    "usage": "Çoğul: reasons · Kalıp: reason for + isim; reason why + cümle.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈriːzn",
+    "collocations": [
+      "a good reason",
+      "reason for the delay"
+    ],
+    "recognition": {
+      "prompt": "“What was the reason for the change?” Bu bağlamda «reason» ne ifade ediyor?",
+      "distractors": [
+        "sonuç",
+        "seçenek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«sebep, neden» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "cause"
+      ]
+    },
+    "use": {
+      "prompt": "Bir etkinliğin iptal sebebini sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Do you know the reason for the cancellation?",
+      "criterion": "«reason» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "ad1c2d71"
+  },
+  {
+    "id": "en.pool-wave2-a2.invite",
+    "language": "en",
+    "lemma": "invite",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "invites",
+      "past": "invited",
+      "pattern": "invite someone to + etkinlik"
+    },
+    "band": "A2",
+    "meaning": "davet etmek",
+    "example": "They invited us to lunch on Sunday.",
+    "usage": "Üçüncü tekil: invites · Geçmiş: invited · Kalıp: invite someone to + etkinlik.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ɪnˈvaɪt",
+    "collocations": [
+      "invite a friend",
+      "invite people to dinner"
+    ],
+    "recognition": {
+      "prompt": "“They invited us to lunch on Sunday.” Bu bağlamda «invite» ne ifade ediyor?",
+      "distractors": [
+        "özür dilemek",
+        "tanıştırmak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«davet etmek» için İngilizce karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Bir meslektaşını ekip yemeğine davet edeceğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'll invite Julia to the team dinner.",
+      "criterion": "«invite» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "ce5e08d6"
+  },
+  {
+    "id": "en.pool-wave2-a2.explain",
+    "language": "en",
+    "lemma": "explain",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "explains",
+      "past": "explained",
+      "pattern": "explain something to someone"
+    },
+    "band": "A2",
+    "meaning": "açıklamak, nasıl olduğunu anlatmak",
+    "example": "Could you explain the rules to me?",
+    "usage": "Üçüncü tekil: explains · Geçmiş: explained · Kalıp: explain something to someone.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ɪkˈspleɪn",
+    "collocations": [
+      "explain the rules",
+      "explain a problem"
+    ],
+    "recognition": {
+      "prompt": "“Could you explain the rules to me?” Bu bağlamda «explain» ne ifade ediyor?",
+      "distractors": [
+        "hatırlatmak",
+        "örnek seçmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«açıklamak, nasıl olduğunu anlatmak» için İngilizce karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Öğretmenden ödevin ilk bölümünü açıklamasını iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Could you explain the first part of the assignment?",
+      "criterion": "«explain» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "16c5cb4f"
+  },
+  {
+    "id": "en.pool-wave2-a2.decide",
+    "language": "en",
+    "lemma": "decide",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "decides",
+      "past": "decided",
+      "pattern": "decide to + fiil; decide on + seçenek"
+    },
+    "band": "A2",
+    "meaning": "karar vermek",
+    "example": "We decided to travel on Sunday.",
+    "usage": "Üçüncü tekil: decides · Geçmiş: decided · Kalıp: decide to + fiil; decide on + seçenek.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "dɪˈsaɪd",
+    "collocations": [
+      "decide to stay",
+      "decide on a date"
+    ],
+    "recognition": {
+      "prompt": "“We decided to travel on Sunday.” Bu bağlamda «decide» ne ifade ediyor?",
+      "distractors": [
+        "tahmin etmek",
+        "öneride bulunmak"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«karar vermek» için İngilizce karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına kalmaya karar verdiğinizi yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "We decided to stay another night.",
+      "criterion": "«decide» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "60b60dbd"
+  },
+  {
+    "id": "en.pool-wave2-a2.understand",
+    "language": "en",
+    "lemma": "understand",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "understands",
+      "past": "understood",
+      "participle": "understood",
+      "pattern": "understand + nesne veya soru yan cümlesi"
+    },
+    "band": "A2",
+    "meaning": "anlamak",
+    "example": "I don't understand the last question.",
+    "usage": "Üçüncü tekil: understands · Geçmiş: understood · Üçüncü biçim: understood · Kalıp: understand + nesne veya soru yan cümlesi.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˌʌndəˈstænd",
+    "collocations": [
+      "understand a question",
+      "understand why"
+    ],
+    "recognition": {
+      "prompt": "“I don't understand the last question.” Bu bağlamda «understand» ne ifade ediyor?",
+      "distractors": [
+        "hatırlamak",
+        "duymak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«anlamak» için İngilizce karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Bir talimatın ilk kısmını anladığını söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I understand the first part of the instructions.",
+      "criterion": "«understand» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "2a4490bb"
+  },
+  {
+    "id": "en.pool-wave2-a2.turn-on",
+    "language": "en",
+    "lemma": "turn on",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "past": "turned on",
+      "pattern": "ayrılabilir: turn the lamp on veya turn it on"
+    },
+    "band": "A2",
+    "meaning": "bir cihazı açmak, çalıştırmak",
+    "example": "Turn on the kitchen light before you come in.",
+    "usage": "Geçmiş: turned on · Kalıp: ayrılabilir: turn the lamp on veya turn it on.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "tɜːn ɒn",
+    "collocations": [
+      "turn on a light",
+      "turn on a computer"
+    ],
+    "recognition": {
+      "prompt": "“Turn on the kitchen light before you come in.” Bu bağlamda «turn on» ne ifade ediyor?",
+      "distractors": [
+        "cihazı kapatmak",
+        "cihazın fişini çekmek"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«bir cihazı açmak, çalıştırmak» için İngilizce karşılığı yaz. Fiil öbeğinin mastar biçimini yaz.",
+      "alternatives": [
+        "switch on"
+      ]
+    },
+    "use": {
+      "prompt": "İş arkadaşından sunumdan önce projektörü açmasını iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Could you turn on the projector before the presentation?",
+      "criterion": "«turn on» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "348b9aa5"
+  },
+  {
+    "id": "en.pool-wave2-a2.look-after",
+    "language": "en",
+    "lemma": "look after",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "past": "looked after",
+      "pattern": "ayrılmaz: look after them"
+    },
+    "band": "A2",
+    "meaning": "birine veya bir şeye bakmak",
+    "example": "Can you look after our cat this weekend?",
+    "usage": "Geçmiş: looked after · Kalıp: ayrılmaz: look after them.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "lʊk ˈɑːftər",
+    "collocations": [
+      "look after a child",
+      "look after a dog"
+    ],
+    "recognition": {
+      "prompt": "“Can you look after our cat this weekend?” Bu bağlamda «look after» ne ifade ediyor?",
+      "distractors": [
+        "aramak",
+        "ziyaret etmek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«birine veya bir şeye bakmak» için İngilizce karşılığı yaz. Fiil öbeğinin mastar biçimini yaz.",
+      "alternatives": [
+        "take care of"
+      ]
+    },
+    "use": {
+      "prompt": "Bir arkadaşına bitkilerine bakabileceğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I can look after your plants while you're away.",
+      "criterion": "«look after» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "a0aa2ef9"
+  },
+  {
+    "id": "en.pool-wave2-a2.find-out",
+    "language": "en",
+    "lemma": "find out",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "past": "found out",
+      "participle": "found out",
+      "pattern": "find out + soru yan cümlesi veya about"
+    },
+    "band": "A2",
+    "meaning": "araştırıp öğrenmek",
+    "example": "I'll call to find out when the office opens.",
+    "usage": "Geçmiş: found out · Üçüncü biçim: found out · Kalıp: find out + soru yan cümlesi veya about.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "faɪnd aʊt",
+    "collocations": [
+      "find out what happened",
+      "find out the price"
+    ],
+    "recognition": {
+      "prompt": "“I'll call to find out when the office opens.” Bu bağlamda «find out» ne ifade ediyor?",
+      "distractors": [
+        "bildirmek",
+        "unutmak"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«araştırıp öğrenmek» için İngilizce karşılığı yaz. Fiil öbeğinin mastar biçimini yaz.",
+      "alternatives": [
+        "discover"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibine yeni tarihi nereden öğreneceğini yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'll ask Nina to find out the new date.",
+      "criterion": "«find out» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "b1dc7f20"
+  },
+  {
+    "id": "en.pool-wave2-a2.busy",
+    "language": "en",
+    "lemma": "busy",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "comparative": "busier",
+      "superlative": "busiest",
+      "pattern": "busy + fiil-ing"
+    },
+    "band": "A2",
+    "meaning": "meşgul, işi olan",
+    "example": "I was busy at work all morning.",
+    "usage": "Karşılaştırma: busier · En üstünlük: busiest · Kalıp: busy + fiil-ing.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈbɪzi",
+    "collocations": [
+      "busy at work",
+      "busy doing homework"
+    ],
+    "recognition": {
+      "prompt": "“I was busy at work all morning.” Bu bağlamda «busy» ne ifade ediyor?",
+      "distractors": [
+        "yorgun",
+        "isteksiz"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«meşgul, işi olan» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına şimdi meşgul olduğunu ve sonra arayacağını yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'm busy right now, but I'll call you later.",
+      "criterion": "«busy» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "ebe0df51"
+  },
+  {
+    "id": "en.pool-wave2-a2.useful",
+    "language": "en",
+    "lemma": "useful",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "comparison": "more/most useful",
+      "pattern": "useful for + isim veya fiil-ing"
+    },
+    "band": "A2",
+    "meaning": "yararlı, işe yarayan",
+    "example": "This map is useful for finding the side streets.",
+    "usage": "Derece: more/most useful · Kalıp: useful for + isim veya fiil-ing.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈjuːsfəl",
+    "collocations": [
+      "useful advice",
+      "a useful tip"
+    ],
+    "recognition": {
+      "prompt": "“This map is useful for finding the side streets.” Bu bağlamda «useful» ne ifade ediyor?",
+      "distractors": [
+        "ilginç",
+        "zor"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«yararlı, işe yarayan» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Kurs arkadaşına hoşuna giden yararlı kaynağı öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "This website is useful for learning new words.",
+      "criterion": "«useful» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "e3550fa4"
+  },
+  {
+    "id": "en.pool-wave2-a2.important",
+    "language": "en",
+    "lemma": "important",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "comparison": "more/most important",
+      "pattern": "important to + kişi veya fiil"
+    },
+    "band": "A2",
+    "meaning": "önemli",
+    "example": "This is an important message for the whole team.",
+    "usage": "Derece: more/most important · Kalıp: important to + kişi veya fiil.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ɪmˈpɔːtənt",
+    "collocations": [
+      "an important message",
+      "an important date"
+    ],
+    "recognition": {
+      "prompt": "“This is an important message for the whole team.” Bu bağlamda «important» ne ifade ediyor?",
+      "distractors": [
+        "acil",
+        "zorunlu"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«önemli» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşına kimliğini getirmesinin neden önemli olduğunu söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "It's important to bring your ID for the test.",
+      "criterion": "«important» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "f0abdf13"
+  },
+  {
+    "id": "en.pool-wave2-a2.together",
+    "language": "en",
+    "lemma": "together",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "fiilin veya nesnenin ardından"
+    },
+    "band": "A2",
+    "meaning": "birlikte",
+    "example": "We worked together on the school project.",
+    "usage": "Konum: fiilin veya nesnenin ardından.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "təˈɡeðər",
+    "collocations": [
+      "work together",
+      "travel together"
+    ],
+    "recognition": {
+      "prompt": "“We worked together on the school project.” Bu bağlamda «together» ne ifade ediyor?",
+      "distractors": [
+        "ayrı ayrı",
+        "aynı anda"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«birlikte» için İngilizce karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Şehir gezisine bir arkadaşınla birlikte gitmeyi öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Why don't we go to the museum together?",
+      "criterion": "«together» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "17b38e7"
+  },
+  {
+    "id": "en.pool-wave2-a2.already",
+    "language": "en",
+    "lemma": "already",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "yardımcı fiilden sonra veya cümle sonunda"
+    },
+    "band": "A2",
+    "meaning": "zaten, çoktan",
+    "example": "I've already sent the message.",
+    "usage": "Konum: yardımcı fiilden sonra veya cümle sonunda.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ɔːlˈredi",
+    "collocations": [
+      "already finished",
+      "know already"
+    ],
+    "recognition": {
+      "prompt": "“I've already sent the message.” Bu bağlamda «already» ne ifade ediyor?",
+      "distractors": [
+        "henüz",
+        "az sonra"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«zaten, çoktan» için İngilizce karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Tekrar istenen bir formu önceden gönderdiğini bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I've already sent the form to reception.",
+      "criterion": "«already» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "7c554049"
+  },
+  {
+    "id": "en.pool-wave2-a2.almost",
+    "language": "en",
+    "lemma": "almost",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "yaklaştırdığı sayı, sıfat veya fiilden önce"
+    },
+    "band": "A2",
+    "meaning": "neredeyse",
+    "example": "We're almost ready to leave.",
+    "usage": "Konum: yaklaştırdığı sayı, sıfat veya fiilden önce.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈɔːlməʊst",
+    "collocations": [
+      "almost ready",
+      "almost finished"
+    ],
+    "recognition": {
+      "prompt": "“We're almost ready to leave.” Bu bağlamda «almost» ne ifade ediyor?",
+      "distractors": [
+        "tam olarak",
+        "en az"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«neredeyse» için İngilizce karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Bir arkadaşına iki saate yakın beklediğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I waited for almost two hours.",
+      "criterion": "«almost» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "bd2d2cfc"
+  },
+  {
+    "id": "en.pool-wave2-a2.never-mind",
+    "language": "en",
+    "lemma": "Never mind",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "küçük bir sorun sonrası rahatlatma veya isteği geri çekme"
+    },
+    "band": "A2",
+    "meaning": "önemli değil, boş ver",
+    "example": "Never mind. We can use the other door.",
+    "usage": "Kullanım: küçük bir sorun sonrası rahatlatma veya isteği geri çekme.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing",
+      "speaking"
+    ],
+    "pronunciation": "ˈnevər maɪnd",
+    "collocations": [
+      "never mind about that",
+      "never mind then"
+    ],
+    "recognition": {
+      "prompt": "“Never mind. We can use the other door.” Bu bağlamda «Never mind» ne ifade ediyor?",
+      "distractors": [
+        "buna dikkat et",
+        "sıra sende"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«önemli değil, boş ver» için İngilizce karşılığı yaz. Öğrendiğin iletişim kalıbını yaz."
+    },
+    "use": {
+      "prompt": "Arkadaşın yanlış kalemi getirdiğinde sorunu büyütmeden bir çözüm öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Never mind. I've got another pen in my bag.",
+      "criterion": "«Never mind» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "d8c410b7"
+  },
+  {
+    "id": "en.pool-wave2-a2.that-sounds-good",
+    "language": "en",
+    "lemma": "That sounds good",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "register": "gündelik öneriye olumlu yanıt"
+    },
+    "band": "A2",
+    "meaning": "bu kulağa iyi geliyor",
+    "example": "A picnic on Sunday? That sounds good.",
+    "usage": "Kullanım: gündelik öneriye olumlu yanıt.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "İş, eğitim ve iletişim",
+    "goals": [
+      "general",
+      "professional",
+      "exam"
+    ],
+    "useSkills": [
+      "writing",
+      "speaking"
+    ],
+    "pronunciation": "ðæt saʊndz ɡʊd",
+    "collocations": [
+      "that sounds good to me",
+      "that sounds really good"
+    ],
+    "recognition": {
+      "prompt": "“A picnic on Sunday? That sounds good.” Bu bağlamda «That sounds good» ne ifade ediyor?",
+      "distractors": [
+        "biraz düşüneyim",
+        "pek emin değilim"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«bu kulağa iyi geliyor» için İngilizce karşılığı yaz. Öğrendiğin iletişim kalıbını yaz.",
+      "alternatives": [
+        "sounds good",
+        "that sounds great",
+        "sounds great"
+      ]
+    },
+    "use": {
+      "prompt": "Arkadaşının okuldan sonra çay içme önerisini kabul et. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "That sounds good. Let's meet outside the school.",
+      "criterion": "«That sounds good» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "a9c9a1a7"
+  }
+]

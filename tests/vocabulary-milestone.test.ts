@@ -68,9 +68,9 @@ test('seeing a vocabulary task alone does not create learning evidence or a revi
 
 const course = catalog.en
 const index = vocabularyIndex(course)
-const cafe = index.get('en.cafe.word.2')!.lesson
-const rebook = index.get('en.rebook.word.1')!.lesson
-const station = index.get('en.station.word.1')!.lesson
+const cafe = index.get('en.cafe.word.2')!.lesson!
+const rebook = index.get('en.rebook.word.1')!.lesson!
+const station = index.get('en.station.word.1')!.lesson!
 const nextDay = '2026-11-22T10:00:00.000Z'
 
 function placedLearner() {

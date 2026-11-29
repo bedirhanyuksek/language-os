@@ -1,7 +1,8 @@
 import { useCallback, type ReactNode, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { catalog } from '../content/catalog'
-import { vocabularyIndex } from '../content/vocabulary'
-import { beginSpeaking, dailyPlan, finishLesson, finishPlacement, finishDiagnostic, finishReview, finishPedagogy, finishTypedReview, importReport, lessonTasks, isUnlocked } from '../domain/progress'
+import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
+import { beginSpeaking, finishLesson, finishPlacement, finishDiagnostic, finishReview, finishPedagogy, finishTypedReview, finishPoolVocabulary, importReport, lessonTasks, isUnlocked, poolVocabularyTasks } from '../domain/progress'
+import { dailyProgram } from '../domain/daily-program'
 import { assessmentItem, beginPlacementTrack, finishMiniPlacement, finishPlacementTrack, nextPlacementItem, placementRouteAllowed, recordPlacementSample, rescreenPlacementTrack, upcomingPlacement } from '../domain/adaptive-placement'
 import { PlacementView } from './PlacementView'
 import { nextDiagnostic } from '../domain/diagnostic'
@@ -26,18 +27,29 @@ import { Settings } from './Settings'
 import { SpeakingView } from './SpeakingView'
 import { Dashboard, LessonStudy, LessonNotes, LessonResults, ReviewCard, SkillProfile } from './StudyViews'
 import { RoadmapView } from './RoadmapView'
+import { StudyCenter } from './StudyCenter'
+import type { CenterBudget } from '../domain/study-center'
 
-type Screen =
-  | { type: 'home' | 'roadmap' | 'skills' | 'settings' | 'diagnostic' | 'assessment' | 'assessment-paused' }
+type ExtraStudy = Pick<StudyDraft, 'extraDay' | 'extraOrigin' | 'extraBudget'>
+type Screen = (
+  | { type: 'home' | 'roadmap' | 'center' | 'skills' | 'settings' | 'diagnostic' | 'assessment' | 'assessment-paused' }
   | { type: 'lesson' | 'speaking' | 'explanation'; lessonId: string }
   | { type: 'pedagogy'; phase: PedagogyPhase; lessonId: string; vocabularyCardIds?: string[] }
   | { type: 'pedagogy-results'; phase: PedagogyPhase; lessonId: string; attempts: ExerciseAttempt[]; retryListening?: boolean }
   | { type: 'results'; lessonId: string; attempts: ExerciseAttempt[] }
   | { type: 'review'; cardIds: string[]; index: number }
+  | { type: 'vocabulary'; cardIds: string[] }
+  | { type: 'vocabulary-results'; cardIds: string[]; attempts: ExerciseAttempt[] }
+) & ExtraStudy
+
+function extraStudy({ extraDay, extraOrigin, extraBudget }: ExtraStudy): ExtraStudy {
+  return { extraDay, extraOrigin, extraBudget }
+}
 
 const PedagogyView = lazy(() => import('./PedagogyView').then((module) => ({ default: module.PedagogyView })))
 const PedagogyResults = lazy(() => import('./PedagogyView').then((module) => ({ default: module.PedagogyResults })))
 const TypedReview = lazy(() => import('./PedagogyView').then((module) => ({ default: module.TypedReview })))
+const VocabularyPractice = lazy(() => import('./PedagogyView').then((module) => ({ default: module.VocabularyPractice })))
 
 const repository = new IndexedLearningRepository()
 const nowISO = () => new Date().toISOString()
@@ -110,6 +122,13 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
     minutes = 1
     reason = 'due_review'
   }
+  if (task.kind === 'vocabulary' && state.placementAt &&
+      !task.cardIds.some((id) => state.reviews.some(({ cardId }) => cardId === id))) {
+    const tasks = poolVocabularyTasks(course, task.cardIds)
+    itemIds = tasks.map(({ exercise }) => exercise.id)
+    content = [tasks, task.cardIds.map((id) => vocabularyPool(course).get(id)?.card)]
+    minutes = vocabularyMinutes(task.cardIds.length)
+  }
   return itemIds.length ? { task, itemIds, minutes, reason, budget: state.profile.minutes, contentVersion: course.version, contentRevision: studyContentRevision(content) } : undefined
 }
 
@@ -120,6 +139,7 @@ function canResume(state: LearningState, course: Course, draft: StudyDraft) {
 
 function resumeScreen(task: StudyTask): Screen {
   if (task.kind === 'review') return { type: 'review', cardIds: [task.cardId], index: 0 }
+  if (task.kind === 'vocabulary') return { type: 'vocabulary', cardIds: task.cardIds }
   if (task.kind === 'lesson') return { type: 'lesson', lessonId: task.lessonId }
   if (task.kind === 'pedagogy') return { type: 'pedagogy', lessonId: task.lessonId, phase: task.phase, vocabularyCardIds: task.vocabularyCardIds }
   return { type: task.kind === 'diagnostic' || task.kind === 'assessment' ? task.kind : 'home' }
@@ -127,6 +147,7 @@ function resumeScreen(task: StudyTask): Screen {
 
 
 export function App() {
+  const [centerBudget, setCenterBudget] = useState<CenterBudget>(10)
   const [state, setState] = useState<LearningState>()
   const [ready, setReady] = useState(false)
   const [storageIssue, setStorageIssue] = useState<StorageIssue>()
@@ -242,10 +263,11 @@ export function App() {
     const existing = [...(state.studyDrafts ?? [])].reverse().find((draft) =>
       JSON.stringify(draft.task) === JSON.stringify(task) && canResume(state, course, draft))
     const definition = existing ? { task, contentVersion: existing.contentVersion, contentRevision: existing.contentRevision, itemIds: existing.itemIds,
-      minutes: existing.minutes, budget: existing.budget, reason: existing.reason } : defineStudy(state, course, task, now)
+      ...extraStudy(existing), minutes: existing.minutes, budget: existing.budget, reason: existing.reason } : defineStudy(state, course, task, now)
     if (!definition) return <p className="notice">Bu çalışma değişti. Günlük plana dönüp yeni çalışmayı açabilirsin.</p>
     return <StudySession key={`${state.profile.id}:${studyKey(definition)}`} profileId={state.profile.id}
-      definition={definition} cursor={studyCursor(state)} repository={repository} queue={studyQueue} onStored={onStoredDraft}>
+      definition={{ ...definition, ...extraStudy(definition.extraDay ? definition : screen) }}
+      cursor={studyCursor(state)} repository={repository} queue={studyQueue} onStored={onStoredDraft}>
       {render}
     </StudySession>
   }
@@ -336,19 +358,25 @@ export function App() {
       })}
     </>
   } else {
-    const plan = dailyPlan(state, course, now, timeZone)
+    const program = dailyProgram(state, course, now, timeZone)
+    const plan = program.current
     const lesson = 'lessonId' in screen ? course.unit.lessons.find(({ id }) => id === screen.lessonId) : undefined
     const speakingSession = lesson && state.speakingSessions.find(({ lessonId }) => lessonId === lesson.id)
 
-    function start(selectedPlan = plan) {
+    function start(selectedPlan = plan, continuation: boolean | CenterBudget = false) {
       const plan = selectedPlan
+      const extra: ExtraStudy = typeof continuation === 'number'
+        ? { extraDay: program.progress.day, extraOrigin: 'center', extraBudget: continuation }
+        : continuation ? { extraDay: program.progress.day } : {}
       if (plan.kind === 'assessment_gap') go({ type: 'explanation', lessonId: plan.lessonId })
-      else if (plan.kind === 'review') go({ type: 'review', cardIds: plan.cardIds, index: 0 })
-      else if (plan.kind === 'pedagogy') go({ type: 'pedagogy', phase: plan.phase, lessonId: plan.lessonId, vocabularyCardIds: plan.vocabularyCardIds })
-      else if (plan.kind === 'lesson' || plan.kind === 'practice') go({ type: 'lesson', lessonId: plan.lessonId })
+      else if (plan.kind === 'review') go({ type: 'review', cardIds: plan.cardIds, index: 0, ...extra })
+      else if (plan.kind === 'vocabulary') go({ type: 'vocabulary', cardIds: plan.cardIds, ...extra })
+      else if (plan.kind === 'pedagogy') go({ type: 'pedagogy', phase: plan.phase, lessonId: plan.lessonId, vocabularyCardIds: plan.vocabularyCardIds, ...extra })
+      else if (plan.kind === 'lesson' || plan.kind === 'practice') go({ type: 'lesson', lessonId: plan.lessonId, ...extra })
       else if (plan.kind === 'speaking') {
         const selected = course?.unit.lessons.find(({ id }) => id === plan.lessonId)
-        if (selected) void update((current) => beginSpeaking(current, selected, nowISO(), crypto.randomUUID()), () => go({ type: 'speaking', lessonId: selected.id }))
+        if (selected) void update((current) => beginSpeaking(current, selected, nowISO(), crypto.randomUUID(), extra.extraDay, extra.extraOrigin),
+          () => go({ type: 'speaking', lessonId: selected.id, ...extra }))
       }
     }
 
@@ -363,6 +391,8 @@ export function App() {
         İsteğe bağlı ek değerlendirmeyi başlat
       </button> : null
     if (screen.type === 'roadmap') content = <RoadmapView state={state} course={course} plan={plan} />
+    else if (screen.type === 'center') content = <StudyCenter key={state.profile.id} course={course} state={state} now={now} timeZone={timeZone}
+      minutes={centerBudget} onMinutes={setCenterBudget} onStart={(selected) => start(selected, centerBudget)} />
     else if (screen.type === 'assessment' && assessment) content = placement(assessment, false)
     else if (screen.type === 'diagnostic' && diagnostic) content = study({ kind: 'diagnostic' }, (session) => <DiagnosticView key={diagnostic.exercise.id}
       state={state} course={course} busy={busy} back={() => go({ type: 'home' })}
@@ -373,6 +403,7 @@ export function App() {
       {diagnostic && <button className="secondary" onClick={() => go({ type: 'diagnostic' })}>Tanılamaya devam et</button>}
       {('minutes' in plan || plan.kind === 'assessment_gap') && <button className="primary" onClick={() => start(plan)}>
         {plan.kind === 'assessment_gap' ? 'Açıklamayı yeniden aç' : 'Bugünkü çalışmaya başla'} <span aria-hidden>→</span></button>}
+      {program.continuation && <button className="primary" onClick={() => start(program.continuation, true)}>Öğrenmeye devam et</button>}
       <button className="secondary" onClick={() => go({ type: 'home' })}>Günlük planı aç</button>
       {state.placementAt && rescreenBlockedByDraft && <p className="notice">Önce yarım kalan tarama örneğini yanıtla. Taslak ve önceki ilerlemen korunuyor.</p>}
       {state.placementAt && <button className="link-button" disabled={busy || rescreenBlockedByDraft}
@@ -415,30 +446,63 @@ export function App() {
       })
     } else if (screen.type === 'pedagogy-results' && lesson && lesson.pedagogy) {
       content = <PedagogyResults lesson={lesson} phase={screen.phase} state={state} attempts={screen.attempts} retryListening={screen.retryListening} onContinue={() => go({ type: 'home' })} />
+    } else if (screen.type === 'vocabulary') {
+      const { cardIds } = screen
+      content = study({ kind: 'vocabulary', cardIds }, (session) => {
+        const tasks = poolVocabularyTasks(course, cardIds)
+        const entry = vocabularyPool(course).get(cardIds[Math.floor(session.draft.step / 4)])
+        return entry && <>
+          <header className="page-heading"><div><h1>Bağımsız kelime çalışması</h1></div></header>
+          <VocabularyPractice language={course.language} card={entry.card} learning={entry.learning} usage={entry.card.grammar}
+            tasks={tasks} busy={busy} submit={(answers) => completeStudy(session, (current) =>
+              finishPoolVocabulary(current, course, cardIds, answers, nowISO(), timeZone, session.draft.extraDay, session.draft.extraBudget),
+            (saved) => go({ type: 'vocabulary-results', cardIds, attempts: saved.attempts.slice(-tasks.length) }))} />
+        </>
+      })
+    } else if (screen.type === 'vocabulary-results') {
+      const tasks = poolVocabularyTasks(course, screen.cardIds)
+      content = <>
+        <header className="page-heading"><div><h1>Kelime çalışmasının sonucu</h1><p>İlk yazılı tekrar en az 24 saat sonra açılır.</p></div></header>
+        {tasks.map(({ exercise, label }) => {
+          const attempt = screen.attempts.find(({ exerciseId }) => exerciseId === exercise.id)
+          return attempt && <article key={exercise.id} className="surface feedback section">
+            <h2>{label}</h2><p>{exercise.prompt}</p>
+            <p lang={course.language}><strong>Yanıtın</strong> {String(attempt.answer)}</p>
+            <p>{attempt.evidence.outcome === 'correct' ? 'Doğru' :
+              attempt.evidence.outcome === 'review_required' ? 'İnceleme bekliyor' : 'Tekrarda yeniden dene'}</p>
+            {exercise.kind === 'open' && <p lang={course.language}><strong>Örnek</strong> {exercise.sample}</p>}
+            {attempt.evidence.outcome === 'incorrect' && exercise.kind !== 'open' &&
+              <p><strong>Beklenen yanıt</strong> {Array.isArray(exercise.accepted) ? exercise.accepted.join(' / ') : exercise.accepted}</p>}
+            <p>{exercise.explanation}</p>
+          </article>
+        })}
+        <button className="primary" onClick={() => go({ type: 'home' })}>Günlük plana dön</button>
+      </>
     } else if (screen.type === 'review') {
       const entry = vocabularyIndex(course).get(screen.cardIds[screen.index])
       if (entry) {
         const { card, learning } = entry
-        const afterReview = () => {
-          if (screen.index + 1 < screen.cardIds.length) go({ ...screen, index: screen.index + 1 })
+        const afterReview = (draft: StudyDraft) => () => {
+          if (screen.index + 1 < screen.cardIds.length) go({ ...screen, ...extraStudy(draft), index: screen.index + 1 })
           else { go({ type: 'home' }); setNotice('Kelime tekrarları kaydedildi.') }
         }
         content = study({ kind: 'review', cardId: card.id }, (session) => <>
           <header className="page-heading"><div><h1>Kelime tekrarı</h1><p>Kart {screen.index + 1} / {screen.cardIds.length}</p></div></header>
           {learning ? <TypedReview key={card.id} card={card} learning={learning} language={course.language} busy={busy}
             grade={(answer) => gradeVocabularyRecall(learning.recall, answer, course.language)}
-            onRate={(answer) => completeStudy(session, (current) => finishTypedReview(current, course, card.id, answer, nowISO()), afterReview)} />
+            onRate={(answer) => completeStudy(session, (current) => finishTypedReview(current, course, card.id, answer, nowISO()), afterReview(session.draft))} />
             : <ReviewCard key={card.id} card={card} index={screen.index} total={screen.cardIds.length} busy={busy}
-              onRate={async (result) => { await completeStudy(session, (current) => finishReview(current, card.id, result, nowISO()), afterReview) }} />}
+              onRate={async (result) => { await completeStudy(session, (current) => finishReview(current, card.id, result, nowISO()), afterReview(session.draft)) }} />}
         </>)
       }
     } else if (screen.type === 'speaking' && lesson && speakingSession) {
-      content = <SpeakingView key={speakingSession.id} lesson={lesson} session={speakingSession} state={state} plan={plan} busy={busy}
+      content = <>{speakingSession.extraDay && <p className="notice">Ek çalışma</p>}
+      <SpeakingView key={speakingSession.id} lesson={lesson} session={speakingSession} state={state} plan={plan} busy={busy}
         onContinue={() => go({ type: 'home' })}
         onSkip={() => update((current) => ({ ...current, skippedSpeaking: [...new Set([...current.skippedSpeaking, lesson.id])] }),
           () => go({ type: 'home' }))}
         onImport={(report) => update((current) => importReport(current, lesson, report, nowISO()),
-          () => { window.scrollTo(0, 0); mainRef.current?.focus(); setNotice('Rapor kaydedildi ve günlük plan güncellendi.') })} />
+          () => { window.scrollTo(0, 0); mainRef.current?.focus(); setNotice('Rapor kaydedildi ve günlük plan güncellendi.') })} /></>
     } else {
       const pending = state.speakingSessions.find((session) =>
         !state.speakingAssessments.some(({ report }) => report.sessionId === session.id))
@@ -448,15 +512,16 @@ export function App() {
       const resumeLessonId = resume && 'lessonId' in resume.task ? resume.task.lessonId : undefined
       content = <>
         {resume && <section className="surface section">
-          <h2>Yarım kalan çalışma</h2>
+          <h2>{resume.extraDay ? 'Yarım kalan ek çalışma' : 'Yarım kalan çalışma'}</h2>
           <p>{resumeLessonId ? course.unit.lessons.find(({ id }) => id === resumeLessonId)?.title :
-            resume.task.kind === 'review' ? 'Kelime tekrarı' : 'Başlangıç tanılaması'}
+            resume.task.kind === 'review' ? 'Kelime tekrarı' : resume.task.kind === 'vocabulary' ? 'Bağımsız kelime çalışması' : 'Başlangıç tanılaması'}
             {resume.minutes > 0 && ` · Yaklaşık ${resume.minutes} dk`}</p>
           <p>Kaydedilen adım, taslak ve açtığın desteklerle devam et.</p>
-          <button className="primary" onClick={() => go(resumeScreen(resume.task))}>Devam et</button>
+          <button className="primary" onClick={() => go({ ...resumeScreen(resume.task), ...extraStudy(resume) })}>Devam et</button>
         </section>}
         {!resume && savedDrafts.some((draft) => !canResume(state, course, draft)) && <p className="notice">Bir taslağın içeriği veya öğretim ön koşulu değişti. Taslak yerel kayıtta ve yedekte korundu; gerekli öğretimden sonra yeniden değerlendirilecek.</p>}
-        <Dashboard state={state} course={course} plan={plan} start={() => start()} choose={start} now={now} />
+        <Dashboard state={state} course={course} program={program} start={() => start()} choose={start}
+          continueLearning={(task) => start(task, true)} />
         {assessmentAction}
         {diagnostic && <button className="link-button" onClick={() => go({ type: 'diagnostic' })}>Tanılamaya devam et</button>}
         {state.speakingAssessments.length > 0 && <details className="section">
@@ -482,6 +547,7 @@ export function App() {
       <nav aria-label="Ana menü">
         {state && <button disabled={busy || resetting} onClick={() => go({ type: 'home' })} aria-current={screen.type === 'home' ? 'page' : undefined}>Plan</button>}
         {state?.placementAt && <button className="roadmap-nav" disabled={busy || resetting} onClick={() => go({ type: 'roadmap' })} aria-current={screen.type === 'roadmap' ? 'page' : undefined}>Yol haritam</button>}
+        {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'center' })} aria-current={screen.type === 'center' ? 'page' : undefined}>Çalışma Merkezi</button>}
         {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'skills' })} aria-current={screen.type === 'skills' ? 'page' : undefined}>Beceri profili</button>}
         <button disabled={busy || resetting} onClick={() => go({ type: 'settings' })} aria-current={screen.type === 'settings' ? 'page' : undefined}>Ayarlar</button>
       </nav>

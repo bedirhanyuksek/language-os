@@ -2,6 +2,7 @@ import { z } from 'zod'
 import type { LearningState } from './state'
 import type { Lesson } from '../content/schema'
 import { confidenceSchema, dateSchema, idSchema, languageSchema, levelSchema } from './model'
+import { studyDaySchema } from './study-session'
 
 const note = z.string().trim().min(1).max(1000)
 const evidenceItem = z.strictObject({ id: idSchema, quote: note })
@@ -70,6 +71,8 @@ export type SpeakingReport = z.infer<typeof reportSchema>
 export const speakingSessionSchema = z.strictObject({
   id: z.uuid(), lessonId: idSchema, language: languageSchema, target: levelSchema,
   createdAt: dateSchema,
+  extraDay: studyDaySchema.optional(),
+  extraOrigin: z.literal('center').optional(),
 })
 export type SpeakingSession = z.infer<typeof speakingSessionSchema>
 export const speakingAssessmentSchema = z.strictObject({

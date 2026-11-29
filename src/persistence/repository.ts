@@ -1,7 +1,8 @@
 import Dexie, { type IndexableType, type Table } from 'dexie'
 import { z } from 'zod'
 import { catalog, legacyCatalog } from '../content/catalog'
-import { vocabularyIndex } from '../content/vocabulary'
+import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
+import { dayMs } from '../domain/review'
 import { pedagogyExercises, receptionExercises } from '../content/schema'
 import { diagnosticTasks } from '../domain/diagnostic'
 import { gradeVocabularyRecall } from '../domain/pedagogy'
@@ -175,7 +176,13 @@ export class IndexedLearningRepository implements LearningRepository {
     await this.update(profileId, (state) => {
       if (studyCursor(state) !== cursor) throw new Error('Çalışma planı değişti. Sayfayı yeniden yükle.')
       opened = state.studyDrafts?.find((draft) => studyKey(draft) === studyKey(definition))
-      if (opened) return state
+      if (opened) {
+        if (!definition.extraDay || opened.extraDay) return state
+        const { extraDay, extraOrigin, extraBudget } = definition
+        const promoted = { ...opened, extraDay, extraOrigin, extraBudget, updatedAt: now, revision: opened.revision + 1 }
+        opened = promoted
+        return { ...state, studyDrafts: state.studyDrafts?.map((draft) => draft.id === promoted.id ? promoted : draft) }
+      }
       opened = { ...definition, id: crypto.randomUUID(), revision: 0, openedAt: now, updatedAt: now,
         answers: {}, supports: {}, step: 0, plays: 0, elapsedSeconds: 0 }
       return { ...state, studyDrafts: [...(state.studyDrafts ?? []), opened] }
@@ -198,7 +205,8 @@ export class IndexedLearningRepository implements LearningRepository {
       const next = change(state, draft)
       const activity = next.activity.length > state.activity.length
         ? next.activity.map((item, index) => index === next.activity.length - 1
-          ? { ...item, elapsedSeconds: Math.max(draft.elapsedSeconds, elapsedSeconds) } : item)
+          ? { ...item, elapsedSeconds: Math.max(draft.elapsedSeconds, elapsedSeconds),
+            ...(draft.extraDay && { extraDay: draft.extraDay }), ...(draft.extraOrigin && { extraOrigin: draft.extraOrigin }) } : item)
         : next.activity
       const study = { sessionId: id, plays: draft.plays,
         supports: Object.keys(draft.supports).filter((key) => key.startsWith('opened:')).map((key) => key.slice(7)) }
@@ -266,6 +274,7 @@ export function parseBackup(raw: string): LearningState {
   const course = catalog[state.profile.language]
   const lessons = course.unit.lessons
   const cards = vocabularyIndex(course)
+  const pool = vocabularyPool(course)
   const reviewSchedules = new Map(state.reviews.map((schedule) => [schedule.cardId, schedule]))
   const placement = state.attempts.filter((attempt) => attempt.context === 'placement')
   const placementVersion = placement[0]?.contentVersion
@@ -288,7 +297,7 @@ export function parseBackup(raw: string): LearningState {
   }
   for (const attempt of state.attempts) {
     const source = attempt.contentVersion === 1 ? legacyCatalog[state.profile.language] : course
-    const lesson = source.unit.lessons.find(({ id }) => id === attempt.lessonId)
+    const lesson = attempt.lessonId ? source.unit.lessons.find(({ id }) => id === attempt.lessonId) : undefined
     const p = lesson?.pedagogy
     const matches = ({ conceptId, exercise }: { conceptId: string; exercise: { id: string } }) =>
       conceptId === attempt.conceptId && exercise.id === attempt.exerciseId
@@ -301,6 +310,9 @@ export function parseBackup(raw: string): LearningState {
     } else if (attempt.context === 'lesson' && lesson) {
       definition = attempt.conceptId === lesson.objective.id ? lesson.production
         : lesson.concepts.find(({ id }) => id === attempt.conceptId)?.variants.find(({ id }) => id === attempt.exerciseId)
+    } else if (!attempt.lessonId && attempt.context === 'vocabulary' && attempt.contentVersion === course.version) {
+      const learning = pool.get(attempt.conceptId)?.learning
+      if (learning) definition = [learning.recognize, learning.recall, learning.use].find(({ id }) => id === attempt.exerciseId)
     } else if (p && lesson) {
       const checks = p.checks.flatMap(({ conceptId, transfer, delayed, foundation }) => {
         const items = attempt.context === 'transfer' ? transfer : attempt.context === 'delayed' ? delayed
@@ -325,7 +337,8 @@ export function parseBackup(raw: string): LearningState {
   }
   if (state.activity.some(({ kind, itemId }) =>
     kind === 'lesson' ? !lessons.some(({ id }) => id === itemId) :
-      kind === 'review' ? !cards.has(itemId) : !state.speakingSessions.some(({ id }) => id === itemId))) {
+      kind === 'review' ? !cards.has(itemId) : kind === 'vocabulary' ? !pool.has(itemId) :
+        !state.speakingSessions.some(({ id }) => id === itemId))) {
     throw new Error('Çalışma geçmişinde bilinmeyen bir kayıt var.')
   }
   if (new Set(state.skippedListening).size !== state.skippedListening.length ||
@@ -335,11 +348,14 @@ export function parseBackup(raw: string): LearningState {
     state.reviewHistory.some(({ cardId, at, result, mode, answer }) => {
       const schedule = reviewSchedules.get(cardId)
       const recall = cards.get(cardId)?.learning?.recall
-      return !schedule || at < schedule.introducedAt || (mode === 'typed' &&
+      return !schedule || at < schedule.introducedAt ||
+        (pool.has(cardId) && (mode !== 'typed' || Date.parse(at) - Date.parse(schedule.introducedAt) < dayMs)) ||
+        (mode === 'typed' &&
         (!recall || !answer || (gradeVocabularyRecall(recall, answer, course.language) !== result &&
           gradeVocabularyRecall(recall, answer, course.language, 'legacy') !== result)))
     }) ||
-    state.reviews.some(({ cardId }) => !cards.has(cardId)) ||
+    state.reviews.some(({ cardId, dueAt, introducedAt }) => !cards.has(cardId) ||
+      (pool.has(cardId) && Date.parse(dueAt) - Date.parse(introducedAt) < dayMs)) ||
     state.skippedSpeaking.some((id) => !lessons.some((lesson) => lesson.id === id && lesson.speaking)) ||
     new Set(state.speakingSessions.map(({ lessonId }) => lessonId)).size !== state.speakingSessions.length) {
     throw new Error('Yedekte bilinmeyen veya yinelenen içerik var.')

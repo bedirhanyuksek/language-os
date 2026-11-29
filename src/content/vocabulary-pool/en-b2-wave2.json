@@ -1,0 +1,1222 @@
+[
+  {
+    "id": "en.pool-wave2-b2.constraint",
+    "language": "en",
+    "lemma": "constraint",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "constraints",
+      "pattern": "constraint on + iş veya karar"
+    },
+    "band": "B2",
+    "meaning": "seçenekleri sınırlayan etken",
+    "example": "Space is the main constraint on expanding the library.",
+    "usage": "Çoğul: constraints · Kalıp: constraint on + iş veya karar.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "kənˈstreɪnt",
+    "collocations": [
+      "a budget constraint",
+      "work within constraints"
+    ],
+    "recognition": {
+      "prompt": "“Space is the main constraint on expanding the library.” Bu bağlamda «constraint» ne ifade ediyor?",
+      "distractors": [
+        "öncelik",
+        "hedef"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«seçenekleri sınırlayan etken» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "limitation"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibe kısa teslim süresinin bir kısıt olduğunu belirt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "The deadline is a serious constraint on what we can deliver.",
+      "criterion": "«constraint» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "99e9480b"
+  },
+  {
+    "id": "en.pool-wave2-b2.assumption",
+    "language": "en",
+    "lemma": "assumption",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "assumptions",
+      "pattern": "assumption that + cümle"
+    },
+    "band": "B2",
+    "meaning": "doğrulanmadan kabul edilen varsayım",
+    "example": "The plan rests on the assumption that the hall will be free.",
+    "usage": "Çoğul: assumptions · Kalıp: assumption that + cümle.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "əˈsʌmpʃn",
+    "collocations": [
+      "make an assumption",
+      "test an assumption"
+    ],
+    "recognition": {
+      "prompt": "“The plan rests on the assumption that the hall will be free.” Bu bağlamda «assumption» ne ifade ediyor?",
+      "distractors": [
+        "kanıt",
+        "sonuç"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«doğrulanmadan kabul edilen varsayım» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Raporda ücretsiz ulaşım varsayımının henüz sınanmadığını yaz. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "We haven't tested the assumption that transport will be free.",
+      "criterion": "«assumption» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "1fc797fb"
+  },
+  {
+    "id": "en.pool-wave2-b2.guideline",
+    "language": "en",
+    "lemma": "guideline",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "guidelines",
+      "pattern": "guidelines on/for + konu"
+    },
+    "band": "B2",
+    "meaning": "uygulamaya yön veren ilke",
+    "example": "The guidelines explain how to handle complaints.",
+    "usage": "Çoğul: guidelines · Kalıp: guidelines on/for + konu.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈɡaɪdlaɪn",
+    "collocations": [
+      "follow a guideline",
+      "safety guidelines"
+    ],
+    "recognition": {
+      "prompt": "“The guidelines explain how to handle complaints.” Bu bağlamda «guideline» ne ifade ediyor?",
+      "distractors": [
+        "yasal zorunluluk",
+        "çalışma takvimi"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«uygulamaya yön veren ilke» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Yeni personele verileri paylaşma ilkelerini okumalarını söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Please read the guidelines on sharing client data.",
+      "criterion": "«guideline» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "61b524f9"
+  },
+  {
+    "id": "en.pool-wave2-b2.consent",
+    "language": "en",
+    "lemma": "consent",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılamaz",
+      "pattern": "consent to + işlem"
+    },
+    "band": "B2",
+    "meaning": "açık rıza, izin",
+    "example": "You need written consent to photograph the children.",
+    "usage": "Sayılabilirlik: sayılamaz · Kalıp: consent to + işlem.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "kənˈsent",
+    "collocations": [
+      "give consent",
+      "written consent"
+    ],
+    "recognition": {
+      "prompt": "“You need written consent to photograph the children.” Bu bağlamda «consent» ne ifade ediyor?",
+      "distractors": [
+        "imza",
+        "onaylanmış sonuç"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«açık rıza, izin» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "permission"
+      ]
+    },
+    "use": {
+      "prompt": "Bir ekip arkadaşına kayıt almadan önce rıza alınmasını hatırlat. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Please get everyone's consent before recording the call.",
+      "criterion": "«consent» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "9f55e5c5"
+  },
+  {
+    "id": "en.pool-wave2-b2.shortage",
+    "language": "en",
+    "lemma": "shortage",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "shortages",
+      "pattern": "shortage of + şey"
+    },
+    "band": "B2",
+    "meaning": "ihtiyacı karşılayamayan miktar, kıtlık",
+    "example": "A shortage of drivers caused delays on several lines.",
+    "usage": "Çoğul: shortages · Kalıp: shortage of + şey.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈʃɔːtɪdʒ",
+    "collocations": [
+      "a staff shortage",
+      "a shortage of supplies"
+    ],
+    "recognition": {
+      "prompt": "“A shortage of drivers caused delays on several lines.” Bu bağlamda «shortage» ne ifade ediyor?",
+      "distractors": [
+        "stok fazlası",
+        "fiyat artışı"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«ihtiyacı karşılayamayan miktar, kıtlık» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Atölyenin neden ertelendiğini personel yetersizliğiyle açıkla. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "The workshop was postponed because of a staff shortage.",
+      "criterion": "«shortage» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "d4b68484"
+  },
+  {
+    "id": "en.pool-wave2-b2.outcome",
+    "language": "en",
+    "lemma": "outcome",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "outcomes",
+      "pattern": "outcome of + süreç"
+    },
+    "band": "B2",
+    "meaning": "bir sürecin sonucu",
+    "example": "We can't predict the outcome of the talks.",
+    "usage": "Çoğul: outcomes · Kalıp: outcome of + süreç.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈaʊtkʌm",
+    "collocations": [
+      "a positive outcome",
+      "the likely outcome"
+    ],
+    "recognition": {
+      "prompt": "“We can't predict the outcome of the talks.” Bu bağlamda «outcome» ne ifade ediyor?",
+      "distractors": [
+        "başlangıç koşulu",
+        "yöntem"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«bir sürecin sonucu» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "result"
+      ]
+    },
+    "use": {
+      "prompt": "Ekipten deneme sürecinin sonucunu bildirmesini iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Please report the outcome of the trial on Friday.",
+      "criterion": "«outcome» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "9aa8dab1"
+  },
+  {
+    "id": "en.pool-wave2-b2.allocate",
+    "language": "en",
+    "lemma": "allocate",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "allocates",
+      "past": "allocated",
+      "pattern": "allocate + kaynak + to/for"
+    },
+    "band": "B2",
+    "meaning": "bir iş için kaynak ayırmak, tahsis etmek",
+    "example": "The council allocated more funds to repairs.",
+    "usage": "Üçüncü tekil: allocates · Geçmiş: allocated · Kalıp: allocate + kaynak + to/for.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈæləkeɪt",
+    "collocations": [
+      "allocate funds",
+      "allocate time to a task"
+    ],
+    "recognition": {
+      "prompt": "“The council allocated more funds to repairs.” Bu bağlamda «allocate» ne ifade ediyor?",
+      "distractors": [
+        "harcamak",
+        "tasarruf etmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir iş için kaynak ayırmak, tahsis etmek» için İngilizce karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "set aside",
+        "assign"
+      ]
+    },
+    "use": {
+      "prompt": "Projede son kontrol için süre ayırmayı öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "We should allocate two days to the final checks.",
+      "criterion": "«allocate» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "fac49796"
+  },
+  {
+    "id": "en.pool-wave2-b2.justify",
+    "language": "en",
+    "lemma": "justify",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "justifies",
+      "past": "justified",
+      "pattern": "justify + karar veya fiil-ing"
+    },
+    "band": "B2",
+    "meaning": "bir tercihi gerekçelendirmek",
+    "example": "The team couldn't justify spending more on this option.",
+    "usage": "Üçüncü tekil: justifies · Geçmiş: justified · Kalıp: justify + karar veya fiil-ing.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈdʒʌstɪfaɪ",
+    "collocations": [
+      "justify a decision",
+      "justify the cost"
+    ],
+    "recognition": {
+      "prompt": "“The team couldn't justify spending more on this option.” Bu bağlamda «justify» ne ifade ediyor?",
+      "distractors": [
+        "kabul etmek",
+        "tahmin etmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir tercihi gerekçelendirmek» için İngilizce karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Bir raporda ek masrafı hangi verinin gerekçelendireceğini sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "What evidence would justify the extra cost?",
+      "criterion": "«justify» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "84612f51"
+  },
+  {
+    "id": "en.pool-wave2-b2.negotiate",
+    "language": "en",
+    "lemma": "negotiate",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "negotiates",
+      "past": "negotiated",
+      "pattern": "negotiate with + taraf; negotiate + şartlar"
+    },
+    "band": "B2",
+    "meaning": "müzakere etmek",
+    "example": "They negotiated a lower price with the supplier.",
+    "usage": "Üçüncü tekil: negotiates · Geçmiş: negotiated · Kalıp: negotiate with + taraf; negotiate + şartlar.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "nɪˈɡəʊʃieɪt",
+    "collocations": [
+      "negotiate a contract",
+      "negotiate with a supplier"
+    ],
+    "recognition": {
+      "prompt": "“They negotiated a lower price with the supplier.” Bu bağlamda «negotiate» ne ifade ediyor?",
+      "distractors": [
+        "emretmek",
+        "teyit etmek"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«müzakere etmek» için İngilizce karşılığı yaz. Fiili mastarla yaz."
+    },
+    "use": {
+      "prompt": "Teslim koşullarını tekrar görüşmeyi teklif et. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "We can negotiate a later delivery date with the supplier.",
+      "criterion": "«negotiate» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "94cab017"
+  },
+  {
+    "id": "en.pool-wave2-b2.comply",
+    "language": "en",
+    "lemma": "comply",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "complies",
+      "past": "complied",
+      "pattern": "comply with + kural veya talep"
+    },
+    "band": "B2",
+    "meaning": "bir kurala veya talebe uymak",
+    "example": "All suppliers must comply with the safety regulations.",
+    "usage": "Üçüncü tekil: complies · Geçmiş: complied · Kalıp: comply with + kural veya talep.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "kəmˈplaɪ",
+    "collocations": [
+      "comply with regulations",
+      "comply with a request"
+    ],
+    "recognition": {
+      "prompt": "“All suppliers must comply with the safety regulations.” Bu bağlamda «comply» ne ifade ediyor?",
+      "distractors": [
+        "bir kural koymak",
+        "bir kurala itiraz etmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir kurala veya talebe uymak» için İngilizce karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "abide by",
+        "follow"
+      ]
+    },
+    "use": {
+      "prompt": "Yeni teslimat kurallarına ekibin uyup uymadığını sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Do we comply with the new delivery rules?",
+      "criterion": "«comply» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "4d61e1dd"
+  },
+  {
+    "id": "en.pool-wave2-b2.carry-out",
+    "language": "en",
+    "lemma": "carry out",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "past": "carried out",
+      "pattern": "ayrılabilir: carry it out"
+    },
+    "band": "B2",
+    "meaning": "bir inceleme veya işi yürütmek",
+    "example": "We carried out a survey before choosing the venue.",
+    "usage": "Geçmiş: carried out · Kalıp: ayrılabilir: carry it out.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈkæri aʊt",
+    "collocations": [
+      "carry out a check",
+      "carry out a survey"
+    ],
+    "recognition": {
+      "prompt": "“We carried out a survey before choosing the venue.” Bu bağlamda «carry out» ne ifade ediyor?",
+      "distractors": [
+        "planlamak",
+        "askıya almak"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«bir inceleme veya işi yürütmek» için İngilizce karşılığı yaz. Fiil öbeğinin mastar biçimini yaz.",
+      "alternatives": [
+        "conduct",
+        "perform"
+      ]
+    },
+    "use": {
+      "prompt": "Raporunda yeni ekipmanın güvenlik kontrolünü kimin yaptığını bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "A technician carried out the safety check.",
+      "criterion": "«carry out» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "ba210512"
+  },
+  {
+    "id": "en.pool-wave2-b2.set-out",
+    "language": "en",
+    "lemma": "set out",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "past": "set out",
+      "participle": "set out",
+      "pattern": "set out + koşullar, ilkeler veya nedenler; set out to do başka anlam"
+    },
+    "band": "B2",
+    "meaning": "bir belge veya konuşmada sistemli biçimde ortaya koymak",
+    "example": "The letter sets out the main reasons for the change.",
+    "usage": "Geçmiş: set out · Üçüncü biçim: set out · Kalıp: set out + koşullar, ilkeler veya nedenler; set out to do başka anlam.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "set aʊt",
+    "collocations": [
+      "set out the terms",
+      "set out the reasons"
+    ],
+    "recognition": {
+      "prompt": "“The letter sets out the main reasons for the change.” Bu bağlamda «set out» ne ifade ediyor?",
+      "distractors": [
+        "yola çıkmak",
+        "sonuca varmak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«bir belge veya konuşmada sistemli biçimde ortaya koymak» için İngilizce karşılığı yaz. Fiil öbeğinin mastar biçimini yaz.",
+      "alternatives": [
+        "outline"
+      ]
+    },
+    "use": {
+      "prompt": "Raporun hangi ilkeleri açıkladığını bir cümlede tanıt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "The report sets out the principles behind the new system.",
+      "criterion": "«set out» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "f4e3022f"
+  },
+  {
+    "id": "en.pool-wave2-b2.feasible",
+    "language": "en",
+    "lemma": "feasible",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "comparison": "more/most feasible",
+      "pattern": "feasible to + fiil"
+    },
+    "band": "B2",
+    "meaning": "koşullar elverdiğinde uygulanabilir",
+    "example": "A same-day repair isn't feasible without a spare part.",
+    "usage": "Derece: more/most feasible · Kalıp: feasible to + fiil.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈfiːzəbl",
+    "collocations": [
+      "a feasible plan",
+      "technically feasible"
+    ],
+    "recognition": {
+      "prompt": "“A same-day repair isn't feasible without a spare part.” Bu bağlamda «feasible» ne ifade ediyor?",
+      "distractors": [
+        "kârlı",
+        "acil"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«koşullar elverdiğinde uygulanabilir» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz.",
+      "alternatives": [
+        "viable",
+        "practicable"
+      ]
+    },
+    "use": {
+      "prompt": "Kısa süreyle mümkün olmayan bir teslimat seçeneğini açıkla. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Delivering all the orders today isn't feasible with just one van.",
+      "criterion": "«feasible» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "22b1e5c3"
+  },
+  {
+    "id": "en.pool-wave2-b2.reliable",
+    "language": "en",
+    "lemma": "reliable",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "comparison": "more/most reliable",
+      "pattern": "reliable source/method/person"
+    },
+    "band": "B2",
+    "meaning": "güvenilir, tutarlı",
+    "example": "The old figures aren't reliable enough to use in a report.",
+    "usage": "Derece: more/most reliable · Kalıp: reliable source/method/person.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Çalışma, kurumlar ve kararlar",
+    "goals": [
+      "general",
+      "professional"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "rɪˈlaɪəbl",
+    "collocations": [
+      "a reliable source",
+      "a reliable estimate"
+    ],
+    "recognition": {
+      "prompt": "“The old figures aren't reliable enough to use in a report.” Bu bağlamda «reliable» ne ifade ediyor?",
+      "distractors": [
+        "yaygın",
+        "kolay"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«güvenilir, tutarlı» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "Ekibe kullanabileceği güvenilir bir bilgi kaynağı öner. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "The city's published data is a reliable source for bus use.",
+      "criterion": "«reliable» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "466e21db"
+  },
+  {
+    "id": "en.pool-wave2-b2.evidence",
+    "language": "en",
+    "lemma": "evidence",
+    "partOfSpeech": "isim",
+    "forms": {
+      "count": "sayılamaz; a piece of evidence"
+    },
+    "band": "B2",
+    "meaning": "bir iddiayı destekleyen kanıt",
+    "example": "The study found little evidence of a link between the two events.",
+    "usage": "Sayılabilirlik: sayılamaz; a piece of evidence.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ˈevɪdəns",
+    "collocations": [
+      "gather evidence",
+      "evidence of a link"
+    ],
+    "recognition": {
+      "prompt": "“The study found little evidence of a link between the two events.” Bu bağlamda «evidence» ne ifade ediyor?",
+      "distractors": [
+        "varsayım",
+        "kişisel görüş"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir iddiayı destekleyen kanıt» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "proof"
+      ]
+    },
+    "use": {
+      "prompt": "Bir toplantıda iddia için hangi kanıtın eksik olduğunu sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "What evidence do we have that the delay caused the loss?",
+      "criterion": "«evidence» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "2ca5ae59"
+  },
+  {
+    "id": "en.pool-wave2-b2.discrepancy",
+    "language": "en",
+    "lemma": "discrepancy",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "discrepancies",
+      "pattern": "discrepancy between A and B"
+    },
+    "band": "B2",
+    "meaning": "iki kayıt arasındaki tutarsızlık",
+    "example": "There's a discrepancy between the invoice and our records.",
+    "usage": "Çoğul: discrepancies · Kalıp: discrepancy between A and B.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "dɪˈskrepənsi",
+    "collocations": [
+      "notice a discrepancy",
+      "explain a discrepancy"
+    ],
+    "recognition": {
+      "prompt": "“There's a discrepancy between the invoice and our records.” Bu bağlamda «discrepancy» ne ifade ediyor?",
+      "distractors": [
+        "yazım kuralı",
+        "ortak nokta"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«iki kayıt arasındaki tutarsızlık» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "inconsistency"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibe iki belgenin tarihleri arasındaki tutarsızlığı bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I noticed a discrepancy between the dates on the two forms.",
+      "criterion": "«discrepancy» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "300045b6"
+  },
+  {
+    "id": "en.pool-wave2-b2.precaution",
+    "language": "en",
+    "lemma": "precaution",
+    "partOfSpeech": "isim",
+    "forms": {
+      "plural": "precautions",
+      "pattern": "as a precaution; take precautions against"
+    },
+    "band": "B2",
+    "meaning": "riski önlemek için alınan tedbir",
+    "example": "As a precaution, we made a copy of the files.",
+    "usage": "Çoğul: precautions · Kalıp: as a precaution; take precautions against.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "prɪˈkɔːʃn",
+    "collocations": [
+      "take a precaution",
+      "as a precaution"
+    ],
+    "recognition": {
+      "prompt": "“As a precaution, we made a copy of the files.” Bu bağlamda «precaution» ne ifade ediyor?",
+      "distractors": [
+        "acil durum",
+        "onarım"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«riski önlemek için alınan tedbir» için İngilizce karşılığı yaz. İsmi sözlük biçimiyle yaz.",
+      "alternatives": [
+        "preventive measure"
+      ]
+    },
+    "use": {
+      "prompt": "Yedek anahtar bırakmanın tedbir amaçlı olduğunu belirt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I'll leave a spare key with reception as a precaution.",
+      "criterion": "«precaution» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "5603d50e"
+  },
+  {
+    "id": "en.pool-wave2-b2.assess",
+    "language": "en",
+    "lemma": "assess",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "assesses",
+      "past": "assessed",
+      "pattern": "assess + risk, ihtiyaç veya etki"
+    },
+    "band": "B2",
+    "meaning": "bir durumu ölçütlerle değerlendirmek",
+    "example": "A nurse assessed the patient's needs before arranging support.",
+    "usage": "Üçüncü tekil: assesses · Geçmiş: assessed · Kalıp: assess + risk, ihtiyaç veya etki.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "əˈses",
+    "collocations": [
+      "assess the risk",
+      "assess the impact"
+    ],
+    "recognition": {
+      "prompt": "“A nurse assessed the patient's needs before arranging support.” Bu bağlamda «assess» ne ifade ediyor?",
+      "distractors": [
+        "önceden bildirmek",
+        "onaylamak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir durumu ölçütlerle değerlendirmek» için İngilizce karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "evaluate"
+      ]
+    },
+    "use": {
+      "prompt": "Ekibe değişikliğin müşterilere etkisini değerlendirmek gerektiğini söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "We need to assess the impact on customers before making a decision.",
+      "criterion": "«assess» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "914f9266"
+  },
+  {
+    "id": "en.pool-wave2-b2.acknowledge",
+    "language": "en",
+    "lemma": "acknowledge",
+    "partOfSpeech": "fiil",
+    "forms": {
+      "third": "acknowledges",
+      "past": "acknowledged",
+      "pattern": "acknowledge + isim veya that cümlesi"
+    },
+    "band": "B2",
+    "meaning": "bir olguyu veya sorunu kabul etmek",
+    "example": "The manager acknowledged that the instructions were unclear.",
+    "usage": "Üçüncü tekil: acknowledges · Geçmiş: acknowledged · Kalıp: acknowledge + isim veya that cümlesi.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "əkˈnɒlɪdʒ",
+    "collocations": [
+      "acknowledge a problem",
+      "acknowledge a mistake"
+    ],
+    "recognition": {
+      "prompt": "“The manager acknowledged that the instructions were unclear.” Bu bağlamda «acknowledge» ne ifade ediyor?",
+      "distractors": [
+        "gizlemek",
+        "itiraz etmek"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«bir olguyu veya sorunu kabul etmek» için İngilizce karşılığı yaz. Fiili mastarla yaz.",
+      "alternatives": [
+        "recognise",
+        "recognize",
+        "admit"
+      ]
+    },
+    "use": {
+      "prompt": "Bir yanıtta gecikmeyi kabul et ve sonraki adımı bildir. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "We acknowledge the delay and will send a new delivery date tomorrow.",
+      "criterion": "«acknowledge» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "7c97399a"
+  },
+  {
+    "id": "en.pool-wave2-b2.ambiguous",
+    "language": "en",
+    "lemma": "ambiguous",
+    "partOfSpeech": "sıfat",
+    "forms": {
+      "comparison": "more/most ambiguous",
+      "pattern": "ambiguous wording / instructions"
+    },
+    "band": "B2",
+    "meaning": "birden fazla yoruma açık, muğlak",
+    "example": "The message was ambiguous about which form to use.",
+    "usage": "Derece: more/most ambiguous · Kalıp: ambiguous wording / instructions.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "æmˈbɪɡjuəs",
+    "collocations": [
+      "an ambiguous message",
+      "ambiguous wording"
+    ],
+    "recognition": {
+      "prompt": "“The message was ambiguous about which form to use.” Bu bağlamda «ambiguous» ne ifade ediyor?",
+      "distractors": [
+        "kesin",
+        "ayrıntılı"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«birden fazla yoruma açık, muğlak» için İngilizce karşılığı yaz. Sıfatı sözlük biçimiyle yaz."
+    },
+    "use": {
+      "prompt": "İş arkadaşına bir talimatın hangi noktada muğlak olduğunu söyle. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "The instruction is ambiguous about who should sign the form.",
+      "criterion": "«ambiguous» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "b9a1d62a"
+  },
+  {
+    "id": "en.pool-wave2-b2.accordingly",
+    "language": "en",
+    "lemma": "accordingly",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "çoğu zaman fiilden sonra; bağlaç zarfı olarak başta da olabilir"
+    },
+    "band": "B2",
+    "meaning": "buna göre, duruma uygun biçimde",
+    "example": "The venue has changed, so please update the guide accordingly.",
+    "usage": "Konum: çoğu zaman fiilden sonra; bağlaç zarfı olarak başta da olabilir.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "əˈkɔːdɪŋli",
+    "collocations": [
+      "adjust accordingly",
+      "act accordingly"
+    ],
+    "recognition": {
+      "prompt": "“The venue has changed, so please update the guide accordingly.” Bu bağlamda «accordingly» ne ifade ediyor?",
+      "distractors": [
+        "her ihtimale karşı",
+        "önceden"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«buna göre, duruma uygun biçimde» için İngilizce karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Bir değişikliği bildirip ekipten belgeleri buna göre güncellemesini iste. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "The deadline is now Friday. Please update the timetable accordingly.",
+      "criterion": "«accordingly» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "31e8d78f"
+  },
+  {
+    "id": "en.pool-wave2-b2.regardless",
+    "language": "en",
+    "lemma": "regardless",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "pattern": "regardless of + isim veya whether cümlesi"
+    },
+    "band": "B2",
+    "meaning": "gözetmeksizin, ne olursa olsun",
+    "example": "Applicants are welcome regardless of their experience.",
+    "usage": "Kalıp: regardless of + isim veya whether cümlesi.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "rɪˈɡɑːdləs",
+    "collocations": [
+      "regardless of age",
+      "regardless of the outcome"
+    ],
+    "recognition": {
+      "prompt": "“Applicants are welcome regardless of their experience.” Bu bağlamda «regardless» ne ifade ediyor?",
+      "distractors": [
+        "sayesinde",
+        "yalnızca koşuluyla"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«gözetmeksizin, ne olursa olsun» için İngilizce karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz.",
+      "alternatives": [
+        "irrespective"
+      ]
+    },
+    "use": {
+      "prompt": "Kuralların ödeme yönteminden bağımsız olduğunu belirt. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "The same return policy applies regardless of how you paid.",
+      "criterion": "«regardless» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "2a035a7b"
+  },
+  {
+    "id": "en.pool-wave2-b2.in-principle",
+    "language": "en",
+    "lemma": "in principle",
+    "partOfSpeech": "zarf",
+    "forms": {
+      "position": "cümle başında veya onay fiilinden sonra"
+    },
+    "band": "B2",
+    "meaning": "ilke olarak, ayrıntılar kesinleşmeden",
+    "example": "We agreed in principle, but the cost still needs approval.",
+    "usage": "Konum: cümle başında veya onay fiilinden sonra.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "ɪn ˈprɪnsəpl",
+    "collocations": [
+      "agree in principle",
+      "approve in principle"
+    ],
+    "recognition": {
+      "prompt": "“We agreed in principle, but the cost still needs approval.” Bu bağlamda «in principle» ne ifade ediyor?",
+      "distractors": [
+        "kesin olarak",
+        "istisnai olarak"
+      ],
+      "answerPosition": 0
+    },
+    "recall": {
+      "prompt": "«ilke olarak, ayrıntılar kesinleşmeden» için İngilizce karşılığı yaz. Öğretilen zarfı veya zarf öbeğini yaz."
+    },
+    "use": {
+      "prompt": "Bir öneriyi genel olarak kabul et ama tarihleri teyide bırak. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "I agree in principle, but we still need to confirm the dates.",
+      "criterion": "«in principle» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "eaebc1e2"
+  },
+  {
+    "id": "en.pool-wave2-b2.would-you-mind-clarifying-that",
+    "language": "en",
+    "lemma": "Would you mind clarifying that?",
+    "partOfSpeech": "iletişim kalıbı",
+    "forms": {
+      "pattern": "would you mind + fiil-ing; kibar talep"
+    },
+    "band": "B2",
+    "meaning": "bunu biraz açar mısınız?",
+    "example": "You mentioned two different dates. Would you mind clarifying that?",
+    "usage": "Kalıp: would you mind + fiil-ing; kibar talep.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga · CEFR bandı editoryal inceleme adayı",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing",
+      "speaking"
+    ],
+    "pronunciation": "wʊd juː maɪnd ˈklærɪfaɪɪŋ ðæt",
+    "collocations": [
+      "would you mind clarifying the deadline",
+      "would you mind clarifying who is responsible"
+    ],
+    "recognition": {
+      "prompt": "“You mentioned two different dates. Would you mind clarifying that?” Bu bağlamda «Would you mind clarifying that?» ne ifade ediyor?",
+      "distractors": [
+        "bunu kabul eder misiniz",
+        "bunu erteleyebilir miyiz"
+      ],
+      "answerPosition": 2
+    },
+    "recall": {
+      "prompt": "«bunu biraz açar mısınız?» için İngilizce karşılığı yaz. Öğrendiğin iletişim kalıbını yaz.",
+      "alternatives": [
+        "could you clarify that",
+        "would you clarify that",
+        "could you explain that"
+      ]
+    },
+    "use": {
+      "prompt": "Ekip arkadaşına hangi teslim tarihini kastettiğini kibarca tekrar sor. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "Would you mind clarifying that? I heard both Thursday and Friday.",
+      "criterion": "«Would you mind clarifying that?» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "40f0c6d"
+  },
+  {
+    "id": "en.pool-wave2-b2.phase-out",
+    "language": "en",
+    "lemma": "phase out",
+    "partOfSpeech": "fiil öbeği",
+    "forms": {
+      "past": "phased out",
+      "pattern": "ayrılabilir: phase it out"
+    },
+    "band": "B2",
+    "meaning": "kademeli olarak kullanımdan kaldırmak",
+    "example": "The library will phase out paper membership cards over the next year.",
+    "usage": "Geçmiş: phased out · Kalıp: ayrılabilir: phase it out.",
+    "revision": 1,
+    "change": "MVP-3C bağımsız söz varlığı, ikinci dalga",
+    "links": [],
+    "context": "Kanıt, sağlık ve uyuşmazlık",
+    "goals": [
+      "general"
+    ],
+    "useSkills": [
+      "writing"
+    ],
+    "pronunciation": "feɪz aʊt",
+    "collocations": [
+      "phase out an old system",
+      "gradually phase out"
+    ],
+    "recognition": {
+      "prompt": "“The library will phase out paper membership cards over the next year.” Bu bağlamda «phase out» ne ifade ediyor?",
+      "distractors": [
+        "aniden durdurmak",
+        "yeniden başlatmak"
+      ],
+      "answerPosition": 1
+    },
+    "recall": {
+      "prompt": "«kademeli olarak kullanımdan kaldırmak» için İngilizce karşılığı yaz. Fiil öbeğinin mastar biçimini yaz."
+    },
+    "use": {
+      "prompt": "Ekibe eski yazılımı bir anda kaldırmadan kullanımdan çıkarma planını ilet. Bu çalışmadaki sözcüğü veya ifadeyi kullan.",
+      "sample": "We plan to phase out the old software over six months.",
+      "criterion": "«phase out» veya uygun eşdeğeri, istenen anlamı ve durumu karşılayacak biçimde kullanılıyor."
+    },
+    "assessmentRevision": "c582d748"
+  }
+]

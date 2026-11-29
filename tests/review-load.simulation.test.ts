@@ -147,8 +147,7 @@ test.each(scenarios)('$language $minutes minute queues stay honest across 42 day
     if (name === 'returning') expect(lastDue).toBeLessThan(overdue)
     if (name === 'frequent-misses') {
       const evidence = vocabularyEvidence(course, state)
-      const vocabulary = course.unit.lessons.flatMap((lesson) => lesson.vocabulary)
-      const missedEvidence = evidence.filter((_, index) => persistent.has(vocabulary[index].id))
+      const missedEvidence = evidence.filter(({ cardId }) => persistent.has(cardId))
       expect(missedEvidence).toHaveLength(persistent.size)
       expect(missedEvidence.every(({ delayedRecall }) => !delayedRecall)).toBe(true)
       if (minutes === 30) expect(learningMinutes).toBeGreaterThan(Math.min(420, course.unit.lessons.length * 20))

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { attemptSchema, dateSchema, idSchema, profileSchema } from './model'
-import { studyDraftSchema } from './study-session'
+import { studyDaySchema, studyDraftSchema } from './study-session'
 import { placementTrackSchema } from './placement-state'
 import { reviewScheduleSchema } from './review'
 import { speakingAssessmentSchema, speakingSessionSchema } from './speaking'
@@ -13,8 +13,10 @@ const reviewEventSchema = z.strictObject({
 
 const activitySchema = z.strictObject({
   id: idSchema, at: dateSchema, minutes: z.number().int().positive(),
-  kind: z.enum(['lesson', 'review', 'speaking']), itemId: idSchema,
+  kind: z.enum(['lesson', 'review', 'speaking', 'vocabulary']), itemId: idSchema,
   elapsedSeconds: z.number().int().nonnegative().optional(),
+  extraDay: studyDaySchema.optional(),
+  extraOrigin: z.literal('center').optional(),
 })
 
 const unique = <T>(items: T[], getId: (item: T) => string) =>

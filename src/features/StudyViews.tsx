@@ -6,14 +6,16 @@ import { useStudySession } from './study-session-context'
 import { coachingForAnswer } from '../domain/lesson-coaching'
 import { InlineCoaching, LessonHelp } from './TutorPanel'
 import type { Course, Lesson, VocabularyItem } from '../content/schema'
+import { vocabularyIndex } from '../content/vocabulary'
 import { curriculumCoverage } from '../content/curriculum/coverage'
 import { pilotAudioReviewSamplesForLesson, pilotModelForLesson } from '../content/pilot-audio'
 import { modelAudio } from '../content/teaching'
+import { grammarDepth } from '../content/grammar-depth'
 import { mapPlacement } from '../domain/assessment'
 import { levelSchema, type Answer, type ExerciseAttempt, type StudyPlan } from '../domain/model'
 import type { ExerciseTask } from '../domain/pedagogy'
 import { bridgeLesson, needsBridge } from '../domain/diagnostic'
-import { dailyMinutes, dueCards, isUnlocked, masteryFor, routeLessons } from '../domain/progress'
+import { dueCards, isUnlocked, masteryFor, routeLessons } from '../domain/progress'
 import { speakingSuccesses } from '../domain/speaking'
 import type { LearningState } from '../domain/state'
 import { goalLabels, languageLabels, languageMarks, pedagogyLabel, skillLabels } from './labels'
@@ -43,36 +45,61 @@ export function Curriculum({ course, state }: { course: Course; state: LearningS
   </div>
 }
 
-export function Dashboard({ state, course, plan, start, choose, now }: {
-  state: LearningState; course: Course; plan: StudyPlan; start: () => void; choose: (task: StudyPlan) => void; now: string
+export function Dashboard({ state, course, program, start, choose, continueLearning }: {
+  state: LearningState; course: Course; program: ReturnType<typeof dailyProgram>; start: () => void; choose: (task: StudyPlan) => void
+  continueLearning: (task: StudyPlan) => void
 }) {
+  const plan = program.current
   const lesson = 'lessonId' in plan ? course.unit.lessons.find(({ id }) => id === plan.lessonId) : undefined
   const scriptPractice = plan.kind === 'pedagogy' && plan.phase === 'listening' && lesson?.teaching?.audioMode === 'script-practice'
   const headline = plan.kind === 'pedagogy' ? pedagogyLabel(plan.phase, scriptPractice) : {
     lesson: lesson?.title, practice: 'Hedefli pratik', speaking: 'Sesli pratik',
-    review: 'Kelime tekrarı', out_of_scope: 'Hedef seviyende ders yok', rest: 'Dinlenme günü', budget: 'Bugünkü çalışma tamamlandı',
+    review: 'Kelime tekrarı', vocabulary: 'Bağımsız kelime çalışması',
+    out_of_scope: 'Hedef seviyende ders yok', rest: 'Dinlenme günü', budget: 'Günlük çalışma sırası',
     complete: 'Yayımlanan rota sonu', assessment_gap: 'Öğrenme desteği gerekiyor',
     prerequisite_wait: 'Ön koşul bekleniyor', review_wait: 'Tekrar zamanı gelmedi',
   }[plan.kind]
-  const program = dailyProgram(state, course, now, Intl.DateTimeFormat().resolvedOptions().timeZone)
-  const action = { lesson: 'Derse başla', practice: 'Pratiğe başla', speaking: 'Konuşmayı hazırla', review: 'Kelimeleri tekrar et' }
+  const action = { lesson: 'Derse başla', practice: 'Pratiğe başla', speaking: 'Konuşmayı hazırla', review: 'Kelimeleri tekrar et',
+    vocabulary: 'Kelimeleri çalış' }
   const date = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
-  const used = dailyMinutes(state, now, Intl.DateTimeFormat().resolvedOptions().timeZone)
+  const { progress, targetReached, planComplete, continuation, continuationReason, extraAlternative } = program
+  const observed = progress.elapsedSeconds
+  const recent = progress.activity.slice(-3).reverse()
+  const activityTitle = ({ kind, itemId }: (typeof recent)[number]) => {
+    if (kind === 'lesson') return course.unit.lessons.find(({ id }) => id === itemId)?.title
+    if (kind === 'speaking') return 'Konuşma uygulaması'
+    const word = vocabularyIndex(course).get(itemId)?.card.term
+    return kind === 'review' ? (word ? `Tekrar · ${word}` : 'Kelime tekrarı') : 'Bağımsız kelime çalışması'
+  }
   return <>
     <header className="page-heading"><div><p className="eyebrow">Çalışma alanı</p><h1>Bugünkü plan</h1></div><span className="date">{date}</span></header>
     <section className="plan-cover">
       <div>
         <p className="eyebrow">{languageLabels[course.language]} <span>·</span> {lesson?.objective.level ?? course.level}{'minutes' in plan && <> <span>·</span> {plan.minutes} dk</>}</p>
-        <h2>{headline}</h2>
+        <h2>{targetReached ? 'Günlük hedef tamamlandı' : planComplete ? 'Günlük plan tamamlandı' : headline}</h2>
         {lesson && <p className="objective">{lesson.objective.description}</p>}
         <p className="plan-reason">{'minutes' in plan && <strong>Neden bu çalışma? </strong>}{scriptPractice ? 'Konuşmacıların görüşlerini metinden karşılaştır ve cevaplarını kontrol et.' : plan.reason}</p>
-        <p className="plan-budget">Bugün {used} dk çalıştın · {Math.max(0, state.profile.minutes - used)} dk kaldı · Hedef {state.profile.target}</p>
+        <p className="plan-budget">Günlük hedef {state.profile.minutes} dk · Tamamlanan tahmini süre {program.used} dk
+          {progress.extraMinutes > 0 && ` · Ek çalışma ${progress.extraMinutes} dk (tahmini)`}</p>
+        {observed !== undefined && <p>Ölçülen etkin süre {Math.floor(observed / 60)} dk {observed % 60} sn</p>}
         {'minutes' in plan && <button className="light-button" onClick={start}>{plan.kind === 'pedagogy' ? 'Çalışmayı aç' : action[plan.kind]} <span aria-hidden>↗</span></button>}
         {plan.kind === 'assessment_gap' && <button className="light-button" onClick={start}>Açıklamayı yeniden aç</button>}
+        {continuation && 'minutes' in continuation && <div className="section">
+          <p>Ek çalışma · {activityLabel(continuation)} · Yaklaşık {continuation.minutes} dk</p>
+          <button className="light-button" onClick={() => continueLearning(continuation)}>Öğrenmeye devam et <span aria-hidden>↗</span></button>
+          {extraAlternative && <button className="light-button" onClick={() => continueLearning(extraAlternative)}>
+            {extraAlternative.kind === 'vocabulary' ? 'Ek kelime çalışması' : 'Ek öğrenme etkinliği'}
+          </button>}
+        </div>}
+        {planComplete && !continuation && <p>Şu anda açılabilecek ek çalışma yok. {continuationReason}</p>}
       </div>
       <div className="cover-type" aria-hidden="true" lang={course.language}>{languageMarks[course.language]}</div>
     </section>
-    <section className="surface section" aria-label="Günlük çalışma sırası">
+    {recent.length > 0 && <section className="surface section">
+      <h2>Son tamamlanan çalışmalar</h2>
+      <ul>{recent.map((item) => <li key={item.id}>{activityTitle(item)}{item.extraDay && ' · Ek çalışma'}</li>)}</ul>
+    </section>}
+    {!planComplete && <section className="surface section" aria-label="Günlük çalışma sırası">
       <h2>Bugünkü çalışma sırası</h2>
       <ol>{program.sequence.filter((item) => 'minutes' in item).map((item, index) => <li key={index}>
         <strong>{activityLabel(item)}</strong>{'minutes' in item && ` · ${item.minutes} dk`}
@@ -81,13 +108,13 @@ export function Dashboard({ state, course, plan, start, choose, now }: {
         <strong>{block.label}</strong> · {block.minutes} dk · Yanıtına bağlı
         <p>{block.dependency}</p>
       </li>)}</ol>
-      <p>Sıra ve koşullu adımlar için ayrılan {program.scheduled} dk · Kalan bütçe {program.remaining} dk</p>
+      <p>Sıra ve koşullu adımlar için ayrılan tahmini {program.scheduled} dk · Günlük hedefte kalan {program.remaining} dk</p>
       <p>Sıradaki adım · {program.next}</p>
       <p>Her yanıttan sonra kalan sıra güncellenir. Henüz açılmayan adım yanıtına bağlıdır.</p>
       {program.due > 0 && <p>Vadesi gelen {program.due} kart · Bugün sırada bekleyen {program.deferred} kart. Bekleyen kartların vadesi korunur.</p>}
       {program.alternatives.map((alternative, index) => <button className="secondary" key={index}
         onClick={() => choose(alternative)}>{activityLabel(alternative)} ile devam et</button>)}
-    </section>
+    </section>}
     <section className="section">
       <div className="section-heading"><div><p className="eyebrow">Yayımlanan dersler</p><h2>{course.unit.title}</h2></div></div>
       <p>Yayımlanan çalışma düzeyleri {Array.from(new Set(course.unit.lessons.map(({ objective }) => objective.level))).sort().join(', ')}. Her düzeyde seçili kazanımlar bulunur.</p>
@@ -117,6 +144,8 @@ export function LessonStudy({ lesson, state, tasks, busy, onSubmit }: {
   const guided = !teaching || repairs.length > 0 || step >= teaching.models.length
   const language = state.profile.language
   const model = teaching?.models[step]
+  const grammar = grammarDepth[lesson.id]
+  const grammarNote = grammar?.notes[step]
   const pilotModel = step === 0 ? pilotModelForLesson(lesson.id) : undefined
   const localPilotReview = import.meta.env.DEV && import.meta.env.VITE_PILOT_AUDIO_REVIEW === '1'
     ? pilotAudioReviewSamplesForLesson(lesson.id) : []
@@ -128,6 +157,13 @@ export function LessonStudy({ lesson, state, tasks, busy, onSubmit }: {
       <blockquote lang={language}>{model.phrase}</blockquote><p>{model.explanation}</p>
       <AudioPlayer key={step} audio={modelAudio(lesson.id, step, language, teaching.audioMode)}
         text={model.phrase} label="Cümleyi dinle" />
+      {grammarNote && <section className="section">
+        <h3>Yapı ve kullanım</h3>
+        <p>{grammarNote.explanation}</p>
+        <blockquote lang={language}>{grammarNote.example}</blockquote>
+        <h3>Sık hata</h3>
+        <p>{grammarNote.mistake}</p>
+      </section>}
       {pilotModel && <details>
         <summary>{pilotModel.audio.kind === 'recording' && pilotModel.audio.synthetic
           ? 'Sentetik TTS örneği · puanlanmaz' : 'Telaffuz örneği'}</summary>
@@ -172,6 +208,7 @@ export function LessonStudy({ lesson, state, tasks, busy, onSubmit }: {
     </article>}
     {!teaching && !writing && <LessonNotes lesson={lesson} state={state} />}
     {(writing || guided) && <section className="section"><h2>{writing ? 'Kendi mesajını yaz' : 'Rehberli pratik'}</h2>
+      {writing && grammar && <p>{grammar.writingFocus}</p>}
       {writing && lesson.pedagogy && <details open={supports.rubric ?? false} onToggle={(event) => {
         if (event.currentTarget.open !== (supports.rubric ?? false)) session.change({ supports: { rubric: event.currentTarget.open } })
       }}><summary>Yazını kontrol etmek için ölçütler</summary>
