@@ -1,44 +1,64 @@
 import { z } from 'zod'
-import { assessmentBank, assessmentBankVersion, routeLanguage, type AssessmentItem } from '../content/assessment/bank'
+import { assessmentBank, assessmentBankVersion, assessmentItems, routeLanguage, type AssessmentItem, type Route } from '../content/assessment/bank'
 import { assess } from './assessment'
 import { answerSchema, levelSchema, skillSchema, type Answer, type CEFRLevel, type Skill } from './model'
-import type { PlacementResponse, PlacementSample } from './placement-state'
+import type { PlacementResponse, PlacementSample, PlacementTrack } from './placement-state'
+import { PLACEMENT_ACTIVE_BUDGET_SECONDS, SHORT_PLACEMENT_LIMIT, shortPlacementItemAllowed, shortPlacementStatus, shortSkillEvidence } from './short-placement'
 import type { LearningState, Profile } from './state'
+import { studyContentRevision } from './study-session'
+
+export { PLACEMENT_ACTIVE_BUDGET_SECONDS, SHORT_PLACEMENT_LIMIT, shortPlacementStatus, shortSkillEvidence } from './short-placement'
+
+function startRoute({ language, estimate, target, selfEstimateUnknown }: Profile): Route {
+  const beginner = selfEstimateUnknown || estimate === 'A1' || target === 'A1'
+  const a2 = estimate === 'A2' || target === 'A2'
+  if (language === 'es') return beginner ? 'es-start' : 'es-medium'
+  if (language === 'ru') return beginner ? 'ru-start' : a2 ? 'ru-a2' : 'ru-advanced'
+  if (beginner) return 'en-start'
+  if (a2) return 'en-a2'
+  return ['B2', 'B2+', 'C1', 'C2'].includes(estimate) && ['B2', 'B2+', 'C1', 'C2'].includes(target) ? 'en-advanced' : 'en-b1'
+}
+
+function trackVersion(language: Profile['language']): PlacementTrack['bankVersion'] {
+  return language === 'es' ? 1 : assessmentBankVersion
+}
 
 export function beginPlacementTrack(state: LearningState, now: string): LearningState {
   if (state.placementTrack) return state
   const profile = state.profile
-  const route = profile.language === 'es' ? (profile.selfEstimateUnknown || profile.estimate === 'A1' || profile.target === 'A1' ? 'es-start' : 'es-medium')
-    : profile.language === 'ru' ? (profile.selfEstimateUnknown || profile.estimate === 'A1' || profile.target === 'A1' ? 'ru-start' : 'ru-a2')
-    : ['A1', 'A2'].includes(profile.target) || ['A1', 'A2'].includes(profile.estimate) ? 'en-start'
-      : profile.selfEstimateUnknown ? 'en-start'
-        : ['B2', 'B2+', 'C1', 'C2'].includes(profile.estimate) && ['B2', 'B2+', 'C1', 'C2'].includes(profile.target) ? 'en-advanced' : 'en-b1'
-  return { ...state, placementTrack: { bankVersion: assessmentBankVersion, route, startedAt: now, targetAtStart: profile.target,
-    policy: 'adaptive-v1', origin: state.placementAt ? 'existing' : 'new', samples: [] } }
+  const short = !state.placementAt && profile.language !== 'es'
+  const route = startRoute(short ? { ...profile, target: profile.estimate } : profile)
+  return { ...state, placementTrack: { bankVersion: trackVersion(profile.language), route, startedAt: now, targetAtStart: profile.target,
+    policy: short ? 'adaptive-v2' : 'adaptive-v1', origin: state.placementAt ? 'existing' : 'new', samples: [] } }
+}
+
+export function placementDraftContent(track: PlacementTrack, item: AssessmentItem) {
+  return track.policy === 'adaptive-v2' ? [item, track.policy, track.startedAt] : item
+}
+
+export function hasOpenPlacementDraft(state: LearningState) {
+  const completedShortRuns = [...(state.placementHistory ?? []), state.placementTrack]
+    .filter((track): track is PlacementTrack => track?.policy === 'adaptive-v2' && Boolean(track.completedAt))
+  return (state.studyDrafts ?? []).some(({ task, contentRevision }) => {
+    if (task.kind !== 'assessment') return false
+    const item = assessmentItem(task.itemId)
+    return !item || !completedShortRuns.some((track) => contentRevision === studyContentRevision(placementDraftContent(track, item)))
+  })
 }
 
 export function rescreenPlacementTrack(state: LearningState, now: string): LearningState {
   if (!state.placementAt) throw new Error('Bu profil için yeni başlangıç taraması açılamıyor.')
-  if ((state.studyDrafts ?? []).some(({ task }) => task.kind === 'assessment')) {
+  if (hasOpenPlacementDraft(state)) {
     throw new Error('Önce açık değerlendirme taslağını tamamla veya kapat.')
   }
-  const route = state.profile.language === 'es'
-    ? (state.profile.selfEstimateUnknown || state.profile.estimate === 'A1' || state.profile.target === 'A1' ? 'es-start' : 'es-medium')
-    : state.profile.language === 'ru'
-      ? (state.profile.selfEstimateUnknown || state.profile.estimate === 'A1' || state.profile.target === 'A1' ? 'ru-start' : 'ru-a2')
-      : state.profile.selfEstimateUnknown || ['A1', 'A2'].includes(state.profile.estimate) || ['A1', 'A2'].includes(state.profile.target)
-        ? 'en-start'
-        : ['B2', 'B2+', 'C1', 'C2'].includes(state.profile.estimate) && ['B2', 'B2+', 'C1', 'C2'].includes(state.profile.target)
-          ? 'en-advanced' : 'en-b1'
   const history = [...(state.placementHistory ?? []), ...(state.placementTrack ? [state.placementTrack] : [])]
   return { ...state, placementHistory: history, placementTrack: {
-    bankVersion: assessmentBankVersion, route, startedAt: now, targetAtStart: state.profile.target,
+    bankVersion: trackVersion(state.profile.language), route: startRoute(state.profile), startedAt: now, targetAtStart: state.profile.target,
     policy: 'adaptive-v1', origin: 'existing', samples: [],
   } }
 }
 
 const MAX_FOLLOWUP_SAMPLES = 6
-export const PLACEMENT_ACTIVE_BUDGET_SECONDS = 10 * 60
 
 const items = new Map(assessmentBank.map((item) => [item.id, item]))
 export function assessmentItem(id: string) { return items.get(id) }
@@ -50,7 +70,14 @@ const postMilestoneItems = new Set([
   'ru.assess.a2.r2', 'ru.assess.a2.vr1', 'ru.assess.a2.gp1', 'ru.assess.a2.vp1',
 ])
 
-export function neighboringRoutes(route: string) {
+function neighboringRoutes(route: Route, version: PlacementTrack['bankVersion']) {
+  if (version === 2) {
+    const neighbors: Partial<Record<Route, Route[]>> = {
+      'en-start': ['en-a2'], 'en-a2': ['en-start', 'en-b1'], 'en-b1': ['en-a2', 'en-advanced'], 'en-advanced': ['en-b1'],
+      'ru-start': ['ru-a2'], 'ru-a2': ['ru-start', 'ru-advanced'], 'ru-advanced': ['ru-a2'],
+    }
+    return neighbors[route] ?? []
+  }
   const neighbors: Record<string, string[]> = {
     'en-start': ['en-b1'], 'en-b1': ['en-start', 'en-advanced'], 'en-advanced': ['en-b1'],
     'ru-start': ['ru-a2'], 'ru-a2': ['ru-start'], 'es-start': ['es-medium'], 'es-medium': ['es-start'],
@@ -59,14 +86,15 @@ export function neighboringRoutes(route: string) {
 }
 
 export function placementRouteAllowed(track: NonNullable<LearningState['placementTrack']>, item: AssessmentItem, language: LearningState['profile']['language']) {
-  return item.route === track.route || (track.policy === 'adaptive-v1' && routeLanguage(item.route) === language &&
-    neighboringRoutes(track.route).includes(item.route))
+  if (track.policy === 'adaptive-v2') return track.bankVersion === 2 && shortPlacementItemAllowed(item, language)
+  return assessmentItems(track.bankVersion).includes(item) && routeLanguage(item.route) === language &&
+    (item.route === track.route || (track.policy === 'adaptive-v1' && neighboringRoutes(track.route, track.bankVersion).includes(item.route)))
 }
 
 function unused(state: LearningState, includeNeighbors = false) {
   const track = state.placementTrack
-  const routes = track ? [track.route, ...(includeNeighbors && track.policy === 'adaptive-v1' ? neighboringRoutes(track.route) : [])] : []
-  return track ? assessmentBank.filter((item) => routes.includes(item.route) &&
+  const routes = track ? [track.route, ...(includeNeighbors && track.policy === 'adaptive-v1' ? neighboringRoutes(track.route, track.bankVersion) : [])] : []
+  return track ? assessmentItems(track.bankVersion).filter((item) => routes.includes(item.route) &&
     (track.policy === 'adaptive-v1' || !postMilestoneItems.has(item.id)) &&
     !track.samples.some(({ itemId }) => itemId === item.id)) : []
 }
@@ -100,11 +128,13 @@ function lowerReadingProbe(state: LearningState) {
 
 function nextMiniItem(state: LearningState, candidates = unused(state)) {
   const track = state.placementTrack
-  const pairs: Record<string, [string, string]> = {
+  const pairs: Partial<Record<Route, [string, string]>> = {
     'en-start': ['en.assess.start.g1', 'en.assess.start.gp1'],
+    'en-a2': ['en.assess.a2.g1', 'en.assess.a2.g2'],
     'en-b1': ['en.assess.b1.g1', 'en.assess.b1.gp1'],
-    'ru-start': ['ru.assess.a1.g1', 'ru.assess.a1.gp1'],
-    'ru-a2': ['ru.assess.a2.g1', 'ru.assess.a2.gp1'],
+    'ru-start': ['ru.assess.a1.g1', track?.bankVersion === 2 ? 'ru.assess.a1.gp2' : 'ru.assess.a1.gp1'],
+    'ru-a2': ['ru.assess.a2.g1', track?.bankVersion === 2 ? 'ru.assess.a2.gp2' : 'ru.assess.a2.gp1'],
+    'ru-advanced': ['ru.assess.b1.g1', 'ru.assess.b1.g2'],
     'es-start': ['es.assess.start.g1', 'es.assess.start.gp1'],
     'es-medium': ['es.assess.a2.g1', 'es.assess.a2.gp1'],
   }
@@ -113,7 +143,7 @@ function nextMiniItem(state: LearningState, candidates = unused(state)) {
     const samples = new Map(track.samples.map((sample) => [sample.itemId, sample]))
     if (pair && pair.every((id) => samples.has(id))) {
       const strong = pair.every((id) => independent(samples.get(id)!) && samples.get(id)?.result === 'correct')
-      const base = Math.min(...assessmentBank.filter((item) => item.route === track.route && item.stage === 'mini' && item.skill === 'grammar')
+      const base = Math.min(...assessmentItems(track.bankVersion).filter((item) => item.route === track.route && item.stage === 'mini' && item.skill === 'grammar')
         .map((item) => levelSchema.options.indexOf(item.band)))
       const neighbor = unused(state, true).find((item) => item.route !== track.route && item.stage === 'mini' &&
         item.skill === 'grammar' && (strong
@@ -122,7 +152,7 @@ function nextMiniItem(state: LearningState, candidates = unused(state)) {
       if (neighbor) return neighbor
     }
     if (pair && pair.every((id) => samples.has(id)) && pair.some((id) => !independent(samples.get(id)!) || samples.get(id)?.result !== 'correct')) {
-      const base = Math.min(...assessmentBank.filter((item) => item.route === track.route && item.stage === 'mini' && item.skill === 'grammar')
+      const base = Math.min(...assessmentItems(track.bankVersion).filter((item) => item.route === track.route && item.stage === 'mini' && item.skill === 'grammar')
         .map((item) => levelSchema.options.indexOf(item.band)))
       const easier = unused(state, true).find((item) => item.route !== track.route && item.stage === 'mini' && item.skill === 'grammar' &&
         levelSchema.options.indexOf(item.band) < base)
@@ -144,9 +174,21 @@ function earlierAtLevel(evidence: Evidence[], item: AssessmentItem) {
   return matches.filter(({ sample }) => sample.timing === latest?.sample.timing)
 }
 
+function controlled(item: AssessmentItem) {
+  return item.exercise?.kind === 'short' || item.exercise?.kind === 'fill'
+}
+
+function enoughTextEvidence(skill: Skill, rows: Evidence[]) {
+  if (rows.some(({ sample }) => sample.result !== 'correct')) return false
+  if (skill === 'reading') return new Set(rows.map(({ item }) => item.id)).size >= 2
+  return (skill === 'grammar' || skill === 'vocabulary') &&
+    rows.some(({ item }) => item.exercise?.kind === 'single') && rows.some(({ item }) => controlled(item))
+}
+
 export function nextPlacementItem(state: LearningState, now: string, timeZone: string) {
   const track = state.placementTrack
   if (!track || track.completedAt) return
+  if (track.policy === 'adaptive-v2') return shortPlacementStatus(track).item
   if (!state.placementAt) return nextMiniItem(state, unused(state))
   const candidates = unused(state, true)
   const day = localDay(now, timeZone)
@@ -157,16 +199,35 @@ export function nextPlacementItem(state: LearningState, now: string, timeZone: s
 
   const allSamples = paired(state)
   const evidence = allSamples.filter(({ sample }) => independent(sample))
-  const routeBase = (skill: Skill) => Math.min(...assessmentBank.filter((candidate) => candidate.route === track.route && candidate.stage === 'mini' && candidate.skill === skill)
-    .map((candidate) => levelSchema.options.indexOf(candidate.band)))
+  const bank = assessmentItems(track.bankVersion)
+  // The bank has no B2+ assessment tier between B2 and C1.
+  const bands: readonly CEFRLevel[] = track.bankVersion === 2
+    ? levelSchema.options.filter((band) => band !== 'B2+') : levelSchema.options
+  const routeBase = (skill: Skill) => Math.min(...bank.filter((candidate) => candidate.route === track.route && candidate.stage === 'mini' && candidate.skill === skill &&
+    (track.bankVersion === 1 || candidate.id !== 'en.assess.b1.r-foundation'))
+    .map((candidate) => bands.indexOf(candidate.band)))
   const trackSamples = (skill: Skill, band: number) => allSamples.filter(({ item, sample }) => item.skill === skill &&
-    levelSchema.options.indexOf(item.band) === band && sample.timing === 'before_teaching')
+    bands.indexOf(item.band) === band && sample.timing === 'before_teaching')
   const followups = candidates.filter(({ id }) => id !== 'en.assess.b1.r-foundation' &&
     (id !== 'en.assess.b1.r1' || !lowerReadingProbe(state)))
   return followups.flatMap((item) => {
+    const base = routeBase(item.skill)
+    const bandIndex = bands.indexOf(item.band)
+    if (track.bankVersion === 2 && ['grammar', 'vocabulary', 'reading'].includes(item.skill) && bandIndex !== base) {
+      const rows = trackSamples(item.skill, bandIndex)
+      const scored = rows.filter(({ sample }) => independent(sample))
+      if (bandIndex > base) {
+        const lower = trackSamples(item.skill, bandIndex - 1).filter(({ sample }) => independent(sample))
+        if (!enoughTextEvidence(item.skill, lower) || enoughTextEvidence(item.skill, scored) ||
+          rows.some(({ sample }) => sample.result === 'incorrect' || sample.status === 'unknown')) return []
+        if (item.skill !== 'reading' && scored.some(({ item: seen }) => controlled(seen) === controlled(item))) return []
+        return [{ item, priority: scored.length ? -1 : bandIndex - base - 1 }]
+      }
+      const needsFoundation = trackSamples(item.skill, base)
+        .some(({ sample }) => sample.result === 'incorrect' || sample.status === 'unknown')
+      return needsFoundation && !rows.length ? [{ item, priority: 0 }] : []
+    }
     if (item.route !== track.route) {
-      const base = routeBase(item.skill)
-      const bandIndex = levelSchema.options.indexOf(item.band)
       const baseEvidence = trackSamples(item.skill, base)
       const alreadySampledAtBand = allSamples.some(({ item: seen }) => seen.route === item.route && seen.skill === item.skill && seen.band === item.band)
       if (alreadySampledAtBand) return []
@@ -182,7 +243,7 @@ export function nextPlacementItem(state: LearningState, now: string, timeZone: s
     }
     const family = evidence.filter((row) => row.item.family === item.family)
     const atLevel = earlierAtLevel(family, item)
-    const band = Math.min(...assessmentBank.filter((candidate) => candidate.route === item.route &&
+    const band = Math.min(...bank.filter((candidate) => candidate.route === item.route &&
       candidate.family === item.family && candidate.id !== 'en.assess.b1.r-foundation').map((candidate) => levelSchema.options.indexOf(candidate.band)))
     const higher = levelSchema.options.indexOf(item.band) > band
     if (higher) {
@@ -214,7 +275,8 @@ export function upcomingPlacement(state: LearningState, now: string, timeZone: s
 
 export function finishMiniPlacement(state: LearningState, now: string): LearningState {
   if (!state.placementTrack || state.placementTrack.origin !== 'new' || state.placementAt) return state
-  return { ...state, placementAt: now, placementTrack: { ...state.placementTrack, finishedAt: now } }
+  return { ...state, placementAt: now, placementTrack: { ...state.placementTrack, finishedAt: now,
+    ...(state.placementTrack.policy === 'adaptive-v2' && { completedAt: now }) } }
 }
 
 type Response = { status: PlacementResponse; answer?: Answer; audioPlayed?: boolean; transcript?: boolean; elapsedSeconds?: number }
@@ -256,7 +318,7 @@ export function recordPlacementSample(state: LearningState, id: string, response
     const atEnd = stage === 'mini' ? finishMiniPlacement(next, now) : next
     return finishPlacementTrack(atEnd, now)
   }
-  if (stage === 'mini' && !nextMiniItem(next)) return finishMiniPlacement(next, now)
+  if (stage === 'mini' && !nextPlacementItem(next, now, timeZone)) return finishMiniPlacement(next, now)
   if (stage === 'followup' && (updatedTrack.samples.filter(({ stage: itemStage }) => itemStage === 'followup').length >= MAX_FOLLOWUP_SAMPLES ||
     !upcomingPlacement(next, now, timeZone))) return finishPlacementTrack(next, now)
   return next
@@ -272,11 +334,29 @@ export function placementEntry(state: LearningState) {
   if (!state.placementAt) return
   const isCompleted = (track: NonNullable<LearningState['placementTrack']>) => Boolean(track.completedAt || (track.origin === 'new' && track.finishedAt))
   const hasIndependentEvidence = (track: NonNullable<LearningState['placementTrack']>) => track.samples.some(independent)
-  const usable = (track: NonNullable<LearningState['placementTrack']>) => track.origin === 'new' ? track.samples.length > 0 : hasIndependentEvidence(track)
+  const usable = (track: NonNullable<LearningState['placementTrack']>) => track.origin === 'new'
+    ? track.policy === 'adaptive-v2' || track.samples.length > 0 : hasIndependentEvidence(track)
   const routeTrack = state.placementTrack && isCompleted(state.placementTrack) && usable(state.placementTrack)
     ? state.placementTrack
     : [...(state.placementHistory ?? [])].reverse().find((track) => isCompleted(track) && usable(track))
   if (!routeTrack) return
+  if (routeTrack.policy === 'adaptive-v2') {
+    const skills = shortSkillEvidence(routeTrack)
+    const matched = skills.every(({ band }) => band !== null)
+    const index = (level: CEFRLevel) => levelSchema.options.indexOf(level)
+    const supported = matched ? Math.min(...skills.map(({ band }) => index(band!))) : -1
+    const band = levelSchema.options[Math.min(supported, index(routeTrack.targetAtStart))]
+    const reason = matched
+      ? 'Dil bilgisi, kelime ve okuma örnekleri bu derse giriş için birbiriyle uyumlu.'
+      : 'Bazı becerilerde kanıt sınırlı. İlk çalışma için geçici bir başlangıç dersi önerildi.'
+    const routes = state.profile.language === 'ru'
+      ? { A2: 'ru.weekend', B1: 'ru.service', B2: 'ru.handover' }
+      : { A2: 'en.rebook', B1: 'en.experience', B2: 'en.uncertainty', C1: 'en.evidence' }
+    const id = band === 'A2' || band === 'B1' || band === 'B2' || band === 'C1' ? routes[band] : undefined
+    if (id) return { id, guidedEntry: id !== 'en.experience', reason }
+    const cyrillic = skills.some(({ skill, band }) => skill === 'reading' && band)
+    return { id: state.profile.language === 'ru' ? cyrillic ? 'ru.intro' : 'ru.cyrillic' : 'en.identity', reason }
+  }
   const rows = paired({ ...state, placementTrack: routeTrack }).filter(({ sample }) =>
     routeTrack.origin === 'new' ? sample.stage === 'mini' || sample.stage === 'followup' : sample.stage === 'followup')
   const correct = (id: string) => rows.some(({ item, sample }) => item.id === id && independent(sample) && sample.result === 'correct')
@@ -290,32 +370,68 @@ export function placementEntry(state: LearningState) {
     return recognition && production
   }
   const coreReady = skillReady('reading') && skillReady('grammar') && skillReady('vocabulary')
+  const coreReadyAt = (band: CEFRLevel) => (['grammar', 'reading', 'vocabulary'] as const).every((skill) =>
+    enoughTextEvidence(skill, rows.filter(({ item, sample }) => item.band === band && item.skill === skill &&
+      independent(sample) && sample.timing === 'before_teaching')))
+  const targetReaches = (band: CEFRLevel) => levelSchema.options.indexOf(routeTrack.targetAtStart) >= levelSchema.options.indexOf(band)
   const harderSkills = new Set(rows.filter(({ item, sample }) => item.route !== routeTrack.route && independent(sample) && sample.result === 'correct')
     .map(({ item }) => item.skill))
   const harderCoreReady = ['grammar', 'vocabulary', 'reading'].filter((skill) => harderSkills.has(skill as Skill)).length >= 2
   const starterReason = 'Bağımsız örnekler henüz tanışma rotasını değiştirecek kadar uyuşmuyor. Temel derslerle başla.'
   switch (routeTrack.route) {
     case 'ru-start':
+      if (routeTrack.bankVersion === 2 && coreReadyAt('A2') && targetReaches('A2')) {
+        return { id: 'ru.weekend', guidedEntry: true, reason: 'A2 kısa metin ve dil örnekleri tutarlı. Geçen hafta sonunu anlatan derse rehberli giriş yap.' }
+      }
       return coreReady || correct('ru.assess.a1.r1') ? { id: 'ru.intro', reason: 'Kiril tabelasını ve kısa cümle yapılarını örneklerle gösterdin. Tanışmayı rehberli çalış.' }
         : { id: 'ru.cyrillic', reason: 'Kiril okuması henüz doğrulanmadı. Tanışmadan önce kısa harf ve ses çalışmasıyla başla.' }
     case 'ru-a2':
+      if (routeTrack.bankVersion === 2 && coreReadyAt('A2')) {
+        return { id: 'ru.weekend', guidedEntry: true, reason: 'Yön, gündelik kelimeler ve kısa metin örnekleri tutarlı. Geçen hafta sonunu anlatan derse rehberli giriş yap.' }
+      }
       return weak('grammar') || weak('vocabulary') || weak('reading')
         ? { id: 'ru.cyrillic', reason: 'Bağımsız Kiril ve dil örnekleri uyuşmuyor. Kısa temel çalışmayla başla.' }
         : { id: 'ru.intro', reason: 'Kısa metin ve cümle görevleri başlangıç rotasına giriş için tutarlı.' }
+    case 'ru-advanced': {
+      if (coreReadyAt('B2') && targetReaches('B2')) {
+        return { id: 'ru.handover', guidedEntry: true, reason: 'B2 düzeyindeki kısa metin, dil bilgisi ve kelime örnekleri tutarlı. Vardiya devri dersine rehberli giriş yap.' }
+      }
+      if (coreReadyAt('B1')) return { id: 'ru.service', guidedEntry: true, reason: 'B1 düzeyindeki kısa metin, dil bilgisi ve kelime örnekleri tutarlı. Hizmet aksaklığı dersine rehberli giriş yap.' }
+      return { id: 'ru.intro', reason: 'Orta düzeyde rehberli giriş için örnekler henüz yeterli değil. Tanışma dersiyle başla.' }
+    }
     case 'es-start': return coreReady && harderCoreReady
       ? { id: 'es.perfect', reason: 'Tanıma, hatırlama ve iki okuma örneği aynı başlangıç bandında tutarlı. Bugüne bağlı geçmiş dersine geç.' }
       : { id: 'es.saludos', reason: starterReason }
     case 'es-medium': return weak('grammar') || weak('vocabulary') || weak('reading')
       ? { id: 'es.saludos', reason: 'Örnekler geçmiş zaman veya okuma desteği gerektiğini gösterdi. Selamlaşma ve temel yapıdan başla.' }
       : { id: 'es.perfect', reason: 'İspanyolca geçmiş zaman örneklerine göre bugüne bağlı geçmiş dersinden başla.' }
-    case 'en-start': return coreReady && harderCoreReady
-      ? { id: 'en.experience', reason: 'Tanıma, hatırlama ve iki okuma örneği aynı başlangıç bandında tutarlı. Deneyim anlatımına geç.' }
+    case 'en-start':
+      if (routeTrack.bankVersion === 2) {
+        return coreReadyAt('A2') && targetReaches('A2')
+          ? { id: 'en.rebook', guidedEntry: true, reason: 'A2 kısa metin ve dil örnekleri tutarlı. Yolculuğu yeniden planlama dersine rehberli giriş yap.' }
+          : { id: 'en.identity', reason: starterReason }
+      }
+      return coreReady && harderCoreReady
+        ? { id: 'en.experience', reason: 'Tanıma, hatırlama ve iki okuma örneği aynı başlangıç bandında tutarlı. Deneyim anlatımına geç.' }
+        : { id: 'en.identity', reason: starterReason }
+    case 'en-a2': return coreReadyAt('A2')
+      ? { id: 'en.rebook', guidedEntry: true, reason: 'A2 kısa metin ve dil örnekleri tutarlı. Yolculuğu yeniden planlama dersine rehberli giriş yap.' }
       : { id: 'en.identity', reason: starterReason }
     case 'en-advanced':
+      if (routeTrack.bankVersion === 2) {
+        if (coreReadyAt('C1') && targetReaches('C1')) return { id: 'en.evidence', guidedEntry: true, reason: 'C1 düzeyindeki metin ve dil örnekleri tutarlı. Kaynakları tartan derse rehberli giriş yap.' }
+        if (coreReadyAt('B2')) return { id: 'en.uncertainty', guidedEntry: true, reason: 'B2 düzeyindeki kısa metin, dil bilgisi ve kelime örnekleri tutarlı. Belirsizlik dersine rehberli giriş yap.' }
+        return { id: 'en.experience', reason: 'İleri rota için henüz yeterli bağımsız örnek yok. Deneyim anlatımına rehberli giriş yap.' }
+      }
       return correct('en.assess.adv.r1') && correct('en.assess.adv.g1')
         ? { id: ['B2', 'B2+'].includes(routeTrack.targetAtStart) ? 'en.uncertainty' : 'en.evidence', guidedEntry: true, reason: 'Kaynak sınırını ve belirsizliği ayırdın. İleri bir kaynak dersine rehberli giriş yap; ön koşullar tamamlanmış sayılmaz.' }
         : { id: 'en.experience', reason: 'İleri kaynak ve kip kanıtı henüz uyuşmuyor. Deneyimi zamanıyla anlatan rehberli bir dersten başla.' }
     default:
+      if (routeTrack.bankVersion === 2 && coreReadyAt('B1')) {
+        return coreReadyAt('B2') && targetReaches('B2')
+          ? { id: 'en.uncertainty', guidedEntry: true, reason: 'B2 düzeyindeki kısa metin, dil bilgisi ve kelime örnekleri tutarlı. Belirsizlik dersine rehberli giriş yap.' }
+          : { id: 'en.experience', reason: 'B1 düzeyindeki dil bilgisi, kelime ve okuma örnekleri tutarlı. Deneyim anlatımıyla başla.' }
+      }
       return { id: weak('grammar') || weak('vocabulary') || weak('reading') ? 'en.identity' : 'en.experience', reason: weak('grammar') || weak('vocabulary') || weak('reading')
         ? 'Zaman ayrımı, iş kalıpları veya okuma örneklerinde destek gerekiyor. Temel derslerden başla; dinlemeyi ayrı örneklerle izle.'
         : 'Deneyim anlatımına kısa rehberli giriş. İlk örnekler yazı ve konuşmayı henüz doğrulamıyor.' }
@@ -346,17 +462,20 @@ export function placementProfileEvidence(state: LearningState): {
     if (!item?.exercise) return []
     return [{ run, sample, item, id: `${run.startedAt}:${sample.itemId}` }]
   }))
-  const latestSamples = latestRun ? allSamples.filter(({ run, sample }) => run.startedAt === latestRun.startedAt && independent(sample)) : []
+  const latestSamples = latestRun ? allSamples.filter(({ run, sample }) => run === latestRun && independent(sample) &&
+    (run.bankVersion === 1 || sample.timing === 'before_teaching')) : []
+  const shortSkills = latestRun?.policy === 'adaptive-v2' ? shortSkillEvidence(latestRun) : undefined
   const profiles = skillSchema.options.map((skill) => {
+    if (shortSkills && latestRun) {
+      const skillEvidence = shortSkills.find((row) => row.skill === skill)
+      const evidence = skillEvidence?.rows ?? []
+      return { skill, band: skillEvidence?.band ?? null, confidence: evidence.length ? 'low' as const : null,
+        asOf: evidence.map(({ sample }) => sample.at).sort().at(-1) ?? null,
+        evidenceIds: evidence.map(({ item }) => `${latestRun.startedAt}:${item.id}`) }
+    }
     const qualified = levelSchema.options.flatMap((band) => {
       const rows = latestSamples.filter(({ item }) => item.skill === skill && item.band === band)
-      if (!rows.length || rows.some(({ sample }) => sample.result !== 'correct')) return []
-      const enough = skill === 'reading'
-        ? new Set(rows.map(({ item }) => item.id)).size >= 2
-        : ['grammar', 'vocabulary'].includes(skill) &&
-          rows.some(({ item }) => item.exercise?.kind === 'single') &&
-          rows.some(({ item }) => ['short', 'fill'].includes(item.exercise?.kind ?? ''))
-      return enough ? [{ band, rows }] : []
+      return enoughTextEvidence(skill, rows) ? [{ band, rows }] : []
     })
     const best = qualified.at(-1)
     const evidence = best?.rows ?? []
@@ -386,7 +505,7 @@ export function placementProfileEvidence(state: LearningState): {
 
 export function placementSkills(state: LearningState) {
   const evidence = paired(state)
-  const remaining = unused(state)
+  const remaining = state.placementTrack?.completedAt || state.placementTrack?.policy === 'adaptive-v2' ? [] : unused(state)
   return skillSchema.options.map((skill) => ({
     skill, rows: evidence.filter(({ item }) => item.skill === skill),
     pending: remaining.some((item) => item.skill === skill),
@@ -397,17 +516,24 @@ export function validPlacementTrack(state: LearningState) {
   const track = state.placementTrack
   if (!track) return true
   if (routeLanguage(track.route) !== state.profile.language ||
+    !assessmentItems(track.bankVersion).some(({ route }) => route === track.route) ||
+    (track.bankVersion === 2 && state.profile.language === 'es') ||
     (track.origin === 'new' && ((track.finishedAt ?? null) !== state.placementAt || state.attempts.some(({ context }) => context === 'placement'))) ||
     (track.origin === 'existing' && (!state.placementAt || (track.finishedAt && track.finishedAt < track.startedAt))) ||
     (track.completedAt && track.completedAt < track.startedAt)) return false
   const activeSeconds = track.samples.reduce((total, sample) => total + (sample.elapsedSeconds ?? 0), 0)
   if (activeSeconds >= PLACEMENT_ACTIVE_BUDGET_SECONDS && !track.completedAt) return false
+  if (track.policy === 'adaptive-v2' && (track.bankVersion !== 2 || track.origin !== 'new' ||
+    track.samples.length > SHORT_PLACEMENT_LIMIT || track.completedAt !== track.finishedAt ||
+    track.samples.some(({ stage }) => stage !== 'mini') ||
+    (!track.finishedAt && !shortPlacementStatus(track).item))) return false
   return track.samples.every((sample) => {
     const item = items.get(sample.itemId)
     const routeAllowed = item && placementRouteAllowed(track, item, state.profile.language)
     if (!routeAllowed || !item) return false
     return sample.at >= track.startedAt &&
-      (sample.stage !== 'mini' || (track.origin === 'new' && item.stage === 'mini' && (!track.finishedAt || sample.at <= track.finishedAt))) &&
+      (sample.stage !== 'mini' || (track.origin === 'new' && (item.stage === 'mini' || track.policy === 'adaptive-v2') &&
+        (!track.finishedAt || sample.at <= track.finishedAt))) &&
       (sample.stage !== 'followup' || Boolean(state.placementAt && sample.at >= state.placementAt)) &&
       (!track.completedAt || sample.at <= track.completedAt) &&
       (sample.status !== 'unavailable' || Boolean(item.transcript)) &&

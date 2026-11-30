@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { IndexedLearningRepository, exportBackup, parseBackup } from '../src/persistence/repository'
 import reportV1 from './fixtures/speaking-valid.json'
 import reportV2 from './fixtures/speaking-coach.json'
-import { initialState } from '../src/domain/state'
+import { initialState, type LearningState } from '../src/domain/state'
 
 const name = 'language-os-test'
 let repository: IndexedLearningRepository
@@ -73,7 +73,8 @@ describe('IndexedDB and backup', () => {
     expect(restored).toEqual(savedSpanish)
 
     const russianProfile = { ...state, profile: { ...state.profile, days: [0, 1, 2, 3, 4, 5, 6] } }
-    let russian = beginPlacementTrack(russianProfile, '2026-11-13T10:00:00.000Z')
+    const started = beginPlacementTrack(russianProfile, '2026-11-13T10:00:00.000Z')
+    let russian: LearningState = { ...started, placementTrack: { ...started.placementTrack!, bankVersion: 1, policy: 'adaptive-v1' } }
     const first = nextPlacementItem(russian, '2026-11-13T10:00:00.000Z', 'Europe/Istanbul')!
     expect(first.id).toBe('ru.assess.a1.r1')
     russian = recordPlacementSample(russian, first.id, { status: 'answered', answer: 'МЕТРО' },

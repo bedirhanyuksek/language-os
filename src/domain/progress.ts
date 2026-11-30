@@ -359,11 +359,13 @@ export function needsEnglishStarter(state: LearningState) {
 
 export function routeLessons(state: LearningState, course: Course) {
   const targetIndex = levelSchema.options.indexOf(state.profile.target)
+  const entry = placementEntry(state)
   const bridge = bridgeLesson(course)
   const includeBridge = bridge && needsBridge(course, state, bridge)
   const skipStarter = course.language === 'en' && !needsEnglishStarter(state)
   const excludedObjectives = new Set<string>()
   return course.unit.lessons.filter((lesson) => {
+    if (entry?.guidedEntry && lesson.id === entry.id) return levelSchema.options.indexOf(lesson.objective.level) <= targetIndex
     // The catalog orders prerequisites before their dependents.
     if ((lesson === bridge && !includeBridge) || (skipStarter && lesson.objective.level === 'A1') ||
       lesson.prerequisites.some((id) => excludedObjectives.has(id))) {
@@ -395,13 +397,15 @@ type RouteStudyPlan = Exclude<StudyPlan, { kind: 'vocabulary' }>
 
 export function studyRouteAccess(state: LearningState, course: Course) {
   const eligible = routeLessons(state, course)
+  const entry = placementEntry(state)
   const starter = eligible.find(({ id }) => id === 'en.identity')
   const starterPending = starter && !['ready', 'retained'].includes(masteryFor(state, starter).status)
   const bridge = bridgeLesson(course)
   const bridgePending = bridge && eligible.includes(bridge) &&
     !['ready', 'retained'].includes(masteryFor(state, bridge).status)
   const unlocked = eligible.filter((lesson) => isUnlocked(state, course, lesson) &&
-    (starterPending ? lesson === starter : !bridgePending || lesson === bridge || (course.language === 'en' && lesson.objective.level === 'A1')))
+    (entry?.guidedEntry && lesson.id === entry.id || (starterPending ? lesson === starter :
+      !bridgePending || lesson === bridge || (course.language === 'en' && lesson.objective.level === 'A1'))))
   return { eligible, unlocked, bridge, entryBlocker: starterPending ? starter : bridgePending ? bridge : undefined }
 }
 

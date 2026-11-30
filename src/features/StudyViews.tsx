@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { skillProfile } from '../domain/skill-profile'
 import { activityLabel, dailyProgram } from '../domain/daily-program'
 import { productionRequirements } from '../domain/instruction'
-import { assessmentItem, placementProfileEvidence, placementSkills } from '../domain/adaptive-placement'
+import { assessmentItem, placementEntry, placementProfileEvidence, placementSkills, shortPlacementStatus, shortSkillEvidence } from '../domain/adaptive-placement'
 import { useStudySession } from './study-session-context'
 import { coachingForAnswer } from '../domain/lesson-coaching'
 import { InlineCoaching, LessonHelp } from './TutorPanel'
@@ -322,6 +322,18 @@ export function SkillProfile({ state, course, plan, now, timeZone, onEdit, onSki
   const due = dueCards(state, now)
   const current = 'lessonId' in plan ? course.unit.lessons.find(({ id }) => id === plan.lessonId) : undefined
   const profileEvidence = placementProfileEvidence(state)
+  const shortTrack = state.placementTrack?.policy === 'adaptive-v2' && state.placementTrack.completedAt ? state.placementTrack : undefined
+  const shortStatus = shortTrack && shortPlacementStatus(shortTrack)
+  const conflicts = shortTrack?.samples.length ? shortSkillEvidence(shortTrack).flatMap(({ skill, conflicts }) =>
+    conflicts.map((band) => `${skillLabels[skill]} ${band}`)) : []
+  const missing = profileEvidence.profiles.filter(({ skill, band }) =>
+    (skill === 'grammar' || skill === 'reading' || skill === 'vocabulary') && band === null)
+  const difficult = [...new Set(shortTrack?.samples.flatMap(({ itemId, result, status }) => {
+    const item = assessmentItem(itemId)
+    return item && (result === 'incorrect' || status === 'unknown') ? [item.focus] : []
+  }))].slice(0, 3)
+  const suggestedEntry = placementEntry(state)
+  const entryLesson = suggestedEntry && course.unit.lessons.find(({ id }) => id === suggestedEntry.id)
   const recent = state.activity.slice(-5).reverse()
   const elapsed = state.activity.reduce<number | undefined>((seconds, { elapsedSeconds }) =>
     elapsedSeconds === undefined ? seconds : (seconds ?? 0) + elapsedSeconds, undefined)
@@ -352,6 +364,15 @@ export function SkillProfile({ state, course, plan, now, timeZone, onEdit, onSki
         <span>{proposalText}</span>
         {profileEvidence.proposal && <small>Başlangıç görevleri genel yeterlilik ölçümü değildir.</small>}
       </p>
+      {shortStatus?.reason && <p>
+        {shortStatus.count} soru · {{ balanced: 'Üç beceride başlangıç önerisi için tutarlı örnek oluştu.',
+          insufficient: 'Banka, belirsiz kalan beceriler için farklı bir örnek sunamadı.',
+          limit: 'Soru sınırına ulaşıldı.', time: 'Süre sınırına ulaşıldı.', manual: 'Günlük çalışmaya geçildi.' }[shortStatus.reason]}
+        {missing.length > 0 && ` Seviye için yetersiz kanıt: ${missing.map(({ skill }) => skillLabels[skill]).join(', ')}.`}
+      </p>}
+      {!!difficult.length && <p><strong>Çalışılabilecek konular</strong> · {difficult.join(', ')}</p>}
+      {!!conflicts.length && <p><strong>Yanıtların uyuşmadığı ölçümler</strong> · {conflicts.join(', ')}</p>}
+      {shortTrack && suggestedEntry && entryLesson && <p><strong>Taramanın önerdiği ilk ders</strong> · {entryLesson.title}. {suggestedEntry.reason}</p>}
     </section>
     <div className="progress-metrics">
       <div className="surface"><LearningIcon name="progress" /><span>Çalışma kaydı</span><strong>{state.activity.length}</strong></div>
@@ -422,6 +443,7 @@ export function SkillProfile({ state, course, plan, now, timeZone, onEdit, onSki
       <summary>Başlangıç değerlendirmesi ayrıntıları</summary>
       <p><strong>{profileEvidence.proposal ? `Bağımsız örneklerle uyumlu başlangıç önerisi: ${profileEvidence.proposal}` : 'Öneri için henüz yeterli bağımsız örnek yok.'}</strong></p>
       <p>Bu sınırlı öneri, dil bilgisi, kelime ve okuma görevlerinden gelir. Dinleme, yazma ve konuşma için CEFR bandı henüz ölçülmüyor; hedef seviyen ölçüm sonucuna katılmaz.</p>
+      {!shortTrack && suggestedEntry && entryLesson && <p><strong>Taramanın önerdiği ilk ders</strong> · {entryLesson.title}. {suggestedEntry.reason}</p>}
       {profileEvidence.evidenceIds.length > 0 && <ul>{profileEvidence.evidenceIds.map((id) => {
         const item = assessmentItem(id.slice(id.lastIndexOf(':') + 1))
         return <li key={id}>{item ? `${skillLabels[item.skill]} · ${item.focus}` : id}</li>
@@ -445,7 +467,8 @@ export function SkillProfile({ state, course, plan, now, timeZone, onEdit, onSki
     </section>}
     {state.placementTrack && <section className="section">
       <h2>Beceriye göre başlangıç kanıtı</h2>
-      <p>Ek örnekler çalışma takvimine yayılır. Günlük ders planını açabilirsin.</p>
+      <p>{shortTrack ? 'Beceri düzeyleri, farklı konulardaki bağımsız örneklere dayanır.' :
+        'Ek örnekler çalışma takvimine yayılır. Günlük ders planını açabilirsin.'}</p>
       <div className="skill-grid">{placementSkills(state).map(({ skill, rows, pending }) => <article className="surface skill-card" key={skill}>
         <h3>{skillLabels[skill]}</h3>
         {!rows.some(({ sample }) => sample.status === 'answered') && <p>Ölçülmedi</p>}
@@ -456,6 +479,8 @@ export function SkillProfile({ state, course, plan, now, timeZone, onEdit, onSki
           {sample.mode === 'transcript' && ' · Metin yardımıyla'}
           {sample.mode === 'audio' && ' · Sentetik ses örneği'}
           {sample.timing === 'after_teaching' && ' · Öğretim sonrası örnek'}
+          {sample.mode === 'text' && sample.result === 'incorrect' && item.exercise?.explanation !== item.focus &&
+            <p>{item.exercise?.explanation}</p>}
         </li>)}</ul>
         {pending && <p>Uygun çalışma gününde ek örnek alınabilir.</p>}
       </article>)}</div>

@@ -1,8 +1,8 @@
 import type { CEFRLevel, Language, Skill } from '../../domain/model'
 import type { Exercise } from '../schema'
 
-export const assessmentBankVersion = 1
-export type Route = 'en-start' | 'en-b1' | 'en-advanced' | 'ru-start' | 'ru-a2' | 'es-start' | 'es-medium'
+export const assessmentBankVersion = 2
+export type Route = 'en-start' | 'en-a2' | 'en-b1' | 'en-advanced' | 'ru-start' | 'ru-a2' | 'ru-advanced' | 'es-start' | 'es-medium'
 type Level = Extract<CEFRLevel, 'A1' | 'A2' | 'B1' | 'B2' | 'C1'>
 export type AssessmentItem = {
   route: Route
@@ -21,15 +21,16 @@ export type AssessmentItem = {
 
 function question(route: Route, band: Level, stage: AssessmentItem['stage'], id: string, family: string, focus: string,
   lesson: string, skill: Skill, prompt: string, options: [string, string, string], correct: 0 | 1 | 2,
-  material?: Pick<AssessmentItem, 'passage' | 'transcript'>): AssessmentItem {
+  material?: Pick<AssessmentItem, 'passage' | 'transcript'> & { explanation?: string }): AssessmentItem {
+  const { explanation = focus, ...source } = material ?? {}
   return { route, band, family, focus, stage, lesson, skill, id,
-    exercise: { id, kind: 'single', skill, prompt, options, accepted: options[correct], explanation: focus }, ...material }
+    exercise: { id, kind: 'single', skill, prompt, options, accepted: options[correct], explanation }, ...source }
 }
 
 function recall(route: Route, band: Level, stage: AssessmentItem['stage'], id: string, family: string,
-  focus: string, lesson: string, skill: Skill, prompt: string, accepted: string[]): AssessmentItem {
+  focus: string, lesson: string, skill: Skill, prompt: string, accepted: string[], explanation = focus): AssessmentItem {
   return { route, band, stage, id, family, focus, lesson, skill,
-    exercise: { id, kind: 'short', skill, prompt, accepted, explanation: focus } }
+    exercise: { id, kind: 'short', skill, prompt, accepted, explanation } }
 }
 
 function production(route: Route, band: Level, id: string, lesson: string, prompt: string): AssessmentItem[] {
@@ -220,7 +221,135 @@ const spanishMedium: AssessmentItem[] = [
   ...production('es-medium', 'A2', 'es.assess.a2', 'es.perfect', 'Yeni bir arkadaşına bu hafta yaptığın bir işi anlatan 3–4 İspanyolca cümle yaz.'),
 ]
 
-export const assessmentBank: readonly AssessmentItem[] = [...englishBeginner, ...englishIntermediate, ...englishAdvanced, ...russian, ...spanishBeginner, ...spanishMedium]
+const legacyBank: readonly AssessmentItem[] = [...englishBeginner, ...englishIntermediate, ...englishAdvanced, ...russian, ...spanishBeginner, ...spanishMedium]
+
+const englishWave = [
+  recall('en-start', 'A1', 'mini', 'en.assess.start.vp2', 'everyday-words', 'Mutfak eşyası', 'en.identity', 'vocabulary',
+    'Çay karıştırmak için kullandığın “kaşık” sözcüğünü İngilizce yaz.', ['spoon', 'a spoon'], 'Spoon kaşık demektir.'),
+  question('en-a2', 'A2', 'mini', 'en.assess.a2.g1', 'quantity', 'Alışverişte miktar', 'en.cafe', 'grammar',
+    'You have two eggs. Which question asks what is still needed?', ['How much eggs do we need?', 'How many eggs do we need?', 'How any eggs do we need?'], 1,
+    { explanation: 'Eggs sayılabilen çoğul bir isimdir. Sayıyı how many ile sorarsın.' }),
+  recall('en-a2', 'A2', 'mini', 'en.assess.a2.g2', 'comparison', 'Yolculuk seçeneklerini karşılaştırma', 'en.rebook', 'grammar',
+    'The bus takes 40 minutes. The train takes 20. Complete: The train is ___ than the bus. (fast)', ['faster'], 'Than ile iki yolculuğu karşılaştırırken fast sözcüğü faster olur.'),
+  question('en-a2', 'A2', 'mini', 'en.assess.a2.r1', 'schedule-exception', 'Saate göre teslim yeri', 'en.rebook', 'reading',
+    'Where should someone who arrives at 5.30 p.m. collect a key?', ['At reception', 'In the garden', 'At the café'], 2,
+    { passage: 'Collect your key at reception before 5 p.m. If you arrive later, ask the staff at the café next door.', explanation: '17.30, resepsiyon için verilen 17.00 sınırından sonra. Bu durumda anahtar kafeden alınır.' }),
+  question('en-a2', 'A2', 'mini', 'en.assess.a2.r2', 'message-change', 'Değişen buluşma planı', 'en.invite', 'reading',
+    'Which part of the plan stays the same?', ['The meeting time', 'The meeting place', 'What to bring'], 0,
+    { passage: 'We’ll still meet at four. The park is closed, so come to the library instead. Don’t bring cups this time; I’ll get some.', explanation: 'Saat dört olarak kalıyor. Buluşma yeri ve bardak getirme planı değişiyor.' }),
+  question('en-a2', 'A2', 'mini', 'en.assess.a2.v1', 'travel-sign', 'Yolculuk duyurusunda ifade anlamı', 'en.rebook', 'vocabulary',
+    'The app says “Your train has been cancelled.” What does that mean?', ['The train will leave a little later.', 'The train will not run.', 'The train has no free seats.'], 1,
+    { explanation: 'Cancelled, seferin yapılmayacağını belirtir. Geciken sefer için delayed kullanılır.' }),
+  recall('en-a2', 'A2', 'mini', 'en.assess.a2.v2', 'service-words', 'Hizmette kullanılan kelimeyi hatırlama', 'en.cafe', 'vocabulary',
+    'Tamamla: “Could I have the ___, please?” Restoranda ödeyeceğin tutarı gösteren hesabı istiyorsun.', ['bill', 'check'], 'Restoran hesabı Britanya İngilizcesinde bill, Amerikan İngilizcesinde check olabilir.'),
+  question('en-b1', 'B1', 'mini', 'en.assess.b1.r5', 'service-exception', 'Teslimatta saat sınırı ve doğru konum', 'en.experience', 'reading',
+    'Where should a visitor arriving at 5.30 p.m. leave a parcel?', ['At the front desk', 'In the secure box by the main entrance', 'In the meeting room'], 1,
+    { passage: 'The reception desk closes at five. Visitors arriving later should leave parcels in the secure box beside the main entrance.', explanation: '17.30 kapanıştan sonra olduğu için paket girişin yanındaki güvenli kutuya bırakılır.' }),
+  question('en-b1', 'B1', 'followup', 'en.assess.b1.v3', 'service-collocations', 'Hizmet mesajında bir kalıbı yorumlama', 'en.experience', 'vocabulary',
+    'The technician says “I’ll look into the issue this afternoon.” What will she do?', ['Postpone it until tomorrow', 'Investigate what caused it', 'Tell the customer it is fixed'], 1,
+    { explanation: 'Look into a problem, nedenini araştırmak demektir.' }),
+  recall('en-b1', 'B1', 'followup', 'en.assess.b1.g5', 'passive-process', 'Süreç bildiren cümle', 'en.return-process', 'grammar',
+    'Rewrite the routine rule, starting with “Each parcel”: Staff weigh each parcel before dispatch.',
+    ['Each parcel is weighed before dispatch', 'Each parcel is weighed before shipping', 'Each parcel is weighed before it is dispatched', "Each parcel is weighed before it's dispatched"],
+    'Rutin işlem geniş zamanda. Each parcel tekil özne olduğundan is weighed kullanılır.'),
+  question('en-b1', 'B1', 'followup', 'en.assess.b1.g6', 'permission-obligation', 'Bir kuralda zorunluluğu ayırma', 'en.venue-rules', 'grammar',
+    'Visitors may bring water, but it is fine to arrive without it. Which sign preserves that meaning?',
+    ['You must not bring water.', 'You have to bring water.', 'You don’t have to bring water.'], 2,
+    { explanation: 'Don’t have to zorunluluk olmadığını belirtir. Must not ise yasak anlamına gelir.' }),
+  recall('en-advanced', 'B2', 'mini', 'en.assess.adv.g3', 'past-perspective', 'İki geçmiş olayın sırası', 'en.report', 'grammar',
+    'The crew signed the forms at 7.30. The inspection began at 8.00. Complete the report: When the inspection began, the crew ___ the forms. (sign)',
+    ['had signed', 'had already signed'], 'İmzalama, denetim başladığında zaten tamamlanmıştı. Had signed önceki işlemi belirtir.'),
+  question('en-advanced', 'B2', 'mini', 'en.assess.adv.r5', 'policy-exception', 'Politikada geçici istisna', 'en.evidence', 'reading',
+    'Which booking would the new rule prohibit?', ['A new private booking outside repair weeks', 'A new private booking during a repair week', 'A private booking already confirmed during a repair week'], 1,
+    { passage: 'The council will decline all new private bookings during repair weeks. Bookings already confirmed will be honoured. Outside those weeks the current booking policy will continue.', explanation: 'Kısıtlama yalnızca onarım haftalarında alınan yeni özel rezervasyonlar için geçerli.' }),
+  recall('en-advanced', 'B2', 'mini', 'en.assess.adv.v3', 'investigation-language', 'İnceleme sonucunu bildiren kalıp', 'en.report', 'vocabulary',
+    'The technician’s test showed the cable was not the cause. Complete the note with a two-word verb: “We can now ___ a loose cable.”',
+    ['rule out'], 'Rule out, bir olasılığı kanıta dayanarak elemek demektir.'),
+  question('en-advanced', 'C1', 'followup', 'en.assess.adv.cg1', 'scope-negation', 'Resmî metinde olumsuzluğun kapsamı', 'en.evidence', 'grammar',
+    'The review questioned one recommendation, while leaving the others open. Which statement reflects that?',
+    ['The review endorsed none of the recommendations.', 'The review did not endorse every recommendation.', 'The review endorsed all of the recommendations.'], 1,
+    { explanation: 'Did not endorse every, en az bir öneriye onay verilmediğini söyler. None bütün önerilerin elendiğini ileri sürer.' }),
+  recall('en-advanced', 'C1', 'followup', 'en.assess.adv.cg2', 'formal-inversion', 'Resmî koşulu yeniden kurma', 'en.evidence', 'grammar',
+    'Rewrite the condition without if. Start with “Should”: If demand falls below the threshold, the board may review the policy.',
+    ['Should demand fall below the threshold, the board may review the policy'], 'Should ile başlayan resmî koşulda sıra should + özne + yalın fiildir.'),
+  question('en-advanced', 'C1', 'followup', 'en.assess.adv.cv1', 'qualification-register', 'Rapor dilinde ihtiyat payı', 'en.evidence', 'vocabulary',
+    '“The projected savings are contingent on retaining the grant.” What does contingent on mean here?',
+    ['Measured separately from', 'Guaranteed by', 'Dependent on'], 2,
+    { explanation: 'Contingent on, tasarrufun gerçekleşmesinin hibeyi koruma koşuluna bağlı olduğunu belirtir.' }),
+  recall('en-advanced', 'C1', 'followup', 'en.assess.adv.cv2', 'evidence-register', 'Kanıt ile iddia arasındaki ilişki', 'en.evidence', 'vocabulary',
+    'An editor asks the author to demonstrate that a claim is true. Complete with one verb: “Please ___ this claim with the original records.”',
+    ['substantiate', 'corroborate', 'verify', 'support', 'validate', 'confirm', 'prove'], 'Substantiate veya corroborate, iddiayı destekleyen kanıt sunmayı ifade eder.'),
+  question('en-advanced', 'C1', 'followup', 'en.assess.adv.cr1', 'implicit-stance', 'Dolaylı çekinceyi çıkarma', 'en.evidence', 'reading',
+    'What is the reviewer chiefly implying?', ['The minutes should name a new supplier.', 'The apparent agreement may reflect who was heard.', 'The residents rejected the changes in the meeting.'], 1,
+    { passage: 'The minutes describe the decision as unanimous. That wording is defensible if it refers only to those who spoke. Residents who had submitted written objections were not invited to speak, and their letters were omitted from the papers. The minutes are accurate, in that rather narrow sense.', explanation: 'Yazar açıkça yalan söylendiğini ileri sürmüyor. Oybirliğinin kimlerin görüşünün kayda alındığına bağlı olduğunu ima ediyor.' }),
+]
+
+const russianWave = [
+  recall('ru-start', 'A1', 'mini', 'ru.assess.a1.gp2', 'basic-location', 'Yaşadığın yeri söyleme', 'ru.intro', 'grammar',
+    'Tamamla: Я ___ в Туле. (жить)', ['живу'], 'Я ile жить fiilinin şimdiki zaman biçimi живу olur.'),
+  recall('ru-start', 'A1', 'mini', 'ru.assess.a1.vp2', 'everyday-words', 'Alışverişte temel sözcük', 'ru.intro', 'vocabulary',
+    'Alışveriş listesindeki “ekmek” sözcüğünü Rusça yaz.', ['хлеб'], 'Хлеб ekmek demektir.'),
+  recall('ru-start', 'A1', 'followup', 'ru.assess.a1.g3', 'basic-possession', 'Tanışmada iyelik', 'ru.intro', 'grammar',
+    'Tamamla: Это ___ книга. Kitap senin. “Benim” anlamındaki biçimi yaz.', ['моя'], 'Книга dişil tekil bir isimdir. Моя книга, benim kitabım demektir.'),
+  recall('ru-a2', 'A2', 'mini', 'ru.assess.a2.gp2', 'case-goal', 'Yönelinen yeri cümlede kurma', 'ru.directions', 'grammar',
+    'Tamamla: Я иду ___, чтобы отправить письмо. (почта) Edatı da yaz.', ['на почту'], 'Nereye? sorusu için на + belirtme hâli kullanılır: на почту.'),
+  recall('ru-a2', 'A2', 'mini', 'ru.assess.a2.vp2', 'errand-words', 'Alışverişte belge adı', 'ru.order', 'vocabulary',
+    'Kasada “fiş” iste: Дайте, пожалуйста, ___. Boşluğa Rusça belge adını yaz.', ['чек', 'кассовый чек'], 'Чек veya кассовый чек alışveriş fişidir.'),
+  question('ru-a2', 'A2', 'followup', 'ru.assess.a2.v2', 'transport-words', 'Ulaşım duyurusunda yer adı', 'ru.directions', 'vocabulary',
+    '«Поезд отправляется с третьей платформы.» Burada «платформа» nedir?', ['Gişe', 'Peron', 'Bekleme salonu'], 1,
+    { explanation: 'Платформа trenin kalktığı perondur.' }),
+  question('ru-advanced', 'B1', 'mini', 'ru.assess.b1.g1', 'narrative-aspect', 'Tamamlanmış adımı ayırt etme', 'ru.aspect', 'grammar',
+    'Olya’nın raporu o saate kadar bitirdiğini hangi biçim anlatır? «К восьми Оля уже ___ отчёт.»', ['писала', 'будет писать', 'написала'], 2,
+    { explanation: 'Rapor bitmiş ve gönderilmiş. Написала tamamlanmış yazma eylemini bildirir.' }),
+  recall('ru-advanced', 'B1', 'mini', 'ru.assess.b1.g2', 'embedded-request', 'Rica ile yan tümceyi kurma', 'ru.service', 'grammar',
+    'Tamamla: Я хочу, ___ вы проверили номер заказа. İki parçayı bağlayan tek sözcüğü yaz.', ['чтобы', 'чтоб'],
+    'Я хочу, чтобы… kalıbı, başka birinden beklenen işi bildirir. Чтоб konuşma dilinde kullanılan kısa biçimdir.'),
+  question('ru-advanced', 'B1', 'mini', 'ru.assess.b1.r1', 'service-sequence', 'Değişen teslim alma koşulu', 'ru.service', 'reading',
+    'Kod gelmezse müşterinin ne yapması gerekiyor?', ['Показать паспорт сотруднику.', 'Позвонить курьеру.', 'Прийти после закрытия.'], 0,
+    { passage: 'Когда заказ будет готов, мы пришлём код. Если сообщение не придёт, покажите паспорт сотруднику в пункте выдачи. Курьер больше не работает с этим пунктом.', explanation: 'Mesaj gelmezse teslim noktasındaki görevliye pasaport göstermek gerekiyor.' }),
+  question('ru-advanced', 'B1', 'mini', 'ru.assess.b1.r2', 'narrative-cause', 'Olaydaki çözümü nedenine bağlama', 'ru.account', 'reading',
+    'Почему участники пошли пешком?', ['Они пропустили автобус.', 'Велосипеды нельзя было везти в автобусе.', 'Музей закрылся раньше.'], 1,
+    { passage: 'После экскурсии пошёл дождь. Автобус был на остановке, но водитель не разрешил брать велосипеды. Мы решили идти до станции пешком.', explanation: 'Otobüs duraktaydı. Yürümelerinin nedeni sürücünün bisikletleri otobüse almamasıydı.' }),
+  question('ru-advanced', 'B1', 'mini', 'ru.assess.b1.v1', 'service-status', 'Hizmet mesajında durum değişikliği', 'ru.service', 'vocabulary',
+    '«Приём перенесли на пятницу.» Что произошло?', ['Приём отменили совсем.', 'Приём уже закончился.', 'У приёма теперь другая дата.'], 2,
+    { explanation: 'Перенести приём, randevuyu başka bir zamana almak demektir.' }),
+  recall('ru-advanced', 'B1', 'mini', 'ru.assess.b1.v2', 'written-status', 'Gecikmeyi bildiren eylem', 'ru.account', 'vocabulary',
+    'Gecikmeyeceğine söz ver: «Обещаю, что не ___ на встречу.» “Geç kalmak” fiilinin uygun biçimini yaz.', ['опоздаю'], 'Опоздаю, опоздать fiilinin birinci tekil gelecek zaman biçimidir.'),
+  question('ru-advanced', 'B2', 'followup', 'ru.assess.b2.g1', 'clause-reference', 'Ortaçla faili doğru bağlama', 'ru.participle', 'grammar',
+    'Hangi cümlede raporu hazırlayan kişi stajyer?', ['Отчёт, подготовленный стажёром, лежит на столе.', 'Отчёт, подготовленный для стажёра, лежит на столе.', 'Отчёт стажёра подготовила его коллега.'], 0,
+    { explanation: 'Подготовленный стажёром, raporun stajyer tarafından hazırlandığını söyler. Для стажёра amaç veya alıcı bildirir.' }),
+  recall('ru-advanced', 'B2', 'followup', 'ru.assess.b2.g2', 'concession-case', 'Resmî duyuruda ödünleme', 'ru.handover', 'grammar',
+    'Tamamla: «Несмотря на ___, смена сдала отчёт вовремя.» (серьёзная задержка)', ['серьёзную задержку'], 'Несмотря на sonrasında belirtme hâli gelir: серьёзную задержку.'),
+  question('ru-advanced', 'B2', 'followup', 'ru.assess.b2.r1', 'evidence-limit', 'Vardiya kaydında kanıt sınırı', 'ru.handover', 'reading',
+    'Какой вывод подтверждает журнал?', ['Ремонт к шести уже закончили.', 'Заявку зарегистрировали, но окончание ремонта не подтверждено.', 'Мастер отказался выполнять заявку.'], 1,
+    { passage: 'В 17.40 мастер сообщил, что закончит ремонт к шести. В журнале есть запись о заявке, но отметки о завершении и подписи мастера пока нет.', explanation: 'Vardiya kaydı başvurunun açıldığını doğruluyor. Ustanın taahhüdü, onarımın tamamlandığına dair kayıt yerine geçmez.' }),
+  question('ru-advanced', 'B2', 'followup', 'ru.assess.b2.r2', 'policy-scope', 'İstisnanın kapsamını çıkarma', 'ru.handover', 'reading',
+    'Кого затронет новый срок?', ['Всех, кто подал документы лично.', 'Всех, кому уже подтвердили участие.', 'Тех, кто ещё не отправил документы через сайт.'], 2,
+    { passage: 'Из-за сбоя приём заявок на сайте продлили на два дня. Новые сроки не касаются тех, кто подал документы лично. Уже подтверждённые заявки повторно отправлять не нужно.', explanation: 'Ek süre web üzerinden henüz başvurmamış kişilere uygulanıyor. Elden verilen veya onaylanan başvurular etkilenmiyor.' }),
+  question('ru-advanced', 'B2', 'followup', 'ru.assess.b2.v1', 'administrative-status', 'İdari bildirimde işlem durumunu yorumlama', 'ru.handover', 'vocabulary',
+    '«Рассмотрение заявки приостановлено до получения справки.» Что это значит?', ['Заявка отклонена навсегда.', 'Заявку временно не рассматривают.', 'Заявка уже одобрена.'], 1,
+    { explanation: 'Приостановлено geçici olarak durduruldu demektir. Bu ifade başvurunun reddedildiğini söylemez.' }),
+  recall('ru-advanced', 'B2', 'followup', 'ru.assess.b2.v2', 'report-purpose', 'Karar metninde gerekçe fiili', 'ru.handover', 'vocabulary',
+    'Eksik fiili yaz: «Пожалуйста, ___ принятое решение фактами.» Gerekçeyi somut kanıtlarla desteklemelerini istiyorsun.',
+    ['обоснуйте', 'подкрепите', 'подтвердите', 'аргументируйте'], 'Обосновать, kararı nedenleri veya kanıtlarıyla gerekçelendirmektir.'),
+]
+
+// Existing samples and open drafts retain their original definitions and selection order.
+const superseded = new Set([
+  'en.assess.start.vp1', 'en.assess.b1.r3', 'en.assess.b1.v2', 'en.assess.b1.g2', 'en.assess.b1.g4',
+  'ru.assess.a1.gp1', 'ru.assess.a1.vp1', 'ru.assess.a1.g2', 'ru.assess.a2.gp1', 'ru.assess.a2.vp1', 'ru.assess.a2.v1',
+])
+const currentBank = [...legacyBank.filter(({ id }) => !superseded.has(id)), ...englishWave, ...russianWave]
+// The older A2 items both test direction and case. Short placement needs a second grammar topic.
+const russianA2Past = recall('ru-a2', 'A2', 'followup', 'ru.assess.a2.gp3', 'past-agreement',
+  'Bir vardiya notunda geçmiş zaman ve özne uyumu', 'ru.weekend', 'grammar',
+  'Katya’nın dünkü vardiyasını anlat: «Вчера Катя ___ до шести, а сегодня у неё выходной.» (работать)',
+  ['работала'], 'Катя dişil tekil, вчера ise geçmiş zamanı gösterir. Bu yüzden работала kullanılır.')
+export const shortAssessmentBank: readonly AssessmentItem[] = [...currentBank, russianA2Past]
+export const assessmentBank: readonly AssessmentItem[] = [...legacyBank, ...englishWave, ...russianWave, russianA2Past]
+export function assessmentItems(version: 1 | 2): readonly AssessmentItem[] {
+  return version === 1 ? legacyBank : currentBank
+}
 
 export function routeLanguage(route: Route): Language {
   return route.startsWith('ru-') ? 'ru' : route.startsWith('es-') ? 'es' : 'en'

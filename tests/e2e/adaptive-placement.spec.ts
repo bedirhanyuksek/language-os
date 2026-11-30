@@ -1,6 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import { assessmentBank } from '../../src/content/assessment/bank'
-import type { LearningState } from '../../src/domain/state'
+import { beginPlacementTrack } from '../../src/domain/adaptive-placement'
+import type { CEFRLevel } from '../../src/domain/model'
+import { initialState, type LearningState } from '../../src/domain/state'
+import { exportBackup } from '../../src/persistence/repository'
 import { catalog } from './catalog-fixture'
 
 test.setTimeout(75_000)
@@ -19,6 +22,23 @@ async function onboard(page: Page, language: 'en' | 'ru', estimate: string, targ
   await page.getByLabel('Hedef seviyen').selectOption(target)
   await page.getByLabel('Günlük süre (dk)').fill(String(minutes))
   await button(page, 'Başlangıç taramasına geç').click()
+  await expect(page.getByRole('heading', { name: 'Başlangıç taraması' })).toBeVisible()
+  return performance.now()
+}
+
+async function restoreV1Track(page: Page, estimate: CEFRLevel, target: CEFRLevel, minutes: number, language: 'en' | 'ru' = 'en') {
+  await fixedDay(page, 1)
+  await page.goto('/')
+  const started = beginPlacementTrack(initialState({
+    id: 'b70efd0e-390a-4083-bef0-62928d8a280c', language, estimate, target, minutes,
+    goals: ['general'], days: [0, 1, 2, 3, 4, 5, 6],
+  }), '2026-11-13T10:00:00.000Z')
+  const oldTrack: LearningState = { ...started, placementTrack: { ...started.placementTrack!, bankVersion: 1, policy: 'adaptive-v1' } }
+  await page.getByText('Önceden kaydedilmiş bir yedeğin var mı?').click()
+  await page.getByLabel('Yedek dosyası').setInputFiles({
+    name: 'assessment-v1-bank.json', mimeType: 'application/json', buffer: Buffer.from(exportBackup(oldTrack)),
+  })
+  await button(page, 'Yedeği geri yükle').click()
   await expect(page.getByRole('heading', { name: 'Başlangıç taraması' })).toBeVisible()
   return performance.now()
 }
@@ -112,10 +132,6 @@ async function finishMini(page: Page) {
   await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
 }
 
-async function activeAssessmentId(page: Page) {
-  return page.locator('main fieldset[id]').first().getAttribute('id')
-}
-
 test('Russian A1 with no Cyrillic evidence resumes an unfinished sample and receives Cyrillic teaching', async ({ page }) => {
   const since = await onboard(page, 'ru', 'A1', 'A1', 15)
   const draft = field(page, 'ru.assess.a1.r1').getByRole('radio', { name: 'КАССА', exact: true })
@@ -129,22 +145,13 @@ test('Russian A1 with no Cyrillic evidence resumes an unfinished sample and rece
   expect((await stored(page)).placementTrack?.samples).toEqual([])
   await unknownAndWait(page)
   await button(page, 'Şimdilik geç').click()
-  await expect(page.getByLabel('Değerlendirme sesini dinle')).toBeVisible()
-  await button(page, 'Ses erişilemiyor').click()
-  await expect(field(page, 'ru.assess.a1.r2m')).toBeVisible()
-  await unknownAndWait(page)
+  await expect(field(page, 'ru.assess.a1.vr1')).toBeVisible()
   await finishMini(page)
   await expect(skill(page, 'Okuma')).toContainText('Bilmiyorum')
   await expect(skill(page, 'Dil bilgisi')).toContainText('Ertelendi')
-  await expect(skill(page, 'Dinleme')).toContainText('Ses erişilemedi')
+  await expect(skill(page, 'Dinleme')).toContainText('Henüz ölçülmedi')
   await expect(skill(page, 'Konuşma')).toContainText('Henüz ölçülmedi')
   await firstLesson(page, 'ru', 'ru.cyrillic', since)
-  await fixedDay(page, 2)
-  await page.reload()
-  await followup(page)
-  const nextId = await activeAssessmentId(page)
-  expect(nextId).toBeTruthy()
-  expect(item(nextId!).stage).toBe('followup')
 })
 
 test.describe('media loaded without the installed cache', () => {
@@ -156,7 +163,7 @@ test.describe('media loaded without the installed cache', () => {
       contentType: 'audio/mpeg',
       body: Buffer.from('corrupted local recording'),
     }))
-    await onboard(page, 'ru', 'A1', 'A1', 15)
+    await restoreV1Track(page, 'A1', 'A1', 15, 'ru')
     await button(page, 'Bilmiyorum').click()
     await expect(field(page, 'ru.assess.a1.g1')).toBeVisible()
     await button(page, 'Şimdilik geç').click()
@@ -180,8 +187,8 @@ test.describe('media loaded without the installed cache', () => {
   })
 })
 
-test('English B1 evidence reaches successful listening, a harder recording, and separate transcript evidence @full-only', async ({ page, context }) => {
-  const since = await onboard(page, 'en', 'B1', 'C1', 30)
+test('English B1 bank v1 evidence reaches successful listening, a harder recording, and separate transcript evidence @full-only', async ({ page, context }) => {
+  const since = await restoreV1Track(page, 'B1', 'C1', 30)
   await choose(page, 'en.assess.b1.g1')
   await answerText(page, 'en.assess.b1.v1', 'gave')
   await playAudio(page)
@@ -227,8 +234,8 @@ test('English B1 evidence reaches successful listening, a harder recording, and 
   expect(new Set(samples.map(({ itemId }) => itemId)).size).toBe(samples.length)
 })
 
-test('English C1 aiming at C2 reaches a source lesson, then leaves original writing pending and speaking unmeasured', async ({ page }) => {
-  const since = await onboard(page, 'en', 'C1', 'C2', 60)
+test('English C1 bank v1 reaches a source lesson, then leaves original writing pending and speaking unmeasured', async ({ page }) => {
+  const since = await restoreV1Track(page, 'C1', 'C2', 60)
   await choose(page, 'en.assess.adv.r1')
   await choose(page, 'en.assess.adv.g1')
   await choose(page, 'en.assess.adv.v1')

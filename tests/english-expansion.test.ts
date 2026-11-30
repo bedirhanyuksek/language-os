@@ -59,7 +59,7 @@ test.each([15, 20])('%i-minute B1 learner reaches new B1 and B2 lessons without 
     const item = nextPlacementItem(state, at, zone)
     if (!item) throw new Error('Expected a placement sample')
     const exercise = item.exercise
-    state = recordPlacementSample(state, item.id, exercise && !item.transcript
+    state = recordPlacementSample(state, item.id, exercise && !item.transcript && item.band === 'B1'
       ? { status: 'answered', answer: sampleAnswers([{ exercise }])[exercise.id] }
       : { status: item.transcript ? 'unavailable' : 'unknown' }, at, zone)
   }

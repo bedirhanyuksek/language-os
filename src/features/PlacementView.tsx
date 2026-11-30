@@ -6,11 +6,12 @@ import { ExerciseForm } from './ExerciseForm'
 import { skillLabels } from './labels'
 import { useStudySession } from './study-session-context'
 
-export function PlacementView({ item, language, busy, mini, submit, leave, startLearning }: {
+export function PlacementView({ item, language, busy, mini, progress, submit, leave, startLearning }: {
   item: AssessmentItem
   language: Language
   busy: boolean
   mini: boolean
+  progress?: { current: number; limit: number }
   submit: (status: PlacementResponse, answer?: Answer, audioPlayed?: boolean, transcript?: boolean) => Promise<boolean>
   leave: () => void
   startLearning?: () => void
@@ -23,6 +24,7 @@ export function PlacementView({ item, language, busy, mini, submit, leave, start
       <p className="eyebrow">{skillLabels[item.skill]} · {item.focus}</p>
       <h1>{mini ? 'Başlangıç taraması' : 'Ek değerlendirme'}</h1>
       <p>{mini ? 'Kısa örnekler ilk dersini seçmeye yardımcı olur.' : 'Bu örnek, sıradaki çalışmalara yön vermek için ilgili beceriyi ayrı inceler.'}</p>
+      {progress && <p>{progress.current}. soru · En fazla {progress.limit} soru</p>}
     </div></header>
     {item.passage && <blockquote lang={language} className="surface passage">{item.passage}</blockquote>}
     {item.transcript && <section className="surface section">

@@ -17,9 +17,9 @@ export const placementSampleSchema = z.strictObject({
   : !sample.answer && !sample.result && sample.mode === 'none')
 
 export const placementTrackSchema = z.strictObject({
-  bankVersion: z.literal(1),
-  policy: z.literal('adaptive-v1').optional(),
-  route: z.enum(['en-start', 'en-b1', 'en-advanced', 'ru-start', 'ru-a2', 'es-start', 'es-medium']),
+  bankVersion: z.union([z.literal(1), z.literal(2)]),
+  policy: z.enum(['adaptive-v1', 'adaptive-v2']).optional(),
+  route: z.enum(['en-start', 'en-a2', 'en-b1', 'en-advanced', 'ru-start', 'ru-a2', 'ru-advanced', 'es-start', 'es-medium']),
   origin: z.enum(['new', 'existing']),
   startedAt: dateSchema,
   targetAtStart: levelSchema,

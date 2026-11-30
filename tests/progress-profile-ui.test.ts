@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
 import { assessmentBank } from '../src/content/assessment/bank'
 import { catalog } from '../src/content/catalog'
+import { beginPlacementTrack, nextPlacementItem, recordPlacementSample } from '../src/domain/adaptive-placement'
 import { dailyPlan, finishLesson, finishPlacement, lessonTasks } from '../src/domain/progress'
 import type { Skill } from '../src/domain/model'
 import { initialState, type LearningState, type Profile } from '../src/domain/state'
@@ -53,6 +54,47 @@ test('independent placement bands stay skill-specific and disclose limits', () =
   expect(html).toContain('Dinleme, yazma ve konuşma için CEFR bandı henüz ölçülmüyor')
   const listeningCard = html.slice(html.indexOf('Dinleme</h3>'), html.indexOf('Yazma</h3>'))
   expect(listeningCard).not.toContain('skill-band-readout')
+})
+
+test('wave-one results show the initial estimate, supported band, corrective feedback and lesson separately', () => {
+  const ids = ['en.assess.a2.g1', 'en.assess.a2.g2', 'en.assess.a2.r1', 'en.assess.a2.r2', 'en.assess.a2.v1', 'en.assess.a2.v2']
+  const samples = ids.map((itemId) => {
+    const exercise = assessmentBank.find(({ id }) => id === itemId)!.exercise!
+    const wrong = itemId === 'en.assess.a2.r1'
+    return { itemId, at: now, stage: 'mini' as const, status: 'answered' as const,
+      answer: wrong ? 'At reception' : sampleAnswers([{ exercise }])[exercise.id],
+      result: wrong ? 'incorrect' as const : 'correct' as const, mode: 'text' as const,
+      timing: itemId.startsWith('en.assess.a2.v') ? 'after_teaching' as const : 'before_teaching' as const }
+  })
+  const state: LearningState = { ...initialState(profile({ estimate: 'A2' })), placementAt: now,
+    placementTrack: { bankVersion: 2, policy: 'adaptive-v1', route: 'en-a2', origin: 'new',
+      startedAt: now, finishedAt: now, targetAtStart: 'B2', samples } }
+  const html = view(state)
+  expect(html).toContain('Başlangıç tahmini')
+  expect(html.match(/class="skill-band-readout"/g)).toHaveLength(1)
+  expect(html).toContain('<strong>A2</strong><span>Düşük güven')
+  expect(html).toContain('Seviye önerisi için henüz yeterli bağımsız örnek yok.')
+  expect(html).toContain('anahtar kafeden alınır')
+  expect(html).toContain('Taramanın önerdiği ilk ders')
+})
+
+test('short placement makes unresolved skills, conflicting answers and the provisional lesson visible', () => {
+  const zone = 'Europe/Istanbul'
+  let state = beginPlacementTrack(initialState(profile({ estimate: 'A1' })), now)
+  for (let step = 0; !state.placementAt && step < 15; step++) {
+    const item = nextPlacementItem(state, now, zone)!
+    state = recordPlacementSample(state, item.id, item.id === 'en.assess.start.g1'
+      ? { status: 'answered', answer: 'is' }
+      : { status: 'unknown' }, now, zone)
+  }
+  expect(state.placementAt).toBe(now)
+  const html = view(state)
+  expect(html).toContain('6 soru')
+  expect(html).toContain('Seviye için yetersiz kanıt: Dil bilgisi, Kelime, Okuma.')
+  expect(html).toContain('Yanıtların uyuşmadığı ölçümler</strong> · Dil bilgisi A1')
+  expect(html).toContain('Taramanın önerdiği ilk ders')
+  expect(html).toContain('geçici bir başlangıç dersi')
+  expect(html).not.toContain('skill-band-readout')
 })
 
 test('recent learning and a pending open response remain visible in learner language', () => {

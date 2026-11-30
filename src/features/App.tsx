@@ -3,7 +3,7 @@ import { catalog } from '../content/catalog'
 import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
 import { beginSpeaking, finishLesson, finishPlacement, finishDiagnostic, finishReview, finishPedagogy, finishTypedReview, finishPoolVocabulary, importReport, lessonTasks, isUnlocked, poolVocabularyTasks } from '../domain/progress'
 import { dailyProgram } from '../domain/daily-program'
-import { assessmentItem, beginPlacementTrack, finishMiniPlacement, finishPlacementTrack, nextPlacementItem, placementRouteAllowed, recordPlacementSample, rescreenPlacementTrack, upcomingPlacement } from '../domain/adaptive-placement'
+import { assessmentItem, beginPlacementTrack, finishMiniPlacement, finishPlacementTrack, hasOpenPlacementDraft, nextPlacementItem, placementDraftContent, placementRouteAllowed, recordPlacementSample, rescreenPlacementTrack, SHORT_PLACEMENT_LIMIT, upcomingPlacement } from '../domain/adaptive-placement'
 import { PlacementView } from './PlacementView'
 import { nextDiagnostic } from '../domain/diagnostic'
 import type { Course, Lesson } from '../content/schema'
@@ -81,10 +81,11 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
   if (task.kind === 'placement') reason = 'new_assessment'
   if (task.kind === 'assessment') {
     const item = assessmentItem(task.itemId)
-    if (item && state.placementTrack && placementRouteAllowed(state.placementTrack, item, state.profile.language) &&
+    if (item && state.placementTrack && (state.placementTrack.policy !== 'adaptive-v2' || !state.placementTrack.completedAt) &&
+      placementRouteAllowed(state.placementTrack, item, state.profile.language) &&
       !state.placementTrack.samples.some(({ itemId }) => itemId === item.id)) {
       itemIds = [item.id]
-      content = item
+      content = placementDraftContent(state.placementTrack, item)
       reason = 'new_assessment'
     }
   }
@@ -265,7 +266,7 @@ export function App() {
   const course = catalog[state?.profile.language ?? 'en']
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
   const assessment = state && nextPlacementItem(state, now, timeZone)
-  const rescreenBlockedByDraft = Boolean(state?.studyDrafts?.some(({ task }) => task.kind === 'assessment'))
+  const rescreenBlockedByDraft = state ? hasOpenPlacementDraft(state) : false
   function study(task: StudyTask, render: (session: StudyControls, previousLesson?: Lesson) => ReactNode) {
     const current = state
     if (!current) return
@@ -306,6 +307,8 @@ export function App() {
   function placement(item: NonNullable<typeof assessment>, mini: boolean) {
     return study({ kind: 'assessment', itemId: item.id }, (session) => <PlacementView
       item={item} language={course.language} busy={busy} mini={mini}
+      progress={state?.placementTrack?.policy === 'adaptive-v2'
+        ? { current: state.placementTrack.samples.length + 1, limit: SHORT_PLACEMENT_LIMIT } : undefined}
       submit={(status, answer, audioPlayed, transcript) => completeStudy(session, (current) =>
         recordPlacementSample(current, item.id, { status, answer, audioPlayed, transcript, elapsedSeconds: session.snapshot().elapsedSeconds }, nowISO(), timeZone),
         (saved) => go(mini && !saved.placementAt ? { type: 'assessment' } : { type: 'skills' }))}
