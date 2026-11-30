@@ -8,7 +8,7 @@ import { catalog } from './catalog-fixture'
 import { restoreLegacy } from './legacy-profile'
 import { storedLearning } from './teaching'
 
-test('the daily action is in the first viewport and browsing does not record learning', async ({ page }, testInfo) => {
+test('the daily action is in the first viewport and browsing does not record learning @smoke', async ({ page }, testInfo) => {
   const viewports = testInfo.project.name === 'mobile'
     ? [{ width: 360, height: 800 }, { width: 390, height: 844 }]
     : [{ width: 1440, height: 900 }]

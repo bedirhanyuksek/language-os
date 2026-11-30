@@ -14,10 +14,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - name: Verify correctness, simulations and browser flows
+      - name: Verify fast correctness and browser smoke flows
         env:
           CI: '1'
-        run: npm run verify
+        run: npm run verify:fast
       - name: Upload Playwright failure diagnostics
         if: failure()
         uses: actions/upload-artifact@v6

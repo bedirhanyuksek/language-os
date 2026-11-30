@@ -43,7 +43,7 @@ async function startUnknownEnglishProfile(page: Page) {
   await expect(page.getByRole('heading', { name: 'Başlangıç taraması', exact: true })).toBeVisible()
 }
 
-test('unknown estimate screening resumes, starts the recommended lesson, and keeps preference edits after reload', async ({ page }) => {
+test('unknown estimate screening resumes, starts the recommended lesson, and keeps preference edits after reload @smoke', async ({ page }) => {
   await startUnknownEnglishProfile(page)
   await button(page, 'Bilmiyorum').click()
   await expect.poll(async () => (await stored(page)).placementTrack?.samples.length ?? 0).toBe(1)

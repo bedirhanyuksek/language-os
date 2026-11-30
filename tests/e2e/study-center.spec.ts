@@ -31,7 +31,7 @@ async function center(page: Page) {
   await expect(page.getByRole('heading', { name: 'Çalışma Merkezi', exact: true })).toBeVisible()
 }
 
-test('starts extra vocabulary before the daily target, resumes and shows separate history', async ({ page }) => {
+test('starts extra vocabulary before the daily target, resumes and shows separate history @smoke', async ({ page }) => {
   await openWithBackup(page)
   await center(page)
   const before = await storedLearning(page)

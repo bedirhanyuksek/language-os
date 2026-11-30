@@ -6,7 +6,7 @@ import { catalog } from './catalog-fixture'
 import { restoreLegacy } from './legacy-profile'
 import { storedLearning } from './teaching'
 
-test('browses levels and groups, and hands an eligible lesson to the study center', async ({ page }) => {
+test('browses levels and groups, and hands an eligible lesson to the study center @smoke', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-11-20T10:00:00.000Z'))
   await page.goto('/')
   await restoreLegacy(page, catalog.es, { minutes: 15, days: [1, 3, 5] })

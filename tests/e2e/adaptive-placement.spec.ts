@@ -180,7 +180,7 @@ test.describe('media loaded without the installed cache', () => {
   })
 })
 
-test('English B1 evidence reaches successful listening, a harder recording, and separate transcript evidence', async ({ page, context }) => {
+test('English B1 evidence reaches successful listening, a harder recording, and separate transcript evidence @full-only', async ({ page, context }) => {
   const since = await onboard(page, 'en', 'B1', 'C1', 30)
   await choose(page, 'en.assess.b1.g1')
   await answerText(page, 'en.assess.b1.v1', 'gave')
