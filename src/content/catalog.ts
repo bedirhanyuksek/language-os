@@ -23,6 +23,7 @@ import { englishSeminar } from './curriculum/seminar-en'
 import { russianSeminar } from './curriculum/seminar-ru'
 import { englishHome } from './curriculum/home-en'
 import { additionsFor, packedLessons } from './curriculum/packs'
+import { revisedAuthoredLessons } from './curriculum/practice-history'
 import { author, continuity } from './continuity'
 import { guidedAlternatives, teaching } from './teaching'
 import type { Language } from '../domain/model'
@@ -112,7 +113,8 @@ function extend(language: 'en' | 'ru', extension: typeof enExperience | typeof r
       return alternative ? { ...concept, variants: [...concept.variants, alternative] } : concept
     }) }
   })
-  const existing = [...taught, ...continuity[language], ...batch[language].map((item) => author(language, item))]
+  const authored = batch[language].map((item) => revisedAuthoredLessons.get(item.id) ?? author(language, item))
+  const existing = [...taught, ...continuity[language], ...authored]
   return publishCourse({ ...course, unit: { ...course.unit,
     lessons: [...existing, ...additionsFor(language, existing.map(({ id }) => id), packs)] } })
 }

@@ -580,6 +580,12 @@
           ]
         }
       ],
+      "practiceUpdates": {
+        "en.repair-request.form.2.delayed.1": {
+          "accepted": ["you"],
+          "explanation": "Boşluğa yalnızca özne olan you gelir. Have zaten soruda yazılı. Whether’dan sonra özne ve fiil düz sıradadır: Could you check whether you have a spare part?"
+        }
+      },
       "word": {
         "term": "fault",
         "meaning": "üründeki arıza",

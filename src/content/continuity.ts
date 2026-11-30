@@ -1,9 +1,11 @@
 import type { CEFRLevel, Language } from '../domain/model'
 import type { Exercise, Lesson } from './schema'
+import { exerciseSchema } from './exercise-schema'
 import { modelAudio, type Teaching } from './teaching'
 import type { ListeningActivity } from './pedagogy-schema'
 
 type Practice = [prompt: string, answer: string, ...alternatives: string[]]
+type PracticeUpdate = { prompt?: string; explanation: string; accepted?: string[]; additionalAnswers?: string[] }
 type Concept = {
   skill?: 'grammar' | 'reading'; label: string; incorrect: string; correct: string; explanation: string
   guided: [Practice, Practice]; transfer: [Practice, Practice, ...Practice[]]; delayed: [Practice, Practice, ...Practice[]]
@@ -26,6 +28,29 @@ export type Module = {
   speaking: string; speakingContext?: NonNullable<Lesson['speaking']>['context']
   recovery?: { reading: string; main: string; detail: string }
   audioMode?: Teaching['audioMode']; approach?: Teaching['approach']; readingPurpose?: string
+}
+
+export function revisePractice(lesson: Lesson, updates: Record<string, PracticeUpdate> = {}) {
+  const previousExercises = new Map<string, Exercise>()
+  if (!Object.keys(updates).length) return { lesson, previousExercises }
+  const revise = (exercise: Exercise): Exercise => {
+    const update = updates[exercise.id]
+    if (!update || exercise.kind !== 'fill') return exercise
+    // Match the published exercise shape used in saved study revisions.
+    previousExercises.set(exercise.id, exerciseSchema.parse(exercise))
+    const { accepted = exercise.accepted, additionalAnswers = [], ...copy } = update
+    return { ...exercise, ...copy, accepted: [...accepted, ...additionalAnswers] }
+  }
+  const pedagogy = lesson.pedagogy!
+  const revised = {
+    ...lesson,
+    concepts: lesson.concepts.map((item) => ({ ...item, variants: item.variants.map(revise) })),
+    pedagogy: { ...pedagogy, checks: pedagogy.checks.map((check) => ({
+      ...check, transfer: check.transfer.map(revise), delayed: check.delayed.map(revise),
+    })) },
+  }
+  if (previousExercises.size !== Object.keys(updates).length) throw new Error(`${lesson.id}: alıştırma güncellemesi eşleşmedi.`)
+  return { lesson: revised, previousExercises }
 }
 
 export function author(language: Language, item: Module): Lesson {

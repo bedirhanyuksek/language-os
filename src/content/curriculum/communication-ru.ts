@@ -1,6 +1,17 @@
 import type { Module } from '../continuity'
 import { expression, practice } from './batch-tools'
 
+export const clarifyIntentUpdates = {
+  'ru.clarify-intent.form.1.transfer.2': {
+    explanation: 'Я правильно понимаю, что…? veya Верно ли, что…? ile paketlerin yan girişe (к боковому входу) teslim edildiğini karşı tarafa doğrulat. Bu soruda привозят ve доставляют aynı teslimatı anlatır.',
+    additionalAnswers: [
+      'Я правильно понимаю, что посылки доставляют к боковому входу?',
+      'Верно ли, что посылки доставляют к боковому входу?',
+      'Посылки доставляют к боковому входу, верно?',
+    ],
+  },
+}
+
 export const russianCommunication: Module[] = [
   {
     id: 'ru.sound-contrast', level: 'A1', prerequisite: 'ru.cyrillic', audioMode: 'script-practice',

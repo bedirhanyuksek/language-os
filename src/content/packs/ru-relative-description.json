@@ -98,6 +98,36 @@
           "skill": "reading"
         }
       ],
+      "practiceUpdates": {
+        "ru.relative.form.1.guided.1": {
+          "explanation": "Книга dişil tekildir. Yan tümcede rafta duran kitap, лежала fiilinin öznesi olduğu için zamir yalın hâldedir: которая."
+        },
+        "ru.relative.form.1.guided.2": {
+          "explanation": "Записка dişil tekildir. Yan tümcenin öznesi я, bulunan not ise нашла fiilinin doğrudan nesnesidir. Bu yüzden belirtme hâli olan которую kullanılır."
+        },
+        "ru.relative.form.1.transfer.1": {
+          "explanation": "Папка dişil tekildir. Yan tümcede pencerenin yanında duran klasör, стояла fiilinin öznesidir. Bu yüzden zamir dişil tekil ve yalın hâldedir: которая."
+        },
+        "ru.relative.form.1.transfer.2": {
+          "explanation": "Куртку, dişil tekil куртка sözcüğünün çekimli biçimidir. Yan tümcede mont, взял fiilinin doğrudan nesnesidir. Bu yüzden belirtme hâli olan которую kullanılır."
+        },
+        "ru.relative.form.1.delayed.1": {
+          "prompt": "Bir fotoğraf sergisi sona erdi. Gönüllüye yalnızca haritanın yanında asılı duran fotoğrafları indirmesini söyle. Eksik zamiri yaz: Снимите со стены фотографии, ___ висели рядом с картой.",
+          "explanation": "Фотографии çoğuldur. Ana cümlede indirilecek nesnelerdir. Yan tümcede ise asılı duran fotoğraflar висели fiilinin öznesidir. Zamirin hâlini yan tümce belirler: yalın çoğul которые."
+        },
+        "ru.relative.form.1.delayed.2": {
+          "prompt": "Voleybol turnuvasının sonunda birkaç eşya bulundu. Lena’nın maçta kaybettiği eldivenin görevliye ulaşması için mesajı tamamla: Передайте волонтёру перчатку, ___ Лена потеряла во время матча.",
+          "explanation": "Перчатка dişil tekildir. Yan tümcede Лена özne, eldiven ise потеряла fiilinin doğrudan nesnesidir. Bu yüzden belirtme hâli olan которую kullanılır."
+        },
+        "ru.relative.form.2.delayed.1": {
+          "prompt": "Bir otobüs şoförünün notu: «Саша забрал шарф. Шапку, которую забрала Ира, нашли на заднем сиденье». Кто забрал шапку?",
+          "explanation": "Которую забрала Ира ayrıntısı şapkayı kimin aldığını bildirir. İra şapkayı, Saşa ise atkıyı aldı."
+        },
+        "ru.relative.form.2.delayed.2": {
+          "prompt": "Tiyatro ekibinin prova notu: «Техник принёс со склада стул. Лампа, которую он починил перед репетицией, уже на сцене». Что починил техник?",
+          "explanation": "Которую он починил ayrıntısı лампа sözcüğüne bağlanır. Починил fiilinin nesnesi sorulduğu için belirtme hâli olan лампу yazılır."
+        }
+      },
       "word": {
         "term": "отличительный признак",
         "meaning": "ayırt edici özellik",

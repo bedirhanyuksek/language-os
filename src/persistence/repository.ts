@@ -1,9 +1,10 @@
 import Dexie, { type IndexableType, type Table } from 'dexie'
 import { z } from 'zod'
 import { catalog, legacyCatalog } from '../content/catalog'
+import { previousCurriculumExercises } from '../content/curriculum/practice-history'
 import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
 import { dayMs } from '../domain/review'
-import { pedagogyExercises, receptionExercises } from '../content/schema'
+import { pedagogyExercises, receptionExercises, type Exercise } from '../content/schema'
 import { diagnosticTasks } from '../domain/diagnostic'
 import { gradeVocabularyRecall } from '../domain/pedagogy'
 import { validPlacementTrack } from '../domain/adaptive-placement'
@@ -329,9 +330,14 @@ export function parseBackup(raw: string): LearningState {
       } else definition = checks.find(matches)?.exercise
     }
     const stored = JSON.stringify(attempt.evidence)
-    const matchesRules = (rules: AssessmentRules) =>
-      stored === JSON.stringify(evidenceSchema.parse(assess(definition!, attempt.answer, state.profile.language, rules)))
-    if (!definition || definition.id !== attempt.exerciseId || !(matchesRules('current') || matchesRules('legacy'))) {
+    const matchesEvidence = (exercise: Exercise) => {
+      const matchesRules = (rules: AssessmentRules) =>
+        stored === JSON.stringify(evidenceSchema.parse(assess(exercise, attempt.answer, state.profile.language, rules)))
+      return matchesRules('current') || matchesRules('legacy')
+    }
+    const previous = previousCurriculumExercises.get(attempt.exerciseId)
+    if (!definition || definition.id !== attempt.exerciseId ||
+      !(matchesEvidence(definition) || (previous && matchesEvidence(previous)))) {
       throw new Error('Alıştırma kaydı içerik veya değerlendirme kurallarıyla eşleşmiyor.')
     }
   }

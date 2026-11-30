@@ -271,7 +271,7 @@
           "label": "Arka plan ve olay",
           "incorrect": "Пока мы подождали автобус, начался дождь.",
           "correct": "Пока мы ждали автобус, начался дождь.",
-          "explanation": "Bu arka plan bağlamında süren eylemi ждали ile ver; tamamlanan eylemi ana tümcede söyle.",
+          "explanation": "Пока ile başlayan yan tümce geçmişte sürmekte olan eylemi anlatır. Bu eylemin fiilini geçmiş zamanda özneye uydur. O sırada gerçekleşen olayı ana tümcede söyle.",
           "guided": [
             [
               "Пока мы ___ (ждать) врача, закрыли регистратуру.",
@@ -340,6 +340,11 @@
           ]
         }
       ],
+      "practiceUpdates": {
+        "ru.account.form.1.delayed.1": {
+          "explanation": "Bu cümlede дедушка eril tekil öznedir. Bu yüzden готовить fiili geçmiş zamanda готовил olur. «Пока» yemek hazırlığının sürdüğünü, «приехали» ise misafirlerin o sırada geldiğini bildirir."
+        }
+      },
       "word": {
         "term": "в итоге",
         "meaning": "sonuçta",

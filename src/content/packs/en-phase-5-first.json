@@ -340,6 +340,51 @@
           ]
         }
       ],
+      "practiceUpdates": {
+        "en.make-it-up.form.1.delayed.1": {
+          "prompt": "Mahalle kütüphanesindeki etkinliğin hazırlığına bugün yardım edemiyorsun. Gönüllü arkadaşına özür dile ve yarın sandalyeleri toplamayı teklif et. İngilizce iki kısa cümle yaz.",
+          "accepted": [
+            "I'm sorry I can't help today. I can put the chairs away tomorrow.",
+            "Sorry I can't help today. I can put the chairs away tomorrow.",
+            "I'm sorry I can't help today. I'll put the chairs away tomorrow.",
+            "Sorry I can't help today. I'll put the chairs away tomorrow.",
+            "I'm sorry I can't help today. I can help put away the chairs tomorrow."
+          ],
+          "explanation": "Sorry I can't help today, bugün yardım edemediğin için özür diler. I can put the chairs away tomorrow ise hangi işi ne zaman üstlenebileceğini söyleyerek somut bir telafi sunar."
+        },
+        "en.make-it-up.form.1.delayed.2": {
+          "prompt": "Arkadaşınla pikniğe gidiyorsun. Söz verdiğin pastayı getiremeyeceksin ama meyve götürebilirsin. Özür dile ve pastanın yerine meyve getirmeyi öner. İngilizce iki kısa cümle yaz.",
+          "accepted": [
+            "I'm sorry I can't bring the cake. I can bring some fruit instead.",
+            "Sorry I can't bring the cake. I can bring some fruit instead.",
+            "I'm sorry I can't bring the cake. I'll bring fruit instead.",
+            "Sorry I can't bring the cake. I can bring fruit instead.",
+            "I'm sorry I can't bring the cake. Can I bring some fruit instead?"
+          ],
+          "explanation": "Sorry I can't bring the cake, hangi sözü yerine getiremediğini açıkça söyler. Meyve getirme teklifin, arkadaşına pasta yerine kullanabileceği somut bir seçenek verir."
+        },
+        "en.make-it-up.form.2.delayed.1": {
+          "prompt": "Mahalle korosunun bu akşamki provasına katılamıyorsun. Grup, yeni prova için yalnızca yarın saat altıda boş. Gruba özür mesajı yaz ve yarın saat altıda prova yapmayı öner. İngilizce iki kısa cümle yaz.",
+          "accepted": [
+            "I'm sorry I can't make it tonight. Could we rehearse tomorrow at six?",
+            "Sorry I can't make it tonight. Could we rehearse tomorrow at six instead?",
+            "I'm sorry I can't come tonight. Can we rehearse at six tomorrow?",
+            "I'm sorry I can't come to rehearsal tonight. Could we rehearse at six tomorrow instead?",
+            "Sorry I can't come tonight. How about rehearsing tomorrow at six?"
+          ],
+          "explanation": "Özür, bu akşam provaya katılamadığını açıkça belirtir. Could we rehearse tomorrow at six? grubun uygun olduğu tek zamanı önerir. Can we veya How about ile de aynı saati önerebilirsin."
+        },
+        "en.make-it-up.form.2.delayed.2": {
+          "prompt": "Komşuna kitapları vermek için bugün parkta buluşacaktın. Parka gidemiyorsun ama komşun bugün kütüphanede buluşabilir. Özür dile ve yeni buluşma yerini öner. İngilizce iki kısa cümle yaz.",
+          "accepted": [
+            "I'm sorry I can't meet you at the park. Could we meet at the library today?",
+            "Sorry I can't come to the park. Can we meet at the library instead?",
+            "I'm sorry I can't come to the park today. Could we meet at the library instead?",
+            "Sorry I can't meet you at the park. How about meeting at the library today?"
+          ],
+          "explanation": "Özür, parkta buluşamayacağını bildirir. Kütüphanede buluşmayı önermek, kitapları aynı gün verebilmen için yeni ve uygulanabilir bir plan sunar."
+        }
+      },
       "word": {
         "term": "rain check",
         "meaning": "teklifi başka zamana bırakma",

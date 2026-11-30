@@ -1,6 +1,6 @@
 import { z } from 'zod'
-import { languageSchema, levelSchema } from '../../domain/model'
-import { author, type Module } from '../continuity'
+import { idSchema, languageSchema, levelSchema } from '../../domain/model'
+import { author, revisePractice, type Module } from '../continuity'
 import { teachingSchema } from '../teaching'
 
 const line = z.string().trim().min(1).max(1000)
@@ -22,6 +22,10 @@ const concept = z.strictObject({
   guided: variants, transfer: variants, delayed: variants,
   foundation: z.strictObject({ conceptId: line, errorAnswers: z.array(line).min(1), practice, explanation: line }).optional(),
 })
+const practiceUpdate = z.strictObject({
+  prompt: line.optional(), explanation: line, accepted: z.array(line).min(1).optional(),
+  additionalAnswers: z.array(line).min(1).optional(),
+})
 const lesson = z.strictObject({
   id: z.string().regex(/^(en|ru|es)\.[a-z][a-z0-9-]+$/),
   outcome: z.string().regex(/^(A1|A2|B1|B2|C1|C2)\.[a-z][a-z0-9-]+$/),
@@ -32,6 +36,7 @@ const lesson = z.strictObject({
   models: z.tuple([teachingSchema.shape.models.element, teachingSchema.shape.models.element]),
   concepts: z.tuple([concept, concept]),
   word: expression, additionalWords: z.array(expression).min(1).max(5), receptive: teachingSchema.shape.receptive.unwrap().min(1),
+  practiceUpdates: z.record(idSchema, practiceUpdate).optional(),
   writing: z.strictObject({ prompt: line, sample: line, revision: line, criteria: z.tuple([line, line]) }),
   input: material, retry: material, readingUse: line, listeningUse: line,
   speaking: line, speakingContext: z.enum(['daily_conversation', 'job_interviews', 'workplace', 'technical',
@@ -69,9 +74,10 @@ export function loadPacks(files: Record<string, unknown>) {
         outcomes.has(key) || ids.has(entry.id)) throw new Error(`${path}: tutarsız veya mükerrer ders/hedef ${entry.id}`)
       outcomes.add(key)
       ids.add(entry.id)
-      return { language, entry, lesson: author(language, {
+      const authored = author(language, {
         ...entry, input: teachingMaterial(entry.input), retry: teachingMaterial(entry.retry),
-      }) }
+      })
+      return { language, entry, ...revisePractice(authored, entry.practiceUpdates) }
     })
   })
 }

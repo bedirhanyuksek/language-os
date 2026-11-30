@@ -1,5 +1,18 @@
 import type { Module } from '../continuity'
 
+export const reportUpdates = {
+  'en.report.form.1.delayed.1': {
+    prompt: 'Sergi girişinde Mina ücreti 08.40’ta ödedi. Ödeme bağlantısı 09.00’da geldi. Mina’nın anlattığı sırayı vardiya notuna aktar: According to Mina, when the link arrived, she ___ the fee. (pay)',
+    accepted: ['had paid', 'had already paid'],
+    explanation: 'Mina 08.40’ta ödemeyi bitirdi. Bağlantı 09.00’da geldi. Daha sonraki geçmiş ana bakıp o anda ödeme işleminin zaten tamamlanmış olduğunu had paid veya had already paid ile gösterirsin.',
+  },
+  'en.report.form.1.delayed.2': {
+    prompt: 'Tiyatro görevlisi prova kaydını saat 16.00’da yazdı. Yangın tatbikatı 16.15’te başladı. Görevlinin anlattığı sırayı not et: According to the caretaker, when the fire drill started, he ___ the rehearsal log. (write)',
+    accepted: ['had written', 'had already written'],
+    explanation: 'Görevli prova kaydını 16.00’da yazdı. Tatbikat 16.15’te başladığında kayıt zaten yazılmıştı. Had written veya had already written, yazma işinin tatbikattan önce tamamlandığını gösterir.',
+  },
+}
+
 export const englishBatch: Module[] = [
   {
     id: 'en.identity', level: 'A1', title: 'İlk karşılaşmada kendini tanıt', approach: 'dialogue',

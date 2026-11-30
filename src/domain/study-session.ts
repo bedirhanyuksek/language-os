@@ -1,5 +1,8 @@
 import { z } from 'zod'
+import { previousCurriculumExercises } from '../content/curriculum/practice-history'
+import type { Exercise, Lesson } from '../content/schema'
 import { dateSchema, idSchema } from './model'
+import type { ExerciseTask } from './pedagogy'
 
 export const vocabularyCardLimit = 178
 const poolCardIds = z.array(idSchema).min(1).max(vocabularyCardLimit).refine((ids) => new Set(ids).size === ids.length)
@@ -49,6 +52,35 @@ export function studyContentRevision(content: unknown) {
     hash = Math.imul(hash ^ serialized.charCodeAt(index), 16777619)
   }
   return (hash >>> 0).toString(16)
+}
+
+export function resolveExerciseStudy(lesson: Lesson, tasks: ExerciseTask[], context: unknown[], savedRevision?: string) {
+  const contentRevision = studyContentRevision([tasks, ...context])
+  if (!savedRevision || savedRevision === contentRevision ||
+    !tasks.some(({ exercise }) => previousCurriculumExercises.has(exercise.id))) return { contentRevision }
+
+  const previous = tasks.map((task) => ({ ...task, exercise: previousCurriculumExercises.get(task.exercise.id) ?? task.exercise }))
+  if (studyContentRevision([previous, ...context]) !== savedRevision) return { contentRevision }
+
+  // An unchanged question with a withdrawn answer key can validate completed attempts but must not be graded again.
+  if (previous.some(({ exercise }, index) => {
+    const current = tasks[index].exercise
+    return exercise.kind === 'fill' && current.kind === 'fill' && exercise.prompt === current.prompt &&
+      exercise.accepted.some((answer) => !current.accepted.includes(answer))
+  })) return { contentRevision }
+
+  // Restore the same exercises for display, submission and feedback. Keep other lesson content current.
+  const exercises = new Map(previous.map(({ exercise }) => [exercise.id, exercise]))
+  const restore = (exercise: Exercise) => exercises.get(exercise.id) ?? exercise
+  const pedagogy = lesson.pedagogy
+  const previousLesson: Lesson = {
+    ...lesson,
+    concepts: lesson.concepts.map((concept) => ({ ...concept, variants: concept.variants.map(restore) })),
+    pedagogy: pedagogy && { ...pedagogy, checks: pedagogy.checks.map((check) => ({
+      ...check, transfer: check.transfer.map(restore), delayed: check.delayed.map(restore),
+    })) },
+  }
+  return { contentRevision: savedRevision, previousLesson }
 }
 
 export function studyKey({ task, contentVersion, contentRevision, itemIds }: StudyDefinition) {

@@ -281,7 +281,7 @@
               "accepted": [
                 "том"
               ],
-              "explanation": "М sesi m, О harfi vurgulu konumda o, Т sesi t verir. Harfleri sırayla birleştir."
+              "explanation": "Т = t, О = o ve М = m. Bu sırayla yazınca том oluşur."
             },
             {
               "id": "ru.cyrillic.concept.2.2",
@@ -291,7 +291,7 @@
               "accepted": [
                 "ром"
               ],
-              "explanation": "М sesi m, О harfi vurgulu konumda o, Т sesi t verir. Harfleri sırayla birleştir."
+              "explanation": "Р = r, О = o ve М = m. İlk harf Latin P’ye benzese de r sesini verir. Bu sırayla yazınca ром oluşur."
             }
           ]
         }
@@ -402,9 +402,9 @@
           {
             "conceptId": "ru.cyrillic.concept.2",
             "misconception": "Sesleri birleştir",
-            "incorrectExample": "том: m-o-t",
-            "correctExample": "том: t-o-m",
-            "correction": "М sesi m, О harfi vurgulu konumda o, Т sesi t verir. Harfleri sırayla birleştir.",
+            "incorrectExample": "Harfleri görünüşlerine göre seçmek",
+            "correctExample": "Her sesin Kiril karşılığını yazmak",
+            "correction": "Verilen sesleri soldan sağa oku. Her birinin Kiril karşılığını aynı sırada yaz.",
             "transfer": [
               {
                 "id": "ru.cyrillic.concept.2.3",
@@ -414,7 +414,7 @@
                 "accepted": [
                   "сом"
                 ],
-                "explanation": "М sesi m, О harfi vurgulu konumda o, Т sesi t verir. Harfleri sırayla birleştir."
+                "explanation": "С = s, О = o ve М = m. Harfleri bu sırayla yazınca сом oluşur."
               },
               {
                 "id": "ru.cyrillic.concept.2.4",
@@ -424,7 +424,7 @@
                 "accepted": [
                   "нос"
                 ],
-                "explanation": "М sesi m, О harfi vurgulu konumda o, Т sesi t verir. Harfleri sırayla birleştir."
+                "explanation": "Н = n, О = o ve С = s. Harfleri bu sırayla yazınca нос oluşur."
               }
             ],
             "delayed": [
@@ -436,7 +436,7 @@
                 "accepted": [
                   "рот"
                 ],
-                "explanation": "М sesi m, О harfi vurgulu konumda o, Т sesi t verir. Harfleri sırayla birleştir."
+                "explanation": "Р = r, О = o ve Т = t. Harfleri bu sırayla yazınca рот oluşur."
               },
               {
                 "id": "ru.cyrillic.concept.2.6",
@@ -446,7 +446,7 @@
                 "accepted": [
                   "сон"
                 ],
-                "explanation": "М sesi m, О harfi vurgulu konumda o, Т sesi t verir. Harfleri sırayla birleştir."
+                "explanation": "С = s, О = o ve Н = n. Harfleri bu sırayla yazınca сон oluşur."
               }
             ]
           }

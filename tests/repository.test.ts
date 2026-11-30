@@ -321,13 +321,15 @@ describe('study draft transactions', () => {
   it('keeps an incompatible material revision as a separate unscored draft', async () => {
     await repository.create(state)
     const older = await repository.openStudy(state.profile.id, definition, '0:0:0', at)
-    await repository.saveStudy(state.profile.id, older.id, 0, { answers: { 'ru.placement.5': 'Старый ответ' } }, at)
+    const edited = await repository.saveStudy(state.profile.id, older.id, 0, { answers: { 'ru.placement.5': 'Старый ответ' } }, at)
+    expect(await repository.openStudy(state.profile.id, definition, '0:0:0', at)).toEqual(edited.studyDrafts?.[0])
     const newer = await repository.openStudy(state.profile.id, { ...definition, contentRevision: 'edited-material' }, '0:0:0', at)
     expect(newer.id).not.toBe(older.id)
     expect(newer.answers).toEqual({})
     const backup = parseBackup(exportBackup((await repository.read())!))
     expect(backup.studyDrafts?.map(({ answers }) => answers)).toEqual([{ 'ru.placement.5': 'Старый ответ' }, {}])
     expect(backup.attempts).toEqual([])
+    expect(backup.activity).toEqual([])
   })
 
   it('rejects a stale review even when the card is genuinely due again on the next day', async () => {

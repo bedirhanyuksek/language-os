@@ -6,8 +6,8 @@ import { dailyProgram } from '../domain/daily-program'
 import { assessmentItem, beginPlacementTrack, finishMiniPlacement, finishPlacementTrack, nextPlacementItem, placementRouteAllowed, recordPlacementSample, rescreenPlacementTrack, upcomingPlacement } from '../domain/adaptive-placement'
 import { PlacementView } from './PlacementView'
 import { nextDiagnostic } from '../domain/diagnostic'
-import type { Course } from '../content/schema'
-import { phaseMinutes, studyContentRevision, studyKey, type StudyDefinition, type StudyDraft, type StudyTask } from '../domain/study-session'
+import type { Course, Lesson } from '../content/schema'
+import { phaseMinutes, resolveExerciseStudy, studyContentRevision, studyKey, type StudyDefinition, type StudyDraft, type StudyTask } from '../domain/study-session'
 import { vocabularyMinutes } from '../domain/vocabulary-load'
 import { StudySession } from './StudySession'
 import type { StudyControls } from './study-session-context'
@@ -32,12 +32,13 @@ import { initialCenterSelection, StudyCenter, type CenterSelection } from './Stu
 import { buildStudyCenter, type CenterBudget } from '../domain/study-center'
 
 type ExtraStudy = Pick<StudyDraft, 'extraDay' | 'extraOrigin' | 'extraBudget'>
+type ResolvedStudy = { definition: StudyDefinition; previousLesson?: Lesson }
 type Screen = (
   | { type: 'home' | 'roadmap' | 'center' | 'skills' | 'settings' | 'diagnostic' | 'assessment' | 'assessment-paused' }
   | { type: 'lesson' | 'speaking' | 'explanation'; lessonId: string }
   | { type: 'pedagogy'; phase: PedagogyPhase; lessonId: string; vocabularyCardIds?: string[] }
-  | { type: 'pedagogy-results'; phase: PedagogyPhase; lessonId: string; attempts: ExerciseAttempt[]; retryListening?: boolean }
-  | { type: 'results'; lessonId: string; attempts: ExerciseAttempt[] }
+  | { type: 'pedagogy-results'; phase: PedagogyPhase; lessonId: string; attempts: ExerciseAttempt[]; retryListening?: boolean; previousLesson?: Lesson }
+  | { type: 'results'; lessonId: string; attempts: ExerciseAttempt[]; previousLesson?: Lesson }
   | { type: 'review'; cardIds: string[]; index: number }
   | { type: 'vocabulary'; cardIds: string[] }
   | { type: 'vocabulary-results'; cardIds: string[]; attempts: ExerciseAttempt[] }
@@ -59,7 +60,7 @@ function withStudyBudget(state: LearningState, budget: number) {
   return state.profile.minutes === budget ? state : { ...state, profile: { ...state.profile, minutes: budget } }
 }
 
-function defineStudy(state: LearningState, course: Course, task: StudyTask, now: string): StudyDefinition | undefined {
+function defineStudy(state: LearningState, course: Course, task: StudyTask, now: string, resumeRevision?: string): ResolvedStudy | undefined {
   const lesson = 'lessonId' in task ? course.unit.lessons.find(({ id }) => id === task.lessonId) : undefined
   if (lesson && !isUnlocked(state, course, lesson)) return
   const selected = task.kind === 'pedagogy' ? task.vocabularyCardIds : undefined
@@ -71,6 +72,7 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
   let itemIds: string[] = []
   let minutes = 0
   let content: unknown
+  let exercises: ReturnType<typeof resolveExerciseStudy> | undefined
   let reason: StudyDefinition['reason'] = 'new_learning'
   if (task.kind === 'placement' && !state.placementAt) {
     itemIds = course.placement.map(({ exercise }) => exercise.id)
@@ -97,7 +99,7 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
   if (task.kind === 'lesson' && lesson) {
     const tasks = lessonTasks(state, lesson)
     itemIds = tasks.map(({ exercise }) => exercise.id)
-    content = [tasks, teaching, lesson.pedagogy?.rubric]
+    exercises = resolveExerciseStudy(lesson, tasks, [teaching, lesson.pedagogy?.rubric], resumeRevision)
     const writing = tasks.every(({ exercise }) => exercise.kind === 'open')
     minutes = writing ? 3 : lesson.minutes
     if (writing) reason = 'new_assessment'
@@ -109,7 +111,7 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
     itemIds = tasks.map(({ exercise }) => exercise.id)
     const reception = task.phase === 'reading' || task.phase === 'listening' ? receptionTask(state, lesson, task.phase) : undefined
     const vocabulary = task.phase === 'vocabulary' ? lesson.vocabulary.filter(({ id }) => !supplemental.has(id) || selected?.includes(id)) : undefined
-    content = [tasks, reception?.material, teaching, vocabulary]
+    exercises = resolveExerciseStudy(lesson, tasks, [reception?.material, teaching, vocabulary], resumeRevision)
     minutes = selected ? vocabularyMinutes(selected.length) : phaseMinutes[task.phase]
     reason = task.phase === 'foundation' ? 'prerequisite' : task.phase === 'delayed' ? 'due_review' :
       task.phase === 'revision' ? 'writing_revision' : task.phase === 'vocabulary' ? 'new_learning' : 'new_assessment'
@@ -130,12 +132,17 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
     content = [tasks, task.cardIds.map((id) => vocabularyPool(course).get(id)?.card)]
     minutes = vocabularyMinutes(task.cardIds.length)
   }
-  return itemIds.length ? { task, itemIds, minutes, reason, budget: state.profile.minutes, contentVersion: course.version, contentRevision: studyContentRevision(content) } : undefined
+  if (!itemIds.length) return
+  return {
+    definition: { task, itemIds, minutes, reason, budget: state.profile.minutes, contentVersion: course.version,
+      contentRevision: exercises?.contentRevision ?? studyContentRevision(content) },
+    previousLesson: exercises?.previousLesson,
+  }
 }
 
-function canResume(state: LearningState, course: Course, draft: StudyDraft) {
-  const current = defineStudy(withStudyBudget(state, draft.budget), course, draft.task, draft.openedAt)
-  return Boolean(current && studyKey(current) === studyKey(draft))
+function resolveDraft(state: LearningState, course: Course, draft: StudyDraft) {
+  const current = defineStudy(withStudyBudget(state, draft.budget), course, draft.task, draft.openedAt, draft.contentRevision)
+  return current && studyKey(current.definition) === studyKey(draft) ? current : undefined
 }
 
 function resumeScreen(task: StudyTask): Screen {
@@ -259,28 +266,39 @@ export function App() {
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
   const assessment = state && nextPlacementItem(state, now, timeZone)
   const rescreenBlockedByDraft = Boolean(state?.studyDrafts?.some(({ task }) => task.kind === 'assessment'))
-  function study(task: StudyTask, render: (session: StudyControls) => ReactNode) {
-    if (!state) return
-    const existing = [...(state.studyDrafts ?? [])].reverse().find((draft) =>
-      JSON.stringify(draft.task) === JSON.stringify(task) && canResume(state, course, draft))
-    const definition = existing ? { task, contentVersion: existing.contentVersion, contentRevision: existing.contentRevision, itemIds: existing.itemIds,
-      ...extraStudy(existing), minutes: existing.minutes, budget: existing.budget, reason: existing.reason } : defineStudy(state, course, task, now)
+  function study(task: StudyTask, render: (session: StudyControls, previousLesson?: Lesson) => ReactNode) {
+    const current = state
+    if (!current) return
+    const taskKey = JSON.stringify(task)
+    const candidates = (current.studyDrafts ?? []).filter((draft) => JSON.stringify(draft.task) === taskKey).reverse()
+      .map((draft) => ({ draft, resolved: resolveDraft(current, course, draft) }))
+    const existing = candidates.find(({ resolved }) => resolved)
+    const resolution = existing?.resolved ?? defineStudy(current, course, task, now)
+    const definition = existing?.resolved ? { ...existing.resolved.definition, ...extraStudy(existing.draft),
+      minutes: existing.draft.minutes, reason: existing.draft.reason } : resolution?.definition
     if (!definition) return <p className="notice">Bu çalışma değişti. Günlük plana dönüp yeni çalışmayı açabilirsin.</p>
-    return <StudySession key={`${state.profile.id}:${studyKey(definition)}`} profileId={state.profile.id}
+    return <StudySession key={`${current.profile.id}:${studyKey(definition)}`} profileId={current.profile.id}
       definition={{ ...definition, ...extraStudy(definition.extraDay ? definition : screen) }}
-      cursor={studyCursor(state)} repository={repository} queue={studyQueue} onStored={onStoredDraft}>
-      {render}
+      cursor={studyCursor(current)} repository={repository} queue={studyQueue} onStored={onStoredDraft}>
+      {(session) => <>
+        {resolution?.previousLesson
+          ? <p className="notice">Taslak, kaydedildiği soru sürümüyle devam ediyor.</p>
+          : candidates.some(({ resolved }) => !resolved) &&
+            <p className="notice">Önceki taslağın yanıtları saklandı. Güncel sorular ayrı bir taslakta açıldı.</p>}
+        {render(session, resolution?.previousLesson)}
+      </>}
     </StudySession>
   }
 
-  function completeStudy(session: StudyControls, change: (current: LearningState) => LearningState,
+  function completeStudy(session: StudyControls, change: (current: LearningState, previousLesson?: Lesson) => LearningState,
     after: (saved: LearningState) => void) {
     if (!state) return Promise.resolve(false)
     return save(() => {
       const draft = session.snapshot()
       return repository.completeStudy(state.profile.id, draft.id, draft.revision, draft.elapsedSeconds, (current, stored) => {
-        if (!canResume(current, course, stored)) throw new Error('Bu çalışma değişti. Günlük planı yeniden aç.')
-        return { ...change(withStudyBudget(current, stored.budget)), profile: current.profile }
+        const resolved = resolveDraft(current, course, stored)
+        if (!resolved) throw new Error('Bu çalışma değişti. Günlük planı yeniden aç.')
+        return { ...change(withStudyBudget(current, stored.budget), resolved.previousLesson), profile: current.profile }
       })
     }, after)
   }
@@ -445,30 +463,35 @@ export function App() {
       <button className="primary" onClick={() => go({ type: 'home' })}>Günlük plana dön</button>
     </>
     else if (screen.type === 'lesson' && lesson) {
-      const tasks = lessonTasks(state, lesson)
-      content = study({ kind: 'lesson', lessonId: lesson.id }, (session) => <>
-        <header className="page-heading"><div><p className="eyebrow">{languageLabels[course.language]} · {lesson.objective.level}</p>
-          <h1>{lesson.title}</h1><p>{lesson.objective.description}</p></div></header>
-        <LessonStudy key={tasks.map(({ exercise }) => exercise.id).join('|')} tasks={tasks}
-          lesson={lesson} state={state} busy={busy}
-          onSubmit={(answers) => completeStudy(session, (current) => finishLesson(current, course, lesson, answers, nowISO()),
-            (saved) => go({ type: 'results', ...extraStudy(session.draft), lessonId: lesson.id, attempts: saved.attempts.slice(-tasks.length) }))} />
-      </>)
-    } else if (screen.type === 'results' && lesson) content = <LessonResults lesson={lesson} state={state}
+      content = study({ kind: 'lesson', lessonId: lesson.id }, (session, previousLesson) => {
+        const activeLesson = previousLesson ?? lesson
+        const tasks = lessonTasks(state, activeLesson)
+        return <>
+          <header className="page-heading"><div><p className="eyebrow">{languageLabels[course.language]} · {lesson.objective.level}</p>
+            <h1>{lesson.title}</h1><p>{lesson.objective.description}</p></div></header>
+          <LessonStudy key={tasks.map(({ exercise }) => exercise.id).join('|')} tasks={tasks}
+            lesson={activeLesson} state={state} busy={busy}
+            onSubmit={(answers) => completeStudy(session, (current, restored) => finishLesson(current, course, restored ?? lesson, answers, nowISO()),
+              (saved) => go({ type: 'results', ...extraStudy(session.draft), lessonId: lesson.id, previousLesson,
+                attempts: saved.attempts.slice(-tasks.length) }))} />
+        </>
+      })
+    } else if (screen.type === 'results' && lesson) content = <LessonResults lesson={screen.previousLesson ?? lesson} state={state}
       attempts={screen.attempts} actions={returnActions(screen)} />
     else if (screen.type === 'pedagogy' && lesson && lesson.pedagogy) {
       const selected = screen.vocabularyCardIds
-      content = study({ kind: 'pedagogy', lessonId: lesson.id, phase: screen.phase, ...(selected && { vocabularyCardIds: selected }) }, (session) => {
-        const tasks = phaseTasks(withStudyBudget(state, session.draft.budget), lesson, screen.phase, session.draft.openedAt, selected)
-        return <PedagogyView course={course} lesson={lesson} phase={screen.phase} tasks={tasks} state={state}
-          busy={busy} submit={(answers, listening) => completeStudy(session, (current) =>
-            finishPedagogy(current, course, lesson, screen.phase, answers, nowISO(), listening, session.draft.openedAt, selected),
-            (saved) => go({ type: 'pedagogy-results', ...extraStudy(session.draft), phase: screen.phase, lessonId: lesson.id,
+      content = study({ kind: 'pedagogy', lessonId: lesson.id, phase: screen.phase, ...(selected && { vocabularyCardIds: selected }) }, (session, previousLesson) => {
+        const activeLesson = previousLesson ?? lesson
+        const tasks = phaseTasks(withStudyBudget(state, session.draft.budget), activeLesson, screen.phase, session.draft.openedAt, selected)
+        return <PedagogyView course={course} lesson={activeLesson} phase={screen.phase} tasks={tasks} state={state}
+          busy={busy} submit={(answers, listening) => completeStudy(session, (current, restored) =>
+            finishPedagogy(current, course, restored ?? lesson, screen.phase, answers, nowISO(), listening, session.draft.openedAt, selected),
+            (saved) => go({ type: 'pedagogy-results', ...extraStudy(session.draft), phase: screen.phase, lessonId: lesson.id, previousLesson,
               retryListening: screen.phase === 'listening' && Boolean(receptionTask(state, lesson, 'listening')?.previous.length),
               attempts: listening === 'unavailable' ? [] : saved.attempts.slice(-tasks.length) }))} />
       })
     } else if (screen.type === 'pedagogy-results' && lesson && lesson.pedagogy) {
-      content = <PedagogyResults lesson={lesson} phase={screen.phase} state={state} attempts={screen.attempts} retryListening={screen.retryListening} actions={returnActions(screen)} />
+      content = <PedagogyResults lesson={screen.previousLesson ?? lesson} phase={screen.phase} state={state} attempts={screen.attempts} retryListening={screen.retryListening} actions={returnActions(screen)} />
     } else if (screen.type === 'vocabulary') {
       const { cardIds } = screen
       content = study({ kind: 'vocabulary', cardIds }, (session) => {
@@ -530,11 +553,11 @@ export function App() {
       const pending = state.speakingSessions.find((session) =>
         !state.speakingAssessments.some(({ report }) => report.sessionId === session.id))
       const savedDrafts = [...(state.studyDrafts ?? [])].reverse()
-      const resume = savedDrafts.find((draft) => canResume(state, course, draft) &&
+      const resume = savedDrafts.find((draft) => resolveDraft(state, course, draft) &&
         (draft.task.kind !== 'assessment' || draft.task.itemId === assessment?.id))
       const resumeLessonId = resume && 'lessonId' in resume.task ? resume.task.lessonId : undefined
       content = <>
-        {!resume && savedDrafts.some((draft) => !canResume(state, course, draft)) && <p className="notice">Bir taslağın içeriği veya öğretim ön koşulu değişti. Taslak yerel kayıtta ve yedekte korundu; gerekli öğretimden sonra yeniden değerlendirilecek.</p>}
+        {!resume && savedDrafts.some((draft) => !resolveDraft(state, course, draft)) && <p className="notice">Bazı taslaklar artık açılamıyor. Yanıtların cihazda ve yedekte saklandı. Güncel soruları yeni bir çalışmayla açabilirsin.</p>}
         <Dashboard state={state} course={course} program={program} start={() => start()} choose={start}
           continueLearning={(task) => start(task, true)}
           onCenter={() => go({ type: 'center' })} resume={resume && {

@@ -105,6 +105,40 @@
           ]
         }
       ],
+      "practiceUpdates": {
+        "en.return-process.form.1.transfer.1": {
+          "explanation": "The schedule tekil özne olduğu için is kullanılır. Her pazartesi tekrarlanan işlem geniş zamanda anlatılır. İşlem çizelgeye uygulandığı için edilgen yapı is + fiilin üçüncü biçimi, yani is updated olur.",
+          "additionalAnswers": [
+            "The schedule is updated every week on Monday.",
+            "The schedule is updated on Monday every week.",
+            "The schedule is updated weekly on Mondays.",
+            "The schedule is updated each Monday.",
+            "Every Monday, the schedule is updated.",
+            "Every week on Monday, the schedule is updated.",
+            "On Mondays, the schedule is updated."
+          ]
+        },
+        "en.return-process.form.1.delayed.1": {
+          "prompt": "Bir bilim müzesi yeni gönüllülere iş akışını anlatıyor. Notlarda iki adım var: Before each tour: hand out tickets. After each tour: scan tickets. Tarama adımını (The) tickets ile başlayan tam bir İngilizce cümleyle bildir.",
+          "explanation": "Tarama her turdan sonra tekrarlanan işlemdir. Tickets çoğul özne olduğu için geniş zaman edilgeni are scanned olur. After each tour işlemin ne zaman yapıldığını belirtir.",
+          "additionalAnswers": [
+            "Tickets are scanned after each tour.",
+            "The tickets are scanned after every tour."
+          ]
+        },
+        "en.return-process.form.1.delayed.2": {
+          "prompt": "Bir telefon yenileme atölyesinin satış kurallarına kısa bir madde ekle. Her cihaz satışa çıkmadan önce testten geçiyor. Gerekli fiil grubunu yaz: Phones ___ before sale. (test)",
+          "explanation": "Phones çoğuldur ve test telefona uygulanan rutin bir işlemdir. Bu nedenle are + tested kullanılır."
+        },
+        "en.return-process.form.2.delayed.1": {
+          "prompt": "Açık hava festivalinde yağmur pazartesi başladı. Organizatör biletleri ancak salı günü iptal etti. Ziyaretçilere duyuruda iptal gününü doğru aktar: The tickets ___ on Tuesday. (cancel)",
+          "explanation": "İptal salı günü gerçekleşip bitti. Tickets çoğul olduğu için geçmiş zaman edilgeni were cancelled veya were canceled olur."
+        },
+        "en.return-process.form.2.delayed.2": {
+          "prompt": "Bir millî parkın bilgilendirme notunda haritaya iki gün önce kapanan patikanın işlendiğini belirt: The map ___ the day before yesterday. (update)",
+          "explanation": "Güncelleme önceki gün tamamlandı. The map tekil olduğu için geçmiş zaman edilgeni was updated olur."
+        }
+      },
       "word": {
         "term": "proof of purchase",
         "meaning": "satın alma belgesi",
@@ -449,6 +483,15 @@
           ]
         }
       ],
+      "practiceUpdates": {
+        "en.venue-rules.form.1.transfer.1": {
+          "explanation": "Sergi salonunda flaşlı çekim yasak olduğu için mustn’t veya must not kullan. Don’t have to, flaş kullanmanın zorunlu olmadığını söyler ve kullanmaya izin olup olmadığına cevap vermez.",
+          "additionalAnswers": [
+            "You mustn't use flash photography.",
+            "You must not use flash photography."
+          ]
+        }
+      },
       "word": {
         "term": "advance booking",
         "meaning": "önceden rezervasyon",

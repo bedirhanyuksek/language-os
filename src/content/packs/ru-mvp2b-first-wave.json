@@ -106,6 +106,19 @@
           ]
         }
       ],
+      "practiceUpdates": {
+        "ru.contact-check.form.2.delayed.2": {
+          "prompt": "Kütüphanede ayırttığın kitabı almaya geldin. Görevli rezervasyon numarasının son iki rakamını kontrol ediyor. Ekranda …47 yazıyor. Son iki rakamı sırayla Rusça kelimelerle söyle ve doğru olup olmadığını sor.",
+          "accepted": [
+            "Последние две цифры — четыре и семь. Правильно?",
+            "Последние две цифры — четыре, семь. Правильно?",
+            "Последние две цифры — четыре и семь, верно?",
+            "Две последние цифры — четыре и семь. Правильно?",
+            "Две последние цифры — четыре и семь, верно?"
+          ],
+          "explanation": "Rezervasyon numarası 4 ve 7 ile bitiyor. Rakamları sırayla четыре ve семь diye söyle. Последние две цифры, son iki rakamı belirtir. Правильно? veya Верно? ile bu bilgiyi görevliye teyit ettir."
+        }
+      },
       "word": {
         "term": "отчество",
         "meaning": "baba adı",
@@ -3767,7 +3780,7 @@
           "label": "Teslim alan için yönelme hâli",
           "incorrect": "Передайте заказ сестра.",
           "correct": "Передайте заказ сестре.",
-          "explanation": "Alıcıda yönelme hâli kullanılır: сестре, дру́гу, бра́ту. Teslim edilen nesne «заказ» olarak kalır.",
+          "explanation": "Кому? sorusuna yanıt veren kişi yönelme hâlindedir. Передайте ile bir eşyanın kime verileceğini, сообщите ile haberin kime iletileceğini söylersin.",
           "guided": [
             [
               "Передайте заказ ___ (друг).",
@@ -3803,6 +3816,11 @@
           ]
         }
       ],
+      "practiceUpdates": {
+        "ru.pickup-handoff.form.2.transfer.2": {
+          "explanation": "Сообщите мне ifadesinde мне yönelme hâlindedir ve haberin alıcısını gösterir. Когда заказ будет готов yan tümcesinde заказ öznedir. Будет готов, siparişin gelecekte hazır olacağını anlatır."
+        }
+      },
       "word": {
         "term": "пункт выдачи",
         "meaning": "teslim noktası",
