@@ -136,7 +136,7 @@ test('a center draft and its activity survive reload and backup without closing 
     expect(parseBackup(exportBackup(complete))).toEqual(complete)
     const reached = { ...complete, activity: [...complete.activity, { id: 'daily.work', kind: 'lesson' as const,
       itemId: 'es.saludos', at, minutes: 5 }] }
-    expect(dailyProgram(reached, course, at, zone).targetReached).toBe(true)
+    expect(dailyProgram(reached, course, at, zone)).toMatchObject({ planComplete: true, targetReached: false })
     expect(buildStudyCenter(reached, course, at, zone, 5).options.some(({ plan }) => plan.kind === 'lesson')).toBe(true)
   } finally {
     await repository.delete()

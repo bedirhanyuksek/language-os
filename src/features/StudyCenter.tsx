@@ -1,3 +1,5 @@
+import type { SpeakingContext } from '../content/assessment/speaking-practice'
+import { speakingOptions } from '../domain/speaking-plan'
 import { useMemo, useRef, useState } from 'react'
 import type { Course } from '../content/schema'
 import { levelSchema, type CEFRLevel, type Skill, type StudyPlan } from '../domain/model'
@@ -46,6 +48,7 @@ export function StudyCenter({ course, state, now, timeZone, selection, onSelecti
   const { view, skill, level, group, query, page, minutes, topicId, activityId } = selection
   const heading = useRef<HTMLHeadingElement>(null)
   const chooser = useRef<HTMLButtonElement>(null)
+  const [speechContext, setSpeechContext] = useState<SpeakingContext>('social')
   const [historyLimit, setHistoryLimit] = useState(pageSize)
   const maxBudget = centerBudgets[centerBudgets.length - 1]
   // Browse the activities the existing planner can fit, then resolve the same activity at the chosen duration.
@@ -62,6 +65,9 @@ export function StudyCenter({ course, state, now, timeZone, selection, onSelecti
     (!search || `${topic.title} ${topic.description}`.toLocaleLowerCase('tr').includes(search)))
   const options = (browse?.options ?? []).filter((option) => view === 'skill' ? option.skills.includes(skill) :
     view === 'recommended' && ['Eksik konu', 'Tekrar'].includes(studyPurpose(option)))
+  const speakable = view === 'skill' && skill === 'speaking' ? speakingOptions(state, course, maxBudget) : []
+  const speechPanel = speakable.length > 0
+  const speech = speakable.filter(({ entry }) => entry.context === speechContext && entry.minutes <= minutes)
   const count = view === 'topic' ? topics.length : options.length
   const lastPage = Math.max(0, Math.ceil(count / pageSize) - 1)
   const currentPage = Math.min(page, lastPage)
@@ -75,7 +81,7 @@ export function StudyCenter({ course, state, now, timeZone, selection, onSelecti
   function renderChoice(option: Option, inTopic = false) {
     const label = centerActivityLabel(option.plan, course)
     const title = inTopic ? ({
-      lesson: 'Dersi çalış', practice: 'Alıştırma yap', review: 'Tekrar et', vocabulary: 'Yeni kelimeler', speaking: 'Konuşma provası',
+      lesson: 'Dersi çalış', practice: 'Alıştırma yap', review: 'Tekrar et', vocabulary: 'Yeni kelimeler', speaking: 'Konuşma provası', 'listening-practice': 'Kayıttan anlama çalışması',
       pedagogy: option.plan.kind === 'pedagogy' ? ({
         foundation: 'Önceki konuyu çalış', vocabulary: 'Kelimeleri öğren', transfer: 'Yeni bir örnek dene',
         delayed: 'Öğrendiklerini hatırla', reading: 'Okuma', listening: label === 'Metin provası' ? 'Metin provası' : 'Dinleme',
@@ -161,7 +167,22 @@ export function StudyCenter({ course, state, now, timeZone, selection, onSelecti
               </select></label>
               <label>Konu ara<input type="search" value={query} onChange={(event) => onSelection({ query: event.target.value, page: 0 })} /></label>
             </div>)}
-          {!count && <p role="status">{view === 'topic' ? 'Bu seçimle eşleşen konu yok.' :
+          {speechPanel && <section className="section" aria-label="Etkileşimli konuşma görevleri">
+            <div className="field-grid center-topic-filters">
+              <label>Konuşma bağlamı<select value={speechContext} onChange={(event) => setSpeechContext(event.target.value as SpeakingContext)}>
+                <option value="social">Günlük ve sosyal</option><option value="professional">Profesyonel ve hizmet</option>
+              </select></label>
+              <label>Konuşma süresi<select value={minutes} onChange={(event) => onSelection({ minutes: Number(event.target.value) as CenterBudget })}>
+                {centerBudgets.map((budget) => <option key={budget} value={budget}>{budget} dk</option>)}
+              </select></label>
+            </div>
+            {speech.length ? <ul className="center-list">{speech.map(({ entry, lesson, plan }) => <li key={entry.id}>
+              <button className="center-option" onClick={() => onStart(plan)}>
+                <span><strong>{entry.title}</strong><small>{lesson.objective.level} · {entry.minutes} dk · {plan.reason}</small></span>
+              </button>
+            </li>)}</ul> : <p>Bu bağlamda seçtiğin süreye sığan konuşma görevi yok.</p>}
+          </section>}
+          {!count && !speechPanel && <p role="status">{view === 'topic' ? 'Bu seçimle eşleşen konu yok.' :
             view === 'skill' ? 'Bu beceride şu anda açılabilecek etkinlik yok.' : 'Şu anda bekleyen tekrar veya eksik konu yok.'}</p>}
           {view === 'topic' ? topics.slice(first, first + pageSize).map((topic) => <article className="center-topic" key={topic.id}>
             <h3>{topic.title}</h3>

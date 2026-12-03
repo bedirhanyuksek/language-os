@@ -340,7 +340,7 @@ describe('study draft transactions', () => {
     const placed = finishPlacement(state, course, Object.fromEntries(course.placement.map(({ exercise }) =>
       [exercise.id, exercise.kind === 'open' ? exercise.sample :
         exercise.kind === 'short' || exercise.kind === 'fill' ? exercise.accepted[0] : exercise.accepted])), at)
-    const initial = { ...placed, reviews: [{ cardId, step: 0, introducedAt: at, dueAt: at }] }
+    const initial = { ...placed, reviews: [{ cardId, step: 0, introducedAt: '2026-11-12T10:00:00.000Z', dueAt: at }] }
     await repository.create(initial)
     const draft = await repository.openStudy(state.profile.id, {
       ...definition, task: { kind: 'review', cardId }, itemIds: [cardId], reason: 'due_review', minutes: 1,

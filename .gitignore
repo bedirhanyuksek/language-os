@@ -6,6 +6,7 @@ playwright-report/
 .DS_Store
 
 # Local environment, credentials and OAuth state
+.codex/
 .env
 .env.*
 *.env

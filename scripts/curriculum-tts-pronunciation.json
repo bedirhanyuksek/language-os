@@ -1,4 +1,14 @@
 {
+  "en.weekend-compromise.listen-compromise.v1": [
+    {"role":"sal","voice":"am_michael","text":"I can leave work at seven, but I can't make the outdoor film at half past six."},
+    {"role":"jo","voice":"af_heart","text":"My last bus leaves at ten, but the film by the park finishes at ten fifteen."},
+    {"role":"sal","voice":"am_michael","text":"There's a screening at eight, near the train station. It finishes at nine forty-five."},
+    {"role":"jo","voice":"af_heart","text":"That could work. It's a five-minute walk to the bus stop. Let's see if there are any seats."}
+  ],
+  "ru.order.input": [
+    {"role":"customer","voice":"ru_aigul","text":"Здравствуйте! Мне чай, пожалуйста. Сколько стоит чай?","input":"Здр+авствуйте! Мне ч+ай, пож+алуйста. Ск+олько ст+оит ч+ай?"},
+    {"role":"cashier","voice":"ru_alexandr","text":"Восемьдесят рублей.","input":"В+осемьдесят рубл+ей."}
+  ],
   "en.cafe.input": [
     {"role":"customer","voice":"af_heart","text":"I’d like a coffee to go, please. How much is it?"},
     {"role":"server","voice":"am_michael","text":"Three pounds."}

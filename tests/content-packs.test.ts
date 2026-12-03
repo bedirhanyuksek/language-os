@@ -48,7 +48,8 @@ test('every packed lesson has an inventory binding, stage evidence, source ancho
     const binding = outcomes.find(({ id }) => id === entry.outcome)
     expect(binding?.activeLesson?.id, entry.id).toBe(entry.id)
     const plannedParent = outcomes.find(({ id }) => id.split('.')[1] === binding?.prerequisite)?.activeLesson
-    expect(lesson.prerequisites, entry.id).toContain(plannedParent?.objective.id)
+    if (binding?.prerequisite) expect(lesson.prerequisites, entry.id).toContain(plannedParent?.objective.id)
+    else expect(lesson.prerequisites, entry.id).toEqual([])
     for (const predecessor of lesson.prerequisites) {
       const prior = course.unit.lessons.find(({ objective }) => objective.id === predecessor)!
       expect(['A1','A2','B1','B2','B2+','C1','C2'].indexOf(prior.objective.level))

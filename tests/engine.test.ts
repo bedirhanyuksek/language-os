@@ -100,19 +100,18 @@ describe('progress and reviews', () => {
   })
   it('selects a new example only for a missed concept', () => {
     const failed = finishLesson(placement, course, first, { ...answers, 'en.experience.detail.1': 'have joined' }, at)
-    const reviewed = failed.reviews.reduce((state, card) => finishReview(state, card.cardId, 'remembered', at), failed)
-    expect(plan(reviewed)).toMatchObject({ kind: 'practice', lessonId: first.id })
-    expect(lessonTasks(reviewed, first).map(({ exercise }) => exercise.id)).toEqual(['en.experience.detail.2'])
+    expect(plan(failed)).toMatchObject({ kind: 'practice', lessonId: first.id })
+    expect(lessonTasks(failed, first).map(({ exercise }) => exercise.id)).toEqual(['en.experience.detail.2'])
   })
   it('schedules an actual delayed review and records self-reported retention', () => {
     const initial = finished.reviews[0]
     const retry = scheduleReview(initial, 'again', at)
     expect(retry.dueAt).toBe('2026-11-13T10:10:00.000Z')
     expect(scheduleReview(initial, 'remembered', at).dueAt).toBe(next)
-    const reviewed = finished.reviews.reduce((state, card) => finishReview(state, card.cardId, 'remembered', at), finished)
-    expect(() => finishReview(reviewed, initial.cardId, 'again', at)).toThrow()
-    expect(masteryFor(reviewed, first).observations.retention).toBeUndefined()
-    const delayed = reviewed.reviews.reduce((state, card) => finishReview(state, card.cardId, 'remembered', next), reviewed)
+    expect(() => finishReview(finished, initial.cardId, 'remembered', at)).toThrow()
+    expect(masteryFor(finished, first).observations.retention).toBeUndefined()
+    const delayed = finished.reviews.reduce((state, card) => finishReview(state, card.cardId, 'remembered', next), finished)
+    expect(() => finishReview(delayed, initial.cardId, 'again', next)).toThrow()
     expect(masteryFor(delayed, first)).toMatchObject({ status: 'retained', observations: { retention: 2 } })
   })
   it('shows when the selected target is below the available course', () => {
@@ -126,7 +125,7 @@ describe('progress and reviews', () => {
     expect(plan(small).kind).toBe('budget')
     expect(plan(small, late)).toMatchObject({ kind: 'speaking', lessonId: first.id, minutes: 5 })
     expect(small.reviewHistory).toHaveLength(0)
-    expect(small.reviews.every(({ dueAt }) => dueAt === at)).toBe(true)
+    expect(small.reviews.every(({ dueAt }) => dueAt === next)).toBe(true)
   })
 })
 

@@ -29,6 +29,11 @@ export function missingCyrillic(answer: string) {
   return /\p{L}/u.test(answer) && !/\p{Script=Cyrillic}/u.test(answer)
 }
 
+export function assessmentMode(exercise: Exercise) {
+  return exercise.kind === 'open' ? 'open_production' :
+    exercise.kind === 'short' || exercise.kind === 'fill' ? 'controlled_production' : 'fixed_response'
+}
+
 export function assess(exercise: Exercise, answer: Answer, language: Language, rules: AssessmentRules = 'current'): AssessmentEvidence {
   const skill = exercise.skill
   if (exercise.kind === 'open') {
@@ -37,7 +42,15 @@ export function assess(exercise: Exercise, answer: Answer, language: Language, r
   let correct = false
   if (exercise.kind === 'single') correct = answer === exercise.accepted
   else if (exercise.kind === 'fill' || exercise.kind === 'short') {
-    correct = typeof answer === 'string' && exercise.accepted.some((value) => normalize(value, language, rules) === normalize(answer, language, rules))
+    if (typeof answer === 'string') {
+      if (exercise.activity?.family === 'synthesis') {
+        const actual = answer.split(',').map((part) => normalize(part, language, rules))
+        correct = actual.length === 2 && actual.every(Boolean) && exercise.accepted.some((value) =>
+          value.split(',').every((part, index) => normalize(part, language, rules) === actual[index]))
+      } else {
+        correct = exercise.accepted.some((value) => normalize(value, language, rules) === normalize(answer, language, rules))
+      }
+    }
   } else if (Array.isArray(answer)) {
     const expected = exercise.kind === 'multiple' ? [...exercise.accepted].sort() : exercise.accepted
     const actual = exercise.kind === 'multiple' ? [...answer].sort() : answer
@@ -59,4 +72,14 @@ export function mapPlacement(attempts: ExerciseAttempt[]): Assessment[] {
       confidence: evidence.length ? 'low' : null, evidenceIds: evidence.map((attempt) => attempt.id),
     }
   })
+}
+
+/** Instruction is part of guided practice. Optional hints or revealed answers are extra support. */
+export function usedAnswerSupport(attempt: ExerciseAttempt) {
+  return Boolean(attempt.study?.supports.some((name) => name !== 'instruction' && name !== 'wordInstruction' && name !== 'audioStarted'))
+}
+
+export function independentCorrect(attempt: ExerciseAttempt | undefined) {
+  // Legacy records retain their recorded result when they have no support metadata.
+  return attempt?.evidence.outcome === 'correct' && !usedAnswerSupport(attempt)
 }

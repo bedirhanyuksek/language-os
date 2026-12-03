@@ -57,9 +57,7 @@ test('local practice advances with no account and keeps unsupported evidence out
   const guided = finishLesson(initial, course, lesson, practiceAnswers(lessonTasks(initial, lesson)), start)
   const prepared = teachWords(guided, course, lesson, start)
   const written = finishLesson(prepared, course, lesson, practiceAnswers(lessonTasks(prepared, lesson)), start)
-  const transferred = finishPedagogy(written, course, lesson, 'transfer', {
-    'ru.intro.name.transfer.1': 'Меня', 'ru.intro.polite.transfer.1': 'вас',
-  }, start)
+  const transferred = finishPedagogy(written, course, lesson, 'transfer', practiceAnswers(phaseTasks(written, lesson, 'transfer', start)), start)
   const read = finishPedagogy(transferred, course, lesson, 'reading', { 'ru.intro.reading': 'Pavel' }, start)
   const skipped = finishPedagogy(read, course, lesson, 'listening', {}, start, 'unavailable')
   expect(skipped.attempts).toEqual(read.attempts)
@@ -133,10 +131,11 @@ test('confirmed report schedules the mapped collocation and a new grammar check 
   const saved = importReport(state, lesson, report, now)
   const [{ cardId, recall }] = lesson.pedagogy!.vocabulary
   expect(before.kind).not.toBe('review')
-  expect(dailyPlan(saved, course, now, zone)).toMatchObject({ kind: 'review', cardIds: [cardId], reason: expect.stringContaining('Konuşma raporunda') })
-  const typed = finishTypedReview(saved, course, cardId, String(practiceAnswers([{ exercise: recall }])[recall.id]), now)
-  expect(dailyPlan(typed, course, now, zone, false)).toMatchObject({ kind: 'pedagogy', lessonId: lesson.id, phase: 'transfer' })
-  expect(phaseTasks(typed, lesson, 'transfer', now).map(({ exercise }) => exercise.id)).toEqual([lesson.pedagogy!.checks[1].transfer[1].id])
+  expect(dailyPlan(saved, course, now, zone).kind).not.toBe('review')
+  expect(dailyPlan(saved, course, tomorrow, zone)).toMatchObject({ kind: 'review', cardIds: [cardId], reason: expect.stringContaining('Konuşma raporunda') })
+  const typed = finishTypedReview(saved, course, cardId, String(practiceAnswers([{ exercise: recall }])[recall.id]), tomorrow)
+  expect(dailyPlan(typed, course, tomorrow, zone, false)).toMatchObject({ kind: 'pedagogy', lessonId: lesson.id, phase: 'transfer' })
+  expect(phaseTasks(typed, lesson, 'transfer', tomorrow).map(({ exercise }) => exercise.id)).toEqual([lesson.pedagogy!.checks[1].transfer[1].id])
   expect(parseBackup(exportBackup(typed))).toEqual(typed)
   expect(() => importReport(typed, lesson, report, now)).toThrow(/daha önce kaydedildi/)
   expect(() => parseSpeakingReport(JSON.stringify({ ...coachReport, sessionId: state.profile.id }), session, lesson)).toThrow(/eşleşmiyor/)

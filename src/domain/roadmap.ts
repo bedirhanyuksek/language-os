@@ -1,9 +1,8 @@
 import type { Course } from '../content/schema'
 import { outcomesFor } from '../content/curriculum/inventory'
 import { isLessonEvidence } from './diagnostic'
-import { placementEntry } from './adaptive-placement'
 import { levelSchema, type CEFRLevel } from './model'
-import { isUnlocked, masteryFor, routeLessons } from './progress'
+import { isUnlocked, masteryFor, positionedEntry, routeLessons } from './progress'
 import type { LearningState } from './state'
 
 export type RoadmapStatus = 'completed' | 'in_progress' | 'upcoming' | 'locked'
@@ -52,10 +51,11 @@ export function buildRoadmap(state: LearningState, course: Course, focusLessonId
   const sources = new Map(course.unit.lessons.map((lesson) => [lesson.objective.id, lesson]))
   const byId = new Map<string, RoadmapLesson>()
   const unlocked = new Set<string>()
+  const entry = positionedEntry(state, course)
   for (const lesson of course.unit.lessons) {
     const mastery = masteryFor(state, lesson).status
     const complete = mastery === 'ready' || mastery === 'retained'
-    const accessible = isUnlocked(state, course, lesson)
+    const accessible = isUnlocked(state, course, lesson, entry)
     if (accessible) unlocked.add(lesson.id)
     const status: RoadmapStatus = complete ? 'completed' : !accessible ? 'locked' :
       mastery === 'developing' || attempted.has(lesson.id) || drafted.has(lesson.id) ? 'in_progress' : 'upcoming'
@@ -92,12 +92,11 @@ export function buildRoadmap(state: LearningState, course: Course, focusLessonId
     level.completed = lessons.filter(({ status }) => status === 'completed').length
   }
 
-  const eligible = routeLessons(state, course)
+  const eligible = routeLessons(state, course, entry)
   // CEFR ordering is stable; catalog order within each band preserves authored prerequisites.
   const ordered = levels.flatMap(({ level }) => eligible.filter((lesson) =>
     lesson.objective.level === level).map(({ id }) => byId.get(id)!))
   const pending = ordered.filter(({ status }) => status !== 'completed')
-  const entry = placementEntry(state)
   const current = (focusLessonId && byId.get(focusLessonId)) ||
     pending.find(({ id, status }) => unlocked.has(id) && status === 'in_progress') ||
     pending.find(({ id }) => id === entry?.id && unlocked.has(id)) ||

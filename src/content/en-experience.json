@@ -643,9 +643,7 @@
         "description": "Bir ekip seçeneği öner, gerekçe ver ve karşı öneriye yanıt ver.",
         "level": "B1"
       },
-      "prerequisites": [
-        "en.update.objective"
-      ],
+      "prerequisites": [],
       "minutes": 5,
       "goals": [
         "general",

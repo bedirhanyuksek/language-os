@@ -4,6 +4,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { verifiedLocalTtsClips, writeLocalTtsIndex } from '../scripts/local-tts-bundle.mjs'
+import pronunciation from '../scripts/curriculum-tts-pronunciation.json'
 import { planCurriculumTts, runCurriculumTts } from '../scripts/curriculum-tts.mjs'
 
 const roots: string[] = []
@@ -177,4 +179,25 @@ test('catalog discovery adds audio requirements for new lesson vocabulary withou
   expect(materials).toContainEqual(expect.objectContaining({ id: 'en.cafe.word.fixture.example', text: 'Please use a coaster.' }))
   const real = audioMaterials(catalog.ru)
   expect(real).toContainEqual(expect.objectContaining({ id: 'ru.intro.input', bundledFile: 'ru.intro.mp3' }))
+})
+
+test('plans the two replacement dialogues and packages only verified synthetic clips', () => {
+  const ids = ['en.weekend-compromise.listen-compromise.v1', 'ru.order.input']
+  const materials = [catalog.en, catalog.ru].flatMap(audioMaterials)
+  expect(materials.some((item) => 'bundledFile' in item && item.bundledFile?.includes('voa-plan-b'))).toBe(false)
+  const jobs = planCurriculumTts(materials.filter(({ id }) => ids.includes(id)), pronunciation)
+  expect(jobs.map(({ segments }) => [...new Set(segments?.map(({ voice }) => voice))])).toEqual([
+    ['am_michael', 'af_heart'], ['ru_aigul', 'ru_alexandr'],
+  ])
+  const russianInput = jobs[1].segments?.map(({ input }) => input).join(' ')
+  expect(russianInput).toContain('В+осемьдесят рубл+ей')
+  expect(russianInput?.match(/ч\+ай/gu)).toHaveLength(2)
+  const directory = outputDirectory()
+  const run = runCurriculumTts(jobs, { outputDirectory: directory, ...fakeAudio() })
+  expect(() => writeLocalTtsIndex(directory, [{ ...run.items[0], synthetic: false }])).toThrow(/pakete/)
+  writeLocalTtsIndex(directory, run.items)
+  const clips = verifiedLocalTtsClips(directory)
+  expect(clips.map(({ src }) => src)).toEqual(['/audio/en.weekend-compromise.dialogue.v1.mp3', '/audio/ru.order.mp3'])
+  writeFileSync(clips[0].file, 'corrupt')
+  expect(() => verifiedLocalTtsClips(directory)).toThrow(/SHA-256/)
 })

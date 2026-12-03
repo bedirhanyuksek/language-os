@@ -1,20 +1,44 @@
 import { createHash } from 'node:crypto'
-import { basename, resolve } from 'node:path'
+import { basename, isAbsolute, relative, resolve, sep } from 'node:path'
 import { existsSync, readFileSync } from 'node:fs'
 import { pilotAudioManifest } from './src/content/pilot-audio.ts'
 import { isLoopbackAddress, isPilotAudioFile, readLocalPilotAudioReviewAsset, rejectPublicPilotAudioAssets, validatePilotAudioAssets } from './scripts/validate-pilot-audio.ts'
 import react from '@vitejs/plugin-react'
 import { defaultExclude, defineConfig } from 'vitest/config'
 import { audioPackCachePrefix, audioPackClipPath, audioPackMarker } from './src/content/audio-packs.ts'
+import { verifiedLocalTtsClips } from './scripts/local-tts-bundle.mjs'
 import { validateCurriculumAudioPacks } from './scripts/validate-curriculum-audio-packs.ts'
 
 const pilotAudioDirectory = resolve(import.meta.dirname, 'src/content/audio')
 let publicDirectory = ''
+const localTtsId = 'virtual:language-os-local-tts'
+let localTtsDirectory: string | undefined
 const simulationTests = 'tests/**/*.simulation.test.ts'
 
 export default defineConfig({
   build: { assetsInlineLimit: (file) => isPilotAudioFile(basename(file)) ? false : undefined },
   plugins: [react(), {
+    name: 'local-tts-bundle',
+    configResolved(config) {
+      if (config.command !== 'build' || !process.env.LANGUAGE_OS_LOCAL_TTS_DIR) return
+      const out = relative(config.root, resolve(config.root, config.build.outDir))
+      if (!isAbsolute(out) && out !== '..' && !out.startsWith('..' + sep)) {
+        throw new Error('Yerel TTS paketi için depo dışında --outDir seç.')
+      }
+      localTtsDirectory = resolve(process.env.LANGUAGE_OS_LOCAL_TTS_DIR)
+    },
+    resolveId(id) {
+      if (id === localTtsId) return '\0' + id
+    },
+    load(id) {
+      if (id !== '\0' + localTtsId) return
+      const clips = localTtsDirectory ? verifiedLocalTtsClips(localTtsDirectory) : []
+      const imports = clips.map(({ file }, i) => `import clip${i} from ${JSON.stringify(file + '?url')};`)
+      const map = clips.map(({ src, text, model, segmentStarts }, i) =>
+        `${JSON.stringify(src)}: {...${JSON.stringify({ text, model, segmentStarts })}, url: clip${i}}`)
+      return `${imports.join('\n')}\nexport default {${map.join(',')}}`
+    },
+  }, {
     name: 'local-pilot-audio-review',
     apply: 'serve',
     configureServer(server) {

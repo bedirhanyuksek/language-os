@@ -1,10 +1,10 @@
+import { activityReason } from './context-activities'
 import type { Course, Lesson } from '../content/schema'
-import { placementEntry } from './adaptive-placement'
 import { activityLabel } from './daily-program'
 import { wordsPrepared } from './instruction'
 import { levelSchema, type Skill, type StudyPlan } from './model'
 import { phaseTasks } from './pedagogy'
-import { dailyPlan, lessonTasks, masteryFor, poolVocabularyPlan, studyRouteAccess } from './progress'
+import { dailyPlan, lessonTasks, masteryFor, poolVocabularyPlan, positionedReading, studyRouteAccess } from './progress'
 import type { LearningState } from './state'
 import { phaseMinutes } from './study-session'
 import { vocabularyIndex } from '../content/vocabulary'
@@ -13,7 +13,7 @@ export const centerBudgets = [5, 10, 15, 30] as const
 export type CenterBudget = typeof centerBudgets[number]
 
 type Action = Extract<StudyPlan, { minutes: number }>
-type Option = { id: string; title: string; plan: Action; skills: Skill[]; reason: string }
+type Option = { id: string; title: string; plan: Action; skills: Skill[]; reason: string; reasonSkill?: Skill }
 type Topic = { id: string; title: string; description: string; level: Lesson['objective']['level'];
   group: string; options: Option[]; unavailable?: string }
 
@@ -45,9 +45,10 @@ export function buildStudyCenter(state: LearningState, course: Course, now: stri
   const level = levelSchema.options
   const targetIndex = level.indexOf(state.profile.target)
   const priorities = state.profile.prioritySkills ?? []
-  const entry = placementEntry(state)
-  const estimatedLevel = course.unit.lessons.find(({ id }) => id === entry?.id)?.objective.level ??
-    (!state.profile.selfEstimateUnknown ? state.profile.estimate : undefined)
+  const estimatedLevel = access.position.track ? access.position.level :
+    course.unit.lessons.find(({ id }) => id === access.entry?.id)?.objective.level ??
+      (!state.profile.selfEstimateUnknown ? state.profile.estimate : undefined)
+  const reading = positionedReading(state, course, now)
   const recentAnswers = new Map<string, LearningState['attempts'][number]>()
   for (const attempt of state.attempts) {
     if (attempt.at <= now && attempt.lessonId && ['correct', 'incorrect'].includes(attempt.evidence.outcome)) {
@@ -60,6 +61,11 @@ export function buildStudyCenter(state: LearningState, course: Course, now: stri
     skills.add(evidence.skill)
     errors.set(lessonId, skills)
   }
+  for (const { lesson, skill } of access.position.gaps) {
+    const skills = errors.get(lesson) ?? new Set<Skill>()
+    skills.add(skill)
+    errors.set(lesson, skills)
+  }
 
   const ranks = new Map<string, number>()
   function option(plan: Action, lesson?: Lesson): Option {
@@ -67,19 +73,21 @@ export function buildStudyCenter(state: LearningState, course: Course, now: stri
     const id = lesson ? `${lesson.id}:${phase}` : plan.kind
     const mastery = lesson && masteryFor(state, lesson).status
     const skills = optionSkills(state, lesson, plan, now)
-    const supportingError = lesson && skills.some((skill) => errors.get(lesson.id)?.has(skill))
+    const supportingError = lesson && skills.find((skill) => errors.get(lesson.id)?.has(skill))
     const priority = skills.find((skill) => priorities.includes(skill))
     const title = lesson?.title ?? (plan.kind === 'review' ? 'Vadesi gelen kelimeler' : 'Bağımsız kelime çalışması')
     const score = (plan.kind === 'review' ? 100 : 0) + (supportingError ? 45 : 0) + (priority ? 20 : 0) +
       (mastery === 'developing' ? 12 : mastery === 'ready' ? 8 : 0) +
       (lesson && estimatedLevel ? 7 - Math.abs(level.indexOf(lesson.objective.level) - level.indexOf(estimatedLevel)) : 6)
     ranks.set(id, score)
+    const activity = lesson && activityReason((plan.kind === 'pedagogy'
+      ? phaseTasks(state, lesson, plan.phase, now, plan.vocabularyCardIds) : lessonTasks(state, lesson)).map(({ exercise }) => exercise))
     const reason = plan.kind === 'review' ? 'Tekrar zamanı gelen kartları çalış.' :
-      supportingError ? 'Bu konudaki son yanıtlardan biri bu beceride destek gerektiğini gösterdi.' :
-      priority ? 'Beceri önceliklerinden biriyle eşleşiyor.' :
+      supportingError ? `Bu konudaki son yanıtlardan biri bu beceride destek gerektiğini gösterdi.${activity ? ` ${plan.reason}` : ''}` :
+      activity ? plan.reason : priority ? 'Beceri önceliklerinden biriyle eşleşiyor.' :
       mastery === 'developing' || mastery === 'ready' ? 'Bu konunun sıradaki adımı açıldı.' :
       lesson ? `${lesson.objective.level} rotanda ön koşulları karşılanan bir çalışma.` : plan.reason
-    return { id, plan, title, skills, reason }
+    return { id, plan, title, skills, reason, reasonSkill: supportingError || priority }
   }
 
   const topics: Topic[] = course.unit.lessons.map((lesson) => {
@@ -87,6 +95,9 @@ export function buildStudyCenter(state: LearningState, course: Course, now: stri
     const topic: Topic = { id, title, description: objective.description, level: objective.level, group: groupFor(lesson), options: [] }
     if (level.indexOf(objective.level) > targetIndex) {
       return { ...topic, unavailable: 'Hedef seviyenin üzerinde.' }
+    }
+    if (!openIds.has(id) && reading?.lessonId === id) {
+      return { ...topic, options: [{ ...option(reading, lesson), reason: reading.reason }] }
     }
     const missing = lesson.prerequisites.flatMap((prerequisite) => {
       const owner = byObjective.get(prerequisite)

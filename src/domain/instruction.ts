@@ -14,7 +14,7 @@ export function wordPreparation(state: LearningState, lesson: Lesson) {
       typeof lastReview.answer === 'string' && assess(learning.recall, lastReview.answer, state.profile.language).outcome === 'correct'
     return { card, introduced: attempts.length > 0, practiced: Boolean(use),
       recalled: recall?.evidence.outcome === 'correct' || known,
-      prepared: !learning || Boolean(use) || known }
+      prepared: !learning || Boolean(use || recall) || known }
   })
 }
 
@@ -25,7 +25,7 @@ export function wordsPrepared(state: LearningState, lesson: Lesson) {
     .map(({ exerciseId }) => exerciseId))
   const supplemental = new Set(lesson.vocabulary.filter((card) => card.supplemental).map(({ id }) => id))
   return vocabulary.every((entry) => {
-    if (supplemental.has(entry.cardId) || used.has(entry.use.id)) return true
+    if (supplemental.has(entry.cardId) || used.has(entry.use.id) || used.has(entry.recall.id)) return true
     const review = [...state.reviewHistory].reverse().find(({ cardId }) => cardId === entry.cardId)
     return review?.mode === 'typed' && review.result === 'remembered' && typeof review.answer === 'string' &&
       assess(entry.recall, review.answer, state.profile.language).outcome === 'correct'

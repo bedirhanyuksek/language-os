@@ -364,7 +364,7 @@ describe('Russian exercise feedback', () => {
     for (const submitted of [answer, wrong]) {
       const finished = runPhase(state, lesson, phase, date, { [exerciseId]: submitted }, course)
       const attempt = finished.attempts.find((attempt) => attempt.exerciseId === exerciseId)!
-      const html = renderToStaticMarkup(createElement(PedagogyResults, { lesson, phase, state: finished, attempts: [attempt], actions: null }))
+      const html = renderToStaticMarkup(createElement(PedagogyResults, { renderOpenReview: () => null, lesson, phase, state: finished, attempts: [attempt], actions: null }))
       expect(html).toContain(exercise.prompt)
       expect(html).toContain(exercise.explanation)
       expect(html).not.toContain(misleading)
@@ -587,8 +587,10 @@ describe('vocabulary, listening and content checks', () => {
     const evidence = learned.attempts.filter(({ conceptId }) => conceptId === 'en.experience.word.1').map(({ evidence }) =>
       [evidence.observation, evidence.outcome])
     expect(evidence).toEqual([['recognition', 'correct'], ['controlled_production', 'incorrect'], ['free_production', 'review_required']])
-    const reviewed = finishTypedReview(learned, en, first.vocabulary[0].id, 'Lead a workshop!', at)
-    expect(reviewed.reviewHistory).toEqual([{ cardId: first.vocabulary[0].id, at, result: 'remembered', mode: 'typed', answer: 'Lead a workshop!' }])
+    expect(learned.reviews[0].dueAt).toBe(next)
+    expect(() => finishTypedReview(learned, en, first.vocabulary[0].id, 'Lead a workshop!', at)).toThrow(/tekrar zamanı/)
+    const reviewed = finishTypedReview(learned, en, first.vocabulary[0].id, 'Lead a workshop!', next)
+    expect(reviewed.reviewHistory).toEqual([{ cardId: first.vocabulary[0].id, at: next, result: 'remembered', mode: 'typed', answer: 'Lead a workshop!' }])
     expect(parseBackup(exportBackup(reviewed))).toEqual(reviewed)
     const bad = JSON.parse(exportBackup(reviewed))
     bad.state.reviewHistory[0].result = 'again'
@@ -726,9 +728,9 @@ describe('Learning Experience v1 learner scenarios', () => {
     expect(restored).toEqual(state)
     state = restored
     for (const { cardId, recall } of lesson.pedagogy!.vocabulary) {
-      state = finishTypedReview(state, en, cardId, String(correct(recall)), at)
+      state = finishTypedReview(state, en, cardId, String(correct(recall)), next)
     }
-    expect(dailyPlan(state, en, at, 'Europe/Istanbul')).toMatchObject({ phase: 'revision', lessonId: lesson.id })
+    expect(dailyPlan(state, en, next, 'Europe/Istanbul')).toMatchObject({ phase: 'revision', lessonId: lesson.id })
   })
 
   it('adapts reading and only the missed listening detail, without replacing initial evidence', () => {
@@ -748,5 +750,86 @@ describe('Learning Experience v1 learner scenarios', () => {
     const revision = runPhase(failedAgain, first, 'revision')
     expect(revision.attempts.at(-1)?.evidence.outcome).toBe('review_required')
     expect(parseBackup(exportBackup(revision))).toEqual(revision)
+  })
+})
+
+it('en.experience explains all eight live transfer and delayed questions and keeps the old draft revision usable', () => {
+  const lesson = catalog.en.unit.lessons.find(({ id }) => id === 'en.experience')!
+  const checks = lesson.pedagogy!.checks
+  const pairs = [
+    ['My colleague', 'has led'], ['I öznesiyle', 'have trained'], ['Our captain', 'has organised'], ['We öznesiyle', 'have completed'],
+    ['Last June', 'started'], ['Two weeks ago', 'played'], ['At six yesterday', 'left'], ['Last Friday', 'sent'],
+  ]
+  const exercises = checks.flatMap(({ transfer, delayed }) => [...transfer, ...delayed])
+  expect(exercises).toHaveLength(pairs.length)
+  for (const [index, [cue, answer]] of pairs.entries()) {
+    const exercise = exercises[index]
+    expect(assess(exercise, answer, 'en').outcome).toBe('correct')
+    expect(assess(exercise, 'xyz', 'en').outcome).toBe('incorrect')
+    expect(exercise.explanation).toContain(cue)
+    expect(exercise.explanation).toContain(answer)
+  }
+  expect(assess(exercises[0], 'led', 'en').outcome).toBe('incorrect')
+  expect(assess(exercises[4], 'has started', 'en').outcome).toBe('incorrect')
+  const prepared = prepareTransfer(catalog.en, lesson)
+  expect(phaseTasks(prepared, lesson, 'transfer', at).map(({ exercise }) => exercise.explanation)).toEqual([
+    exercises[0].explanation, exercises[4].explanation,
+  ])
+  const tasks = [exercises[0], exercises[4]].map((exercise) => ({ exercise, conceptId: 'test', label: 'Aktarım' }))
+  const old = tasks.map((task) => ({ ...task, exercise: previousCurriculumExercises.get(task.exercise.id)! }))
+  const revision = studyContentRevision([old, lesson.teaching])
+  const restored = resolveExerciseStudy(lesson, tasks, [lesson.teaching], revision)
+  expect(restored.contentRevision).toBe(revision)
+  expect(restored.previousLesson?.pedagogy?.checks[0].transfer[0]).toEqual(exercises[0])
+  expect(restored.previousLesson?.pedagogy?.checks[1].transfer[0]).toEqual(exercises[4])
+})
+
+describe('independent transfer and retention', () => {
+  const supported = { sessionId: '71872fd1-94cd-478a-82a2-3dafd68abb8f', supports: ['correction'], plays: 0 }
+  it('keeps supported success as practice and seeks a fresh, unaided context', () => {
+    const transferred = teachFirst()
+    const aided = { ...transferred, attempts: transferred.attempts.map((item) =>
+      item.exerciseId === 'en.experience.overview.transfer.1' ? { ...item, study: supported } : item) }
+    expect(aided.attempts.at(-2)?.evidence.outcome).toBe('correct')
+    expect(masteryFor(aided, first).status).toBe('developing')
+    expect(phaseTasks(aided, first, 'delayed', next).map(({ exercise }) => exercise.id)).toEqual(['en.experience.detail.delayed.1'])
+    expect(phaseTasks(aided, first, 'transfer', at).map(({ exercise }) => exercise.id)).toEqual(['en.experience.overview.transfer.2'])
+    const fresh = runPhase(aided, first, 'transfer', next)
+    expect(masteryFor(fresh, first).status).toBe('ready')
+    expect(phaseTasks(fresh, first, 'delayed', '2026-11-15T09:59:59.999Z').map(({ exercise }) => exercise.id))
+      .toEqual(['en.experience.detail.delayed.1'])
+    expect(phaseTasks(fresh, first, 'delayed', later)).toHaveLength(2)
+    expect(parseBackup(exportBackup(aided))).toEqual(aided)
+  })
+
+  it('does not retain a concept after a supported delayed answer and keeps the retry window', () => {
+    const state = finishInput(teachFirst())
+    const delayed = runPhase(state, first, 'delayed', next, { 'en.experience.overview.delayed.1': 'HAS ORGANIZED!' })
+    expect(masteryFor(delayed, first).status).toBe('retained')
+    const aided = { ...delayed, attempts: delayed.attempts.map((item) =>
+      item.exerciseId === 'en.experience.overview.delayed.1' ? { ...item, study: supported } : item) }
+    expect(masteryFor(aided, first).status).toBe('ready')
+    expect(phaseTasks(aided, first, 'delayed', '2026-11-15T09:59:59.999Z')).toEqual([])
+    expect(phaseTasks(aided, first, 'delayed', later).map(({ exercise }) => exercise.id)).toEqual(['en.experience.overview.delayed.2'])
+    expect(masteryFor(runPhase(aided, first, 'delayed', later), first).status).toBe('retained')
+  })
+
+  it('keeps an older captain-question draft while applying the expanded answer key', () => {
+    const state = finishInput(teachFirst())
+    const tasks = phaseTasks(state, first, 'delayed', next)
+    const older = tasks.map((task) => task.exercise.id === 'en.experience.overview.delayed.1' && task.exercise.kind === 'fill'
+      ? { ...task, exercise: { ...task.exercise, accepted: ['has organised'],
+        explanation: 'So far, şimdiye kadarki deneyimi anlatır. Our captain tekil olduğu için has organised kullanılır.' } } : task)
+    const revision = studyContentRevision([older])
+    const resolved = resolveExerciseStudy(first, tasks, [], revision)
+    expect(resolved.contentRevision).toBe(revision)
+    const resumed = phaseTasks(state, resolved.previousLesson!, 'delayed', next)
+    expect(assess(resumed[0].exercise, 'has organized', 'en').outcome).toBe('correct')
+    const previousLesson = { ...first, pedagogy: { ...first.pedagogy!, checks: first.pedagogy!.checks.map((check) => ({
+      ...check, delayed: check.delayed.map((exercise) => older.find((task) => task.exercise.id === exercise.id)?.exercise ?? exercise),
+    })) } }
+    const historical = runPhase(state, previousLesson, 'delayed', next, { 'en.experience.overview.delayed.1': 'has organized' })
+    expect(historical.attempts.at(-2)?.evidence.outcome).toBe('incorrect')
+    expect(parseBackup(exportBackup(historical))).toEqual(historical)
   })
 })

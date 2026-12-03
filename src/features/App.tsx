@@ -1,10 +1,33 @@
+import { episodeVoicePlan } from '../domain/spoken-episode-progress'
+import { episodeForSource } from '../content/assessment/spoken-episodes'
+import { speakingTask } from '../content/assessment/speaking-practice'
+import { speakingOptions } from '../domain/speaking-plan'
+import { checkedSpeakingTargets, speakingSuccesses } from '../domain/speaking'
+import { listeningSources } from '../content/assessment/listening-practice'
+import { finishListeningPractice, independentListening, listeningMinutes, listeningSourceSeen, listeningStage, listeningResultLabel, listeningStageLabel } from '../domain/listening-practice'
+import { ListeningPracticeResults, ListeningPracticeView } from './ListeningPracticeView'
+import type { ExerciseTask } from '../domain/pedagogy'
+import { OpenReviewView } from './OpenReviewView'
+import { OpenFollowupView } from './OpenFollowupView'
+import { finishOpenFollowup, nextOpenFollowup, openFollowupMaterial, openReviewFor, phaseTitles, saveOpenReview, type OpenFollowupTask } from '../domain/open-review'
+import { reviewDueAt } from '../domain/review'
 import { useCallback, type ReactNode, lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { catalog } from '../content/catalog'
+import { listeningPilotFor } from '../content/assessment/listening-pilot'
+import { writingPilotFor } from '../content/assessment/writing-pilot'
 import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
-import { beginSpeaking, finishLesson, finishPlacement, finishDiagnostic, finishReview, finishPedagogy, finishTypedReview, finishPoolVocabulary, importReport, lessonTasks, isUnlocked, poolVocabularyTasks } from '../domain/progress'
+import { beginSpeaking, markSpeakingSession, canOpenPositionedReading, finishLesson, finishPlacement, finishDiagnostic, finishReview, finishPedagogy, finishTypedReview, finishPoolVocabulary, importReport, lessonTasks, isUnlocked, poolVocabularyTasks } from '../domain/progress'
 import { dailyProgram } from '../domain/daily-program'
-import { assessmentItem, beginPlacementTrack, finishMiniPlacement, finishPlacementTrack, hasOpenPlacementDraft, nextPlacementItem, placementDraftContent, placementRouteAllowed, recordPlacementSample, rescreenPlacementTrack, SHORT_PLACEMENT_LIMIT, upcomingPlacement } from '../domain/adaptive-placement'
+import { assessmentDraftItem, currentAssessmentAnswer, assessmentItem, beginPlacementTrack, finishMiniPlacement, finishPlacementTrack, hasOpenPlacementDraft, isShortRescreen, nextPlacementItem, placementDraftContent, placementRouteAllowed, recordPlacementSample, rescreenPlacementTrack, SHORT_PLACEMENT_LIMIT } from '../domain/adaptive-placement'
 import { PlacementView } from './PlacementView'
+import { ListeningPilotResults, ListeningPilotView } from './ListeningPilotView'
+import { finishListeningPilot, listeningPilotMode } from '../domain/listening-pilot'
+import { WritingPilotResults, WritingPilotView } from './WritingPilotView'
+import { finishWritingPilot } from '../domain/writing-pilot'
+import { saveWritingFeedback } from '../domain/writing-feedback'
+import { finishWritingFollowup, nextWritingFollowup, writingFollowupMaterial, type WritingFollowupTask } from '../domain/writing-followup'
+import { saveRevisionFeedback } from '../domain/writing-revision-feedback'
+import { WritingFollowupHistory, WritingFollowupView } from './WritingFollowupView'
 import { nextDiagnostic } from '../domain/diagnostic'
 import type { Course, Lesson } from '../content/schema'
 import { phaseMinutes, resolveExerciseStudy, studyContentRevision, studyKey, type StudyDefinition, type StudyDraft, type StudyTask } from '../domain/study-session'
@@ -13,7 +36,7 @@ import { StudySession } from './StudySession'
 import type { StudyControls } from './study-session-context'
 import { DiagnosticView } from './DiagnosticView'
 import { phaseTasks, gradeVocabularyRecall, receptionTask } from '../domain/pedagogy'
-import type { Answer, ExerciseAttempt, Language, PedagogyPhase } from '../domain/model'
+import type { Answer, ExerciseAttempt, Language, PedagogyPhase, Skill } from '../domain/model'
 import { initialState, type LearningState } from '../domain/state'
 import { IndexedLearningRepository, localLearningOrigin, parseBackup, studyCursor, type QuarantineNotice } from '../persistence/repository'
 import type { MigrationIssue } from '../persistence/migration'
@@ -27,6 +50,7 @@ import { TutorSettings } from './TutorPanel'
 import { Settings } from './Settings'
 import { SpeakingView } from './SpeakingView'
 import { Dashboard, LessonStudy, LessonNotes, LessonResults, ReviewCard, SkillProfile } from './StudyViews'
+import { PlacementAnswers, PlacementResultSummary, ProgressHistory, ProgressSkill, progressPlacementRuns } from './ProgressView'
 import { RoadmapView } from './RoadmapView'
 import { initialCenterSelection, StudyCenter, type CenterSelection } from './StudyCenter'
 import { buildStudyCenter, type CenterBudget } from '../domain/study-center'
@@ -34,8 +58,17 @@ import { buildStudyCenter, type CenterBudget } from '../domain/study-center'
 type ExtraStudy = Pick<StudyDraft, 'extraDay' | 'extraOrigin' | 'extraBudget'>
 type ResolvedStudy = { definition: StudyDefinition; previousLesson?: Lesson }
 type Screen = (
-  | { type: 'home' | 'roadmap' | 'center' | 'skills' | 'settings' | 'diagnostic' | 'assessment' | 'assessment-paused' }
-  | { type: 'lesson' | 'speaking' | 'explanation'; lessonId: string }
+  | { type: 'home' | 'roadmap' | 'center' | 'skills' | 'diagnostic' | 'assessment' | 'assessment-paused' | 'progress-history' | 'listening-pilot' | 'writing-pilot' }
+  | { type: 'listening-practice'; sourceId: string }
+  | { type: 'listening-practice-results'; resultId: string; fromHistory?: boolean }
+  | { type: 'placement-results' | 'placement-answers'; index?: number }
+  | { type: 'skill-detail'; skill: Skill }
+  | { type: 'settings'; returnReview?: { attemptId: string; fromActivity?: boolean } }
+  | { type: 'open-review'; attemptId: string; fromActivity?: boolean }
+  | { type: 'open-followup'; task: OpenFollowupTask; fromActivity?: boolean }
+  | { type: 'speaking'; lessonId: string; sessionId?: string }
+  | { type: 'lesson' | 'explanation'; lessonId: string }
+  | { type: 'writing-followup'; task: WritingFollowupTask }
   | { type: 'pedagogy'; phase: PedagogyPhase; lessonId: string; vocabularyCardIds?: string[] }
   | { type: 'pedagogy-results'; phase: PedagogyPhase; lessonId: string; attempts: ExerciseAttempt[]; retryListening?: boolean; previousLesson?: Lesson }
   | { type: 'results'; lessonId: string; attempts: ExerciseAttempt[]; previousLesson?: Lesson }
@@ -60,9 +93,19 @@ function withStudyBudget(state: LearningState, budget: number) {
   return state.profile.minutes === budget ? state : { ...state, profile: { ...state.profile, minutes: budget } }
 }
 
+function savedVocabularyTasks(versions: ExerciseTask[][], saved: string | undefined, context: unknown[]) {
+  return versions.find((tasks) => saved === studyContentRevision([tasks, ...context])) ?? versions[0]
+}
+
+function vocabularyTaskVersion(versions: ExerciseTask[][], itemIds: string[]) {
+  return versions.findIndex((tasks) => tasks.length === itemIds.length && tasks.every(({ exercise }, index) => exercise.id === itemIds[index]))
+}
+
 function defineStudy(state: LearningState, course: Course, task: StudyTask, now: string, resumeRevision?: string): ResolvedStudy | undefined {
   const lesson = 'lessonId' in task ? course.unit.lessons.find(({ id }) => id === task.lessonId) : undefined
-  if (lesson && !isUnlocked(state, course, lesson)) return
+  if (lesson && !isUnlocked(state, course, lesson) &&
+    !(task.kind === 'listening-practice' && resumeRevision && episodeForSource(task.sourceId)?.lessonId === lesson.id) &&
+    !(task.kind === 'pedagogy' && task.phase === 'reading' && canOpenPositionedReading(state, course, lesson))) return
   const selected = task.kind === 'pedagogy' ? task.vocabularyCardIds : undefined
   const supplemental = new Set(lesson?.vocabulary.filter((card) => card.supplemental).map(({ id }) => id))
   // Supplemental cards do not change the content revision of pre-existing lesson drafts.
@@ -85,9 +128,48 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
       placementRouteAllowed(state.placementTrack, item, state.profile.language) &&
       !state.placementTrack.samples.some(({ itemId }) => itemId === item.id)) {
       itemIds = [item.id]
-      content = placementDraftContent(state.placementTrack, item)
+      content = placementDraftContent(state.placementTrack, assessmentDraftItem(state.placementTrack, item, resumeRevision))
       reason = 'new_assessment'
     }
+  }
+  if (task.kind === 'listening-practice' && state.placementAt) {
+    const source = listeningSources(course).find(({ id, lessonId }) => id === task.sourceId && lessonId === task.lessonId)
+    if (source) {
+      itemIds = [...source.items.map(({ exercise }) => exercise.id), ...(source.decision ? [source.decision.id] : [])]
+      content = source
+      minutes = listeningMinutes
+    }
+  }
+  if (task.kind === 'listening-pilot' && state.placementAt && !state.listeningPilot) {
+    const pilot = listeningPilotFor(state.profile.language)
+    if (pilot && pilot.id === task.pilotId) {
+      itemIds = pilot.questions.map(({ exercise }) => exercise.id)
+      content = pilot
+      reason = 'new_assessment'
+    }
+  }
+  if (task.kind === 'writing-pilot' && state.placementAt && !state.writingPilot) {
+    const pilot = writingPilotFor(state.profile.language)
+    if (pilot && pilot.id === task.pilotId) {
+      itemIds = [pilot.exercise.id]
+      content = pilot
+      reason = 'new_assessment'
+    }
+  }
+  if (task.kind === 'open-followup') {
+    const attempt = state.attempts.find(({ id }) => id === task.attemptId)
+    const material = attempt && openFollowupMaterial(course, attempt, task.phase, now)
+    if (!material) return
+    return { definition: { task, itemIds: [material.itemId], minutes: 0, reason: 'writing_revision', budget: state.profile.minutes,
+      contentVersion: course.version, contentRevision: material.draftRevision } }
+  }
+  if (task.kind === 'writing-followup' && state.writingPilot) {
+    const pilot = writingPilotFor(state.profile.language)
+    const material = pilot && writingFollowupMaterial(pilot, state.writingPilot, task)
+    if (!material) return
+    return { definition: { task, itemIds: [material.exercise.id], minutes: 0,
+      reason: task.phase === 'revision' ? 'writing_revision' : 'new_assessment',
+      budget: state.profile.minutes, contentVersion: course.version, contentRevision: material.revision } }
   }
   if (task.kind === 'diagnostic' && state.placementAt) {
     reason = 'new_assessment'
@@ -108,16 +190,22 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
       lessonId === lesson.id && context === 'lesson' && evidence.outcome === 'incorrect')) reason = 'guided_repair'
   }
   if (task.kind === 'pedagogy' && lesson) {
-    const tasks = phaseTasks(state, lesson, task.phase, now, selected)
-    itemIds = tasks.map(({ exercise }) => exercise.id)
     const reception = task.phase === 'reading' || task.phase === 'listening' ? receptionTask(state, lesson, task.phase) : undefined
     const vocabulary = task.phase === 'vocabulary' ? lesson.vocabulary.filter(({ id }) => !supplemental.has(id) || selected?.includes(id)) : undefined
-    exercises = resolveExerciseStudy(lesson, tasks, [reception?.material, teaching, vocabulary], resumeRevision)
+    const context = [reception?.material, teaching, vocabulary]
+    const classic = phaseTasks(state, lesson, task.phase, now, selected)
+    const tasks = task.phase === 'vocabulary' ? savedVocabularyTasks([
+      phaseTasks(state, lesson, task.phase, now, selected, true, course),
+      phaseTasks(state, lesson, task.phase, now, selected, true),
+      classic,
+    ], resumeRevision, context) : classic
+    itemIds = tasks.map(({ exercise }) => exercise.id)
+    exercises = resolveExerciseStudy(lesson, tasks, context, resumeRevision)
     minutes = selected ? vocabularyMinutes(selected.length) : phaseMinutes[task.phase]
     reason = task.phase === 'foundation' ? 'prerequisite' : task.phase === 'delayed' ? 'due_review' :
       task.phase === 'revision' ? 'writing_revision' : task.phase === 'vocabulary' ? 'new_learning' : 'new_assessment'
   }
-  if (task.kind === 'review' && state.reviews.some(({ cardId, dueAt }) => cardId === task.cardId && dueAt <= now)) {
+  if (task.kind === 'review' && state.reviews.some((card) => card.cardId === task.cardId && reviewDueAt(card) <= now)) {
     const entry = vocabularyIndex(course).get(task.cardId)
     if (entry) {
       itemIds = [task.cardId]
@@ -128,9 +216,14 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
   }
   if (task.kind === 'vocabulary' && state.placementAt &&
       !task.cardIds.some((id) => state.reviews.some(({ cardId }) => cardId === id))) {
-    const tasks = poolVocabularyTasks(course, task.cardIds)
+    const cards = task.cardIds.map((id) => vocabularyPool(course).get(id)?.card)
+    const tasks = savedVocabularyTasks([
+      poolVocabularyTasks(course, task.cardIds, true, { state, at: now }),
+      poolVocabularyTasks(course, task.cardIds, true),
+      poolVocabularyTasks(course, task.cardIds),
+    ], resumeRevision, [cards])
     itemIds = tasks.map(({ exercise }) => exercise.id)
-    content = [tasks, task.cardIds.map((id) => vocabularyPool(course).get(id)?.card)]
+    content = [tasks, cards]
     minutes = vocabularyMinutes(task.cardIds.length)
   }
   if (!itemIds.length) return
@@ -147,11 +240,14 @@ function resolveDraft(state: LearningState, course: Course, draft: StudyDraft) {
 }
 
 function resumeScreen(task: StudyTask): Screen {
+  if (task.kind === 'listening-practice') return { type: 'listening-practice', sourceId: task.sourceId }
+  if (task.kind === 'open-followup') return { type: task.kind, task, fromActivity: true }
+  if (task.kind === 'writing-followup') return { type: task.kind, task }
   if (task.kind === 'review') return { type: 'review', cardIds: [task.cardId], index: 0 }
   if (task.kind === 'vocabulary') return { type: 'vocabulary', cardIds: task.cardIds }
   if (task.kind === 'lesson') return { type: 'lesson', lessonId: task.lessonId }
   if (task.kind === 'pedagogy') return { type: 'pedagogy', lessonId: task.lessonId, phase: task.phase, vocabularyCardIds: task.vocabularyCardIds }
-  return { type: task.kind === 'diagnostic' || task.kind === 'assessment' ? task.kind : 'home' }
+  return { type: task.kind === 'diagnostic' || task.kind === 'assessment' || 'pilotId' in task ? task.kind : 'home' }
 }
 
 
@@ -266,6 +362,8 @@ export function App() {
   const course = catalog[state?.profile.language ?? 'en']
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
   const assessment = state && nextPlacementItem(state, now, timeZone)
+  const rescreen = isShortRescreen(state?.placementTrack)
+  const activeRescreen = rescreen && !state?.placementTrack?.completedAt
   const rescreenBlockedByDraft = state ? hasOpenPlacementDraft(state) : false
   function study(task: StudyTask, render: (session: StudyControls, previousLesson?: Lesson) => ReactNode) {
     const current = state
@@ -278,8 +376,9 @@ export function App() {
     const definition = existing?.resolved ? { ...existing.resolved.definition, ...extraStudy(existing.draft),
       minutes: existing.draft.minutes, reason: existing.draft.reason } : resolution?.definition
     if (!definition) return <p className="notice">Bu çalışma değişti. Günlük plana dönüp yeni çalışmayı açabilirsin.</p>
+    const origin = definition.extraDay || (!screen.extraDay && !screen.extraBudget) ? definition : screen
     return <StudySession key={`${current.profile.id}:${studyKey(definition)}`} profileId={current.profile.id}
-      definition={{ ...definition, ...extraStudy(definition.extraDay ? definition : screen) }}
+      definition={{ ...definition, ...extraStudy(origin) }}
       cursor={studyCursor(current)} repository={repository} queue={studyQueue} onStored={onStoredDraft}>
       {(session) => <>
         {resolution?.previousLesson
@@ -291,7 +390,7 @@ export function App() {
     </StudySession>
   }
 
-  function completeStudy(session: StudyControls, change: (current: LearningState, previousLesson?: Lesson) => LearningState,
+  function completeStudy(session: StudyControls, change: (current: LearningState, previousLesson: Lesson | undefined, stored: StudyDraft) => LearningState,
     after: (saved: LearningState) => void) {
     if (!state) return Promise.resolve(false)
     return save(() => {
@@ -299,23 +398,27 @@ export function App() {
       return repository.completeStudy(state.profile.id, draft.id, draft.revision, draft.elapsedSeconds, (current, stored) => {
         const resolved = resolveDraft(current, course, stored)
         if (!resolved) throw new Error('Bu çalışma değişti. Günlük planı yeniden aç.')
-        return { ...change(withStudyBudget(current, stored.budget), resolved.previousLesson), profile: current.profile }
+        return { ...change(withStudyBudget(current, stored.budget), resolved.previousLesson, stored), profile: current.profile }
       })
     }, after)
   }
 
   function placement(item: NonNullable<typeof assessment>, mini: boolean) {
-    return study({ kind: 'assessment', itemId: item.id }, (session) => <PlacementView
-      item={item} language={course.language} busy={busy} mini={mini}
-      progress={state?.placementTrack?.policy === 'adaptive-v2'
-        ? { current: state.placementTrack.samples.length + 1, limit: SHORT_PLACEMENT_LIMIT } : undefined}
-      submit={(status, answer, audioPlayed, transcript) => completeStudy(session, (current) =>
-        recordPlacementSample(current, item.id, { status, answer, audioPlayed, transcript, elapsedSeconds: session.snapshot().elapsedSeconds }, nowISO(), timeZone),
-        (saved) => go(mini && !saved.placementAt ? { type: 'assessment' } : { type: 'skills' }))}
-      leave={() => go({ type: mini ? 'assessment-paused' : 'home' })}
-      startLearning={() => void update((current) => mini ? finishMiniPlacement(current, nowISO()) : finishPlacementTrack(current, nowISO()),
-        () => go(mini ? { type: 'skills' } : { type: 'home' }))}
-    />)
+    return study({ kind: 'assessment', itemId: item.id }, (session) => {
+      const displayed = state?.placementTrack ? assessmentDraftItem(state.placementTrack, item, session.draft.contentRevision) : item
+      return <PlacementView item={displayed} language={course.language} busy={busy} mini={mini} rescreen={rescreen}
+        progress={state?.placementTrack?.policy === 'adaptive-v2'
+          ? { current: state.placementTrack.samples.length + 1, limit: SHORT_PLACEMENT_LIMIT } : undefined}
+        submit={(status, answer, audioPlayed, transcript) => completeStudy(session, (current) =>
+          recordPlacementSample(current, item.id, { status, answer: currentAssessmentAnswer(item, displayed, answer),
+            audioPlayed, transcript, elapsedSeconds: session.snapshot().elapsedSeconds }, nowISO(), timeZone),
+          (saved) => go(mini && (rescreen ? !saved.placementTrack?.completedAt : !saved.placementAt)
+            ? { type: 'assessment' } : { type: mini && saved.placementTrack?.policy === 'adaptive-v2' ? 'placement-results' : 'skills' }))}
+        leave={() => go({ type: rescreen ? 'skills' : mini ? 'assessment-paused' : 'home' })}
+        startLearning={() => void update((current) => mini ? finishMiniPlacement(current, nowISO()) : finishPlacementTrack(current, nowISO()),
+          (saved) => go(rescreen && saved.placementTrack?.samples.length ? { type: 'placement-results' } : mini ? { type: 'skills' } : { type: 'home' }))}
+      />
+    })
   }
 
   let content
@@ -387,43 +490,105 @@ export function App() {
     function changeCenter(patch: Partial<CenterSelection>) {
       setCenterSelections((current) => ({ ...current, [profileId]: { ...(current[profileId] ?? centerSelection), ...patch } }))
     }
-    function returnActions(extra: ExtraStudy) {
+    const savedDrafts = state.studyDrafts?.filter(({ task }) => task.kind !== 'writing-pilot' && task.kind !== 'writing-followup').slice().reverse() ?? []
+    const deferred = state.dayChoices?.day === program.progress.day ? state.dayChoices.deferred ?? [] : []
+    const deferredListening = deferred.includes('listening')
+    const resolvedDrafts = savedDrafts.filter((draft) => resolveDraft(state, course, draft))
+    const resumable = resolvedDrafts.filter((draft) => !(deferredListening && (draft.task.kind === 'listening-practice' || draft.task.kind === 'pedagogy' && draft.task.phase === 'listening')) &&
+      (draft.task.kind !== 'assessment' || draft.task.itemId === assessment?.id))
+    const dailyDraft = resumable.find(({ task, extraDay }) => !extraDay &&
+      (task.kind === 'lesson' || task.kind === 'pedagogy' || task.kind === 'listening-practice' || task.kind === 'review' || task.kind === 'vocabulary'))
+    const resume = program.stopped ? undefined : program.targetReached
+      ? resumable.find(({ extraDay }) => extraDay === program.progress.day)
+      : !program.planComplete && dailyDraft ? dailyDraft : resumable[0]
+    const resumeDraft = (draft: StudyDraft) => go({ ...resumeScreen(draft.task), ...extraStudy(draft) })
+    const hasDailyNext = !program.planComplete && !program.targetReached && !program.stopped &&
+      (Boolean(dailyDraft) || 'minutes' in plan || plan.kind === 'assessment_gap')
+    function continueDaily() {
+      if (!hasDailyNext || program.stopped || program.targetReached) go({ type: 'home' })
+      else if (dailyDraft) resumeDraft(dailyDraft)
+      else start(plan)
+    }
+    function returnActions(extra: ExtraStudy, writing = false) {
       const fromCenter = extra.extraOrigin === 'center'
       return <div className="button-row">
         {fromCenter && <button className="primary" onClick={() => go({ type: 'center' })}>Çalışma Merkezi’ne dön</button>}
-        <button className={fromCenter ? 'secondary' : 'primary'} onClick={() => go({ type: 'home' })}>Günlük plana dön</button>
+        {writing && !extra.extraDay && hasDailyNext && <button className="primary" onClick={continueDaily}>Günlük çalışmaya devam et</button>}
+        <button className={fromCenter || (writing && !extra.extraDay && hasDailyNext) ? 'secondary' : 'primary'}
+          onClick={() => go({ type: 'home' })}>Günlük plana dön</button>
       </div>
     }
     const lesson = 'lessonId' in screen ? course.unit.lessons.find(({ id }) => id === screen.lessonId) : undefined
-    const speakingSession = lesson && state.speakingSessions.find(({ lessonId }) => lessonId === lesson.id)
+    const speakingSession = screen.type === 'speaking' && lesson && state.speakingSessions.find(({ id, lessonId, taskId }) =>
+      lessonId === lesson.id && (screen.sessionId ? id === screen.sessionId : !taskId))
 
-    function start(selectedPlan = plan, continuation: boolean | CenterBudget = false) {
+    function start(selectedPlan = plan, continuation: boolean | CenterBudget | 'target' = false) {
       const plan = selectedPlan
       const extra: ExtraStudy = typeof continuation === 'number'
         ? { extraDay: program.progress.day, extraOrigin: 'center', extraBudget: continuation }
-        : continuation ? { extraDay: program.progress.day } : {}
+        : continuation === 'target' ? { extraBudget: program.continuationBudget } : continuation ? { extraDay: program.progress.day } : {}
       if (plan.kind === 'assessment_gap') go({ type: 'explanation', lessonId: plan.lessonId })
       else if (plan.kind === 'review') go({ type: 'review', cardIds: plan.cardIds, index: 0, ...extra })
       else if (plan.kind === 'vocabulary') go({ type: 'vocabulary', cardIds: plan.cardIds, ...extra })
+      else if (plan.kind === 'listening-practice') go({ type: 'listening-practice', sourceId: plan.sourceId, ...extra })
       else if (plan.kind === 'pedagogy') go({ type: 'pedagogy', phase: plan.phase, lessonId: plan.lessonId, vocabularyCardIds: plan.vocabularyCardIds, ...extra })
       else if (plan.kind === 'lesson' || plan.kind === 'practice') go({ type: 'lesson', lessonId: plan.lessonId, ...extra })
       else if (plan.kind === 'speaking') {
         const selected = course?.unit.lessons.find(({ id }) => id === plan.lessonId)
-        if (selected) void update((current) => beginSpeaking(current, selected, nowISO(), crypto.randomUUID(), extra.extraDay, extra.extraOrigin),
-          () => go({ type: 'speaking', lessonId: selected.id, ...extra }))
+        if (selected) {
+          const sessionId = crypto.randomUUID()
+          void update((current) => beginSpeaking(current, selected, nowISO(), sessionId, extra.extraDay, extra.extraOrigin, plan.taskId, plan.listeningResultId),
+            (saved) => {
+              const session = saved.speakingSessions.find(({ id }) => id === sessionId) ??
+                saved.speakingSessions.find(({ lessonId, taskId, reportedAt, id, listeningResultId }) => lessonId === selected.id && taskId === plan.taskId &&
+                  listeningResultId === plan.listeningResultId &&
+                  (!taskId || (!reportedAt && !saved.speakingAssessments.some(({ report }) => report.sessionId === id))))
+              if (session) go({ type: 'speaking', lessonId: selected.id, sessionId: session.id, ...extra })
+            })
+        }
       }
     }
 
+    function changeDay(option: 'stopped' | 'listening' | 'speaking' | 'quiet', next: Screen = { type: 'home' }) {
+      const day = program.progress.day
+      return update((current) => {
+        const choices = current.dayChoices?.day === day ? current.dayChoices : { day }
+        return { ...current, dayChoices: option === 'stopped' ? { ...choices, stopped: true } :
+          { ...choices, deferred: option === 'quiet' ? ['listening', 'speaking'] : [...new Set([...(choices.deferred ?? []), option])] } }
+      }, () => go(next))
+    }
+
     const diagnostic = state.placementTrack?.origin === 'new' ? undefined : nextDiagnostic(course, state)
-    const upcoming = state.placementTrack && upcomingPlacement(state, now, timeZone)
-    const assessmentAction = assessment
-      ? <section className="surface section"><p>Sıradaki ek örnek · {skillLabels[assessment.skill]} · {assessment.focus}</p>
-        <button className="secondary" onClick={() => go({ type: 'assessment' })}>Ek değerlendirmeyi aç</button></section>
-      : upcoming ? <p className="notice">Sonraki uygun çalışma gününde {skillLabels[upcoming.item.skill].toLocaleLowerCase('tr')} için farklı bir örnek açılacak.</p>
+    const pilot = listeningPilotFor(course.language)
+    const writingPilot = writingPilotFor(course.language)
+    const writingResult = state.writingPilot
+    const followupDraft = state.studyDrafts?.find((draft) => draft.task.kind === 'writing-followup' && resolveDraft(state, course, draft))?.task
+    const pendingFollowup = followupDraft?.kind === 'writing-followup' ? followupDraft : undefined
+    function followupTask(phase: WritingFollowupTask['phase']) {
+      if (!writingResult) return
+      if (pendingFollowup) return pendingFollowup.phase === phase ? pendingFollowup : undefined
+      return nextWritingFollowup(writingResult, phase)
+    }
+    const revisionTask = followupTask('revision')
+    const transferTask = followupTask('transfer')
+    const assessmentAction = activeRescreen ? null : assessment
+      ? <button className="secondary" onClick={() => go({ type: 'assessment' })}>Ek değerlendirmeyi aç</button>
       : !state.placementTrack && course.language !== 'es' ? <button className="link-button" disabled={busy}
         onClick={() => void update((current) => beginPlacementTrack(current, nowISO()), () => go({ type: 'assessment' }))}>
         İsteğe bağlı ek değerlendirmeyi başlat
       </button> : null
+    const nextOpen = state.attempts.slice().reverse().flatMap((attempt) => {
+      const phase = nextOpenFollowup(course, attempt, now)
+      return phase && (phase !== 'revision' || openReviewFor(course, attempt)?.feedback) ? [{ attempt, phase }] : []
+    }).sort((a, b) => Number(b.phase === 'delayed') - Number(a.phase === 'delayed'))[0]
+    const renderOpenReview = (attempt: ExerciseAttempt) => <OpenReviewView key={attempt.id} course={course}
+      attempt={state.attempts.find(({ id }) => id === attempt.id) ?? attempt} at={now}
+      onFollowup={(phase) => go({ type: 'open-followup', task: { kind: 'open-followup', attemptId: attempt.id, phase },
+        ...extraStudy(screen), fromActivity: screen.type !== 'open-review' || screen.fromActivity })}
+      save={(request, report, source) => update((current) => saveOpenReview(current, course, request, attempt.id, report, source))}
+      onSettings={() => go({ type: 'settings', ...extraStudy(screen),
+        returnReview: { attemptId: attempt.id, fromActivity: screen.type !== 'open-review' || screen.fromActivity } })} />
+
     if (screen.type === 'roadmap') content = <RoadmapView key={profileId} state={state} course={course} plan={plan}
       now={now} timeZone={timeZone} minutes={centerSelection.minutes} onToday={() => go({ type: 'home' })}
       onTopic={({ id, group, level }) => {
@@ -432,33 +597,203 @@ export function App() {
       }} />
     else if (screen.type === 'center') content = <StudyCenter key={state.profile.id} course={course} state={state} now={now} timeZone={timeZone}
       selection={centerSelection} onSelection={changeCenter} onStart={(selected) => start(selected, centerSelection.minutes)} />
-    else if (screen.type === 'assessment' && assessment) content = placement(assessment, false)
+    else if (screen.type === 'assessment' && assessment) content = placement(assessment, activeRescreen)
+    else if (screen.type === 'placement-results' || screen.type === 'placement-answers') {
+      const index = screen.index
+      const runs = progressPlacementRuns(state)
+      const track = index === undefined ? runs.at(-1) : runs[index]
+      const back = () => go(index === undefined ? { type: 'skills' } : { type: 'progress-history' })
+      const latest = track === runs.at(-1)
+      content = screen.type === 'placement-answers' && track
+        ? <PlacementAnswers state={state} track={track} back={() => go({ type: 'placement-results', index })} />
+        : <>
+          <header className="page-heading learning-heading"><h1>{latest ? 'Tarama tamamlandı' : 'Önceki tarama sonucu'}</h1></header>
+          <section className="surface section"><h2>Tarama özeti</h2>
+            <PlacementResultSummary state={state} timeZone={timeZone} track={track} latest={latest} />
+            {track && track.samples.length > 0 && <button className="secondary"
+              onClick={() => go({ type: 'placement-answers', index })}>Yanıtlarımı incele</button>}
+          </section>
+          {latest && <section className="surface section"><h2>Sıradaki çalışma</h2>
+            {'lessonId' in plan && <h3>{course.unit.lessons.find(({ id }) => id === plan.lessonId)?.title}</h3>}
+            <p>{plan.reason}</p>
+            <button className="primary" onClick={() => 'minutes' in plan || plan.kind === 'assessment_gap' ? start(plan) : go({ type: 'home' })}>
+              {'minutes' in plan ? 'Çalışmaya başla' : 'Günlük planı aç'}</button>
+          </section>}
+          <button className="link-button" onClick={back}>{index === undefined ? 'Gelişimime dön' : 'Geçmişe dön'}</button>
+        </>
+    }
+    else if (screen.type === 'progress-history') content = <ProgressHistory
+      state={state} course={course} now={now} timeZone={timeZone} back={() => go({ type: 'skills' })}
+      onResult={(index) => go({ type: 'placement-results', index })} />
+    else if (screen.type === 'open-review') {
+      const attempt = state.attempts.find(({ id }) => id === screen.attemptId)
+      if (attempt) content = <>
+        {renderOpenReview(attempt)}
+        {screen.fromActivity ? returnActions(screen, true) : <button type="button" className="link-button"
+          onClick={() => go({ type: 'skill-detail', skill: attempt.evidence.skill })}>Beceriye dön</button>}
+      </>
+    }
+    else if (screen.type === 'open-followup') {
+      const attempt = state.attempts.find(({ id }) => id === screen.task.attemptId)
+      const material = attempt && openFollowupMaterial(course, attempt, screen.task.phase, now)
+      const original = attempt && openReviewFor(course, attempt)
+      const back = () => go({ type: 'open-review', attemptId: screen.task.attemptId, ...extraStudy(screen), fromActivity: screen.fromActivity })
+      content = material ? study(screen.task, (session) => <OpenFollowupView language={course.language} busy={busy}
+        phase={screen.task.phase} prompt={material.prompt} itemId={material.itemId} back={back}
+        previous={screen.task.phase === 'revision' && attempt && original ? {
+          answer: String(attempt.answer), sample: original.sample, guidance: original.feedback?.report.revision,
+        } : undefined}
+        save={() => completeStudy(session, (current, _lesson, stored) => finishOpenFollowup(current, course, stored, nowISO()), back)} />)
+        : <button type="button" className="secondary" onClick={back}>Yanıtıma dön</button>
+    }
+    else if (screen.type === 'skill-detail') {
+      const { skill } = screen
+      const matching = buildStudyCenter(state, course, now, timeZone, centerSelection.minutes).options
+        .find(({ skills }) => skills.includes(skill))
+      const pilotAction = skill === 'listening' && pilot
+        ? { type: 'listening-pilot' as const, label: state.listeningPilot ? 'Dinleme sonucunu aç' :
+          state.studyDrafts?.some(({ task }) => task.kind === 'listening-pilot') ? 'Dinlemeye devam et' : 'Dinleme değerlendirmesini başlat' }
+        : skill === 'writing' && writingPilot ? { type: 'writing-pilot' as const, label: state.writingPilot ? 'Gönderilen yazıyı aç' :
+          state.studyDrafts?.some(({ task }) => task.kind === 'writing-pilot') ? 'Yazmaya devam et' : 'Yazma değerlendirmesini başlat' } : undefined
+      content = <ProgressSkill state={state} course={course} now={now} skill={skill} back={() => go({ type: 'skills' })}
+        onReview={(attemptId) => go({ type: 'open-review', attemptId })}
+        action={<div>
+          {skill === 'listening' && Boolean(state.listeningPractice?.length) && <section className="surface section">
+            <h2>Kayıttan anlama çalışmaları</h2>
+            <p>{new Set(state.listeningPractice?.filter(independentListening).map(({ sourceId }) => sourceId)).size} farklı kayıtta yardımsız anlama.
+              Dinleme düzeyi için daha çeşitli konuşmacı ve bağlamlardan kanıt gerekiyor.</p>
+            <ul>{state.listeningPractice?.slice().reverse().map((result) => <li key={result.id}>
+              <button className="link-button" onClick={() => go({ type: 'listening-practice-results', resultId: result.id, fromHistory: true })}>
+                {new Intl.DateTimeFormat('tr-TR', { dateStyle: 'short', timeZone }).format(new Date(result.at))} · {listeningStageLabel[result.stage]} · {listeningResultLabel(result)} · {result.answers.filter(({ outcome }) => outcome === 'correct').length}/2
+              </button>
+            </li>)}</ul>
+          </section>}
+          {skill === 'speaking' && <>
+            {state.speakingSessions.length > 0 && <section className="surface section">
+              <h2>Konuşma oturumları</h2>
+              <ul>{state.speakingSessions.slice().reverse().map((session) => {
+                const assessment = state.speakingAssessments.find(({ report }) => report.sessionId === session.id)
+                const label = assessment ? (speakingSuccesses(assessment.report).length
+                  ? 'Raporda bağımsız kullanım' : 'Rapor kaydedildi') :
+                  session.reportedAt ? 'Yapıldığı bildirildi · Rapor bekleniyor' : session.startedAt ? 'Başlangıç bildirildi' : 'Hazırlandı'
+                const rechecked = assessment && new Set(checkedSpeakingTargets(state, assessment)).size
+                return <li key={session.id}><button className="link-button" onClick={() =>
+                  go({ type: 'speaking', sessionId: session.id, lessonId: session.lessonId })}>
+                  {speakingTask(session.taskId)?.title ?? course.unit.lessons.find(({ id }) => id === session.lessonId)?.title} · {label}
+                  {Boolean(rechecked) && ' · Yeni oturumda yeniden gözlendi'}</button></li>
+              })}</ul>
+            </section>}
+            {speakingOptions(state, course, centerSelection.minutes).length > 0 && <button className="secondary" onClick={() => {
+              changeCenter({ view: 'skill', skill: 'speaking', page: 0, activityId: undefined })
+              go({ type: 'center' })
+            }}>Konuşma görevlerini seç</button>}
+          </>}
+          {skill !== 'speaking' && !pilotAction && !matching && <p>Bu beceri için şu anda açılabilecek bir çalışma yok.</p>}
+          <div className="button-row">
+            {pilotAction && <button className="primary" onClick={() => go({ type: pilotAction.type })}>{pilotAction.label}</button>}
+            {matching && <button className={pilotAction ? 'secondary' : 'primary'}
+              onClick={() => start(matching.plan, centerSelection.minutes)}>{matching.title} çalışmasını aç</button>}
+            {matching && <button className="link-button" onClick={() => {
+              changeCenter({ view: 'skill', skill, page: 0, activityId: undefined })
+              go({ type: 'center' })
+            }}>Diğer çalışmaları gör</button>}
+          </div>
+        </div>} />
+    }
+    else if (screen.type === 'listening-practice') {
+      const source = listeningSources(course).find(({ id }) => id === screen.sourceId)
+      if (source) content = study({ kind: 'listening-practice', sourceId: source.id, lessonId: source.lessonId }, (session) =>
+        <ListeningPracticeView source={source} busy={busy}
+          stage={listeningStage(state, source, session.draft.openedAt, session.draft.id)}
+          familiar={listeningSourceSeen(state, source, session.draft.id)}
+          submit={(answers) => completeStudy(session, (current, _lesson, stored) => finishListeningPractice(current, source, stored, answers, nowISO()),
+            () => go({ type: 'listening-practice-results', resultId: session.draft.id, ...extraStudy(session.draft) }))}
+          defer={() => void changeDay('listening')} />)
+    }
+    else if (screen.type === 'listening-practice-results') {
+      const result = state.listeningPractice?.find(({ id }) => id === screen.resultId)
+      const source = result && listeningSources(course).find(({ id }) => id === result.taskId)
+      const voice = result && episodeVoicePlan(state, result, now)
+      const deferredVoice = state.dayChoices?.day === program.progress.day && state.dayChoices.deferred?.includes('speaking')
+      const fitsVoice = voice && voice.minutes <= program.remaining && voice.minutes * 60 <= program.remainingActiveSeconds
+      if (result && source) content = <>
+        <ListeningPracticeResults source={source} result={result} />
+        {voice && <section className="surface section">
+          <h2>Dinlediğini konuşmada kullan</h2><p>{voice.reason}</p>
+          {deferredVoice ? <p>Bugün konuşmayı erteledin. Dinleme sonucunu sakladık.</p> :
+            <div className="button-row">
+              <button className="primary" disabled={busy} onClick={() => start(voice,
+                screen.extraOrigin === 'center' ? (screen.extraBudget ?? centerSelection.minutes) as CenterBudget :
+                  Boolean(screen.extraDay || !fitsVoice))}>
+                {fitsVoice && !screen.extraDay ? 'Bağlı konuşmayı hazırla' : 'Bağlı konuşmayı ek çalışma olarak aç'}
+              </button>
+              <button className="secondary" disabled={busy} onClick={() => void changeDay('speaking')}>Konuşmayı bugünlük ertele</button>
+            </div>}
+        </section>}
+        {screen.fromHistory ? <button className="secondary" onClick={() => go({ type: 'skill-detail', skill: 'listening' })}>Dinleme geçmişime dön</button>
+          : returnActions(screen, true)}
+      </>
+    }
+    else if (screen.type === 'listening-pilot' && pilot) content = state.listeningPilot
+      ? <ListeningPilotResults pilot={pilot} result={state.listeningPilot} back={() => go({ type: 'skills' })} />
+      : study({ kind: 'listening-pilot', pilotId: pilot.id }, (session) => <ListeningPilotView pilot={pilot} busy={busy}
+        familiar={listeningPilotMode(pilot, state, session.draft) === 'familiar'}
+        submit={(answers) => completeStudy(session, (current, _lesson, stored) => finishListeningPilot(current, stored, answers, nowISO()),
+          () => go({ type: 'listening-pilot' }))}
+        leave={() => go({ type: 'skills' })} />)
+    else if (screen.type === 'writing-pilot' && writingPilot) content = writingResult
+      ? <WritingPilotResults pilot={writingPilot} result={writingResult} back={() => go({ type: 'skills' })}
+        onDaily={continueDaily} dailyLabel={hasDailyNext ? 'Günlük çalışmaya devam et' : program.planComplete ? 'Günlük sonucu gör' : 'Günlük plana dön'}
+        onSettings={() => go({ type: 'settings' })}
+        saveFeedback={(report, source) => update((current) => saveWritingFeedback(current, writingResult, report, source))}
+        followups={<WritingFollowupHistory pilot={writingPilot} result={writingResult}
+          save={(request, report) => update((current) => saveRevisionFeedback(current, request, report))}
+          onSettings={() => go({ type: 'settings' })} resumePhase={pendingFollowup?.phase}
+          revise={revisionTask && (() => go({ type: 'writing-followup', task: revisionTask }))}
+          transfer={transferTask && (() => go({ type: 'writing-followup', task: transferTask }))} />} />
+      : study({ kind: 'writing-pilot', pilotId: writingPilot.id }, (session) => <WritingPilotView pilot={writingPilot} busy={busy}
+        submit={() => completeStudy(session, (current, _lesson, stored) => finishWritingPilot(current, stored, nowISO()),
+          () => go({ type: 'writing-pilot' }))}
+        leave={() => go({ type: 'skills' })} />)
+    else if (screen.type === 'writing-followup' && writingPilot && writingResult) {
+      const material = writingFollowupMaterial(writingPilot, writingResult, screen.task)
+      const back = () => go({ type: 'writing-pilot' })
+      content = material ? study(screen.task, (session) =>
+        <WritingFollowupView pilot={writingPilot} result={writingResult} material={material} busy={busy}
+          transfer={screen.task.phase === 'transfer'} leave={back}
+          submit={() => completeStudy(session, (current, _lesson, stored) => finishWritingFollowup(current, stored, nowISO()), back)} />)
+        : <button type="button" className="secondary" onClick={back}>Yazma kaydına dön</button>
+    }
     else if (screen.type === 'diagnostic' && diagnostic) content = study({ kind: 'diagnostic' }, (session) => <DiagnosticView key={diagnostic.exercise.id}
       state={state} course={course} busy={busy} back={() => go({ type: 'home' })}
       submit={(id, answer, played) => completeStudy(session, (current) => finishDiagnostic(current, course, id, answer, nowISO(), played),
         (saved) => go({ type: nextDiagnostic(course, saved) ? 'diagnostic' : 'skills' }))} />)
-    else if (screen.type === 'skills') content = <><SkillProfile state={state} course={course} plan={plan} now={now} timeZone={timeZone}
-      availableSkills={new Set(buildStudyCenter(state, course, now, timeZone, centerSelection.minutes).options.flatMap(({ skills }) => skills))}
-      onSkill={(skill) => {
-        changeCenter({ view: 'skill', skill, page: 0, activityId: undefined })
-        go({ type: 'center' })
-      }} onEdit={() => go({ type: 'settings' })} />
-      {assessmentAction}
-      {diagnostic && <button className="secondary" onClick={() => go({ type: 'diagnostic' })}>Tanılamaya devam et</button>}
-      {('minutes' in plan || plan.kind === 'assessment_gap') && <button className="primary" onClick={() => start(plan)}>
-        {plan.kind === 'assessment_gap' ? 'Açıklamayı yeniden aç' : 'Bugünkü çalışmaya başla'} <span aria-hidden>→</span></button>}
-      {program.continuation && <button className="primary" onClick={() => start(program.continuation, true)}>Öğrenmeye devam et</button>}
-      <button className="secondary" onClick={() => go({ type: 'home' })}>Günlük planı aç</button>
-      {state.placementAt && rescreenBlockedByDraft && <p className="notice">Önce yarım kalan tarama örneğini yanıtla. Taslak ve önceki ilerlemen korunuyor.</p>}
-      {state.placementAt && <button className="link-button" disabled={busy || rescreenBlockedByDraft}
-        onClick={() => void update((current) => rescreenPlacementTrack(current, nowISO()), () => go({ type: 'assessment' }))}>
-        Başlangıç taramasını yenile</button>}</>
-    else if (screen.type === 'settings') content = <Settings key={state.profile.id} state={state} busy={busy} notice={setNotice}
+    else if (screen.type === 'skills') {
+      content = <SkillProfile state={state} course={course} plan={plan} timeZone={timeZone} onStart={start} alternatives={program.alternatives}
+        onSkill={(skill) => go({ type: 'skill-detail', skill })} onResult={() => go({ type: 'placement-results' })}
+        onHistory={() => go({ type: 'progress-history' })} onEdit={() => go({ type: 'settings' })} actions={<>
+        {assessmentAction}
+        {diagnostic && <button className="secondary" onClick={() => go({ type: 'diagnostic' })}>Tanılamaya devam et</button>}
+        {activeRescreen && <button className="secondary" onClick={() => assessment ? go({ type: 'assessment' }) :
+          void update((current) => finishPlacementTrack(current, nowISO()), () => go({ type: 'placement-results' }))}>Başlangıç taramasına devam et</button>}
+        {!activeRescreen && <button className="link-button" disabled={busy || rescreenBlockedByDraft}
+          title={rescreenBlockedByDraft ? 'Önce açık değerlendirme taslağını tamamla.' : undefined}
+          onClick={() => void update((current) => rescreenPlacementTrack(current, nowISO()),
+            (saved) => go({ type: saved.placementTrack?.completedAt ? 'placement-results' : 'assessment' }))}>
+          Başlangıç taramasını yenile</button>}
+      </>} />
+    }
+    else if (screen.type === 'settings') content = <>
+      {screen.returnReview && <button className="link-button" onClick={() => {
+        if (screen.returnReview) go({ type: 'open-review', ...extraStudy(screen), ...screen.returnReview })
+      }}>Açık yanıta dön</button>}
+      <Settings key={state.profile.id} state={state} busy={busy} notice={setNotice}
       onSave={(profile) => update((current) => ({ ...current, profile }))}
       onRestore={(candidate) => save(() => repository.restore(candidate, state), () => {
         go({ type: 'home' })
         setNotice('Yedek geri yüklendi.')
       })} />
+    </>
     else if (screen.type === 'explanation' && lesson) content = <>
       <header className="page-heading"><div><h1>{lesson.title}</h1>
         <p>Önceki örnekleri ve açıklamaları puanlama olmadan gözden geçir.</p></div></header>
@@ -480,31 +815,46 @@ export function App() {
         </>
       })
     } else if (screen.type === 'results' && lesson) content = <LessonResults lesson={screen.previousLesson ?? lesson} state={state}
-      attempts={screen.attempts} actions={returnActions(screen)} />
+      attempts={screen.attempts} renderOpenReview={renderOpenReview} actions={returnActions(screen, screen.attempts.some(({ evidence }) => evidence.skill === 'writing'))} />
     else if (screen.type === 'pedagogy' && lesson && lesson.pedagogy) {
       const selected = screen.vocabularyCardIds
       content = study({ kind: 'pedagogy', lessonId: lesson.id, phase: screen.phase, ...(selected && { vocabularyCardIds: selected }) }, (session, previousLesson) => {
         const activeLesson = previousLesson ?? lesson
-        const tasks = phaseTasks(withStudyBudget(state, session.draft.budget), activeLesson, screen.phase, session.draft.openedAt, selected)
+        const sessionState = withStudyBudget(state, session.draft.budget)
+        const classic = phaseTasks(sessionState, activeLesson, screen.phase, session.draft.openedAt, selected)
+        const versions = screen.phase === 'vocabulary' ? [
+          phaseTasks(sessionState, activeLesson, screen.phase, session.draft.openedAt, selected, true, course),
+          phaseTasks(sessionState, activeLesson, screen.phase, session.draft.openedAt, selected, true),
+          classic,
+        ] : [classic]
+        const version = vocabularyTaskVersion(versions, session.draft.itemIds)
+        const focusedVocabulary = versions.length > 1 && version >= 0 && version < 2
+        const tasks = versions[version] ?? classic
         return <PedagogyView course={course} lesson={activeLesson} phase={screen.phase} tasks={tasks} state={state}
-          busy={busy} submit={(answers, listening) => completeStudy(session, (current, restored) =>
-            finishPedagogy(current, course, restored ?? lesson, screen.phase, answers, nowISO(), listening, session.draft.openedAt, selected),
+          busy={busy} focusedVocabulary={focusedVocabulary} onDefer={() => changeDay('listening', { type: screen.extraOrigin === 'center' ? 'center' : 'home' })}
+          submit={(answers, listening) => completeStudy(session, (current, restored) =>
+            finishPedagogy(current, course, restored ?? lesson, screen.phase, answers, nowISO(), listening, session.draft.openedAt, selected, {
+              focusedVocabulary, adaptiveVocabulary: focusedVocabulary && version === 0, deferListening: current.dayChoices?.day === program.progress.day && current.dayChoices.deferred?.includes('listening'),
+            }),
             (saved) => go({ type: 'pedagogy-results', ...extraStudy(session.draft), phase: screen.phase, lessonId: lesson.id, previousLesson,
               retryListening: screen.phase === 'listening' && Boolean(receptionTask(state, lesson, 'listening')?.previous.length),
               attempts: listening === 'unavailable' ? [] : saved.attempts.slice(-tasks.length) }))} />
       })
     } else if (screen.type === 'pedagogy-results' && lesson && lesson.pedagogy) {
-      content = <PedagogyResults lesson={screen.previousLesson ?? lesson} phase={screen.phase} state={state} attempts={screen.attempts} retryListening={screen.retryListening} actions={returnActions(screen)} />
+      content = <PedagogyResults lesson={screen.previousLesson ?? lesson} phase={screen.phase} state={state} attempts={screen.attempts} renderOpenReview={renderOpenReview} retryListening={screen.retryListening} actions={returnActions(screen, screen.phase === 'revision')} />
     } else if (screen.type === 'vocabulary') {
       const { cardIds } = screen
       content = study({ kind: 'vocabulary', cardIds }, (session) => {
-        const tasks = poolVocabularyTasks(course, cardIds)
-        const entry = vocabularyPool(course).get(cardIds[Math.floor(session.draft.step / 4)])
-        return entry && <>
+        const versions = [poolVocabularyTasks(course, cardIds, true, { state, at: session.draft.openedAt }),
+          poolVocabularyTasks(course, cardIds, true), poolVocabularyTasks(course, cardIds)]
+        const version = vocabularyTaskVersion(versions, session.draft.itemIds)
+        const focused = version >= 0 && version < 2
+        const tasks = versions[version] ?? versions[2]
+        return <>
           <header className="page-heading"><div><h1>Bağımsız kelime çalışması</h1></div></header>
-          <VocabularyPractice language={course.language} card={entry.card} learning={entry.learning} usage={entry.card.grammar}
+          <VocabularyPractice language={course.language} focused={focused} getEntry={(id) => vocabularyPool(course).get(id)}
             tasks={tasks} busy={busy} submit={(answers) => completeStudy(session, (current) =>
-              finishPoolVocabulary(current, course, cardIds, answers, nowISO(), timeZone, session.draft.extraDay, session.draft.extraBudget),
+              finishPoolVocabulary(current, course, cardIds, answers, nowISO(), timeZone, session.draft.extraDay, session.draft.extraBudget, { focused, opened: true, adaptiveAt: version === 0 ? session.draft.openedAt : undefined }),
             (saved) => go({ type: 'vocabulary-results', ...extraStudy(session.draft), cardIds, attempts: saved.attempts.slice(-tasks.length) }))} />
         </>
       })
@@ -514,13 +864,14 @@ export function App() {
         <header className="page-heading"><div><h1>Kelime çalışmasının sonucu</h1><p>İlk yazılı tekrar en az 24 saat sonra açılır.</p></div></header>
         {tasks.map(({ exercise, label }) => {
           const attempt = screen.attempts.find(({ exerciseId }) => exerciseId === exercise.id)
-          return attempt && <article key={exercise.id} className="surface feedback section">
+          if (!attempt) return null
+          if (exercise.kind === 'open') return renderOpenReview(attempt)
+          return <article key={exercise.id} className="surface feedback section">
             <h2>{label}</h2><p>{exercise.prompt}</p>
             <p lang={course.language}><strong>Yanıtın</strong> {String(attempt.answer)}</p>
             <p>{attempt.evidence.outcome === 'correct' ? 'Doğru' :
               attempt.evidence.outcome === 'review_required' ? 'İnceleme bekliyor' : 'Tekrarda yeniden dene'}</p>
-            {exercise.kind === 'open' && <p lang={course.language}><strong>Örnek</strong> {exercise.sample}</p>}
-            {attempt.evidence.outcome === 'incorrect' && exercise.kind !== 'open' &&
+            {attempt.evidence.outcome === 'incorrect' &&
               <p><strong>Beklenen yanıt</strong> {Array.isArray(exercise.accepted) ? exercise.accepted.join(' / ') : exercise.accepted}</p>}
             <p>{exercise.explanation}</p>
           </article>
@@ -547,28 +898,44 @@ export function App() {
     } else if (screen.type === 'speaking' && lesson && speakingSession) {
       content = <>{speakingSession.extraDay && <p className="notice">Ek çalışma</p>}
       <SpeakingView key={speakingSession.id} lesson={lesson} session={speakingSession} state={state} plan={plan} busy={busy}
-        actions={returnActions(speakingSession)}
-        onSkip={() => update((current) => ({ ...current, skippedSpeaking: [...new Set([...current.skippedSpeaking, lesson.id])] }),
+        actions={returnActions(speakingSession, Boolean(speakingSession.taskId))}
+        onStarted={() => update((current) => markSpeakingSession(current, speakingSession.id, 'started', nowISO()))}
+        onReported={() => update((current) => markSpeakingSession(current, speakingSession.id, 'reported', nowISO()),
           () => go({ type: speakingSession.extraOrigin === 'center' ? 'center' : 'home' }))}
+        onSkip={() => changeDay('speaking', { type: speakingSession.extraOrigin === 'center' ? 'center' : 'home' })}
+        onSilent={() => changeDay('quiet')}
         onImport={(report) => update((current) => importReport(current, lesson, report, nowISO()),
           () => { window.scrollTo(0, 0); mainRef.current?.focus(); setNotice('Rapor kaydedildi ve günlük plan güncellendi.') })} /></>
     } else {
-      const pending = state.speakingSessions.find((session) =>
+      const pending = state.speakingSessions.slice().reverse().find((session) =>
         !state.speakingAssessments.some(({ report }) => report.sessionId === session.id))
-      const savedDrafts = [...(state.studyDrafts ?? [])].reverse()
-      const resume = savedDrafts.find((draft) => resolveDraft(state, course, draft) &&
-        (draft.task.kind !== 'assessment' || draft.task.itemId === assessment?.id))
+      const deferredSpeaking = state.dayChoices?.day === program.progress.day && state.dayChoices.deferred?.includes('speaking')
       const resumeLessonId = resume && 'lessonId' in resume.task ? resume.task.lessonId : undefined
+      const shownPlan = 'minutes' in plan ? plan : program.continuation
       content = <>
-        {!resume && savedDrafts.some((draft) => !resolveDraft(state, course, draft)) && <p className="notice">Bazı taslaklar artık açılamıyor. Yanıtların cihazda ve yedekte saklandı. Güncel soruları yeni bir çalışmayla açabilirsin.</p>}
+        {savedDrafts.length > resolvedDrafts.length && <details className="today-details">
+          <summary>Eski taslaklar</summary><p>Bir soru sürümü veya çalışma sırası değiştiğinde eski taslak günlük sıradan çıkar. Bu taslakların yanıtları cihazda ve JSON yedeğinde saklanır.</p>
+        </details>}
         <Dashboard state={state} course={course} program={program} start={() => start()} choose={start}
-          continueLearning={(task) => start(task, true)}
+          continueLearning={(task) => start(task, program.targetReached || program.stopped ? true : 'target')}
+          startExtra={(task) => start(task, true)}
+          onStop={() => void changeDay('stopped')}
+          onQuiet={shownPlan?.kind === 'speaking' ? () => void changeDay('quiet') : undefined}
+          onDefer={shownPlan?.kind === 'speaking' ? () => void changeDay('speaking') : (shownPlan?.kind === 'listening-practice' || shownPlan?.kind === 'pedagogy' && shownPlan.phase === 'listening' &&
+            course.unit.lessons.find(({ id }) => id === shownPlan.lessonId)?.teaching?.audioMode !== 'script-practice') ? () => void changeDay('listening') : undefined}
           onCenter={() => go({ type: 'center' })} resume={resume && {
             title: resume.extraDay ? 'Yarım kalan ek çalışma' : 'Yarım kalan çalışma',
             description: resumeLessonId ? course.unit.lessons.find(({ id }) => id === resumeLessonId)?.title ?? '' :
-              resume.task.kind === 'review' ? 'Kelime tekrarı' : resume.task.kind === 'vocabulary' ? 'Bağımsız kelime çalışması' : 'Başlangıç tanılaması',
-            action: () => go({ ...resumeScreen(resume.task), ...extraStudy(resume) }),
+              resume.task.kind === 'review' ? 'Kelime tekrarı' : resume.task.kind === 'vocabulary' ? 'Bağımsız kelime çalışması' :
+                resume.task.kind === 'listening-pilot' ? 'Dinleme değerlendirmesi' :
+                  resume.task.kind === 'open-followup' ? phaseTitles[resume.task.phase] : 'Başlangıç tanılaması',
+            action: () => resumeDraft(resume),
           }} />
+        {pilot && !state.listeningPilot && !deferredListening && (!resume || resume.task.kind !== 'listening-pilot') &&
+          <button className="link-button section" onClick={() => go({ type: 'listening-pilot' })}>Bağımsız dinleme örneğini aç</button>}
+        {nextOpen && <button className="link-button section" onClick={() => go({
+          type: 'open-review', attemptId: nextOpen.attempt.id, fromActivity: true,
+        })}>Açık yanıt için sıradaki öneri · {phaseTitles[nextOpen.phase]}</button>}
         {(assessmentAction || diagnostic) && <details className="today-details">
           <summary>Ek değerlendirme</summary>
           <div className="today-followups">
@@ -579,13 +946,14 @@ export function App() {
         {state.speakingAssessments.length > 0 && <details className="section">
           <summary>Kaydedilen konuşma raporları</summary>
           <ul>{[...state.speakingAssessments].reverse().map(({ report }) => <li key={report.sessionId}>
-            <button className="link-button" onClick={() => go({ type: 'speaking', lessonId: report.lessonId })}>
+            <button className="link-button" onClick={() => go({ type: 'speaking', lessonId: report.lessonId, sessionId: report.sessionId })}>
               {course.unit.lessons.find(({ id }) => id === report.lessonId)?.title}
             </button>
           </li>)}</ul>
         </details>}
-        {pending && plan.kind !== 'speaking' && <button className="link-button" onClick={() =>
-          go({ type: 'speaking', lessonId: pending.lessonId })}>Hazırlanan konuşma oturumunu aç</button>}
+        {pending && !deferredSpeaking && (plan.kind !== 'speaking' || pending.reportedAt) && <button className="link-button" onClick={() =>
+          go({ type: 'speaking', lessonId: pending.lessonId, sessionId: pending.id })}>
+          {pending.reportedAt ? 'Konuşma raporunu daha sonra ekle' : 'Hazırlanan konuşma oturumunu aç'}</button>}
       </>
     }
   }
@@ -600,7 +968,9 @@ export function App() {
         {state && <button disabled={busy || resetting} onClick={() => go({ type: 'home' })} aria-current={screen.type === 'home' ? 'page' : undefined}><LearningIcon name="today" />Bugün</button>}
         {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'roadmap' })} aria-current={screen.type === 'roadmap' ? 'page' : undefined} aria-label="Öğrenme Yolum"><LearningIcon name="path" /><span className="nav-full" aria-hidden="true">Öğrenme Yolum</span><span className="nav-short" aria-hidden="true">Yolum</span></button>}
         {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'center' })} aria-current={screen.type === 'center' ? 'page' : undefined} aria-label="Çalışma Merkezi"><LearningIcon name="center" /><span className="nav-full" aria-hidden="true">Çalışma Merkezi</span><span className="nav-short" aria-hidden="true">Çalışma</span></button>}
-        {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'skills' })} aria-current={screen.type === 'skills' ? 'page' : undefined} aria-label="Gelişimim"><LearningIcon name="progress" /><span className="nav-full" aria-hidden="true">Gelişimim</span><span className="nav-short" aria-hidden="true">Gelişimim</span></button>}
+        {state?.placementAt && <button disabled={busy || resetting} onClick={() => go({ type: 'skills' })}
+          aria-current={['skills', 'skill-detail', 'placement-results', 'placement-answers', 'progress-history'].includes(screen.type) ? 'page' : undefined}
+          aria-label="Gelişimim"><LearningIcon name="progress" /><span className="nav-full" aria-hidden="true">Gelişimim</span><span className="nav-short" aria-hidden="true">Gelişimim</span></button>}
       </nav>
       <div className="top-utilities">
         {state && !storageIssue && <label className="top-language">Çalışma dili <select aria-label="Çalışma dili"

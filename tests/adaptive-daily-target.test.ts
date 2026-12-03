@@ -1,10 +1,14 @@
+import { buildOpenReviewRequest, openReviewFor, openReviewInput, saveOpenReview } from '../src/domain/open-review'
 import 'fake-indexeddb/auto'
 import { expect, test } from 'vitest'
+import { listeningSources } from '../src/content/assessment/listening-practice'
+import { finishListeningPractice } from '../src/domain/listening-practice'
 import { catalog } from '../src/content/catalog'
+import { registerVocabularySenses, vocabularyPool } from '../src/content/vocabulary'
 import type { Course, Lesson } from '../src/content/schema'
 import { dailyProgram } from '../src/domain/daily-program'
 import { phaseTasks } from '../src/domain/pedagogy'
-import { dailyPlan, dailyStudyProgress, finishLesson, finishPedagogy, finishPlacement, finishPoolVocabulary, finishTypedReview,
+import { dailyPlan, dailyStudyProgress, finishLesson, finishPedagogy, finishPlacement, finishPoolVocabulary, finishReview, finishTypedReview,
   lessonTasks, poolVocabularyPlan, poolVocabularyTasks } from '../src/domain/progress'
 import { initialState, type LearningState } from '../src/domain/state'
 import { studyContentRevision, type StudyDefinition } from '../src/domain/study-session'
@@ -102,7 +106,7 @@ test('recorded active time can meet the target and yesterday’s extra work stay
   const state = completedActivity(learner(5), 3)
   state.activity[0].elapsedSeconds = 301
   expect(dailyProgram(state, course, at, zone)).toMatchObject({ used: 3, targetReached: true,
-    remaining: 0, progress: { targetUsed: 5, elapsedSeconds: 301 } })
+    remaining: 0, progress: { targetUsed: 3, targetElapsedSeconds: 301, elapsedSeconds: 301 } })
   const carried = { ...state, activity: [{ ...state.activity[0], at: nextDay, extraDay: '2026-11-30' }] }
   expect(dailyProgram(carried, course, nextDay, zone)).toMatchObject({ targetReached: false,
     planComplete: false, progress: { targetMinutes: 0, extraMinutes: 3, continued: false } })
@@ -115,10 +119,11 @@ test('a completed target stays complete through two extra tasks, reload and back
   const repository = new IndexedLearningRepository('adaptive-daily-target-fixture')
   try {
     const state = completedActivity(learner(5), 4)
+    state.activity[0].elapsedSeconds = 301
     await repository.create({ ...state, reviews: [{ cardId: reviewWord.cardId, step: 0, dueAt: at, introducedAt: yesterday }] })
     let saved = await repository.update(state.profile.id, (current) => finishTypedReview(current, course, reviewWord.cardId, recall.accepted[0], at))
     const done = dailyProgram(saved, course, at, zone)
-    expect(done).toMatchObject({ targetReached: true, planComplete: true, progress: { targetMinutes: 5, elapsedSeconds: 37 } })
+    expect(done).toMatchObject({ targetReached: true, planComplete: true, progress: { targetMinutes: 5, targetElapsedSeconds: 301, elapsedSeconds: 301 } })
     expect(done.continuation).toMatchObject({ kind: 'lesson', lessonId: starter.id })
 
     for (let i = 0; i < 2; i++) {
@@ -146,7 +151,7 @@ test('a completed target stays complete through two extra tasks, reload and back
     }
     expect(saved.attempts.length).toBeGreaterThan(2)
     expect(new Set(saved.attempts.map(({ id }) => id)).size).toBe(saved.attempts.length)
-    expect(dailyStudyProgress(saved, at, zone)).toMatchObject({ targetMinutes: 5, elapsedSeconds: 65 })
+    expect(dailyStudyProgress(saved, at, zone)).toMatchObject({ targetMinutes: 5, targetElapsedSeconds: 301, extraElapsedSeconds: 28, elapsedSeconds: 329 })
     expect(dailyStudyProgress(saved, nextDay, zone)).toMatchObject({ targetMinutes: 0, continued: false })
     expect(parseBackup(exportBackup(saved))).toEqual(saved)
   } finally {
@@ -171,4 +176,191 @@ test('continuation does not bring a delayed check forward or open a locked lesso
   expect(early).not.toMatchObject({ kind: 'pedagogy', phase: 'delayed' })
   expect(early).not.toHaveProperty('minutes')
   expect(dailyPlan(state, fixture, nextDay, zone, false, true)).toMatchObject({ kind: 'pedagogy', phase: 'delayed', lessonId: starter.id })
+})
+
+test('28 estimated minutes with nine measured minutes closes the task budget but leaves the duration goal open', () => {
+  const state = completedActivity(learner(30), 28)
+  state.activity[0].elapsedSeconds = 538
+  const program = dailyProgram(state, course, at, zone)
+  expect(program).toMatchObject({ planComplete: true, targetReached: false, finishedTasks: 1, remainingActiveSeconds: 1262,
+    progress: { targetMinutes: 28, targetElapsedSeconds: 538 } })
+  expect(program.continuation).toMatchObject({ kind: 'lesson', lessonId: starter.id })
+  const extra = { ...state, dayChoices: { day: '2026-11-30', stopped: true as const },
+    activity: [...state.activity, { ...state.activity[0], id: 'extra', minutes: 28, elapsedSeconds: 360, extraDay: '2026-11-30' }] }
+  const restored = parseBackup(exportBackup(extra))
+  expect(dailyProgram(restored, course, at, zone)).toMatchObject({ stopped: true, planComplete: true, targetReached: false,
+    progress: { targetElapsedSeconds: 538, extraElapsedSeconds: 360 } })
+  expect(dailyProgram(restored, course, nextDay, zone).stopped).toBe(false)
+  expect(dailyProgram({ ...state, dayChoices: extra.dayChoices,
+    activity: [{ ...state.activity[0], minutes: 5 }] }, course, at, zone)).toMatchObject({ stopped: true, planComplete: false, targetReached: false })
+})
+
+test('an audible lesson can be postponed for this day and the silent task records only its own evidence', () => {
+  const fixture = focused(starter)
+  let state = learner(30, fixture)
+  state = finishLesson(state, fixture, starter, sampleAnswers(lessonTasks(state, starter)), at)
+  const words = phaseTasks(state, starter, 'vocabulary', at, undefined, true)
+  expect(words.some(({ exercise }) => exercise.kind === 'open')).toBe(false)
+  state = finishPedagogy(state, fixture, starter, 'vocabulary', sampleAnswers(words), at, undefined, at, undefined, { focusedVocabulary: true })
+  state = finishLesson(state, fixture, starter, sampleAnswers(lessonTasks(state, starter)), at)
+  state = finishPedagogy(state, fixture, starter, 'transfer', sampleAnswers(phaseTasks(state, starter, 'transfer', at)), at)
+  state = finishPedagogy(state, fixture, starter, 'reading', sampleAnswers(phaseTasks(state, starter, 'reading', at)), at)
+  expect(dailyPlan(state, fixture, at, zone, false)).toMatchObject({ phase: 'listening' })
+  const postponed: LearningState = { ...state, dayChoices: { day: '2026-11-30', deferred: ['listening', 'speaking'] } }
+  expect(postponed.attempts).toEqual(state.attempts)
+  expect(postponed.skippedListening).toEqual([])
+  expect(dailyPlan(postponed, fixture, at, zone, false)).toMatchObject({ phase: 'revision' })
+  const revised = finishPedagogy(postponed, fixture, starter, 'revision', sampleAnswers(phaseTasks(postponed, starter, 'revision', at)), at,
+    undefined, at, undefined, { deferListening: true })
+  expect(revised.attempts.at(-1)?.evidence).toMatchObject({ skill: 'writing', outcome: 'review_required' })
+  expect(revised.attempts.some(({ context }) => context === 'listening')).toBe(false)
+  expect(dailyPlan(revised, fixture, nextDay, zone, false)).toMatchObject({ phase: 'delayed' })
+  const reviewed = finishPedagogy(revised, fixture, starter, 'delayed', sampleAnswers(phaseTasks(revised, starter, 'delayed', nextDay)), nextDay)
+  expect(dailyPlan(reviewed, fixture, nextDay, zone, false)).toMatchObject({ phase: 'listening' })
+})
+
+test('free vocabulary is offered explicitly and does not become an automatic continuation loop', () => {
+  const empty = { ...course, unit: { ...course.unit, lessons: [] } }
+  registerVocabularySenses({ en: { ...catalog.en }, ru: { ...catalog.ru }, es: empty }, [...vocabularyPool(course).values()].map(({ sense }) => sense))
+  const state = completedActivity(learner(30), 30)
+  const initial = dailyProgram(state, empty, at, zone)
+  expect(initial.continuation).toBeUndefined()
+  const free = initial.continuationChoices.find(({ task }) => task.kind === 'vocabulary')!.task
+  if (free.kind !== 'vocabulary') throw new Error('Expected free vocabulary')
+  const learned = finishPoolVocabulary(state, course, free.cardIds, sampleAnswers(poolVocabularyTasks(course, free.cardIds, true)),
+    at, zone, undefined, initial.continuationBudget, { focused: true, opened: true })
+  expect(learned.attempts.map(({ evidence }) => evidence.observation)).toEqual(
+    ['recognition', 'controlled_production', 'recognition', 'controlled_production'],
+  )
+  expect(learned.attempts.every(({ lessonId }) => !lessonId)).toBe(true)
+  const done = dailyProgram(learned, empty, at, zone)
+  expect(done.continuation).toBeUndefined()
+  expect(done.continuationChoices).toEqual([])
+  expect(done.continuationReason).toContain('yeni uygun çalışma yok')
+  expect(learned.reviews.every(({ dueAt }) => dueAt === nextDay)).toBe(true)
+})
+
+test.each([5, 15, 30, 60])('B1 has a bounded, teachable route for a %i-minute goal', (minutes) => {
+  const en = catalog.en
+  let state = finishPlacement(initialState({
+    id: '68abb815-0856-4dc5-95be-862517eba186', language: 'en', estimate: 'B1', target: 'B2', minutes,
+    goals: ['general', 'professional', 'exam'], days: [0, 1, 2, 3, 4, 5, 6],
+  }), en, sampleAnswers(en.placement), yesterday)
+  const seen: string[] = []
+  const categories = new Set<string>()
+  for (let index = 0; index < 32; index++) {
+    const program = dailyProgram(state, en, at, zone)
+    if (program.targetReached) break
+    const plan = 'minutes' in program.current ? program.current : program.continuation
+    if (!plan || !('minutes' in plan)) break
+    const before = state.activity.length
+    if (plan.kind === 'review') {
+      const word = vocabularyPool(en).get(plan.cardIds[0])?.learning.recall
+      if (!word || word.kind !== 'fill') {
+        state = finishReview(state, plan.cardIds[0], 'remembered', at)
+      } else state = finishTypedReview(state, en, plan.cardIds[0], word.accepted[0], at)
+      categories.add('review')
+    } else if (plan.kind === 'vocabulary') {
+      const tasks = poolVocabularyTasks(en, plan.cardIds, true)
+      state = finishPoolVocabulary(state, en, plan.cardIds, sampleAnswers(tasks), at, zone, undefined, undefined, { focused: true, opened: true })
+      categories.add('pool')
+      seen.push(plan.cardIds.join(','))
+    } else if (plan.kind === 'listening-practice') {
+      const source = listeningSources(en).find(({ id }) => id === plan.sourceId)!
+      state = finishListeningPractice(state, source, {
+        id: 'e0255bae-d821-4c18-8cf6-77966ac128a4',
+        task: { kind: plan.kind, lessonId: source.lessonId, sourceId: source.id }, reason: 'new_learning',
+        itemIds: source.items.map(({ exercise }) => exercise.id), contentVersion: en.version, contentRevision: studyContentRevision(source),
+        minutes: plan.minutes, budget: minutes, openedAt: at, updatedAt: at, revision: 0, step: 0, plays: 1,
+        answers: {}, supports: {}, elapsedSeconds: 0,
+      }, sampleAnswers(source.items), at)
+      categories.add('listening')
+      seen.push(source.id)
+    } else {
+      const lesson = en.unit.lessons.find(({ id }) => id === plan.lessonId)!
+      if (plan.kind === 'speaking') {
+        state = { ...state, dayChoices: { day: '2026-11-30', deferred: ['speaking'] } }
+        categories.add('speaking-deferred')
+        continue
+      }
+      if (plan.kind === 'pedagogy') {
+        const tasks = phaseTasks(state, lesson, plan.phase, at, plan.vocabularyCardIds, true)
+        state = finishPedagogy(state, en, lesson, plan.phase, sampleAnswers(tasks), at, plan.phase === 'listening' ? 'played' : undefined,
+          at, plan.vocabularyCardIds, { focusedVocabulary: true })
+        categories.add(plan.phase)
+        seen.push(tasks.map(({ exercise }) => exercise.id).join(','))
+      } else {
+        const tasks = lessonTasks(state, lesson)
+        categories.add(tasks.every(({ exercise }) => exercise.kind === 'open') ? 'writing' : 'instruction')
+        state = finishLesson(state, en, lesson, sampleAnswers(tasks), at)
+        seen.push(tasks.map(({ exercise }) => exercise.id).join(','))
+      }
+    }
+    expect(state.activity).toHaveLength(before + 1)
+    state = { ...state, activity: state.activity.map((item, index) => index === before
+      ? { ...item, elapsedSeconds: item.minutes * 45 } : item) }
+  }
+  expect(seen.length).toBeGreaterThan(0)
+  expect(new Set(seen).size).toBe(seen.length)
+  expect([...categories].some((category) => ['instruction', 'vocabulary', 'transfer'].includes(category))).toBe(true)
+  if (minutes >= 30) expect([...categories]).toEqual(expect.arrayContaining(['vocabulary', 'writing', 'transfer', 'reading']))
+  if (minutes <= 30) expect(dailyProgram(state, en, at, zone).targetReached).toBe(true)
+  expect(state.attempts.filter(({ evidence }) => evidence.observation === 'free_production')
+    .every(({ evidence }) => evidence.outcome === 'review_required')).toBe(true)
+  expect(parseBackup(exportBackup(state))).toEqual(state)
+  console.info(`B1 ${minutes} min · ${[...categories].join(', ')} · ${dailyStudyProgress(state, at, zone).targetElapsedSeconds} s`)
+})
+
+test('a legacy same-day first review waits 24 hours without rewriting old review debt', () => {
+  const firstCard = starter.vocabulary[0].id
+  const overdueCard = starter.vocabulary[1].id
+  const start = learner(15)
+  const state = { ...start, reviews: [
+    { cardId: firstCard, introducedAt: at, dueAt: at, step: 0 },
+    { cardId: overdueCard, introducedAt: yesterday, dueAt: at, step: 0 },
+  ] }
+  const restored = parseBackup(exportBackup(state))
+  expect(restored.reviews).toEqual(state.reviews)
+  const due = dailyPlan(restored, course, at, zone, true, { minutes: 15, reviewOnly: true })
+  expect(due).toMatchObject({ kind: 'review', cardIds: [overdueCard] })
+  expect(() => finishReview(restored, firstCard, 'remembered', '2026-12-01T09:59:59.999Z')).toThrow(/tekrar zamanı/)
+  expect(finishReview(restored, firstCard, 'remembered', nextDay).reviewHistory.at(-1)?.cardId).toBe(firstCard)
+})
+
+test('an open pool sentence can be reviewed later without scoring or spending progress a second time', async () => {
+  const legacy = learner(15)
+  const cardId = vocabularyPool(course).values().next().value!.card.id
+  const tasks = poolVocabularyTasks(course, [cardId])
+  const next = finishPoolVocabulary(legacy, course, [cardId], sampleAnswers(tasks), at, zone, undefined, undefined, { opened: true })
+  const original = next.attempts.find(({ evidence }) => evidence.outcome === 'review_required')!
+  expect(original.openReview?.prompt).toBe(tasks[2].exercise.prompt)
+  expect(dailyProgram(next, course, at, zone).current.kind).not.toBe('review')
+  const request = buildOpenReviewRequest(course, original, original.openReview!)
+  const { output } = openReviewInput(request, original.openReview!)
+  const report = { ...output, revision: 'Cümledeki yeri daha açık belirt.', corrections: [] }
+  const repository = new IndexedLearningRepository('open-pool-review')
+  try {
+    await repository.create(next)
+    const save = (current: LearningState) => saveOpenReview(current, course, request, original.id, report, 'user_imported')
+    const reviewed = await repository.update(legacy.profile.id, save)
+    const attempt = reviewed.attempts.find(({ id }) => id === original.id)!
+    expect(attempt.answer).toBe(original.answer)
+    expect(attempt.evidence).toEqual(original.evidence)
+    expect(attempt.openReview?.feedback?.report).toEqual(report)
+    expect(reviewed.activity).toEqual(next.activity)
+    expect(await repository.update(legacy.profile.id, save)).toEqual(reviewed)
+    const backup = parseBackup(exportBackup(reviewed))
+    expect(backup).toEqual(reviewed)
+    expect(() => saveOpenReview(next, course, request, original.id, { ...report, reference: 'bada' }, 'user_imported')).toThrow(/eşleşmiyor/)
+    expect(() => saveOpenReview(next, course, request, original.id, { ...report,
+      corrections: [{ quote: 'A sentence the learner never entered', correction: 'X', explanation: 'Y' }],
+    }, 'user_imported')).toThrow(/alıntı/)
+    const historical = { ...next, attempts: next.attempts.map((item) => {
+      const copy = { ...item }
+      delete copy.openReview
+      return copy
+    }) }
+    expect(parseBackup(exportBackup(historical))).toEqual(historical)
+    expect(openReviewFor(course, historical.attempts.at(-1)!)).toEqual(original.openReview)
+  } finally { await repository.delete() }
 })

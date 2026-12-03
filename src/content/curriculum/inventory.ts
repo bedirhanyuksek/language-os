@@ -39,9 +39,9 @@ const inventory: Record<Language, Record<Band, Outcome[]>> = {
     ],
     B1: [
       ['experience', 'Deneyimi zaman ayrıntısıyla anlat', 'past', 'en.experience'], ['sequence', 'Önceki ve sonraki olayları sırala', 'experience', 'en.sequence'],
-      ['update', 'İş güncellemesi ve takip adımı ver', 'sequence', 'en.update'], ['opinion', 'Önerini gerekçelendir', 'update', 'en.opinion'],
+      ['update', 'İş güncellemesi ve takip adımı ver', 'sequence', 'en.update'], ['opinion', 'Önerini gerekçelendir', '', 'en.opinion'],
       ['incident', 'Aksaklığı arka plan ve sonuçla anlat', 'update', 'en.incident'], ['clarify', 'Belirsiz talimatı soruyla netleştir', 'opinion', 'en.clarify'],
-      ['story', 'İş dışı bağlantılı anlatıyı yeniden kur', 'incident', 'en.story'], ['news', 'Bir haberin ana hatlarını aktar', 'sequence'],
+      ['story', 'İş dışı bağlantılı anlatıyı yeniden kur', '', 'en.story'], ['news', 'Bir haberin ana hatlarını aktar', 'sequence'],
       ['interaction', 'Tanıdık konuda konuşma sırasını ve takibi sürdür', 'clarify'],
     ],
     B2: [
@@ -162,11 +162,11 @@ const auditTargets: typeof inventory = {
     B1: [
       ['emotion', 'Bir ilişkide duygu, neden ve beklentiyi incelikle açıkla', 'story'], ['culture-visit', 'Gezide iki kültürel uygulamayı karşılaştır', 'story'],
       ['education-talk', 'Bir öğrenme deneyimini anlat ve geri bildirim iste', 'interaction'], ['creative-response', 'Öykü veya filme kişisel tepkiyi gerekçelendir', 'story'],
-      ['lost-property', 'Kayıp eşyanın ayırt edici özelliğini, son görüldüğü yeri ve izleme adımını aktar', 'story'],
+      ['lost-property', 'Kayıp eşyanın ayırt edici özelliğini, son görüldüğü yeri ve izleme adımını aktar', 'incident'],
       ['repair-request', 'Bir ürün arızasını oluşma koşuluyla bildir ve çözüm sor', 'lost-property'],
       ['intelligibility', 'Durak, sözcük vurgusu ve netleştirmeyle konuşmayı sürdür', 'interaction'],
       ['return-process', 'İade işleminin rutin adımıyla tamamlanan adımı ayır', 'repair-request'],
-      ['venue-rules', 'Bir mekânda ziyaret koşulu, izin ve yasağı açıkla', 'clarify'],
+      ['venue-rules', 'Bir mekânda ziyaret koşulu, izin ve yasağı açıkla', ''],
       ['access-criteria', 'İki mekânı erişim ve kullanım ölçütleriyle karşılaştır', 'interaction'],
       ['relay-request', 'Rica ve yasağı doğru muhatap ve zamanla aktar', 'update'],
       ['pending-repair', 'Süren sorunu, başlangıcını ve geçen süreyi bildir', 'repair-request'],
@@ -208,6 +208,11 @@ const auditTargets: typeof inventory = {
       ['cost-scenario', 'Gerçekleşmeyen önceki eylemi ve kesin ya da olası geçmiş sonucunu ifade et', 'mixed-outcome'],
       ['bias-audit', 'Sayısal eğilimi ve dışarıda kalan grubu farklı nicelik ifadeleriyle raporla', 'sample-limit'],
       ['resolve-terms', 'Önceki yorumu bildir, kapsamı yeniden ifade et ve uygulamayı teyit ettir', 'confirmation-scope'],
+      ['weekend-compromise', 'Arkadaşların kısıtlarını gözeten karşı teklif, koşul ve yedek plan sun', '', 'en.weekend-compromise'],
+      ['friend-repair', 'Bir arkadaşın yorumunu kabul et, niyeti açıkla ve teyit et', '', 'en.friend-repair'],
+      ['travel-recovery', 'Aksayan yolculukta duyuruları karşılaştır ve uygulanabilir çözüm iste', '', 'en.travel-recovery'],
+      ['story-turning-point', 'Kişisel deneyimin dönüm noktasını ve anlamını ayrıntılandır', '', 'en.story-turning-point'],
+      ['club-debate', 'Kulüp görüşmesinde itiraza yanıt ver ve öneriyi sınanabilir bir adımla savun', '', 'en.club-debate'],
     ],
     C1: [
       ['floor-repair', 'Kesilen sözü ve açık kalan soruyu doğru atıfla gündeme getir', 'academic'],

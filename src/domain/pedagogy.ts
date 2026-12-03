@@ -1,12 +1,14 @@
+import { activityReason, freshExercise } from './context-activities'
+import { reviewDueAt } from './review'
 import type { Course, Exercise, Lesson } from '../content/schema'
 import { pendingSpeakingCorrections } from './speaking'
-import { assess, type AssessmentRules } from './assessment'
+import { assess, independentCorrect, usedAnswerSupport, type AssessmentRules } from './assessment'
 import { wordsPrepared, wordPreparation } from './instruction'
 import type { ExerciseAttempt, PedagogyPhase, StudyPlan } from './model'
 import { phaseMinutes } from './study-session'
 import type { LearningState } from './state'
 import { vocabularyIndex } from '../content/vocabulary'
-import { vocabularyMinutes, type VocabularyLoad } from './vocabulary-load'
+import { focusedWordActivities, vocabularyMinutes, type VocabularyLoad } from './vocabulary-load'
 
 export type ExerciseTask = { exercise: Exercise; conceptId: string; label: string }
 
@@ -27,6 +29,10 @@ export function receptionTask(state: LearningState, lesson: Lesson, phase: 'read
   const attempts = state.attempts.filter((item) => item.lessonId === lesson.id && item.context === phase)
   if (phase === 'listening' && state.skippedListening.includes(lesson.id)) return
   const initial = phase === 'reading' ? p.reading : p.listening
+  const listeningAudio = p.listening.audio
+  if (phase === 'listening' && !attempts.length && listeningAudio.kind === 'recording' &&
+    state.listeningPractice?.some(({ sourceId }) => sourceId === listeningAudio.src) &&
+    !state.studyDrafts?.some(({ task }) => task.kind === 'pedagogy' && task.phase === 'listening' && task.lessonId === lesson.id)) return
   if (!attempts.length) return { material: initial, previous: [] as ExerciseAttempt[], coaching: [] as string[] }
   const retry = p.receptionRetry?.[phase]
   if (!retry) return
@@ -44,11 +50,12 @@ function delayedTasks(state: LearningState, lesson: Lesson, matchesDueTime: (due
   if (!pedagogy) return []
   return pedagogy.checks.flatMap(({ conceptId, delayed }) => {
     const related = state.attempts.filter((item) => item.lessonId === lesson.id && item.conceptId === conceptId)
-    const anchor = related.filter(({ context, evidence }) => context === 'delayed' ||
-      (context === 'transfer' && evidence.outcome === 'correct')).at(-1)
-    if (!anchor || (anchor.context === 'delayed' && anchor.evidence.outcome === 'correct') ||
+    const transfer = related.filter((attempt) => attempt.context === 'transfer' && independentCorrect(attempt)).at(-1)
+    if (!transfer) return []
+    const anchor = related.slice(related.indexOf(transfer) + 1).filter(({ context }) => context === 'delayed').at(-1) ?? transfer
+    if ((anchor.context === 'delayed' && independentCorrect(anchor)) ||
       !matchesDueTime(Date.parse(anchor.at) + pedagogy.reviewAfterHours * 3_600_000)) return []
-    const exercise = delayed.find(({ id }) => !related.some(({ context, exerciseId }) => context === 'delayed' && exerciseId === id))
+    const exercise = freshExercise(delayed, related.filter(({ context }) => context === 'delayed'))
     const concept = lesson.concepts.find(({ id }) => id === conceptId)!
     return exercise ? [{ exercise, conceptId, label: concept.label }] : []
   })
@@ -59,7 +66,8 @@ export function hasPendingDelayedReview(state: LearningState, lesson: Lesson, no
   return delayedTasks(state, lesson, (dueAt) => dueAt > time).length > 0
 }
 
-export function phaseTasks(state: LearningState, lesson: Lesson, phase: PedagogyPhase, now: string, vocabularyCardIds?: readonly string[]): ExerciseTask[] {
+export function phaseTasks(state: LearningState, lesson: Lesson, phase: PedagogyPhase, now: string,
+  vocabularyCardIds?: readonly string[], focusedVocabulary = false, adaptiveVocabularyCourse?: Course): ExerciseTask[] {
   const p = lesson.pedagogy
   if (!p) return []
   if (phase === 'delayed') {
@@ -98,12 +106,19 @@ export function phaseTasks(state: LearningState, lesson: Lesson, phase: Pedagogy
       const core = pendingCards.filter(({ cardId }) => !supplemental.has(cardId))
       const unfinished = state.reviews.filter(({ lastResult }) => lastResult !== 'remembered').length
       const lastActivity = state.activity.at(-1)?.at ?? state.placementAt
-      const due = lastActivity ? state.reviews.filter(({ dueAt }) => dueAt <= lastActivity).length : 0
+      const due = lastActivity ? state.reviews.filter((card) => reviewDueAt(card) <= lastActivity).length : 0
       selected = (core.length ? core : pendingCards).slice(0, Math.max(unfinished, due) >= state.profile.minutes ? 1 : 3)
     }
-    return selected.flatMap(({ cardId, recognize, recall, use }) => {
+    return selected.flatMap(({ cardId, recognize, recall, use }, index) => {
       const label = lesson.vocabulary.find(({ id }) => id === cardId)!.term
-      return [task(recognize, cardId, label), task(recall, cardId, 'Aktif hatırlama'), task(use, cardId, 'Cümle içinde kullanım')]
+      const recognition = task(recognize, cardId, focusedVocabulary ? 'Anlamı bağlamdan çıkar' : label)
+      const retrieval = task(recall, cardId, 'Aktif hatırlama')
+      const production = task(use, cardId, 'Cümle içinde kullanım')
+      if (!focusedVocabulary) return [recognition, retrieval, production]
+      const baseline = index % 2 === 0 ? ['recognize', 'recall'] as const : ['recall'] as const
+      const kinds = adaptiveVocabularyCourse ? focusedWordActivities(state, adaptiveVocabularyCourse, cardId, now, [...baseline]) : baseline
+      const choices = { recognize: recognition, recall: retrieval, use: production }
+      return kinds.map((kind) => choices[kind])
     })
   }
 
@@ -129,15 +144,16 @@ export function phaseTasks(state: LearningState, lesson: Lesson, phase: Pedagogy
     }
     const latest = related.filter(({ context }) => context === 'transfer' || context === 'lesson').at(-1)
     const needsSpeakingCheck = priority.includes(concept.id)
-    if (latest === last && last?.evidence.outcome === 'correct' && !needsSpeakingCheck) return []
+    if (latest === last && independentCorrect(last) && !needsSpeakingCheck) return []
     const guided = related.filter(({ context }) => context === 'lesson')
     if (lesson.teaching && guided.length && !guided.some(({ evidence }) => evidence.outcome === 'correct')) return []
-    const fresh = check.transfer.find(({ id }) => !history.some(({ exerciseId }) => exerciseId === id))
+    const fresh = freshExercise(check.transfer, history)
     return fresh ? [task(fresh, concept.id, concept.label)] : []
   })
 }
 
-export function pedagogyPlan(state: LearningState, course: Course, lesson: Lesson, now: string, ready: boolean, load?: VocabularyLoad): Extract<StudyPlan, { kind: 'pedagogy' }> | undefined {
+export function pedagogyPlan(state: LearningState, course: Course, lesson: Lesson, now: string, ready: boolean,
+  load?: VocabularyLoad, deferListening = false): Extract<StudyPlan, { kind: 'pedagogy' }> | undefined {
   const phase = (phase: PedagogyPhase, reason: string) => ({ kind: 'pedagogy' as const, phase, lessonId: lesson.id, reason,
     minutes: phaseMinutes[phase] })
   const vocabulary = (reason: string, includeSupplemental: boolean) => {
@@ -169,7 +185,7 @@ export function pedagogyPlan(state: LearningState, course: Course, lesson: Lesso
   const hasGuided = lesson.concepts.every(({ id }) => state.attempts.some(({ lessonId, conceptId, context, evidence }) =>
     lessonId === lesson.id && conceptId === id && ['lesson', 'transfer'].includes(context) && evidence.outcome === 'correct'))
   if ((hasGuided || canAccelerate(state, course, lesson)) && !wordsPrepared(state, lesson)) {
-    return vocabulary('Kendi mesajından önce gerekli ifadeleri anlam, hatırlama ve kullanım ile çalış.', false)
+    return vocabulary('Kendi mesajından önce gerekli ifadeleri bağlamda gör ve hatırlamayı dene.', false)
   }
   const triedTransfer = state.attempts.some(({ lessonId, context }) => lessonId === lesson.id && context === 'transfer')
   const guidedReady = !lesson.teaching || triedTransfer || canAccelerate(state, course, lesson) ||
@@ -183,16 +199,23 @@ export function pedagogyPlan(state: LearningState, course: Course, lesson: Lesso
       relevant.has(conceptId) && (context === 'lesson' || context === 'transfer')).at(-1)
     const reportError = pendingSpeakingCorrections(state, lesson).find(({ conceptId }) => relevant.has(conceptId))
     if (reportError) return phase('transfer', `Konuşma raporunda şu gözlem var: ${reportError.description} Aynı yapıyı yeni bağlamda dene.`)
+    const activity = activityReason(transfer.map(({ exercise }) => exercise))
+    if (activity && previous && usedAnswerSupport(previous)) {
+      return { ...phase('transfer', `Önceki denemede destek kullandın. Yeni bağlamı bu kez yardımsız dene. ${activity}.`),
+        evidenceId: previous.id }
+    }
     if (previous?.evidence.outcome === 'incorrect') {
-      return { ...phase('transfer', `Önceki yanıtın “${String(previous.answer)}”. Bu yapıyı başka bir durumda dene.`),
+      return { ...phase('transfer', `Önceki yanıtın “${String(previous.answer)}”. Bu yapıyı başka bir durumda dene.${activity ? ` ${activity}.` : ''}`),
         evidenceId: previous.id }
     }
     return phase('transfer', canAccelerate(state, course, lesson) &&
       !state.attempts.some(({ lessonId, context }) => lessonId === lesson.id && (context === 'lesson' || context === 'transfer'))
       ? 'Başlangıçta hem tanıma hem üretim kanıtın var. Doğrudan yeni bağlamda dene.'
-      : 'Kazanımı yeni bir bağlamda, seçenek yardımı olmadan kullan.')
+      : activity ? `Kazanımı bağımsız bir bağlamda kullan. ${activity}.` : 'Kazanımı yeni bir bağlamda, seçenek yardımı olmadan kullan.')
   }
   if (!ready) return
+  const delayedActivity = activityReason(phaseTasks(state, lesson, 'delayed', now).map(({ exercise }) => exercise))
+  if (delayedActivity) return phase('delayed', `Yardımsız aktarımın üzerinden en az 24 saat geçti. ${delayedActivity}.`)
   const phases = [
     ['reading', 'Yapıyı kısa bir metinde anlamlandır.'],
     ['listening', 'Ana fikri ve bir ayrıntıyı metni görmeden yakala.'],
@@ -207,6 +230,7 @@ export function pedagogyPlan(state: LearningState, course: Course, lesson: Lesso
   const prioritizeListening = !readingTried && listeningSample?.evidence.outcome === 'incorrect'
   const ordered = prioritizeListening ? [phases[1], phases[0], ...phases.slice(2)] : phases
   for (const [key, reason] of ordered) {
+    if (key === 'listening' && deferListening && lesson.teaching?.audioMode !== 'script-practice') continue
     if (!phaseTasks(state, lesson, key, now).length) continue
     if (key === 'vocabulary') {
       const task = vocabulary(reason, true)

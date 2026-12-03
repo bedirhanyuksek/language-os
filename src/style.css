@@ -684,6 +684,25 @@ audio { display: block; width: 100%; max-width: 520px; margin-block: 16px; }
 .progress-route > p { margin-bottom: 5px; }
 .progress-route > details { margin-top: 3px; }
 .progress-route > button { margin-top: 3px; }
+.progress-position { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 18px; padding: 18px; }
+.progress-position h2 { font-size: 1rem; margin: 0 0 6px; }
+.progress-position p { margin: 8px 0 4px; }
+.progress-position dl { margin: 0; display: grid; align-content: start; gap: 8px; }
+.progress-position dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.progress-position dd { margin: 0; }
+.progress-position dt, .progress-position small { color: var(--muted); }
+.progress-recommendations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; margin: 10px 0; }
+.progress-recommendations .surface { padding: 14px; display: flex; align-items: flex-start; flex-direction: column; }
+.progress-recommendations p { flex: 1; }
+.progress-recommendations h3, .profile-answer h4 { margin-bottom: 6px; }
+.progress-assessment { padding: 16px; }
+.profile-assessment-skills { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 0; list-style: none; }
+.profile-answer { border-top: 1px solid var(--rule); padding: 9px 0; overflow-wrap: anywhere; }
+.progress-overview .skill-card { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .progress-position { grid-template-columns: 1fr; gap: 10px; padding: 13px; }
+  .profile-assessment-skills { display: grid; }
+}
 .progress-overview .skill-card h3 { display: flex; align-items: center; gap: 6px; }
 .progress-overview .skill-card h3 svg { color: var(--olive); }
 .learning-shell .progress-overview .skill-card .learning-chip-observed { color: var(--olive-dark); }
@@ -769,3 +788,31 @@ audio { display: block; width: 100%; max-width: 520px; margin-block: 16px; }
   .center-layout { grid-template-columns: minmax(300px, 1fr) minmax(0, 1.5fr); }
   .learning-shell .roadmap-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.progress-overview .progress-skill-link { width: 100%; min-height: 72px; text-align: start; color: var(--ink); }
+.progress-skill-link:hover { border-color: var(--olive); }
+.progress-skill-link > span { display: flex; align-items: center; gap: 6px; font-weight: 650; }
+.progress-skill-link > small { color: var(--muted); }
+.progress-skill-link .learning-icon { color: var(--olive); }
+.profile-answer h2 { font-size: 1.05rem; }
+.progress-history select { max-width: 100%; }
+
+.context-sources {
+  clear: both;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+  margin-block: .8rem;
+}
+
+.context-sources > section {
+  padding: .75rem 1rem;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  border-radius: .5rem;
+}
+
+.context-sources h3 { margin: 0 0 .35rem; font-size: .9rem; }
+.context-sources p { margin: 0; }
+
+.source-synthesis-answer span { display: block; margin-bottom: .35rem; font-weight: 600; }

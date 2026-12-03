@@ -6,13 +6,14 @@ import process from 'node:process'
 import { fileURLToPath, URL } from 'node:url'
 import { createServer } from 'vite'
 import defaults from './curriculum-tts-pronunciation.json' with { type: 'json' }
+import { writeLocalTtsIndex } from './local-tts-bundle.mjs'
 import { planCurriculumTts, runCurriculumTts } from './curriculum-tts.mjs'
 
 const repo = fileURLToPath(new URL('../', import.meta.url))
 const worker = fileURLToPath(new URL('./local-curriculum-tts.py', import.meta.url))
 const run = (program, args) => execFileSync(program, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
 const failure = (error) => error.stderr?.toString().trim().slice(-850) || error.message
-const flags = new Set(['--tts', '--audio-report', '--all'])
+const flags = new Set(['--tts', '--audio-report', '--all', '--local-bundle'])
 const options = new Set(['--output', '--ids', '--lessons', '--pronunciation'])
 const within = (root, path) => {
   const offset = relative(root, path)
@@ -95,7 +96,9 @@ function checkAudio(path, job) {
       silence.some(({ start, end }) => end - start > (start < .02 || end >= duration - .10 ? 1.25 : 2.5))) {
     throw new Error('MP3 uzun sessizlik içeriyor.')
   }
-  return { duration: Number(duration.toFixed(3)), silence, transcript: 'input_matched', acousticReview: 'pending_human_review' }
+  const timing = path.replace(/\.mp3$/u, '.wav.segments.json')
+  const segmentStarts = existsSync(timing) ? JSON.parse(readFileSync(timing, 'utf8')) : undefined
+  return { duration: Number(duration.toFixed(3)), silence, segmentStarts, transcript: 'input_matched', acousticReview: 'pending_human_review' }
 }
 
 export async function curriculumTtsCli(args) {
@@ -110,6 +113,10 @@ export async function curriculumTtsCli(args) {
   if (!reportOnly && !values.has('--all') && !values.has('--ids') && !values.has('--lessons')) {
     throw new Error('Üretim kapsamını --ids, --lessons veya --all ile seç.')
   }
+  const local = values.has('--local-bundle')
+  if (local && (reportOnly || values.has('--all') || (!values.has('--ids') && !values.has('--lessons')))) {
+    throw new Error('Yerel paket için --ids veya --lessons ile sınırlı üretim seç.')
+  }
   const out = reportOnly ? undefined : outputPath(values.get('--output'))
   const server = await createServer({ root: repo, configFile: false, logLevel: 'error',
     server: { middlewareMode: true, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
@@ -119,7 +126,11 @@ export async function curriculumTtsCli(args) {
     const lessons = values.get('--lessons')?.split(',') ?? []
     for (const id of ids) if (!materials.some((item) => item.id === id)) throw new Error(`Ses kimliği bulunamadı: ${id}`)
     for (const id of lessons) if (!materials.some((item) => item.lessonId === id)) throw new Error(`Ders bulunamadı: ${id}`)
-    const selected = materials.filter((item) => (!ids.length && !lessons.length) || ids.includes(item.id) || lessons.includes(item.lessonId))
+    const scoped = materials.filter((item) => (!ids.length && !lessons.length) || ids.includes(item.id) || lessons.includes(item.lessonId))
+    const selected = local ? scoped.filter(({ synthetic, bundledFile, language }) => synthetic && bundledFile && language !== 'es') : scoped
+    if (local && ids.some((id) => !selected.some((item) => item.id === id))) {
+      throw new Error('Yerel paket yalnızca mevcut EN/RU sentetik kayıtlarını değiştirebilir.')
+    }
     const overrides = values.has('--pronunciation') ? { ...defaults, ...JSON.parse(readFileSync(values.get('--pronunciation'), 'utf8')) } : defaults
     let spanishVersion = 'local-engine'
     try {
@@ -136,11 +147,14 @@ export async function curriculumTtsCli(args) {
         (error) => error ? reject(error) : accept()))
       return
     }
+    const incomplete = (items) => items.some(({ status }) => status === 'failed' || status === 'blocked')
     const result = runCurriculumTts(rows, { outputDirectory: out, synthesizeBatch, inspect: checkAudio,
       encode: (wav, mp3) => run('ffmpeg', ['-v', 'error', '-nostdin', '-y', '-i', wav,
-        '-ac', '1', '-ar', '24000', '-codec:a', 'libmp3lame', '-b:a', '64k', mp3]) })
+        '-ac', '1', '-ar', '24000', '-codec:a', 'libmp3lame', '-b:a', '64k', mp3]),
+      onComplete: local ? (items) => { if (!incomplete(items)) writeLocalTtsIndex(out, items) } : undefined })
+
     for (const item of result.items) process.stdout.write(`${item.id}: ${item.status}${item.error || item.blocked ? ' · ' + (item.error ?? item.blocked) : ''}\n`)
-    if (result.items.some(({ status }) => status === 'failed' || status === 'blocked')) process.exitCode = 1
+    if (incomplete(result.items)) process.exitCode = 1
   } finally {
     await server.close()
   }

@@ -36,7 +36,7 @@ test.each([
   const firstLegacy = legacy.unit.lessons[0]
   let v1 = finishPlacement(initialState(profile), legacy, sampleAnswers(legacy.placement), at)
   v1 = finishLesson(v1, legacy, firstLegacy, sampleAnswers(lessonTasks(v1, firstLegacy)), at)
-  v1 = finishReview(v1, firstLegacy.vocabulary[0].id, 'remembered', at)
+  v1 = finishReview(v1, firstLegacy.vocabulary[0].id, 'remembered', nextDay)
   const migrated = parseBackup(JSON.stringify({ schemaVersion: 1, state: { ...v1, reviewHistory: undefined, skippedListening: undefined } }))
   expect(migrated.attempts).toEqual(v1.attempts)
   expect(migrated.reviews).toEqual(v1.reviews)

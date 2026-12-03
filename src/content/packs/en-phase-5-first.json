@@ -528,7 +528,7 @@
       "outcome": "B1.lost-property",
       "level": "B1",
       "prerequisite": [
-        "en.story"
+        "en.incident"
       ],
       "title": "Kayıp eşyayı tarif et ve takibi kararlaştır",
       "objective": "Son görülen yeri, ayırt edici ayrıntıyı ve bir sonraki adımı kayıp eşya görevlisine aktar.",

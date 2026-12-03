@@ -13,4 +13,5 @@ export function runCurriculumTts(jobs: Job[], options: {
   synthesize: (job: Job, wavPath: string) => void
   encode: (wavPath: string, mp3Path: string) => void
   inspect: (mp3Path: string, job: Job) => unknown
+  onComplete?: (items: Result[]) => void
 }): { items: Result[] }

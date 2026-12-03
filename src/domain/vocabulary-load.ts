@@ -2,8 +2,9 @@ import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
 import type { Course } from '../content/schema'
 import { levelSchema } from './model'
 import { placementEntry } from './adaptive-placement'
-import { dayMs } from './review'
+import { dayMs, reviewDueAt } from './review'
 import type { LearningState } from './state'
+import { workingPlacement } from './working-placement'
 export function vocabularyLoad(state: LearningState, course: Course, now: string, timeZone: string, remaining: number, extra = false) {
   const day = new Intl.DateTimeFormat('en-CA', { timeZone, dateStyle: 'short' })
   const today = day.format(new Date(now))
@@ -30,7 +31,7 @@ export function vocabularyLoad(state: LearningState, course: Course, now: string
     recent.set(senseId, result)
   }
   const recalled = [...recent.values()].filter((result) => result === 'remembered').length
-  const due = state.reviews.filter(({ dueAt }) => dueAt <= now)
+  const due = state.reviews.filter((card) => reviewDueAt(card) <= now)
   const failed = due.filter(({ lastResult }) => lastResult === 'again').length
   const baseline = Math.max(1, Math.floor(((extra ? remaining : state.profile.minutes) - 2) / 4))
   const performance = recent.size >= 3 && recalled / recent.size >= 0.8 ? 1
@@ -66,7 +67,7 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
     const entry = index.get(cardId)
     if (entry) {
       encountered.add(entry.senseId)
-      if (pool.has(cardId)) knownMeanings.add(key(entry.card.term, entry.card.meaning))
+      knownMeanings.add(key(entry.card.term, entry.card.meaning))
     }
   }
   for (const attempt of state.attempts) {
@@ -87,7 +88,8 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
   }
   const placement = placementEntry(state)
   const entryBand = course.unit.lessons.find(({ id }) => id === placement?.id)?.objective.level
-  const estimate = entryBand ?? (state.profile.selfEstimateUnknown ? 'A1' : state.profile.estimate)
+  const position = state.placementTrack?.policy === 'adaptive-v2' ? workingPlacement(state) : undefined
+  const estimate = (position?.track ? position.level : entryBand) ?? (state.profile.selfEstimateUnknown ? 'A1' : state.profile.estimate)
   const level = Math.min(bands.indexOf(state.profile.target),
     Math.max(0, Math.max(bands.indexOf(estimate), demonstratedBand) + Math.min(0, load.performance)))
   const related = (values: readonly string[], priority: readonly string[]) => values.filter((value) => priority.includes(value)).length
@@ -96,7 +98,11 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
   const choices = requested ? requested.flatMap((id) => pool.get(id) ?? []) : [...pool.values()]
   const candidates = choices.filter(({ card, sense }) =>
     bands.indexOf(sense.band) <= level && !encountered.has(sense.id) && !knownMeanings.has(key(card.term, card.meaning)))
+  const recentContexts = state.activity.filter(({ kind, at }) => kind === 'vocabulary' && at <= now).slice(-4)
+    .map(({ itemId }) => pool.get(itemId)?.sense.context)
+  const recentUse = (context: string) => recentContexts.filter((value) => value === context).length
   if (!requested) candidates.sort((a, b) => bands.indexOf(b.sense.band) - bands.indexOf(a.sense.band) ||
+    recentUse(a.sense.context) - recentUse(b.sense.context) ||
     related(b.sense.useSkills, skills) - related(a.sense.useSkills, skills) ||
     related(b.sense.goals, goals) - related(a.sense.goals, goals) || a.card.id.localeCompare(b.card.id))
   const selected: string[] = []
@@ -108,4 +114,31 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
     selected.push(card.id)
   }
   return selected
+}
+
+type WordActivity = 'recognize' | 'recall' | 'use'
+
+export function focusedWordActivities(state: LearningState, course: Course, cardId: string, at: string,
+  baseline: WordActivity[], pool = false): WordActivity[] {
+  const index = vocabularyIndex(course)
+  const sense = index.get(cardId)?.senseId ?? cardId
+  const sameSense = (id: string) => (index.get(id)?.senseId ?? id) === sense
+  const introduction = new Map(state.reviews.map(({ cardId, introducedAt }) => [cardId, introducedAt]))
+  const typed = state.reviewHistory.filter((event) => {
+    const first = introduction.get(event.cardId)
+    return first && event.at <= at && event.mode === 'typed' && Date.parse(event.at) - Date.parse(first) >= dayMs
+  })
+  const previous = typed.filter(({ cardId }) => sameSense(cardId)).at(-1)
+  if (previous?.result === 'again') return ['recognize', 'recall']
+  if (previous?.result === 'remembered' && previous.cardId !== cardId) return ['recognize', 'use']
+  // A short free response can follow taught context once recent spaced practice is steady.
+  // This changes a practice opportunity, not the status or familiarity of the new word.
+  const cutoff = new Date(Date.parse(at) - 14 * dayMs).toISOString()
+  const latest = new Map(typed.filter((event) => event.at >= cutoff)
+    .map((event) => [index.get(event.cardId)?.senseId ?? event.cardId, event]))
+  const recent = [...latest.values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 4)
+  if (pool && baseline.length === 2 && recent.length >= 2 && recent.every(({ result }) => result === 'remembered')) {
+    return ['recognize', 'use']
+  }
+  return baseline
 }

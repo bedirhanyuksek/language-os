@@ -1,0 +1,114 @@
+import { expect, test, type Page } from '@playwright/test'
+import { listeningSources } from '../../src/content/assessment/listening-practice'
+import { dailyProgram } from '../../src/domain/daily-program'
+import { finishLesson, finishPlacement, lessonTasks } from '../../src/domain/progress'
+import { initialState } from '../../src/domain/state'
+import { exportBackup } from '../../src/persistence/repository'
+import { sampleAnswers } from '../teaching-fixture'
+import { catalog } from './catalog-fixture'
+import { storedLearning } from './teaching'
+
+const at = '2026-12-01T10:00:00.000Z'
+async function openDailyListening(page: Page, language: 'en' | 'ru' = 'ru') {
+  const course = catalog[language]
+  const placed = finishPlacement(initialState({ id: 'c35794c8-918c-41a4-9511-11f29ca600c1', language, estimate: language === 'en' ? 'B1' : 'A1',
+    target: language === 'en' ? 'B2' : 'A2', minutes: 30, goals: ['general'], days: [0, 1, 2, 3, 4, 5, 6] }), course, sampleAnswers(course.placement), at)
+  const lesson = course.unit.lessons.find(({ id }) => id === (language === 'en' ? 'en.experience' : 'ru.cyrillic'))!
+  const studied = finishLesson(placed, course, lesson, sampleAnswers(lessonTasks(placed, lesson)), at)
+  const { current } = dailyProgram(studied, course, at, 'Europe/Istanbul')
+  if (current.kind !== 'listening-practice') throw new Error('Günlük dinleme yerleştirilmedi.')
+  const source = listeningSources(course).find(({ id }) => id === current.sourceId)!
+  await page.clock.setFixedTime(new Date(at))
+  await page.goto('/')
+  await page.getByText('Önceden kaydedilmiş bir yedeğin var mı?').click()
+  await page.getByLabel('Yedek dosyası').setInputFiles({ name: 'listening.json', mimeType: 'application/json',
+    buffer: Buffer.from(exportBackup(studied)) })
+  await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
+  await page.getByRole('button', { name: 'Dinlemeyi aç', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Dinleme çalışması', exact: true })).toBeVisible()
+  return { source, studied }
+}
+
+test('daily audio gates questions, resumes partial work and shows targeted replay after a wrong answer', async ({ page }) => {
+  const { source, studied } = await openDailyListening(page)
+  const [first, second] = source.items
+  await expect(page.getByText(first.exercise.prompt, { exact: true })).toHaveCount(0)
+  await expect(page.getByText(source.transcript, { exact: true })).toHaveCount(0)
+  await page.getByLabel('Dinleme kaydı').evaluate(async (element: HTMLAudioElement) => {
+    element.playbackRate = 4
+    await element.play()
+  })
+  await expect(page.getByText(/Tamamlanan dinleme: 1/)).toBeVisible()
+  await page.getByRole('radio', { name: first.accepted[0], exact: true }).check()
+  await page.getByRole('button', { name: 'Sonraki soruya geç' }).click()
+  await expect(page.getByText(second.exercise.prompt, { exact: true })).toBeVisible()
+  await expect(page.getByText('Taslak bu cihazda kaydedildi.')).toBeVisible()
+  await page.reload()
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et' }).click()
+  await expect(page.getByText(second.exercise.prompt, { exact: true })).toBeVisible()
+  if (second.choices) await page.getByRole('radio', { name: second.choices[0], exact: true }).check()
+  else await page.getByRole('textbox').fill('9')
+  await page.getByRole('button', { name: 'Dinlemeyi değerlendir' }).click()
+  await expect(page.getByRole('heading', { name: 'Dinleme sonucu', exact: true })).toBeVisible()
+  await expect(page.getByText(second.feedback, { exact: true })).toBeVisible()
+  await expect(page.getByLabel('Onarım için kaydı yeniden dinle')).toBeVisible()
+  await expect(page.getByText(source.transcript, { exact: true })).toBeHidden()
+  const saved = await storedLearning(page)
+  expect(saved.listeningPractice).toHaveLength(1)
+  expect(saved.listeningPractice?.[0]).toMatchObject({ plays: 1, transcript: false,
+    answers: [{ outcome: 'correct' }, { outcome: 'incorrect' }] })
+  expect(saved.attempts).toEqual(studied.attempts)
+  await page.getByRole('button', { name: 'Günlük çalışmaya devam et' }).click()
+  await expect(page.getByRole('heading', { name: 'Dinleme sonucu', exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Gelişimim', exact: true }).click()
+  await page.getByRole('button', { name: 'Değerlendirme geçmişim' }).click()
+  await page.getByLabel('Kayıt türü').selectOption('listening')
+  await expect(page.getByRole('main')).toContainText('1/2 doğru · Yardımsız deneme · 1 tamamlanan dinleme')
+})
+
+test.describe('unavailable audio', () => {
+  test.use({ serviceWorkers: 'block' })
+  test('failure and quiet deferral leave listening unscored and resume next day', async ({ page }) => {
+    await page.route('**/*.mp3', (request) => request.abort())
+    const { source } = await openDailyListening(page)
+    await page.getByLabel('Dinleme kaydı').evaluate(async (element: HTMLAudioElement) => {
+      await element.play().catch(() => undefined)
+    })
+    await expect(page.getByText('Ses kaydı açılamadı.', { exact: true })).toBeVisible()
+    await expect(page.getByText(source.items[0].exercise.prompt, { exact: true })).toHaveCount(0)
+    await page.getByRole('button', { name: 'Dinlemeyi bugünlük ertele' }).click()
+    await expect(page.getByRole('heading', { name: 'Bugünkü plan', exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Kaldığın yerden devam et' })).toHaveCount(0)
+    expect((await storedLearning(page)).listeningPractice).toBeUndefined()
+    await page.clock.setFixedTime(new Date('2026-12-02T10:00:00.000Z'))
+    await page.reload()
+    await page.getByRole('button', { name: 'Kaldığın yerden devam et' }).click()
+    await expect(page.getByRole('heading', { name: 'Dinleme çalışması', exact: true })).toBeVisible()
+  })
+})
+
+
+test('VOA dialogue plays offline and its credit appears with result feedback', async ({ page, context }) => {
+  const { source } = await openDailyListening(page, 'en')
+  expect(source.recording?.credit).toBe('VOA Learning English · The Big Snow')
+  await expect(page.getByText(/İnsan sesi · Canlandırılmış diyalog/)).toBeVisible()
+  await expect(page.getByRole('link', { name: /The Big Snow/ })).toHaveCount(0)
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await context.setOffline(true)
+  await page.reload()
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et' }).click()
+  await page.getByLabel('Dinleme kaydı').evaluate(async (element: HTMLAudioElement) => {
+    element.playbackRate = 4
+    await element.play()
+  })
+  await expect(page.getByText(/Tamamlanan dinleme: 1/)).toBeVisible()
+  await page.getByRole('radio', { name: source.items[0].accepted[0], exact: true }).check()
+  await page.getByRole('button', { name: 'Sonraki soruya geç' }).click()
+  await page.getByRole('textbox').fill('last month')
+  await page.getByRole('button', { name: 'Dinlemeyi değerlendir' }).click()
+  await page.getByText('Transkripti göster', { exact: true }).click()
+  await expect(page.getByRole('link', { name: /The Big Snow/ })).toBeVisible()
+  const replay = page.getByLabel('Onarım için kaydı yeniden dinle')
+  await replay.evaluate((element: HTMLAudioElement) => element.load())
+  await expect.poll(() => replay.evaluate((element: HTMLAudioElement) => element.currentTime)).toBeGreaterThan(8)
+})

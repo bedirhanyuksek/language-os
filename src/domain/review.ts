@@ -8,6 +8,17 @@ export const reviewScheduleSchema = z.strictObject({
 })
 export type ReviewSchedule = z.infer<typeof reviewScheduleSchema>
 
+export function firstReviewAt(introducedAt: string) {
+  return new Date(Date.parse(introducedAt) + dayMs).toISOString()
+}
+
+/** Old untouched cards can have a same-day due date. Keep existing review outcomes and retries. */
+export function reviewDueAt(card: ReviewSchedule) {
+  if (card.lastAt || card.lastResult || card.step !== 0) return card.dueAt
+  const earliest = firstReviewAt(card.introducedAt)
+  return card.dueAt < earliest ? earliest : card.dueAt
+}
+
 const intervals = [1, 3, 7, 14, 30]
 
 export function scheduleReview(card: ReviewSchedule, result: 'again' | 'remembered', now: string, previousMisses = 0): ReviewSchedule {

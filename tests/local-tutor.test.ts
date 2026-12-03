@@ -1,3 +1,4 @@
+import { openReviewInput, openReviewRequestSchema, openReviewSnapshot } from '../src/domain/open-review'
 import { createServer } from 'node:http'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -7,6 +8,8 @@ import { expect, test, vi } from 'vitest'
 import { generateKeyPair, SignJWT, exportJWK, createLocalJWKSet } from 'jose'
 import { catalog } from '../src/content/catalog'
 import { buildTutorRequest, validateTutorResponse } from '../src/domain/tutor'
+import { writingFeedbackInput, writingFeedbackRequestSchema } from '../src/domain/writing-feedback'
+import { revisionFeedbackRequestSchema } from '../src/domain/writing-revision-feedback'
 import { initialState } from '../src/domain/state'
 import { chatGPTProvider, ChatGPTError, completedText } from '../server/chatgpt'
 import { credentialStore } from '../server/credentials'
@@ -117,6 +120,49 @@ test('loopback isolates credentials, checks usage permission, and can renew and 
       targetLanguage: 'en', explanationLanguage: 'tr', objective: lesson.objective.description, sentence: request.sentence,
     })
     expect(JSON.stringify(provider.respond.mock.calls[0][2])).not.toContain(state.profile.id)
+    const writing = writingFeedbackRequestSchema.parse({ task: 'writing_feedback', language: 'en', pilotId: 'en.writing-pilot.v1',
+      reference: '123abc', sentence: 'I cannot meet Saturday. How about Sunday at five?' })
+    const { output } = writingFeedbackInput(writing)
+    const report = { ...output, revision: 'Nedeni tek bir kısa cümlede ekle.',
+      corrections: [{ quote: 'meet Saturday', correction: 'meet on Saturday', explanation: 'Günleri on ile belirt.' }] }
+    expect((await post('suggest', { request: writing, allowPlanOrCredits: true })).status).toBe(400)
+    expect((await post('suggest', { request: { ...writing, pilotId: 'ru.writing-pilot.v1' }, confirmPlanOnly: true })).status).toBe(400)
+    expect(provider.respond).toHaveBeenCalledTimes(2)
+    provider.respond.mockResolvedValueOnce(JSON.stringify({ ...report, reference: 'deadbeef' }))
+    const writingQuery = { request: writing, confirmPlanOnly: true }
+    expect((await post('suggest', writingQuery)).status).toBe(502)
+    provider.respond.mockResolvedValueOnce(JSON.stringify(report))
+    expect(await (await post('suggest', writingQuery)).json()).toEqual({ result: report })
+    expect(provider.respond.mock.lastCall?.[2]).toMatchObject({
+      targetLanguage: 'en', taskDifficulty: 'B1', sentence: writing.sentence,
+      rubric: expect.arrayContaining([expect.objectContaining({ criterion: 'İletişim amacı' })]),
+    })
+    expect(JSON.stringify(provider.respond.mock.lastCall?.[2])).not.toContain(state.profile.id)
+    const revision = revisionFeedbackRequestSchema.parse({ task: 'writing_revision_feedback', language: 'en', pilotId: writing.pilotId,
+      reference: '68abb815-0856-4dc5-95be-862517eba186:abcd', original: writing.sentence,
+      sentence: 'I have a shift this weekend. How about Sunday after five?', firstFeedback: report })
+    const comparison = { version: 1, reference: revision.reference, focus: 'en-reason',
+      previous: [{ index: 0, status: 'resolved', quote: 'this weekend', explanation: 'Aynı zaman ilişkisi başka bir yapıyla ifade edilmiş.' }],
+      newIssues: [], purpose: 'Bir neden ve bir öneri var.', nextStep: 'Farklı bir gecikme için neden belirt.' }
+    provider.respond.mockResolvedValueOnce(JSON.stringify(comparison))
+    expect(await (await post('suggest', { request: revision, confirmPlanOnly: true })).json()).toEqual({ result: comparison })
+    expect(provider.respond.mock.lastCall?.[2]).toMatchObject({
+      original: writing.sentence, sentence: revision.sentence, firstFeedback: report,
+      taskDifficulty: 'B1', rubric: expect.arrayContaining([expect.objectContaining({ criterion: 'İletişim amacı' })]),
+    })
+    provider.respond.mockResolvedValueOnce(JSON.stringify({ ...comparison, reference: '68abb815-0856-4dc5-95be-862517eba186:dead' }))
+    expect((await post('suggest', { request: revision, confirmPlanOnly: true })).status).toBe(502)
+    const exercise = lesson.production
+    if (exercise.kind !== 'open') throw new Error('Expected open production')
+    const snapshot = openReviewSnapshot(exercise)
+    const open = openReviewRequestSchema.parse({ task: 'open_review', language: 'en', exerciseId: exercise.id,
+      revision: snapshot.revision, reference: '223abc', sentence: writing.sentence })
+    const openReport = { ...openReviewInput(open, snapshot).output, corrections: [], revision: 'İsteğini ilk cümlede belirt.' }
+    expect((await post('suggest', { request: open })).status).toBe(400)
+    expect((await post('suggest', { request: { ...open, revision: 'ffff' }, confirmPlanOnly: true })).status).toBe(400)
+    provider.respond.mockResolvedValueOnce(JSON.stringify(openReport))
+    expect(await (await post('suggest', { request: open, confirmPlanOnly: true })).json()).toEqual({ result: openReport })
+    expect(provider.respond.mock.lastCall?.[2]).toMatchObject({ exercise: exercise.prompt, sentence: open.sentence })
     const returning = await start()
     expect(returning.authorization.searchParams.get('client_id')).toBe(credential.clientId)
     expect((await finish(returning, { code: 'returning' })).status).toBe(303)

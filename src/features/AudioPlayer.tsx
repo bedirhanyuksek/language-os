@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
+import { localTtsClip, localTtsLabel } from '../content/local-tts'
 import type { ListeningActivity } from '../content/pedagogy-schema'
 
 const recordings = import.meta.glob<string>('../content/audio/*.mp3', { eager: true, import: 'default', query: '?url' })
 
-export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onUnavailable }: {
+export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUnavailable, requireFullPlayback, startAt, replaySegment }: {
   audio: ListeningActivity['audio']; text: string; label?: string
-  onEnd?: () => void; onUnavailable?: () => void
+  onEnd?: () => void; onStart?: () => void; onUnavailable?: () => void
+  requireFullPlayback?: boolean
+  startAt?: number
+  replaySegment?: number
 }) {
   const [playing, setPlaying] = useState(false)
   const [message, setMessage] = useState('')
@@ -59,11 +63,29 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onUnavailable
     setMessage('')
     setPlaying(true)
     timer.current = window.setTimeout(unavailable, 60_000)
+    onStart?.()
     window.speechSynthesis.speak(utterance)
   }
+  const local = localTtsClip(audio, text)
+  const replayAt = local ? local.segmentStarts[replaySegment ?? 0] : startAt
   if (audio.kind === 'recording') return <>
-    <audio key={recordingAttempt} controls preload="none" src={recordings[`../content${audio.src}`] ?? audio.src} onEnded={onEnd} onError={unavailable} aria-label={label} />
-    {audio.synthetic && <p><small>Sentetik ses · doğal konuşma incelemesi bekliyor</small></p>}
+    <audio key={recordingAttempt} controls preload="none" src={local?.url ?? recordings[`../content${audio.src}`] ?? audio.src}
+      onPlay={onStart} onLoadedMetadata={({ currentTarget }) => {
+        if (replayAt !== undefined && replayAt > 0 && replayAt < currentTarget.duration) currentTarget.currentTime = replayAt
+      }} onEnded={({ currentTarget: { played, duration } }) => {
+        if (requireFullPlayback) {
+          const complete = Number.isFinite(duration) && played.length === 1 &&
+            played.start(0) <= 0.15 && played.end(0) >= duration - 0.15
+          if (!complete) {
+            setMessage('Soruları açmak için kaydı başından sonuna kadar dinle.')
+            return
+          }
+          setMessage('')
+          setRecordingAttempt((attempt) => attempt + 1)
+        }
+        onEnd?.()
+      }} onError={unavailable} aria-label={label} />
+    {audio.synthetic && <p><small>{local ? `Sentetik ses · ${localTtsLabel(local.model.id)}` : 'Sentetik ses · doğal konuşma incelemesi bekliyor'}</small></p>}
     {message && <button type="button" className="secondary" onClick={() => {
       setMessage('')
       setRecordingAttempt(recordingAttempt + 1)

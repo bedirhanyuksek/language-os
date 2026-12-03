@@ -1,3 +1,5 @@
+import { beforeNaturalAlternatives } from '../content/curriculum/natural-alternatives'
+import { validOpenReview } from '../domain/open-review'
 import Dexie, { type IndexableType, type Table } from 'dexie'
 import { z } from 'zod'
 import { catalog, legacyCatalog } from '../content/catalog'
@@ -8,9 +10,13 @@ import { pedagogyExercises, receptionExercises, type Exercise } from '../content
 import { diagnosticTasks } from '../domain/diagnostic'
 import { gradeVocabularyRecall } from '../domain/pedagogy'
 import { validPlacementTrack } from '../domain/adaptive-placement'
+import { validSpeakingLink } from '../domain/spoken-episode-progress'
+import { validListeningPractice } from '../domain/listening-practice'
+import { validListeningPilot } from '../domain/listening-pilot'
+import { validWritingPilot } from '../domain/writing-pilot'
 import { assess, type AssessmentRules } from '../domain/assessment'
 import { evidenceSchema, type Language } from '../domain/model'
-import { validateSpeakingReport, type SpeakingAssessmentRepository } from '../domain/speaking'
+import { validSpeakingSession, validateSpeakingReport, type SpeakingAssessmentRepository } from '../domain/speaking'
 import { studyKey, type StudyDefinition, type StudyDraft, type StudyPatch } from '../domain/study-session'
 import { stateSchema, type LearningState } from '../domain/state'
 import { StorageAccessError } from './storage-error'
@@ -209,9 +215,11 @@ export class IndexedLearningRepository implements LearningRepository {
           ? { ...item, elapsedSeconds: Math.max(draft.elapsedSeconds, elapsedSeconds),
             ...(draft.extraDay && { extraDay: draft.extraDay }), ...(draft.extraOrigin && { extraOrigin: draft.extraOrigin }) } : item)
         : next.activity
-      const study = { sessionId: id, plays: draft.plays,
-        supports: Object.keys(draft.supports).filter((key) => key.startsWith('opened:')).map((key) => key.slice(7)) }
-      const attempts = next.attempts.map((attempt, index) => index < state.attempts.length ? attempt : { ...attempt, study })
+      const opened = Object.keys(draft.supports).filter((key) => key.startsWith('opened:')).map((key) => key.slice(7))
+      const attempts = next.attempts.map((attempt, index) => index < state.attempts.length ? attempt : {
+        ...attempt, study: { sessionId: id, plays: draft.plays, supports: opened.filter((key) =>
+          !key.startsWith('activityHint:') || key === `activityHint:${attempt.exerciseId}`) },
+      })
       const studyDrafts = (state.studyDrafts ?? []).filter((item) => item.id !== id)
       return { ...next, activity, attempts, studyDrafts }
     })
@@ -253,8 +261,14 @@ export class IndexedLearningRepository implements LearningRepository {
 }
 
 export function studyCursor(state: LearningState) {
+  const revision = state.writingPilot?.revisions?.at(-1)
   return `${state.attempts.length}:${state.reviewHistory.length}:${state.activity.length}` +
-    (state.placementTrack ? `:${state.placementTrack.samples.length}:${state.placementTrack.finishedAt ?? ''}` : '')
+    (state.placementTrack ? `:${state.placementTrack.samples.length}:${state.placementTrack.finishedAt ?? ''}` : '') +
+    (state.speakingAssessments.length ? `:speaking-${state.speakingAssessments.length}` : '') +
+    (state.listeningPractice?.length ? `:${state.listeningPractice.length}` : '') +
+    (state.listeningPilot ? `:${state.listeningPilot.pilotId}` : '') +
+    (state.writingPilot ? `:${state.writingPilot.pilotId}` : '') +
+    (revision ? `:${revision.id}:${Number(Boolean(revision.feedback))}:${state.writingPilot?.transfer?.id ?? ''}` : '')
 }
 
 function currentStudy(state: LearningState, id: string, revision: number) {
@@ -265,7 +279,7 @@ function currentStudy(state: LearningState, id: string, revision: number) {
 }
 
 export function exportBackup(state: LearningState) {
-  const schemaVersion = state.placementHistory?.length || state.placementTrack ? 5 : state.studyDrafts?.length || state.attempts.some(({ study }) => study) || state.activity.some(({ elapsedSeconds }) => elapsedSeconds !== undefined) ? 3 : 2
+  const schemaVersion = state.placementHistory?.length || state.placementTrack || state.listeningPractice?.length || state.listeningPilot || state.writingPilot || state.dayChoices ? 5 : state.studyDrafts?.length || state.attempts.some(({ study }) => study) || state.activity.some(({ elapsedSeconds }) => elapsedSeconds !== undefined) ? 3 : 2
   return JSON.stringify({ schemaVersion, state }, null, 2)
 }
 
@@ -281,6 +295,9 @@ export function parseBackup(raw: string): LearningState {
   const placementVersion = placement[0]?.contentVersion
   const placementCourse = placementVersion === 1 ? legacyCatalog[state.profile.language] : course
   if (!validPlacementTrack(state) || (state.placementHistory ?? []).some((track) => !validPlacementTrack({ ...state, placementTrack: track }))) throw new Error('Adaptif başlangıç kanıtı geçersiz.')
+  if (!validListeningPractice(state, course)) throw new Error('Dinleme çalışması kaydı geçersiz.')
+  if (!validListeningPilot(state)) throw new Error('Dinleme pilotu kaydı geçersiz.')
+  if (!validWritingPilot(state)) throw new Error('Yazma pilotu kaydı geçersiz.')
   const placementWithoutLegacyAnswers = state.placementTrack?.origin === 'new' ||
     (state.placementHistory ?? []).some(({ origin }) => origin === 'new') ||
     (course.language === 'es' && placement.length === 0)
@@ -336,8 +353,9 @@ export function parseBackup(raw: string): LearningState {
       return matchesRules('current') || matchesRules('legacy')
     }
     const previous = previousCurriculumExercises.get(attempt.exerciseId)
-    if (!definition || definition.id !== attempt.exerciseId ||
-      !(matchesEvidence(definition) || (previous && matchesEvidence(previous)))) {
+    const earlierAlternatives = beforeNaturalAlternatives(definition)
+    if (!definition || definition.id !== attempt.exerciseId || !validOpenReview(course, attempt, definition) ||
+      !(matchesEvidence(definition) || (previous && matchesEvidence(previous)) || (earlierAlternatives && matchesEvidence(earlierAlternatives)))) {
       throw new Error('Alıştırma kaydı içerik veya değerlendirme kurallarıyla eşleşmiyor.')
     }
   }
@@ -363,18 +381,24 @@ export function parseBackup(raw: string): LearningState {
     state.reviews.some(({ cardId, dueAt, introducedAt }) => !cards.has(cardId) ||
       (pool.has(cardId) && Date.parse(dueAt) - Date.parse(introducedAt) < dayMs)) ||
     state.skippedSpeaking.some((id) => !lessons.some((lesson) => lesson.id === id && lesson.speaking)) ||
-    new Set(state.speakingSessions.map(({ lessonId }) => lessonId)).size !== state.speakingSessions.length) {
+    new Set(state.speakingSessions.filter(({ taskId }) => !taskId).map(({ lessonId }) => lessonId)).size !==
+      state.speakingSessions.filter(({ taskId }) => !taskId).length) {
     throw new Error('Yedekte bilinmeyen veya yinelenen içerik var.')
   }
+  const assessed = new Set(state.speakingAssessments.map(({ report }) => report.sessionId))
+  const pendingTasks = state.speakingSessions.flatMap(({ id, taskId, reportedAt }) => taskId && !reportedAt && !assessed.has(id) ? [taskId] : [])
+  if (new Set(pendingTasks).size !== pendingTasks.length) throw new Error('Aynı konuşma görevi için birden fazla açık oturum var.')
   for (const session of state.speakingSessions) {
-    if (session.language !== course.language || !lessons.some(({ id, speaking }) => id === session.lessonId && speaking)) {
+    const lesson = lessons.find(({ id }) => id === session.lessonId)
+    if (session.language !== course.language || !lesson || !validSpeakingSession(session, lesson) || !validSpeakingLink(state, session)) {
       throw new Error('Konuşma oturumu müfredatla eşleşmiyor.')
     }
   }
-  for (const { report, attemptCountAtImport } of state.speakingAssessments) {
+  for (const { report, attemptCountAtImport, importedAt } of state.speakingAssessments) {
     const session = state.speakingSessions.find(({ id }) => id === report.sessionId)
     const lesson = lessons.find(({ id }) => id === report.lessonId)
-    if (!session || !lesson || attemptCountAtImport > state.attempts.length) {
+    if (!session || !lesson || attemptCountAtImport > state.attempts.length ||
+      (session.taskId && importedAt < (session.startedAt ?? session.createdAt))) {
       throw new Error('Raporun oturum veya deneme kaydı tutarsız.')
     }
     validateSpeakingReport(report, session, lesson)

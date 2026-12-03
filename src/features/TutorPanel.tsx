@@ -5,7 +5,7 @@ import type { Lesson } from '../content/schema'
 import type { LearningState } from '../domain/state'
 import { buildTutorRequest, validateTutorResponse, type TutorProvider, type TutorRequest, type TutorResponse } from '../domain/tutor'
 
-const usage = 'https://chatgpt.com/settings/usage'
+export const chatGPTUsageUrl = 'https://chatgpt.com/settings/usage'
 const connectionSchema = z.object({
   status: z.enum(['disconnected', 'pending', 'connected', 'plan_required', 'reauthorize']),
   models: z.array(z.object({ id: z.string(), name: z.string() })),
@@ -39,7 +39,7 @@ async function local(path: string, csrf?: string, body: object = {}, signal?: Ab
   return data
 }
 
-function useConnection(enabled = true) {
+export function useConnection(enabled = true) {
   const [connection, setConnection] = useState<Connection>()
   const [unavailable, setUnavailable] = useState(false)
   useEffect(() => {
@@ -97,7 +97,7 @@ function LocalTutorSettings() {
     {connection && <>
       <p role="status">{labels[connection.status]} {connection.notice === labels[connection.status] ? '' : connection.notice}</p>
       <p>Uygun hesaplarda AI öğretmen ChatGPT planını kullanır. Kullanım hakkını ve kredi ayarlarını ChatGPT’de yönetebilirsin.</p>
-      <p><a href={usage} target="_blank" rel="noreferrer">ChatGPT kullanımını yönet</a></p>
+      <p><a href={chatGPTUsageUrl} target="_blank" rel="noreferrer">ChatGPT kullanımını yönet</a></p>
       {connection.models.length > 0 && <p>Erişilebilir modeller: {connection.models.map(({ name }) => name).join(', ')}</p>}
       <div className="button-row">
         {connection.status !== 'pending' && <button className="secondary" disabled={busy} onClick={() => void run('connect')}>
@@ -182,7 +182,7 @@ export function InlineCoaching({ label, request, initiallyOpen = false, onDismis
     {!connection && !unavailable && <p role="status">Öğretmen bağlantısı kontrol ediliyor…</p>}
     {(unavailable || (connection && connection.status !== 'connected')) &&
       <p>Bu yardım için Ayarlar’da ChatGPT hesabını bağlayabilirsin. Yerel çalışmaya devam edebilirsin.</p>}
-    {connection?.blocked && <p>Kullanım sınırına ulaşıldı. <a href={usage} target="_blank" rel="noreferrer">Kullanımı yönet</a></p>}
+    {connection?.blocked && <p>Kullanım sınırına ulaşıldı. <a href={chatGPTUsageUrl} target="_blank" rel="noreferrer">Kullanımı yönet</a></p>}
     {connection?.status === 'connected' && !connection.blocked && !answer && <>
       <p>{request.sentence ? 'Bu yanıtın ve ders bağlamı' : request.question ? 'Sorun ve ders bağlamı' : 'Ders bağlamı'} ChatGPT’ye gönderilir. Bu tek istek plan kotanı ve hesabında açıksa ücretli kredilerini kullanabilir.</p>
       <div className="button-row">

@@ -1,16 +1,25 @@
+import { speakingTask } from '../content/assessment/speaking-practice'
+import { episodeForLesson, episodeForVoice } from '../content/assessment/spoken-episodes'
+import { episodeVoicePlan, validSpeakingLink } from './spoken-episode-progress'
+import { isEnglishB1Entry } from '../content/curriculum/route-entries'
+import { englishB2GeneralIds } from '../content/curriculum/b2-general-en'
+import { balancedDailyChoice, isReinforcement, type DailyCandidate } from './daily-selection'
+import { activityReason, freshExercise } from './context-activities'
+import { openReviewSnapshot } from './open-review'
 import { receptionExercises, type Course, type Exercise, type Lesson } from '../content/schema'
 import { canAccelerate, hasPendingDelayedReview, pedagogyPlan, phaseTasks, gradeVocabularyRecall, type ExerciseTask } from './pedagogy'
 import { bridgeLesson, isLessonEvidence, needsBridge, nextDiagnostic } from './diagnostic'
-import { placementEntry } from './adaptive-placement'
-import { assess } from './assessment'
+import { familiarPlacementItems, independent, placementEntry } from './adaptive-placement'
+import { workingLevelIndex, workingPlacement } from './working-placement'
+import { assess, independentCorrect } from './assessment'
 import { wordsPrepared } from './instruction'
 import { answerSchema, levelSchema, type Answer, type ErrorRecord, type ExerciseAttempt, type Skill, type LearningGoal, type SkillMastery, type StudyPlan, type PedagogyPhase } from './model'
 import { phaseMinutes, vocabularyCardLimit } from './study-session'
-import { dayMs, scheduleReview } from './review'
+import { dayMs, firstReviewAt, reviewDueAt, scheduleReview } from './review'
 import { reportSchema, validateSpeakingReport, pendingSpeakingCorrections, speakingFocus, speakingSuccesses, speakingWordGaps, type SpeakingReport, type SpeakingSession } from './speaking'
 import type { LearningState, StudySession } from './state'
 import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
-import { selectPoolCards, vocabularyLoad, vocabularyMinutes } from './vocabulary-load'
+import { focusedWordActivities, selectPoolCards, vocabularyLoad, vocabularyMinutes } from './vocabulary-load'
 
 type AnsweredExercise = { exercise: Exercise; conceptId: string }
 const continuationMinutes = 15
@@ -22,10 +31,11 @@ function recordAttempts(
 ): ExerciseAttempt[] {
   return tasks.map(({ exercise, conceptId }, index) => {
     const parsed = answerSchema.safeParse(answers[exercise.id])
-    if (!parsed.success) throw new Error('Devam etmek için bütün soruları yanıtla.')
+    if (!parsed.success || (exercise.kind === 'open' && typeof parsed.data !== 'string')) throw new Error('Devam etmek için bütün soruları yanıtla.')
     return { id: `${state.profile.id}.attempt.${state.attempts.length + index + 1}`, context,
       contentVersion, lessonId, exerciseId: exercise.id, conceptId, answer: parsed.data,
-      at: now, evidence: assess(exercise, parsed.data, state.profile.language) }
+      at: now, evidence: assess(exercise, parsed.data, state.profile.language),
+      ...(exercise.kind === 'open' && { openReview: openReviewSnapshot(exercise) }) }
   })
 }
 
@@ -57,7 +67,7 @@ function getConceptState(state: LearningState, lesson: Lesson, conceptId: string
   const last = attempts.at(-1)
   return {
     attempts,
-    ready: last?.evidence.outcome === 'correct' &&
+    ready: independentCorrect(last) &&
       !pendingSpeakingCorrections(state, lesson).some((item) => item.conceptId === conceptId),
   }
 }
@@ -75,18 +85,20 @@ export function masteryFor(state: LearningState, lesson: Lesson): SkillMastery {
   const speakingEvidence = state.speakingAssessments.filter(({ report }) =>
     report.lessonId === lesson.id && (report.schemaVersion === 1
       ? report.observedErrors.length > 0 || report.successfulUses.length > 0 || report.vocabularyGaps.length > 0
-      : report.observations.length > 0))
+      : report.observations.some(({ kind }) => kind !== 'insufficient_evidence')))
   const unaided = speakingEvidence.flatMap(({ report }) =>
     speakingSuccesses(report).map(({ id }) => `${report.sessionId}.${id}`))
   if (unaided.length) observations.speaking_independent = unaided.length
   if (speakingEvidence.length) observations.speaking_application = speakingEvidence.length
   const ready = lesson.concepts.every(({ id }) => getConceptState(state, lesson, id).ready)
   const transferred = !lesson.pedagogy || lesson.pedagogy.checks.every(({ conceptId }) =>
-    attempts.filter((item) => item.context === 'transfer' && item.conceptId === conceptId).at(-1)?.evidence.outcome === 'correct')
+    independentCorrect(attempts.filter((item) => item.context === 'transfer' && item.conceptId === conceptId).at(-1)))
   const delayedGrammar = lesson.pedagogy && lesson.pedagogy.checks.every(({ conceptId }) => {
     const transfer = attempts.filter((item) => item.context === 'transfer' && item.conceptId === conceptId).at(-1)
     const check = attempts.filter((item) => item.context === 'delayed' && item.conceptId === conceptId).at(-1)
-    return transfer && check?.evidence.outcome === 'correct' && attempts.indexOf(check) > attempts.indexOf(transfer)
+    return transfer && check && independentCorrect(transfer) && independentCorrect(check) &&
+      check.exerciseId !== transfer.exerciseId &&
+      Date.parse(check.at) - Date.parse(transfer.at) >= lesson.pedagogy!.reviewAfterHours * 3_600_000
   })
   if (delayedGrammar) observations.retention = (observations.retention ?? 0) + lesson.concepts.length
   const retained = ready && transferred && (lesson.pedagogy ? delayedGrammar : delayed.length === lesson.vocabulary.length)
@@ -108,7 +120,7 @@ export function lessonTasks(state: LearningState, lesson: Lesson): ExerciseTask[
     const variants = lesson.teaching
       ? concept.variants.filter(({ kind }) => !['single', 'multiple', 'matching'].includes(kind))
       : concept.variants
-    const exercise = variants.find(({ id }) => !attempts.some(({ exerciseId }) => exerciseId === id))
+    const exercise = freshExercise(variants, attempts)
     if (exercise) tasks.push({ conceptId: concept.id, exercise, label: concept.label })
     else if (lesson.teaching && attempts.at(-1)?.evidence.outcome === 'incorrect' &&
       !attempts.some(({ context }) => context === 'transfer')) {
@@ -145,13 +157,13 @@ export function finishLesson(
   const attempts = recordAttempts(state, tasks, answers, now, 'lesson', course.version, lesson.id)
   const newCards = (lesson.pedagogy ? [] : lesson.vocabulary).filter(({ id }) => !state.reviews.some(({ cardId }) => cardId === id))
   return spend({ ...state, attempts: [...state.attempts, ...attempts], reviews: [
-    ...state.reviews, ...newCards.map(({ id }) => ({ cardId: id, step: 0, dueAt: now, introducedAt: now })),
+    ...state.reviews, ...newCards.map(({ id }) => ({ cardId: id, step: 0, dueAt: firstReviewAt(now), introducedAt: now })),
   ] }, 'lesson', lesson.id, tasks.every(({ exercise }) => exercise.kind === 'open') ? 3 : lesson.minutes, now)
 }
 
 export function finishReview(state: LearningState, cardId: string, result: 'again' | 'remembered', now: string, typedAnswer?: string): LearningState {
   const card = state.reviews.find((item) => item.cardId === cardId)
-  if (!card || card.dueAt > now) throw new Error('Bu kartın tekrar zamanı değişti.')
+  if (!card || reviewDueAt(card) > now) throw new Error('Bu kartın tekrar zamanı değişti.')
   let previousMisses = 0
   if (result === 'again' && card.lastResult === 'again') {
     for (let index = state.reviewHistory.length - 1; index >= 0; index--) {
@@ -171,11 +183,12 @@ export function finishReview(state: LearningState, cardId: string, result: 'agai
 export function finishPedagogy(
   state: LearningState, course: Course, lesson: Lesson, phase: PedagogyPhase,
   answers: Record<string, Answer>, now: string, listening?: 'played' | 'unavailable', taskAt = now,
-  vocabularyCardIds?: readonly string[],
+  vocabularyCardIds?: readonly string[], options?: { deferListening?: boolean; focusedVocabulary?: boolean; adaptiveVocabulary?: boolean },
 ): LearningState {
-  if (!state.placementAt || !lesson.pedagogy || !isUnlocked(state, course, lesson)) throw new Error('Çalışma ön koşullarını tamamla.')
+  const placementReading = phase === 'reading' && canOpenPositionedReading(state, course, lesson)
+  if (!state.placementAt || !lesson.pedagogy || (!placementReading && !isUnlocked(state, course, lesson))) throw new Error('Çalışma ön koşullarını tamamla.')
   const mastery = masteryFor(state, lesson).status
-  if (mastery === 'not_assessed' && (!['transfer', 'vocabulary'].includes(phase) || !canAccelerate(state, course, lesson))) {
+  if (!placementReading && mastery === 'not_assessed' && (!['transfer', 'vocabulary'].includes(phase) || !canAccelerate(state, course, lesson))) {
     throw new Error('Önce dersin temel pratiğini tamamla.')
   }
   if (lesson.teaching && phase === 'transfer' && !canAccelerate(state, course, lesson) && mastery !== 'not_assessed' &&
@@ -184,11 +197,13 @@ export function finishPedagogy(
     throw new Error('Önce rehberli pratiği ve ilk yazını tamamla.')
   }
   if (vocabularyCardIds && phase !== 'vocabulary') throw new Error('Kelime grubu bu çalışmaya ait değil.')
-  const tasks = phaseTasks(state, lesson, phase, taskAt, vocabularyCardIds)
-  const plan = pedagogyPlan(state, course, lesson, taskAt, ['ready', 'retained'].includes(mastery))
+  const tasks = phaseTasks(state, lesson, phase, taskAt, vocabularyCardIds, options?.focusedVocabulary, options?.adaptiveVocabulary ? course : undefined)
+  const plan = pedagogyPlan(state, course, lesson, taskAt, ['ready', 'retained'].includes(mastery), undefined, options?.deferListening)
   const alternateReception = (phase === 'reading' || phase === 'listening') &&
     (plan?.phase === 'reading' || plan?.phase === 'listening')
-  if (!tasks.length || (plan?.phase !== phase && !alternateReception)) throw new Error('Çalışma planı değişti.')
+  const silentAlternative = plan?.phase === 'listening' && phase !== 'listening' &&
+    pedagogyPlan(state, course, lesson, taskAt, ['ready', 'retained'].includes(mastery), undefined, true)?.phase === phase
+  if (!tasks.length || (plan?.phase !== phase && !alternateReception && !placementReading && !silentAlternative)) throw new Error('Çalışma planı değişti.')
   if (phase === 'listening' && lesson.teaching?.audioMode === 'script-practice') {
     return spend({ ...state, skippedListening: [...state.skippedListening, lesson.id] },
       'lesson', lesson.id, phaseMinutes.listening, now)
@@ -204,7 +219,7 @@ export function finishPedagogy(
       !state.reviews.some(({ cardId }) => cardId === id))
     : []
   return spend({ ...state, attempts: [...state.attempts, ...attempts], reviews: [
-    ...state.reviews, ...newCards.map(({ id }) => ({ cardId: id, step: 0, dueAt: now, introducedAt: now })),
+    ...state.reviews, ...newCards.map(({ id }) => ({ cardId: id, step: 0, dueAt: firstReviewAt(now), introducedAt: now })),
   ] }, 'lesson', lesson.id, vocabularyCardIds ? vocabularyMinutes(vocabularyCardIds.length) : phaseMinutes[phase], now)
 }
 
@@ -215,46 +230,62 @@ export function finishTypedReview(state: LearningState, course: Course, cardId: 
   return finishReview(state, cardId, gradeVocabularyRecall(exercise, answer, course.language), now, answer.trim())
 }
 
-export function poolVocabularyTasks(course: Course, cardIds: readonly string[]): ExerciseTask[] {
+export function poolVocabularyTasks(course: Course, cardIds: readonly string[], focused = false,
+  adaptive?: { state: LearningState; at: string }): ExerciseTask[] {
   const pool = vocabularyPool(course)
   if (!cardIds.length || cardIds.length > vocabularyCardLimit ||
       new Set(cardIds).size !== cardIds.length || cardIds.some((id) => !pool.has(id))) return []
-  return cardIds.flatMap((conceptId) => {
+  return cardIds.flatMap((conceptId, index) => {
     const { recognize, recall, use } = pool.get(conceptId)!.learning
-    return [
-      { conceptId, exercise: recognize, label: 'Anlamı tanı' },
-      { conceptId, exercise: recall, label: 'İfadeyi yazılı hatırla' },
-      { conceptId, exercise: use, label: 'Yeni durumda kendi cümleni kur' },
-    ]
+    const recognition = { conceptId, exercise: recognize, label: 'Anlamı bağlamdan çıkar' }
+    const retrieval = { conceptId, exercise: recall, label: 'İfadeyi yazılı hatırla' }
+    const production = { conceptId, exercise: use, label: 'Yeni durumda kendi cümleni kur' }
+    if (!focused) return [{ ...recognition, label: 'Anlamı tanı' }, retrieval, production]
+    const baseline = index % 3 === 0 ? ['recognize'] as const : index % 3 === 1 ? ['recall'] as const : ['recognize', 'recall'] as const
+    const kinds = adaptive ? focusedWordActivities(adaptive.state, course, conceptId, adaptive.at, [...baseline], true) : baseline
+    const choices = { recognize: recognition, recall: retrieval, use: production }
+    return kinds.map((kind) => choices[kind])
   })
 }
 
 export function poolVocabularyPlan(state: LearningState, course: Course, now: string, timeZone: string,
   reserved = 0, requested?: readonly string[], extra: boolean | number = false): Extract<StudyPlan, { kind: 'vocabulary' }> | undefined {
-  if (!state.placementAt || !vocabularyPool(course).size || state.reviews.some(({ dueAt }) => dueAt <= now)) return
+  if (!state.placementAt || !vocabularyPool(course).size || state.reviews.some((card) => reviewDueAt(card) <= now)) return
   const weekday = new Intl.DateTimeFormat('en-US', { timeZone, weekday: 'short' }).format(new Date(now))
   if (!extra && !state.profile.days.includes(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(weekday))) return
   const remaining = (typeof extra === 'number' ? extra : extra ? continuationMinutes :
     state.profile.minutes - dailyStudyProgress(state, now, timeZone).targetUsed) - reserved
   if (remaining < vocabularyMinutes(1)) return
-  const cardIds = selectPoolCards(state, course, now, vocabularyLoad(state, course, now, timeZone, remaining, Boolean(extra)), requested)
+  const load = vocabularyLoad(state, course, now, timeZone, remaining, Boolean(extra))
+  const pool = vocabularyPool(course)
+  const dayFormat = new Intl.DateTimeFormat('sv-SE', { timeZone, dateStyle: 'short' })
+  const today = dayFormat.format(new Date(now))
+  const introducedCards = new Set(state.attempts.filter(({ at, conceptId, context }) => context === 'vocabulary' && pool.has(conceptId) &&
+    at <= now && dayFormat.format(new Date(at)) === today).map(({ conceptId }) => conceptId))
+  const budget = Math.max(state.profile.minutes, typeof extra === 'number' ? extra : 0)
+  const cap = Math.max(1, Math.min(14, Math.floor((budget - 2) / 4)))
+  const allowance = Math.max(0, cap - introducedCards.size)
+  const cardIds = selectPoolCards(state, course, now, { ...load, availableNew: Math.min(load.availableNew, allowance) }, requested)
   if (!cardIds.length || requested && cardIds.length !== requested.length) return
   return { kind: 'vocabulary', cardIds, minutes: vocabularyMinutes(cardIds.length),
-    reason: 'Seviyene ve çalışma önceliklerine uygun ifadeleri tanı, hatırla ve yeni bir cümlede kullan.' }
+    reason: 'İfadeleri bağlamda keşfet veya hatırlamayı dene. İlk bağımsız tekrar en az 24 saat sonra açılır.' }
 }
 
 export function finishPoolVocabulary(state: LearningState, course: Course, cardIds: readonly string[],
-  answers: Record<string, Answer>, now: string, timeZone: string, extraDay?: string, extraBudget?: number): LearningState {
-  const plan = poolVocabularyPlan(state, course, now, timeZone, 0, cardIds, extraBudget ?? Boolean(extraDay))
-  const tasks = poolVocabularyTasks(course, cardIds)
-  if (!plan || !tasks.length || Object.keys(answers).length !== tasks.length) {
+  answers: Record<string, Answer>, now: string, timeZone: string, extraDay?: string, extraBudget?: number,
+  options?: { focused?: boolean; opened?: boolean; adaptiveAt?: string }): LearningState {
+  const available = options?.opened
+    ? state.placementAt && state.profile.language === course.language && !state.reviews.some(({ cardId }) => cardIds.includes(cardId))
+    : poolVocabularyPlan(state, course, now, timeZone, 0, cardIds, extraBudget ?? Boolean(extraDay))
+  const tasks = poolVocabularyTasks(course, cardIds, options?.focused, options?.adaptiveAt ? { state, at: options.adaptiveAt } : undefined)
+  if (!available || !tasks.length || Object.keys(answers).length !== tasks.length) {
     throw new Error('Kelime grubu veya bugünkü çalışma bütçesi değişti.')
   }
   const attempts = recordAttempts(state, tasks, answers, now, 'vocabulary', course.version)
-  const dueAt = new Date(Date.parse(now) + dayMs).toISOString()
+  const dueAt = firstReviewAt(now)
   return spend({ ...state, attempts: [...state.attempts, ...attempts],
     reviews: [...state.reviews, ...cardIds.map((cardId) => ({ cardId, step: 0, dueAt, introducedAt: now }))],
-  }, 'vocabulary', cardIds[0], plan.minutes, now, extraDay)
+  }, 'vocabulary', cardIds[0], vocabularyMinutes(cardIds.length), now, extraDay)
 }
 
 export function recurringErrors(state: LearningState, lesson: Lesson): ErrorRecord[] {
@@ -267,19 +298,43 @@ export function recurringErrors(state: LearningState, lesson: Lesson): ErrorReco
 }
 
 export function beginSpeaking(state: LearningState, lesson: Lesson, now: string, sessionId: string, extraDay?: string,
-  extraOrigin?: SpeakingSession['extraOrigin']): LearningState {
-  if (!lesson.speaking || !wordsPrepared(state, lesson) || !state.attempts.some((attempt) => attempt.lessonId === lesson.id)) {
+  extraOrigin?: SpeakingSession['extraOrigin'], taskId?: string, listeningResultId?: string): LearningState {
+  const task = speakingTask(taskId)
+  const episode = episodeForVoice(taskId)
+  if (episode || listeningResultId) {
+    const result = state.listeningPractice?.find(({ id }) => id === listeningResultId)
+    if (!result || episodeVoicePlan(state, result, now)?.taskId !== taskId || episode?.lessonId !== lesson.id) {
+      throw new Error('Bu konuşma için önce bağlı dinleme veya önceki konuşma raporunu tamamla.')
+    }
+  }
+  const ready = taskId ? Boolean(state.placementAt && task?.lessonId === lesson.id &&
+    lesson.id.startsWith(`${state.profile.language}.`)) :
+    Boolean(lesson.speaking && wordsPrepared(state, lesson) && state.attempts.some((attempt) => attempt.lessonId === lesson.id))
+  if (!ready) {
     throw new Error('Konuşma görevini açmak için önce dersi tamamla.')
   }
-  const existing = state.speakingSessions.find((session) => session.lessonId === lesson.id)
-  if (existing) return extraDay && !existing.extraDay
+  const existing = state.speakingSessions.find((session) => session.lessonId === lesson.id && session.taskId === taskId && session.listeningResultId === listeningResultId &&
+    (!taskId || (!session.reportedAt && !state.speakingAssessments.some(({ report }) => report.sessionId === session.id))))
+  if (existing) return !episode && extraDay && !existing.extraDay
     ? { ...state, speakingSessions: state.speakingSessions.map((session) => session === existing ? { ...session, extraDay, extraOrigin } : session) }
     : state
   const session: SpeakingSession = {
     id: sessionId, lessonId: lesson.id, language: state.profile.language, target: state.profile.target, createdAt: now,
+    ...(taskId && { taskId }), ...(listeningResultId && { listeningResultId }),
     ...(extraDay && { extraDay }), ...(extraOrigin && { extraOrigin }),
   }
   return { ...state, speakingSessions: [...state.speakingSessions, session] }
+}
+
+export function markSpeakingSession(state: LearningState, sessionId: string, status: 'started' | 'reported', now: string): LearningState {
+  const session = state.speakingSessions.find(({ id }) => id === sessionId)
+  const task = speakingTask(session?.taskId)
+  if (!session || !task || now < (session.startedAt ?? session.createdAt)) throw new Error('Konuşma oturumu bulunamadı.')
+  if (status === 'started' ? session.startedAt : session.reportedAt) return state
+  const next = { ...state, speakingSessions: state.speakingSessions.map((entry) => entry === session
+    ? { ...entry, startedAt: entry.startedAt ?? now, ...(status === 'reported' && { reportedAt: now }) } : entry) }
+  return status === 'reported' && !state.activity.some(({ kind, itemId }) => kind === 'speaking' && itemId === session.id)
+    ? spend(next, 'speaking', session.id, task.minutes, now, session.extraDay, session.extraOrigin) : next
 }
 
 export function importReport(state: LearningState, lesson: Lesson, candidate: SpeakingReport, now: string): LearningState {
@@ -290,22 +345,107 @@ export function importReport(state: LearningState, lesson: Lesson, candidate: Sp
   const session = state.speakingSessions.find(({ id }) => id === report.sessionId)
   if (!session) throw new Error('Konuşma oturumu bulunamadı.')
   validateSpeakingReport(report, session, lesson)
+  if (!validSpeakingLink(state, session)) throw new Error('Konuşmanın dinleme bağlantısı geçersiz.')
+  if (session.taskId && now < (session.startedAt ?? session.createdAt)) throw new Error('Konuşma raporunun tarihi oturumdan önce olamaz.')
   const gaps = new Set(speakingWordGaps(report))
   const newCards = lesson.vocabulary.filter(({ id }) => gaps.has(id) && !state.reviews.some(({ cardId }) => cardId === id))
-  return spend({ ...state,
+  const next: LearningState = { ...state,
     speakingAssessments: [...state.speakingAssessments, { report, importedAt: now, attemptCountAtImport: state.attempts.length, source: 'external_report' }],
     reviews: [
       ...state.reviews.map((card) => gaps.has(card.cardId)
         ? { cardId: card.cardId, introducedAt: card.introducedAt, dueAt: now, step: 0 }
         : card),
-      ...newCards.map(({ id }) => ({ cardId: id, introducedAt: now, dueAt: now, step: 0 })),
+      ...newCards.map(({ id }) => ({ cardId: id, introducedAt: now, dueAt: firstReviewAt(now), step: 0 })),
     ],
-  }, 'speaking', session.id, 5, now, session.extraDay, session.extraOrigin)
+  }
+  if (!session.taskId) return spend(next, 'speaking', session.id, 5, now, session.extraDay, session.extraOrigin)
+  const completed = report.schemaVersion === 2 && report.completionStatus === 'completed' &&
+    report.observations.some(({ kind }) => kind !== 'insufficient_evidence')
+  return completed ? markSpeakingSession(next, session.id, 'reported', now) : next
 }
 
-export function isUnlocked(state: LearningState, course: Course, lesson: Lesson): boolean {
+const tierLessons = {
+  en: ['en.identity', 'en.rebook', 'en.experience', 'en.uncertainty', 'en.evidence'],
+  ru: ['ru.cyrillic', 'ru.weekend', 'ru.service', 'ru.handover'],
+  es: [],
+}
+
+function hasAdvancedStart(position: ReturnType<typeof workingPlacement>, tier: number) {
+  return position.skills.filter(({ band, skill }) => band && ['grammar', 'reading', 'vocabulary'].includes(skill) &&
+    workingLevelIndex(band) >= tier).length >= 2
+}
+
+export function positionedEntry(state: LearningState, course: Course, position = workingPlacement(state)) {
   const entry = placementEntry(state)
-  if (entry?.guidedEntry && entry.id === lesson.id) return true
+  if (!position.track || course.language === 'es') return entry
+  if (entry && !position.hasNewEvidence && position.track.origin === 'existing') return entry
+  let tier = Math.min(workingLevelIndex(position.level), workingLevelIndex(state.profile.target))
+  while (tier >= 3 && !hasAdvancedStart(position, tier)) tier--
+  if (tier === 0 && entry?.id === 'ru.cyrillic') return entry
+  const priorityGap = position.gaps.find((item) => {
+    const lesson = course.unit.lessons.find(({ id }) => id === item.lesson)
+    const itemTier = lesson && workingLevelIndex(lesson.objective.level)
+    return item.skill === 'grammar' && itemTier === tier && workingLevelIndex(item.band) === tier
+  })
+  if (priorityGap) return { id: priorityGap.lesson, guidedEntry: true,
+    reason: `Tarama “${priorityGap.focus}” konusunda rehberli çalışmanın yararlı olacağını gösterdi.` }
+  const socialStart = course.language === 'en' && tier === 2 && state.profile.goals.includes('general') &&
+    !state.profile.goals.includes('professional') &&
+    state.profile.prioritySkills?.some((skill) => skill === 'speaking' || skill === 'listening')
+  const generalB2Start = course.language === 'en' && tier === 3 && state.profile.goals.includes('general') &&
+    !state.profile.goals.includes('professional') && course.unit.lessons.some(({ id }) => id === 'en.weekend-compromise')
+  const id = generalB2Start ? 'en.weekend-compromise' : socialStart ? 'en.story' : tierLessons[course.language][tier]
+  if (position.source === 'supported' && entry?.id === id) return entry
+  if (!id || (tier === 0 && entry)) return entry
+  return { id, guidedEntry: true, reason: position.reason }
+}
+
+function readingCheckLesson(state: LearningState, course: Course, position = workingPlacement(state)) {
+  if (!position.track || course.language === 'es') return
+  const band = position.skills.find(({ skill }) => skill === 'reading')?.band
+  if (!band || workingLevelIndex(band) <= workingLevelIndex(position.level) ||
+    workingLevelIndex(band) > workingLevelIndex(state.profile.target)) return
+  return course.unit.lessons.find(({ id, pedagogy }) => id === tierLessons[course.language][workingLevelIndex(band)] && pedagogy)
+}
+
+export function positionedReading(state: LearningState, course: Course, now: string): Extract<StudyPlan, { kind: 'pedagogy' }> | undefined {
+  const lesson = readingCheckLesson(state, course)
+  if (!lesson || !phaseTasks(state, lesson, 'reading', now).length) return
+  return { kind: 'pedagogy', phase: 'reading', lessonId: lesson.id, minutes: phaseMinutes.reading,
+    reason: 'Okuma örneklerin daha ileri bir metni destekliyor. Kısa bir yeni metinle doğrula.' }
+}
+
+export function canOpenPositionedReading(state: LearningState, course: Course, lesson: Lesson) {
+  return readingCheckLesson(state, course)?.id === lesson.id || state.studyDrafts?.some(({ task }) =>
+    task.kind === 'pedagogy' && task.phase === 'reading' && task.lessonId === lesson.id) === true
+}
+
+function hasPositionedLessonProgress(state: LearningState, lesson: Lesson) {
+  return state.profile.language !== 'es' && state.placementTrack?.policy === 'adaptive-v2' &&
+    state.attempts.some(({ lessonId, context }) => lessonId === lesson.id && (context === 'lesson' || context === 'transfer'))
+}
+
+export function isUnlocked(state: LearningState, course: Course, lesson: Lesson, entry = positionedEntry(state, course)): boolean {
+  if (entry?.guidedEntry && entry.id === lesson.id || hasPositionedLessonProgress(state, lesson)) return true
+  if (englishB2GeneralIds.has(lesson.id)) {
+    const position = workingPlacement(state)
+    if (workingLevelIndex(position.level) < 3 || !hasAdvancedStart(position, 3)) return false
+  }
+  if (course.language === 'en' && isEnglishB1Entry(lesson.id)) {
+    const position = workingPlacement(state)
+    if (workingLevelIndex(position.level) < 2 ||
+      (position.track && position.skills.every(({ band }) => !band || workingLevelIndex(band) < 2))) return false
+  }
+  if (lesson.id === 'en.report' && state.placementTrack?.policy === 'adaptive-v2') {
+    const position = workingPlacement(state)
+    const prior = course.unit.lessons.find(({ id }) => id === 'en.uncertainty')
+    const track = position.track
+    const chronology = track && !familiarPlacementItems(state, track).has('en.assess.adv.g3') &&
+      track.samples.some((sample) => sample.itemId === 'en.assess.adv.g3' && independent(sample) &&
+        sample.result === 'correct' && (track.origin !== 'new' || sample.timing === 'before_teaching'))
+    if (chronology && prior && hasAdvancedStart(position, 3) &&
+      ['ready', 'retained'].includes(masteryFor(state, prior).status)) return true
+  }
   return lesson.prerequisites.every((prerequisite) => {
     const source = course.unit.lessons.find(({ objective }) => objective.id === prerequisite)
     return source && ['ready', 'retained'].includes(masteryFor(state, source).status) && wordsPrepared(state, source)
@@ -313,7 +453,7 @@ export function isUnlocked(state: LearningState, course: Course, lesson: Lesson)
 }
 
 export function dueCards(state: LearningState, now: string): string[] {
-  return state.reviews.filter(({ dueAt }) => dueAt <= now).sort((a, b) => a.dueAt.localeCompare(b.dueAt))
+  return state.reviews.filter((card) => reviewDueAt(card) <= now).sort((a, b) => reviewDueAt(a).localeCompare(reviewDueAt(b)))
     .map(({ cardId }) => cardId)
 }
 
@@ -331,22 +471,25 @@ export function dailyStudyProgress(state: LearningState, now: string, timeZone: 
     return date.getTime() <= timestamp && formatter.format(date) === day
   })
   let targetMinutes = 0
-  let targetElapsedSeconds = 0
+  let targetElapsedSeconds: number | undefined
+  let extraElapsedSeconds: number | undefined
   let extraMinutes = 0
   let elapsedSeconds: number | undefined
   for (const item of activity) {
-    if (item.extraDay) extraMinutes += item.minutes
+    if (item.extraDay) {
+      extraMinutes += item.minutes
+      if (item.elapsedSeconds !== undefined) extraElapsedSeconds = (extraElapsedSeconds ?? 0) + item.elapsedSeconds
+    }
     else {
       targetMinutes += item.minutes
-      targetElapsedSeconds += item.elapsedSeconds ?? 0
+      if (item.elapsedSeconds !== undefined) targetElapsedSeconds = (targetElapsedSeconds ?? 0) + item.elapsedSeconds
     }
     if (item.elapsedSeconds !== undefined) elapsedSeconds = (elapsedSeconds ?? 0) + item.elapsedSeconds
   }
   const continued = state.activity.some(({ extraDay, extraOrigin, at }) => !extraOrigin && extraDay === day && Date.parse(at) <= timestamp) ||
     (state.studyDrafts ?? []).some(({ extraDay, extraOrigin, openedAt }) => !extraOrigin && extraDay === day && Date.parse(openedAt) <= timestamp) ||
     state.speakingSessions.some(({ extraDay, extraOrigin, createdAt }) => !extraOrigin && extraDay === day && Date.parse(createdAt) <= timestamp)
-  const targetUsed = Math.max(targetMinutes, Math.floor(targetElapsedSeconds / 60))
-  return { day, activity, targetMinutes, targetUsed, extraMinutes, elapsedSeconds, continued }
+  return { day, activity, targetMinutes, targetUsed: targetMinutes, targetElapsedSeconds, extraMinutes, extraElapsedSeconds, elapsedSeconds, continued }
 }
 
 export function needsEnglishStarter(state: LearningState) {
@@ -357,15 +500,16 @@ export function needsEnglishStarter(state: LearningState) {
     state.attempts.some(({ lessonId, context }) => lessonId === 'en.identity' && context === 'lesson')
 }
 
-export function routeLessons(state: LearningState, course: Course) {
+export function routeLessons(state: LearningState, course: Course, entry = positionedEntry(state, course)) {
   const targetIndex = levelSchema.options.indexOf(state.profile.target)
-  const entry = placementEntry(state)
   const bridge = bridgeLesson(course)
   const includeBridge = bridge && needsBridge(course, state, bridge)
   const skipStarter = course.language === 'en' && !needsEnglishStarter(state)
   const excludedObjectives = new Set<string>()
   return course.unit.lessons.filter((lesson) => {
-    if (entry?.guidedEntry && lesson.id === entry.id) return levelSchema.options.indexOf(lesson.objective.level) <= targetIndex
+    if (entry?.guidedEntry && lesson.id === entry.id || hasPositionedLessonProgress(state, lesson)) {
+      return levelSchema.options.indexOf(lesson.objective.level) <= targetIndex
+    }
     // The catalog orders prerequisites before their dependents.
     if ((lesson === bridge && !includeBridge) || (skipStarter && lesson.objective.level === 'A1') ||
       lesson.prerequisites.some((id) => excludedObjectives.has(id))) {
@@ -376,7 +520,8 @@ export function routeLessons(state: LearningState, course: Course) {
   })
 }
 
-export function rankEligibleLessons(lessons: Lesson[], prioritySkills: Skill[], goals: LearningGoal[], misses: (lesson: Lesson) => number) {
+export function rankEligibleLessons(lessons: Lesson[], prioritySkills: Skill[], goals: LearningGoal[], misses: (lesson: Lesson) => number,
+  recentContext: (lesson: Lesson) => number = () => 0) {
   const priorityWeight = (lesson: Lesson) => {
     if (!prioritySkills.length) return 0
     const skills = new Set(lesson.concepts.flatMap(({ variants }) => variants.map(({ skill }) => skill)))
@@ -390,26 +535,29 @@ export function rankEligibleLessons(lessons: Lesson[], prioritySkills: Skill[], 
     return rank === -1 ? prioritySkills.length : rank
   }
   const goalWeight = (lesson: Lesson) => lesson.goals.filter((goal) => goals.includes(goal)).length
-  return [...lessons].sort((a, b) => misses(b) - misses(a) || goalWeight(b) - goalWeight(a) || priorityWeight(a) - priorityWeight(b))
+  return [...lessons].sort((a, b) => misses(b) - misses(a) || recentContext(a) - recentContext(b) ||
+    goalWeight(b) - goalWeight(a) || priorityWeight(a) - priorityWeight(b))
 }
 
 type RouteStudyPlan = Exclude<StudyPlan, { kind: 'vocabulary' }>
 
 export function studyRouteAccess(state: LearningState, course: Course) {
-  const eligible = routeLessons(state, course)
-  const entry = placementEntry(state)
+  const position = workingPlacement(state)
+  const entry = positionedEntry(state, course, position)
+  const eligible = routeLessons(state, course, entry)
   const starter = eligible.find(({ id }) => id === 'en.identity')
   const starterPending = starter && !['ready', 'retained'].includes(masteryFor(state, starter).status)
   const bridge = bridgeLesson(course)
   const bridgePending = bridge && eligible.includes(bridge) &&
     !['ready', 'retained'].includes(masteryFor(state, bridge).status)
-  const unlocked = eligible.filter((lesson) => isUnlocked(state, course, lesson) &&
-    (entry?.guidedEntry && lesson.id === entry.id || (starterPending ? lesson === starter :
+  const unlocked = eligible.filter((lesson) => isUnlocked(state, course, lesson, entry) &&
+    (entry?.guidedEntry && lesson.id === entry.id || hasPositionedLessonProgress(state, lesson) || (starterPending ? lesson === starter :
       !bridgePending || lesson === bridge || (course.language === 'en' && lesson.objective.level === 'A1'))))
-  return { eligible, unlocked, bridge, entryBlocker: starterPending ? starter : bridgePending ? bridge : undefined }
+  return { eligible, unlocked, bridge, entry, position, entryBlocker: starterPending ? starter : bridgePending ? bridge : undefined }
 }
 
-type ExtraStudyOptions = { minutes: number; lessonId?: string; reviewOnly?: true; access?: ReturnType<typeof studyRouteAccess> }
+type ExtraStudyOptions = { minutes: number; lessonId?: string; reviewOnly?: true; repairOnly?: true; newLessonOnly?: true
+  access?: ReturnType<typeof studyRouteAccess> }
 
 export function dailyPlan(state: LearningState, course: Course, now: string, timeZone: string, includeReviews = true,
   extra: boolean | ExtraStudyOptions = false): RouteStudyPlan {
@@ -420,7 +568,10 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     return { kind: 'rest', reason: 'Bugün çalışma takviminde dinlenme günü. İlerlemen sıradaki çalışma gününe taşınır.' }
   }
   const selection = typeof extra === 'object' ? extra : undefined
-  const available = selection?.minutes ?? (extra ? continuationMinutes : state.profile.minutes - dailyStudyProgress(state, now, timeZone).targetUsed)
+  const { day, targetUsed } = dailyStudyProgress(state, now, timeZone)
+  const deferred = state.dayChoices?.day === day ? state.dayChoices.deferred ?? [] : []
+  const deferListening = deferred.includes('listening')
+  const available = selection?.minutes ?? (extra ? continuationMinutes : state.profile.minutes - targetUsed)
   const load = vocabularyLoad(state, course, now, timeZone, available, Boolean(extra))
   let deferredByTime = false
   const fits = (plan: RouteStudyPlan | undefined) => {
@@ -432,8 +583,8 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
   }
   let deferredVocabulary = false
   const planPedagogy = (lesson: Lesson, ready: boolean) => {
-    const plan = pedagogyPlan(state, course, lesson, now, ready, load)
-    if (!plan && load.availableNew === 0 && pedagogyPlan(state, course, lesson, now, ready)?.phase === 'vocabulary') {
+    const plan = pedagogyPlan(state, course, lesson, now, ready, load, deferListening)
+    if (!plan && load.availableNew === 0 && pedagogyPlan(state, course, lesson, now, ready, undefined, deferListening)?.phase === 'vocabulary') {
       deferredVocabulary = true
     }
     return plan
@@ -444,6 +595,13 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
   const eligible = selection ? access.eligible.filter(selectedLesson) : access.eligible
   const unlocked = selection ? access.unlocked.filter(selectedLesson) : access.unlocked
   let task: RouteStudyPlan | undefined
+  const balanced = !selection?.lessonId && !selection?.reviewOnly &&
+    (Boolean(selection?.repairOnly) || Boolean(access.position.track && course.language !== 'es'))
+  const candidates: DailyCandidate[] = []
+  function queue(plan: RouteStudyPlan, lesson: Lesson) {
+    if (!('minutes' in plan) || plan.kind === 'review') return
+    candidates.push({ plan, lesson })
+  }
   const developingLessons = unlocked.filter((lesson) => masteryFor(state, lesson).status === 'developing')
   const pausedToday = (lesson: Lesson) => lesson.concepts.some(({ id }) => {
     const recent = state.attempts.filter(({ at, conceptId, context }) => conceptId === id &&
@@ -452,7 +610,7 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
   })
   let assessmentGap: Lesson | undefined
   let guidedRetry: RouteStudyPlan | undefined
-  for (const developing of developingLessons) {
+  for (const developing of selection?.newLessonOnly ? [] : developingLessons) {
     const vocabularyWasDeferred = deferredVocabulary
     const tasks = lessonTasks(state, developing)
     const onlyProduction = tasks.length === 1 && tasks[0].exercise.kind === 'open'
@@ -465,9 +623,11 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     if (!task && tasks.length) {
       const repeated = !onlyProduction && tasks.every(({ exercise }) => state.attempts.some(({ context, lessonId, exerciseId }) =>
         context === 'lesson' && lessonId === developing.id && exerciseId === exercise.id))
+      const activity = activityReason(tasks.map(({ exercise }) => exercise))
       const practice: RouteStudyPlan = { kind: 'practice', lessonId: developing.id, minutes: onlyProduction ? 3 : developing.minutes,
         reason: onlyProduction ? 'Rehberli pratiği tamamladın. Şimdi öğrendiğin yapıyla kendi mesajını yaz.'
           : repeated ? 'Bu yapı için öğrenme desteği gerekiyor. Açıklamayı incele ve rehberli örneği yeniden dene.'
+            : activity ? `Önceki denemenden sonra yeni bağlamda çalış. ${activity}.`
             : `Önceki yanıtın için açıklamalı prova ve yeni soru. Çalışılacak konular ${tasks.map(({ label }) => label).join(', ')}.` }
       if (repeated) {
         if (!pausedToday(developing)) guidedRetry ??= fits(practice)
@@ -477,7 +637,8 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     }
     if (task && !pausedToday(developing)) {
       task = fits(task)
-      if (task) break
+      if (task && !balanced) break
+      if (task) { queue(task, developing); task = undefined }
       continue
     }
     if (!task && !vocabularyWasDeferred && !deferredVocabulary) assessmentGap ??= developing
@@ -487,13 +648,13 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     const priorities = state.profile.prioritySkills ?? []
     const receptionPriority = (lesson: Lesson) => {
       if (!lesson.pedagogy) return priorities.length + 1
-      const plan = pedagogyPlan(state, course, lesson, now, true, load)
+      const plan = pedagogyPlan(state, course, lesson, now, true, load, deferListening)
       const phase = plan?.phase
       return (phase === 'reading' || phase === 'listening') && priorities.includes(phase) ? priorities.indexOf(phase) : priorities.length + 1
     }
     const readyLessons = priorities.some((skill) => skill === 'reading' || skill === 'listening')
       ? [...unlocked].sort((a, b) => receptionPriority(a) - receptionPriority(b)) : unlocked
-    for (const lesson of readyLessons) {
+    for (const lesson of selection?.newLessonOnly ? [] : readyLessons) {
       const mastery = masteryFor(state, lesson).status
       if (mastery !== 'ready' && mastery !== 'retained') continue
       if (lesson.pedagogy && !wordsPrepared(state, lesson)) {
@@ -501,35 +662,52 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
       } else if (lesson.pedagogy && !state.attempts.some(({ exerciseId }) => exerciseId === lesson.production.id)) {
         task = { kind: 'practice', lessonId: lesson.id, minutes: 3, reason: 'Yeni bağlamı çözdün. Şimdi kendi cümleni kur ve örnek ölçütlerle karşılaştır.' }
       } else if (lesson.pedagogy) task = planPedagogy(lesson, true)
-      if (!task && lesson.speaking && !state.skippedSpeaking.includes(lesson.id) &&
+      if (!task && !deferred.includes('speaking') && lesson.speaking && !episodeForLesson(lesson.id) && !state.skippedSpeaking.includes(lesson.id) &&
         !state.speakingAssessments.some(({ report }) => report.lessonId === lesson.id)) {
         task = { kind: 'speaking', lessonId: lesson.id, minutes: 5,
           reason: `${state.speakingAssessments.length ? '' : 'Henüz konuşma raporun yok. '} ${speakingFocus(state, lesson).reason}`.trim() }
       }
       task = fits(task)
-      if (task) break
+      if (task && !balanced) break
+      if (task) { queue(task, lesson); task = undefined }
     }
   }
-  if (!task) {
-    const misses = (lesson: Lesson) => state.attempts.filter((attempt) =>
+  if (!task && !selection?.repairOnly) {
+    const misses = (lesson: Lesson) => access.position.gaps.filter(({ lesson: id }) => id === lesson.id).length + state.attempts.filter((attempt) =>
       (attempt.context === 'placement' || attempt.context === 'diagnostic') &&
       attempt.conceptId === lesson.objective.id && attempt.evidence.outcome === 'incorrect').length
-    const entry = placementEntry(state)
+    const entry = access.entry
+    const completedLessons = [...new Set(state.activity.slice().reverse().filter(({ kind }) => kind === 'lesson').map(({ itemId }) => itemId))].slice(0, 4)
+    const contexts = completedLessons.map((id) => course.unit.lessons.find((lesson) => lesson.id === id)?.speaking?.context)
+    const repeatedContext = (lesson: Lesson) => contexts.filter((context) => context && context === lesson.speaking?.context).length >= 2 ? 1 : 0
     const choices = rankEligibleLessons(unlocked.filter((lesson) => masteryFor(state, lesson).status === 'not_assessed'),
-      state.profile.prioritySkills ?? [], state.profile.goals, misses)
+      state.profile.prioritySkills ?? [], state.profile.goals, misses, repeatedContext)
     const hasCourseProgress = state.attempts.some(({ context }) => context === 'lesson' || context === 'transfer')
     const completedRescreen = state.placementTrack?.origin === 'existing' && Boolean(state.placementTrack.completedAt)
     const entryChoice = choices.find(({ id }) => id === entry?.id && (!hasCourseProgress || completedRescreen) &&
       !state.attempts.some(({ lessonId, context }) => lessonId === id && (context === 'lesson' || context === 'transfer')))
-    for (const next of entryChoice ? [entryChoice, ...choices.filter((lesson) => lesson !== entryChoice)] : choices) {
+    if (!entryChoice && !selection?.lessonId && !selection?.reviewOnly && !selection?.newLessonOnly) {
+      task = fits(positionedReading(state, course, now))
+      if (balanced && task?.kind === 'pedagogy') {
+        const { lessonId } = task
+        const owner = course.unit.lessons.find(({ id }) => id === lessonId)
+        if (owner) queue(task, owner)
+        task = undefined
+      }
+    }
+    for (const next of task ? [] : entryChoice ? [entryChoice, ...choices.filter((lesson) => lesson !== entryChoice)] : choices) {
       task = fits(canAccelerate(state, course, next) ? planPedagogy(next, false) :
         { kind: 'lesson', lessonId: next.id, minutes: next.minutes,
-          reason: next.id === entry?.id ? entry.reason : next === bridge ? 'Tarama, kısa bir temel çalışmanın sonraki görevleri kolaylaştırabileceğini gösterdi.' : misses(next) ? 'Başlangıç taramasında bu kazanım için çalışma fırsatı görüldü.'
-            : next.prerequisites.length ? 'Ön koşullar tamamlandı ve sıradaki kazanım açıldı.' : 'Başlangıç ünitesinin ilk kazanımı.' })
-      if (task) break
+          reason: activityReason(lessonTasks(state, next).map(({ exercise }) => exercise)) ?? (next.id === entry?.id ? entry.reason : next === bridge ? 'Tarama, kısa bir temel çalışmanın sonraki görevleri kolaylaştırabileceğini gösterdi.' : misses(next) ? 'Başlangıç taramasında bu kazanım için çalışma fırsatı görüldü.'
+            : next.prerequisites.length ? 'Ön koşullar tamamlandı ve sıradaki kazanım açıldı.' : 'Başlangıç ünitesinin ilk kazanımı.') })
+      if (task && !balanced) break
+      if (task) { queue(task, next); task = undefined }
     }
   }
-  task ??= guidedRetry
+  if (balanced) task = balancedDailyChoice(state, course, candidates.filter((candidate) =>
+    !selection?.repairOnly || isReinforcement(state, candidate, now)),
+    access.position, access.entry?.id, now, lessonTasks)?.plan
+  if (!selection?.repairOnly) task ??= guidedRetry
   const cards = dueCards(state, now)
   // A five-minute assignment can consume the whole session. Under sustained pressure,
   // alternate with a review-focused study day so neither queue is starved.
@@ -540,7 +718,7 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     const lastActivity = previous.at(-1)
     if (lastActivity) {
       const lastDay = date.format(new Date(lastActivity.at))
-      const overdue = state.reviews.filter(({ dueAt }) => dueAt <= now && date.format(new Date(dueAt)) !== todayKey).length
+      const overdue = state.reviews.filter((card) => reviewDueAt(card) <= now && date.format(new Date(reviewDueAt(card))) !== todayKey).length
       reviewFocus = overdue >= 10 && previous.some(({ at, kind }) => kind !== 'review' && date.format(new Date(at)) === lastDay)
     }
   }
@@ -553,7 +731,7 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
   const followOn = state.profile.minutes >= 15 ? costs[state.profile.minutes >= 30 ? 1 : 0] : 0
   const reserve = reserved + (reserved && reserved + followOn <= available ? followOn : 0)
   const reviewedToday = state.activity.filter(({ kind, at, extraDay }) => kind === 'review' && !extraDay && date.format(new Date(at)) === date.format(today)).length
-  const failures = state.reviews.filter(({ dueAt, lastResult }) => dueAt <= now && lastResult === 'again').length
+  const failures = state.reviews.filter((card) => reviewDueAt(card) <= now && card.lastResult === 'again').length
   // A recovery horizon limits today's queue while preserving every deferred due date.
   const reportCards = new Map<string, number>()
   for (const { report, importedAt } of state.speakingAssessments) {

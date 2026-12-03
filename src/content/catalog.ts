@@ -1,10 +1,11 @@
+import { addContextActivities } from './curriculum/context-activities'
 import en from './en.json' with { type: 'json' }
 import ru from './ru.json' with { type: 'json' }
 import enPedagogy from './en-pedagogy.json' with { type: 'json' }
 import ruPedagogy from './ru-pedagogy.json' with { type: 'json' }
 import enExperience from './en-experience.json' with { type: 'json' }
 import ruExperience from './ru-experience.json' with { type: 'json' }
-import { courseSchema, type Course } from './schema'
+import { courseSchema, lessonSchema, type Course } from './schema'
 import { englishBatch } from './curriculum/en'
 import { russianBatch } from './curriculum/ru'
 import { englishTravel } from './curriculum/travel-en'
@@ -22,9 +23,11 @@ import { russianCommunication } from './curriculum/communication-ru'
 import { englishSeminar } from './curriculum/seminar-en'
 import { russianSeminar } from './curriculum/seminar-ru'
 import { englishHome } from './curriculum/home-en'
+import { englishB2General } from './curriculum/b2-general-en'
 import { additionsFor, packedLessons } from './curriculum/packs'
 import { revisedAuthoredLessons } from './curriculum/practice-history'
-import { author, continuity } from './continuity'
+import { author, continuity, revisePractice } from './continuity'
+import { experiencePracticeUpdates } from './curriculum/experience-practice'
 import { guidedAlternatives, teaching } from './teaching'
 import type { Language } from '../domain/model'
 import { spanishCourse, spanishLegacyCourse } from './curriculum/es'
@@ -114,15 +117,17 @@ function extend(language: 'en' | 'ru', extension: typeof enExperience | typeof r
     }) }
   })
   const authored = batch[language].map((item) => revisedAuthoredLessons.get(item.id) ?? author(language, item))
-  const existing = [...taught, ...continuity[language], ...authored]
-  return publishCourse({ ...course, unit: { ...course.unit,
-    lessons: [...existing, ...additionsFor(language, existing.map(({ id }) => id), packs)] } })
+  const existing = [...taught.map((lesson) => lesson.id === 'en.experience' ? revisePractice(lessonSchema.parse(lesson), experiencePracticeUpdates).lesson : lesson),
+    ...continuity[language], ...authored]
+  const ordered = [...existing, ...additionsFor(language, existing.map(({ id }) => id), packs),
+    ...(language === 'en' ? englishB2General : [])]
+  return publishCourse({ ...course, unit: { ...course.unit, lessons: ordered.map((lesson) => addContextActivities(lessonSchema.parse(lesson))) } })
 }
 
 export function createCatalog(packs: typeof packedLessons): Record<Language, Course> {
   return { en: extend('en', enExperience, packs), ru: extend('ru', ruExperience, packs),
     es: publishCourse({ ...spanishCourse, unit: { ...spanishCourse.unit, title: 'İspanyolca öğrenme rotası',
-      lessons: [...spanishCourse.unit.lessons, ...additionsFor('es', spanishCourse.unit.lessons.map(({ id }) => id), packs)] } }) }
+      lessons: [...spanishCourse.unit.lessons, ...additionsFor('es', spanishCourse.unit.lessons.map(({ id }) => id), packs)].map(addContextActivities) } }) }
 }
 
 export const catalog = createCatalog(packedLessons)

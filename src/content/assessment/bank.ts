@@ -246,8 +246,8 @@ const englishWave = [
     'Where should a visitor arriving at 5.30 p.m. leave a parcel?', ['At the front desk', 'In the secure box by the main entrance', 'In the meeting room'], 1,
     { passage: 'The reception desk closes at five. Visitors arriving later should leave parcels in the secure box beside the main entrance.', explanation: '17.30 kapanıştan sonra olduğu için paket girişin yanındaki güvenli kutuya bırakılır.' }),
   question('en-b1', 'B1', 'followup', 'en.assess.b1.v3', 'service-collocations', 'Hizmet mesajında bir kalıbı yorumlama', 'en.experience', 'vocabulary',
-    'The technician says “I’ll look into the issue this afternoon.” What will she do?', ['Postpone it until tomorrow', 'Investigate what caused it', 'Tell the customer it is fixed'], 1,
-    { explanation: 'Look into a problem, nedenini araştırmak demektir.' }),
+    'The technician says “I’ll look into the issue this afternoon.” What will she do?', ['Postpone it until tomorrow', 'Investigate the problem', 'Tell the customer it is fixed'], 1,
+    { explanation: 'Look into the issue, sorunu incelemek demektir. Teknisyen sorunun çözüldüğünü söylemiyor.' }),
   recall('en-b1', 'B1', 'followup', 'en.assess.b1.g5', 'passive-process', 'Süreç bildiren cümle', 'en.return-process', 'grammar',
     'Rewrite the routine rule, starting with “Each parcel”: Staff weigh each parcel before dispatch.',
     ['Each parcel is weighed before dispatch', 'Each parcel is weighed before shipping', 'Each parcel is weighed before it is dispatched', "Each parcel is weighed before it's dispatched"],
@@ -300,7 +300,7 @@ const russianWave = [
     { explanation: 'Платформа trenin kalktığı perondur.' }),
   question('ru-advanced', 'B1', 'mini', 'ru.assess.b1.g1', 'narrative-aspect', 'Tamamlanmış adımı ayırt etme', 'ru.aspect', 'grammar',
     'Olya’nın raporu o saate kadar bitirdiğini hangi biçim anlatır? «К восьми Оля уже ___ отчёт.»', ['писала', 'будет писать', 'написала'], 2,
-    { explanation: 'Rapor bitmiş ve gönderilmiş. Написала tamamlanmış yazma eylemini bildirir.' }),
+    { explanation: 'К восьми, saat sekize kadar demektir. Написала, Olya’nın raporu o saate kadar yazıp bitirdiğini anlatır.' }),
   recall('ru-advanced', 'B1', 'mini', 'ru.assess.b1.g2', 'embedded-request', 'Rica ile yan tümceyi kurma', 'ru.service', 'grammar',
     'Tamamla: Я хочу, ___ вы проверили номер заказа. İki parçayı bağlayan tek sözcüğü yaz.', ['чтобы', 'чтоб'],
     'Я хочу, чтобы… kalıbı, başka birinden beklenen işi bildirir. Чтоб konuşma dilinde kullanılan kısa biçimdir.'),
@@ -354,3 +354,20 @@ export function assessmentItems(version: 1 | 2): readonly AssessmentItem[] {
 export function routeLanguage(route: Route): Language {
   return route.startsWith('ru-') ? 'ru' : route.startsWith('es-') ? 'es' : 'en'
 }
+
+/** Published forms used by saved samples and drafts before the feedback audit. */
+export const previousAssessmentItems = new Map(assessmentBank.flatMap<readonly [string, AssessmentItem]>((item) => {
+  const exercise = item.exercise
+  if (exercise?.kind !== 'single') return []
+  if (item.id === 'en.assess.b1.v3') {
+    const accepted = 'Investigate what caused it'
+    return [[item.id, { ...item, exercise: { ...exercise, accepted,
+      options: exercise.options.map((option) => option === exercise.accepted ? accepted : option),
+      explanation: 'Look into a problem, nedenini araştırmak demektir.' } }] as const]
+  }
+  if (item.id === 'ru.assess.b1.g1') {
+    return [[item.id, { ...item, exercise: { ...exercise,
+      explanation: 'Rapor bitmiş ve gönderilmiş. Написала tamamlanmış yazma eylemini bildirir.' } }] as const]
+  }
+  return []
+}))

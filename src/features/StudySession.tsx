@@ -23,7 +23,13 @@ export function StudySession({ profileId, definition, cursor, repository, queue,
   useEffect(() => {
     const resetInteraction = () => { lastInteraction.current = performance.now() }
     document.addEventListener('visibilitychange', resetInteraction)
-    return () => document.removeEventListener('visibilitychange', resetInteraction)
+    window.addEventListener('blur', resetInteraction)
+    window.addEventListener('focus', resetInteraction)
+    return () => {
+      document.removeEventListener('visibilitychange', resetInteraction)
+      window.removeEventListener('blur', resetInteraction)
+      window.removeEventListener('focus', resetInteraction)
+    }
   }, [])
 
   useEffect(() => {
@@ -46,21 +52,21 @@ export function StudySession({ profileId, definition, cursor, repository, queue,
   function snapshot() {
     const current = editing.current!
     // Time is observed only between visible interactions. Sleep and long idle periods are excluded.
-    const delta = document.visibilityState === 'visible' ? performance.now() - lastInteraction.current : 0
+    const delta = document.visibilityState === 'visible' && document.hasFocus() ? performance.now() - lastInteraction.current : 0
     return { ...current, elapsedSeconds: Math.floor((elapsedMs.current + (delta > 60_000 ? 0 : delta)) / 1000) }
   }
 
   function change(patch: StudyPatch) {
     const now = performance.now()
     const delta = now - lastInteraction.current
-    if (document.visibilityState === 'visible' && delta <= 60_000) elapsedMs.current += delta
+    if (document.visibilityState === 'visible' && document.hasFocus() && delta <= 60_000) elapsedMs.current += delta
     lastInteraction.current = now
     const current = snapshot()
     const nextPatch: StudyPatch = { ...patch, elapsedSeconds: current.elapsedSeconds }
     if (patch.answers) nextPatch.answers = { ...current.answers, ...patch.answers }
     if (patch.supports) {
       const opened = Object.fromEntries(Object.entries(patch.supports).filter(([key, visible]) =>
-        visible && key !== 'audioUnavailable').map(([key]) => [`opened:${key}`, true]))
+        visible && key !== 'audioUnavailable' && key !== 'audioStarted').map(([key]) => [`opened:${key}`, true]))
       nextPatch.supports = { ...current.supports, ...patch.supports, ...opened }
     }
     const next = { ...current, ...nextPatch, revision: current.revision + 1, updatedAt: new Date().toISOString() }
@@ -85,7 +91,7 @@ export function StudySession({ profileId, definition, cursor, repository, queue,
   const controls = { draft, change, snapshot }
   return <StudyContext.Provider value={controls}>
     {error && <p role="alert" className="notice error">{error}</p>}
-    {!['placement', 'assessment', 'diagnostic'].includes(definition.task.kind) &&
+    {!['placement', 'assessment', 'diagnostic', 'listening-pilot', 'writing-pilot', 'writing-followup', 'open-followup'].includes(definition.task.kind) &&
       <p className="study-origin">{draft.extraDay ? 'Ek çalışma' : 'Bugünkü çalışma'}</p>}
     {children(controls)}
     {draft.revision > 0 && status !== 'error' && <small role="status">{status === 'saved' ? 'Taslak bu cihazda kaydedildi.' : 'Taslak kaydediliyor…'}</small>}

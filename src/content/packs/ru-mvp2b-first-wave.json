@@ -1126,6 +1126,17 @@
           ]
         }
       ],
+      "practiceUpdates": {
+        "ru.market-basket.form.2.transfer.2": {
+          "explanation": "«Сколько за полкило?» yarım kilonun fiyatını sorar. «За полкило» ödenecek tutarın hangi miktara karşılık geldiğini belirtir."
+        },
+        "ru.market-basket.form.2.delayed.1": {
+          "explanation": "Fırında aldığın iki ürünün toplamını «Сколько с меня?» (Ne kadar ödeyeceğim?) diyerek sor."
+        },
+        "ru.market-basket.form.2.delayed.2": {
+          "explanation": "Etikette «девяносто рублей» fiyatı, «за сто граммов» ise bu fiyatın yüz gram için geçerli olduğunu gösterir."
+        }
+      },
       "word": {
         "term": "полкило",
         "meaning": "yarım kilo",

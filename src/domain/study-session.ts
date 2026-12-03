@@ -1,7 +1,12 @@
+import { beforeNaturalAlternatives } from '../content/curriculum/natural-alternatives'
+import { strategyItems } from '../content/curriculum/strategy-wave'
+import { qualityWaveIds } from '../content/curriculum/context-activities'
+import { contextWaveExerciseIds } from '../content/curriculum/context-wave'
+import { previousExperienceDraftExercises } from '../content/curriculum/experience-practice'
 import { z } from 'zod'
 import { previousCurriculumExercises } from '../content/curriculum/practice-history'
 import type { Exercise, Lesson } from '../content/schema'
-import { dateSchema, idSchema } from './model'
+import { dateSchema, idSchema, openFollowupPhase } from './model'
 import type { ExerciseTask } from './pedagogy'
 
 export const vocabularyCardLimit = 178
@@ -14,6 +19,11 @@ export const studyTaskSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('placement') }),
   z.strictObject({ kind: z.literal('diagnostic') }),
   z.strictObject({ kind: z.literal('assessment'), itemId: idSchema }),
+  z.strictObject({ kind: z.literal('listening-practice'), sourceId: idSchema, lessonId: idSchema }),
+  z.strictObject({ kind: z.literal('listening-pilot'), pilotId: idSchema }),
+  z.strictObject({ kind: z.literal('writing-pilot'), pilotId: idSchema }),
+  z.strictObject({ kind: z.literal('open-followup'), attemptId: idSchema, phase: openFollowupPhase }),
+  z.strictObject({ kind: z.literal('writing-followup'), pilotId: idSchema, phase: z.enum(['revision', 'transfer']), anchor: idSchema }),
   z.strictObject({ kind: z.literal('lesson'), lessonId: idSchema }),
   z.strictObject({ kind: z.literal('pedagogy'), lessonId: idSchema, phase: z.enum(['foundation', 'transfer', 'reading', 'listening', 'vocabulary', 'delayed', 'revision']),
     vocabularyCardIds: z.array(idSchema).min(1).refine((ids) => new Set(ids).size === ids.length).optional(),
@@ -59,8 +69,19 @@ export function resolveExerciseStudy(lesson: Lesson, tasks: ExerciseTask[], cont
   if (!savedRevision || savedRevision === contentRevision ||
     !tasks.some(({ exercise }) => previousCurriculumExercises.has(exercise.id))) return { contentRevision }
 
-  const previous = tasks.map((task) => ({ ...task, exercise: previousCurriculumExercises.get(task.exercise.id) ?? task.exercise }))
-  if (studyContentRevision([previous, ...context]) !== savedRevision) return { contentRevision }
+  const original = tasks.map((task) => ({ ...task, exercise: previousCurriculumExercises.get(task.exercise.id) ?? task.exercise }))
+  const recent = tasks.map((task) => ({ ...task, exercise: previousExperienceDraftExercises.get(task.exercise.id) ?? task.exercise }))
+  const beforeAlternativeExpansion = tasks.map((task) => ({
+    ...task, exercise: beforeNaturalAlternatives(task.exercise) ?? task.exercise,
+  }))
+  const beforeStrategyWave = tasks.map((task, index) => strategyItems.has(task.exercise.id) ? original[index] : task)
+  const beforeQualityWave = beforeStrategyWave.map((task, index) => qualityWaveIds.has(task.exercise.id) ? original[index] : task)
+  const beforeWave = beforeQualityWave.map((task, index) => contextWaveExerciseIds.has(task.exercise.id) ? original[index] : task)
+  const singleUpdates = tasks.flatMap((task, index) => original[index].exercise !== task.exercise
+    ? [tasks.map((current, slot) => slot === index ? original[slot] : current)] : [])
+  const previous = [original, recent, beforeAlternativeExpansion, beforeStrategyWave, beforeQualityWave, beforeWave, ...singleUpdates]
+    .find((version) => studyContentRevision([version, ...context]) === savedRevision)
+  if (!previous) return { contentRevision }
 
   // An unchanged question with a withdrawn answer key can validate completed attempts but must not be graded again.
   if (previous.some(({ exercise }, index) => {
@@ -70,7 +91,14 @@ export function resolveExerciseStudy(lesson: Lesson, tasks: ExerciseTask[], cont
   })) return { contentRevision }
 
   // Restore the same exercises for display, submission and feedback. Keep other lesson content current.
-  const exercises = new Map(previous.map(({ exercise }) => [exercise.id, exercise]))
+  const exercises = new Map(previous.map(({ exercise }, index) => {
+    const current = tasks[index].exercise
+    const sameQuestionAndScoring = JSON.stringify({ ...exercise, explanation: current.explanation }) === JSON.stringify(current)
+    const onlyExpandedAnswers = previousExperienceDraftExercises.has(exercise.id) && exercise.kind === 'fill' && current.kind === 'fill' &&
+      exercise.prompt === current.prompt && exercise.accepted.every((answer) => current.accepted.includes(answer))
+    const refreshedAlternatives = JSON.stringify(exercise) === JSON.stringify(beforeNaturalAlternatives(current))
+    return [exercise.id, sameQuestionAndScoring || onlyExpandedAnswers || refreshedAlternatives ? current : exercise] as const
+  }))
   const restore = (exercise: Exercise) => exercises.get(exercise.id) ?? exercise
   const pedagogy = lesson.pedagogy
   const previousLesson: Lesson = {
@@ -86,6 +114,7 @@ export function resolveExerciseStudy(lesson: Lesson, tasks: ExerciseTask[], cont
 export function studyKey({ task, contentVersion, contentRevision, itemIds }: StudyDefinition) {
   const target = task.kind === 'lesson' ? task.lessonId :
     task.kind === 'pedagogy' ? `${task.lessonId}:${task.phase}` : task.kind === 'review' ? task.cardId :
-      task.kind === 'assessment' ? task.itemId : task.kind === 'vocabulary' ? task.cardIds : ''
+      task.kind === 'assessment' ? task.itemId : task.kind === 'writing-followup' ? [task.pilotId, task.phase, task.anchor] :
+        'pilotId' in task ? task.pilotId : task.kind === 'vocabulary' ? task.cardIds : ''
   return JSON.stringify([task.kind, target, contentVersion, contentRevision, itemIds])
 }

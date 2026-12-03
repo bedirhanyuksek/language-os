@@ -373,9 +373,7 @@
       "id": "en.venue-rules",
       "outcome": "B1.venue-rules",
       "level": "B1",
-      "prerequisite": [
-        "en.clarify"
-      ],
+      "prerequisite": [],
       "title": "Bir mekânda kuralı ve seçeneği açıkla",
       "objective": "Ziyaretçiye zorunlu, isteğe bağlı ve yasak davranışları net biçimde bildir.",
       "audioMode": "script-practice",
@@ -490,6 +488,13 @@
             "You mustn't use flash photography.",
             "You must not use flash photography."
           ]
+        },
+        "en.venue-rules.form.1.delayed.1": {
+          "additionalAnswers": [
+            "You must not enter through the locked pool gate.",
+            "You mustn’t enter through the locked pool gate."
+          ],
+          "explanation": "Kilitli havuz kapısından giriş yasak. Must not veya mustn’t ile ziyaretçiye bu kapıdan girmemesini söyle."
         }
       },
       "word": {

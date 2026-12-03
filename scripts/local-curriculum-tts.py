@@ -83,13 +83,21 @@ def audio_segment(samples):
 
 def write_clip(render, item):
     audio = []
+    starts = []
+    offset = 0
     for segment in item["job"]["segments"]:
         if audio:
-            audio.append(np.zeros(round(RATE * 0.38)))
-        audio.append(audio_segment(render(segment["voice"], segment["input"])))
+            pause = round(RATE * 0.38)
+            audio.append(np.zeros(pause))
+            offset += pause
+        starts.append(round(offset / RATE, 3))
+        samples = audio_segment(render(segment["voice"], segment["input"]))
+        audio.append(samples)
+        offset += len(samples)
     with wave.open(item["wavPath"], "wb") as result:
         result.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
         result.writeframes((np.concatenate(audio) * 32767).astype("<i2").tobytes())
+    Path(item["wavPath"] + ".segments.json").write_text(json.dumps(starts))
 
 
 def main(input_path, output_path):

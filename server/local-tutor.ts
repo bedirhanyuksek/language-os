@@ -1,13 +1,20 @@
+import { connectedOpenReview, openReviewRequestSchema, validateOpenReview } from '../src/domain/open-review'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { z } from 'zod'
 import { catalog } from '../src/content/catalog'
 import { tutorInput, tutorRequest, validateTutorResponse } from '../src/domain/tutor'
+import { validateWritingFeedback, writingFeedbackInput, writingFeedbackRequestSchema } from '../src/domain/writing-feedback'
+import { revisionFeedbackInput, revisionFeedbackRequestSchema, validateRevisionFeedback } from '../src/domain/writing-revision-feedback'
 import { ChatGPTError, chatGPTProvider, hasPlan } from './chatgpt'
 import { credentialStore, type Credential } from './credentials'
 import { authorize, callback, callbackPath, sameSecret, secret } from './oauth'
 
 const prefix = '/local-tutor/'
-const inference = z.strictObject({ model: z.string().min(1).max(160).optional(), request: tutorRequest, allowPlanOrCredits: z.literal(true) })
+const modelId = z.string().min(1).max(160).optional()
+const inference = z.union([
+  z.strictObject({ model: modelId, request: tutorRequest, allowPlanOrCredits: z.literal(true) }),
+  z.strictObject({ model: modelId, request: z.union([writingFeedbackRequestSchema, revisionFeedbackRequestSchema, openReviewRequestSchema]), confirmPlanOnly: z.literal(true) }),
+])
 type Store = ReturnType<typeof credentialStore>
 type Provider = ReturnType<typeof chatGPTProvider>
 const notices: Record<string, string> = {
@@ -37,7 +44,7 @@ async function readBody(req: IncomingMessage) {
   for await (const chunk of req) {
     const buffer = Buffer.from(chunk)
     bytes += buffer.length
-    if (bytes > 16_384) throw new ChatGPTError('invalid', 413)
+    if (bytes > 65_536) throw new ChatGPTError('invalid', 413)
     chunks.push(buffer)
   }
   return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown
@@ -199,7 +206,11 @@ export function localTutor(port: number, store: Store, provider: Provider = chat
             if (!parsed.success) throw new ChatGPTError('invalid', 400)
             const { request, model: selected } = parsed.data
             let input
-            try { input = tutorInput(request, catalog[request.language]) } catch { throw new ChatGPTError('invalid', 400) }
+            try {
+              input = request.task === 'writing_revision_feedback' ? revisionFeedbackInput(request) :
+                request.task === 'writing_feedback' ? writingFeedbackInput(request) :
+                request.task === 'open_review' ? connectedOpenReview(catalog[request.language], request) : tutorInput(request, catalog[request.language])
+            } catch { throw new ChatGPTError('invalid', 400) }
             const credential = await access()
             if (!available.length && !selected) available = await provider.list(credential)
             const model = selected ?? available[0]?.id
@@ -207,7 +218,12 @@ export function localTutor(port: number, store: Store, provider: Provider = chat
             if (!available.some(({ id }) => id === model)) throw new ChatGPTError('invalid', 400)
             const text = await provider.respond(credential, model, input)
             let result
-            try { result = validateTutorResponse(JSON.parse(text), request) } catch { throw new ChatGPTError('invalid_result') }
+            try {
+              const raw: unknown = JSON.parse(text)
+              result = request.task === 'writing_revision_feedback' ? validateRevisionFeedback(raw, request) :
+                request.task === 'writing_feedback' ? validateWritingFeedback(raw, request) :
+                request.task === 'open_review' ? validateOpenReview(raw, request) : validateTutorResponse(raw, request)
+            } catch { throw new ChatGPTError('invalid_result') }
             return json(200, { result })
           }
           default: return json(404, { error: notices.invalid })

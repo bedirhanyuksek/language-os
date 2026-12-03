@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { reviewFeedbackRecordSchema, reviewReferenceSchema } from './review-contract.ts'
 
 export const languageSchema = z.enum(['en', 'ru', 'es'])
 export const levelSchema = z.enum(['A1', 'A2', 'B1', 'B2', 'B2+', 'C1', 'C2'])
@@ -32,11 +33,24 @@ export const evidenceSchema = z.strictObject({
 })
 export type AssessmentEvidence = z.infer<typeof evidenceSchema>
 
+export const openFollowupPhase = z.enum(['revision', 'transfer', 'delayed'])
+export const openFollowupSchema = z.strictObject({
+  id: z.uuid(), phase: openFollowupPhase, at: dateSchema, answer: z.string().trim().min(1).max(2000),
+  revision: reviewReferenceSchema, assistance: z.enum(['assisted', 'independent']),
+  feedback: reviewFeedbackRecordSchema.optional(),
+})
+
 export const attemptSchema = z.strictObject({
   id: idSchema, contentVersion: z.union([z.literal(1), z.literal(2)]),
   context: z.enum(['placement', 'lesson', 'transfer', 'foundation', 'reading', 'listening', 'vocabulary', 'delayed', 'revision', 'diagnostic' ]), lessonId: idSchema.optional(),
   conceptId: idSchema, exerciseId: idSchema, answer: answerSchema,
   at: dateSchema, evidence: evidenceSchema,
+  openReview: z.strictObject({
+    revision: reviewReferenceSchema,
+    prompt: z.string().min(1).max(1000), sample: z.string().min(1).max(1000),
+    feedback: reviewFeedbackRecordSchema.optional(),
+    followups: z.array(openFollowupSchema).max(3).optional(),
+  }).optional(),
   study: z.strictObject({ sessionId: z.uuid(), supports: z.array(idSchema), plays: z.number().int().nonnegative() }).optional(),
 })
 export type ExerciseAttempt = z.infer<typeof attemptSchema>
@@ -57,7 +71,9 @@ export type ErrorRecord = { id: string; lessonId: string; label: string; example
 export type PedagogyPhase = 'foundation' | 'transfer' | 'reading' | 'listening' | 'vocabulary' | 'delayed' | 'revision'
 export type StudyPlan =
   | { kind: 'pedagogy'; phase: PedagogyPhase; lessonId: string; minutes: number; reason: string; evidenceId?: string; vocabularyCardIds?: string[] }
-  | { kind: 'lesson' | 'practice' | 'speaking'; lessonId: string; minutes: number; reason: string }
+  | { kind: 'lesson' | 'practice'; lessonId: string; minutes: number; reason: string }
+  | { kind: 'speaking'; lessonId: string; minutes: number; reason: string; taskId?: string; listeningResultId?: string }
+  | { kind: 'listening-practice'; sourceId: string; lessonId: string; minutes: number; reason: string }
   | { kind: 'review'; cardIds: string[]; minutes: number; reason: string }
   | { kind: 'vocabulary'; cardIds: string[]; minutes: number; reason: string }
   | { kind: 'assessment_gap' | 'prerequisite_wait' | 'review_wait'; lessonId: string; reason: string }

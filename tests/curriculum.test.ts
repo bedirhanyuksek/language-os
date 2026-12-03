@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { packedLessons } from '../src/content/curriculum/packs'
+import { englishB2GeneralIds } from '../src/content/curriculum/b2-general-en'
 import { catalog } from '../src/content/catalog'
 import { curriculumCoverage } from '../src/content/curriculum/coverage'
 import { englishBatch } from '../src/content/curriculum/en'
@@ -75,7 +76,7 @@ test.each([['en', [...englishBatch, ...englishTravel, ...englishAdvanced, ...eng
   const course = catalog[language]
   const coverage = curriculumCoverage(course)
   expect(coverage.map(({ level }) => level)).toEqual(['A1', 'A2', 'B1', 'B2', 'C1', 'C2'])
-  const added = new Set(packedLessons.map(({ entry }) => entry.id))
+  const added = new Set([...packedLessons.map(({ entry }) => entry.id), ...englishB2GeneralIds])
   expect(coverage.map(({ lessons }) => lessons.filter(({ id }) => !added.has(id)).length))
     .toEqual(language === 'en' ? [4, 7, 7, 5, 5, 2] : [8, 5, 6, 3, 3, 2])
   expect(coverage.flatMap(({ lessons }) => lessons)).toHaveLength(course.unit.lessons.length)

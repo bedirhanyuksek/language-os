@@ -1,3 +1,4 @@
+import { isEnglishB1Entry } from './route-entries'
 import { z } from 'zod'
 import { idSchema, languageSchema, levelSchema } from '../../domain/model'
 import { author, revisePractice, type Module } from '../continuity'
@@ -29,7 +30,7 @@ const practiceUpdate = z.strictObject({
 const lesson = z.strictObject({
   id: z.string().regex(/^(en|ru|es)\.[a-z][a-z0-9-]+$/),
   outcome: z.string().regex(/^(A1|A2|B1|B2|C1|C2)\.[a-z][a-z0-9-]+$/),
-  level: levelSchema, prerequisite: z.array(line).min(1), title: line, objective: line,
+  level: levelSchema, prerequisite: z.array(line), title: line, objective: line,
   audioMode: teachingSchema.shape.audioMode,
   grammarStrands: z.array(line).max(2),
   situation: line, bridge: line,
@@ -70,7 +71,7 @@ export function loadPacks(files: Record<string, unknown>) {
     return lessons.map((entry) => {
       const key = `${language}:${entry.outcome}`
       if (!entry.id.startsWith(language + '.') || entry.level.replace('+', '') !== entry.outcome.split('.')[0] ||
-        new Set(entry.prerequisite).size !== entry.prerequisite.length ||
+        (!entry.prerequisite.length && !isEnglishB1Entry(entry.id)) || new Set(entry.prerequisite).size !== entry.prerequisite.length ||
         outcomes.has(key) || ids.has(entry.id)) throw new Error(`${path}: tutarsız veya mükerrer ders/hedef ${entry.id}`)
       outcomes.add(key)
       ids.add(entry.id)

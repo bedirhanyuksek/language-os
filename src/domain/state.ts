@@ -2,6 +2,9 @@ import { z } from 'zod'
 import { attemptSchema, dateSchema, idSchema, profileSchema } from './model'
 import { studyDaySchema, studyDraftSchema } from './study-session'
 import { placementTrackSchema } from './placement-state'
+import { listeningPracticeResultSchema } from './listening-practice'
+import { listeningPilotResultSchema } from './listening-pilot'
+import { writingPilotResultSchema } from './writing-pilot'
 import { reviewScheduleSchema } from './review'
 import { speakingAssessmentSchema, speakingSessionSchema } from './speaking'
 
@@ -27,6 +30,9 @@ const stateFields = {
   placementAt: dateSchema.nullable(),
   placementTrack: placementTrackSchema.optional(),
   placementHistory: z.array(placementTrackSchema).optional(),
+  listeningPractice: z.array(listeningPracticeResultSchema).optional(),
+  listeningPilot: listeningPilotResultSchema.optional(),
+  writingPilot: writingPilotResultSchema.optional(),
   attempts: z.array(attemptSchema),
   reviews: z.array(reviewScheduleSchema),
   reviewHistory: z.array(reviewEventSchema),
@@ -35,11 +41,14 @@ const stateFields = {
   speakingAssessments: z.array(speakingAssessmentSchema),
   skippedSpeaking: z.array(idSchema),
   activity: z.array(activitySchema),
+  dayChoices: z.strictObject({ day: studyDaySchema, stopped: z.literal(true).optional(),
+    deferred: z.array(z.enum(['listening', 'speaking'])).max(2).optional() }).optional(),
   studyDrafts: z.array(studyDraftSchema).optional(),
 }
 
 export const legacyStateSchema = z.strictObject(stateFields).omit({ reviewHistory: true, skippedListening: true })
 export const stateSchema = z.strictObject(stateFields)
+  .refine((state) => unique(state.listeningPractice ?? [], (item) => item.id), { path: ['listeningPractice'], message: 'Tekrarlanan dinleme kaydı.' })
   .refine((state) => unique(state.attempts, (item) => item.id), { path: ['attempts'], message: 'Tekrarlanan deneme kimliği.' })
   .refine((state) => unique(state.reviews, (item) => item.cardId), { path: ['reviews'], message: 'Tekrarlanan kelime kartı.' })
   .refine((state) => unique(state.speakingSessions, (item) => item.id), { path: ['speakingSessions'], message: 'Tekrarlanan konuşma oturumu.' })

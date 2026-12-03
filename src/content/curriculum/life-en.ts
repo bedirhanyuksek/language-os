@@ -3,7 +3,7 @@ import { practice, expression } from './batch-tools'
 
 export const englishLife: Module[] = [
   {
-    id: 'en.story', level: 'B1', prerequisite: 'en.incident', approach: 'sequence', speakingContext: 'daily_conversation',
+    id: 'en.story', level: 'B1', approach: 'sequence', speakingContext: 'daily_conversation',
     title: 'Kişisel bir hikâyede beklenti ve değişimi anlat',
     objective: 'Bir karşılaşmayı arka plan, dönüm noktası ve değişen duygu üzerinden anlat.',
     situation: 'Bir topluluk bahçesine ilk kez gittin. Başta kendini yabancı hissettin, sonra küçük bir olay fikrini değiştirdi.',

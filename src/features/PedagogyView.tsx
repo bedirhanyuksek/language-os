@@ -1,4 +1,8 @@
+import { contextActivityOf } from '../content/exercise-schema'
+import { ContextSources } from './ContextExercise'
+import { assessmentMode, usedAnswerSupport } from '../domain/assessment'
 import type { ReactNode } from 'react'
+import { assess, independentCorrect } from '../domain/assessment'
 import { coachingForAnswer } from '../domain/lesson-coaching'
 import { InlineCoaching } from './TutorPanel'
 import { receptionExercises, type Course, type Lesson, type VocabularyItem } from '../content/schema'
@@ -13,8 +17,10 @@ import { pedagogyLabel } from './labels'
 import { useStudySession } from './study-session-context'
 import { audioLocales } from '../content/teaching'
 
-export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state }: {
+export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state, focusedVocabulary, onDefer }: {
   course: Course; lesson: Lesson; phase: PedagogyPhase; state: LearningState; tasks: ExerciseTask[]; busy: boolean
+  focusedVocabulary?: boolean
+  onDefer?: () => Promise<boolean>
   submit: (answers: Record<string, Answer>, listening?: 'played' | 'unavailable') => Promise<boolean>
 }) {
   const session = useStudySession()
@@ -29,10 +35,15 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
     tasks.some(({ conceptId }) => conceptId === item.conceptId) &&
     all.findIndex(({ conceptId }) => conceptId === item.conceptId) === index) : []
   const draft = state.attempts.find(({ exerciseId }) => exerciseId === lesson.production.id)
-  const activeCardId = tasks[Math.floor(step / 4) * 3]?.conceptId
-  const card = phase === 'vocabulary' ? lesson.vocabulary.find(({ id }) => id === activeCardId) : undefined
-  const entry = p.vocabulary.find(({ cardId }) => cardId === card?.id)
   const audio = { kind: 'synthesis' as const, locale: audioLocales[p.language], rate: .85 }
+
+  const repairNotes = Object.fromEntries(tasks.flatMap(({ exercise, conceptId }) => {
+    if (phase !== 'transfer' && phase !== 'delayed') return []
+    const previous = state.attempts.filter((attempt) => attempt.lessonId === lesson.id &&
+      attempt.conceptId === conceptId && attempt.context === phase).at(-1)
+    const check = p.checks.find((entry) => entry.conceptId === conceptId)
+    return previous && !independentCorrect(previous) && check ? [[exercise.id, check.correction]] : []
+  }))
 
   async function next(answers: Record<string, Answer>) {
     const all = { ...collected, ...answers }
@@ -89,16 +100,23 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
       </> : <>
         {lesson.teaching?.audioMode === 'device-synthesis' && listening.audio.kind === 'synthesis' &&
           <p><small>Yerel cihaz sesi · tüm replikler aynı sesle okunur</small></p>}
-        <AudioPlayer audio={listening.audio} text={listening.transcript}
-          label={plays ? 'Tekrar dinle' : 'Kaydı dinle'} onEnd={() => session.change({ plays: plays + 1, supports: { audioUnavailable: false } })}
-          onUnavailable={() => session.change({ supports: { audioUnavailable: true } })} />
-        {unavailable && <><blockquote lang={p.language}>{listening.transcript}</blockquote><p>Metinli inceleme · sesli dinleme sonucu kaydedilmez.</p><button className="link-button" disabled={busy} onClick={() => void submit({}, 'unavailable')}>Metinle çalış ve dinlemeyi atla</button></>}
+        <AudioPlayer audio={listening.audio} text={listening.transcript} requireFullPlayback
+          onStart={() => session.change({ supports: { audioStarted: true } })}
+          label={plays ? 'Tekrar dinle' : 'Kaydı dinle'} onEnd={() => session.change({ plays: session.snapshot().plays + 1, supports: { audioUnavailable: false } })}
+          onUnavailable={() => session.change({ supports: { audioUnavailable: true, 'opened:transcript': true } })} />
+        {unavailable && <><blockquote lang={p.language}>{listening.transcript}</blockquote><p>Bu metni inceleyebilirsin. Dinleme kanıtı kaydedilmez.</p></>}
+        {onDefer && <button className="link-button" disabled={busy} onClick={() => void onDefer()}>Bugünlük ertele ve sessiz çalışmaya dön</button>}
+        {unavailable && !onDefer && <button className="link-button" disabled={busy} onClick={() => void submit({}, 'unavailable')}>Metinle çalış ve dinlemeyi atla</button>}
         {plays > 0 && tasks.length > 1 && <p className="section">İlk dinlemede ana fikre, tekrar dinlerken ayrıntıya odaklan.</p>}
       </>}
     </section>}
-    {phase === 'vocabulary' && card && entry && <VocabularyPractice language={p.language} card={card} learning={entry}
-      usage={lesson.teaching?.vocabulary.find(({ cardId }) => cardId === card.id)?.usage}
-      audio={entry.audio ?? audio} tasks={tasks} busy={busy} submit={submit} />}
+    {phase === 'vocabulary' && <VocabularyPractice language={p.language} focused={focusedVocabulary}
+      getEntry={(id) => {
+        const card = lesson.vocabulary.find((item) => item.id === id)
+        const learning = p.vocabulary.find(({ cardId }) => cardId === id)
+        return card && learning ? { card, learning, usage: lesson.teaching?.vocabulary.find(({ cardId }) => cardId === id)?.usage,
+          audio: learning.audio ?? audio } : undefined
+      }} tasks={tasks} busy={busy} submit={submit} />}
     {phase === 'listening' && !scriptPractice && plays > step && step < tasks.length && <section className="section">
       <ExerciseForm key={step} tasks={[tasks[step]]} language={p.language} busy={busy} submitLabel={step === tasks.length - 1 ? 'Yanıtları değerlendir' : 'Ana fikri kaydet'} onSubmit={next} />
     </section>}
@@ -115,7 +133,7 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
             <blockquote lang={p.language}>{example.correctExample}</blockquote></div>
         })}
       </div>}
-      <ExerciseForm tasks={tasks} language={p.language} busy={busy} onSubmit={submit}
+      <ExerciseForm tasks={tasks} language={p.language} busy={busy} onSubmit={submit} repairNotes={repairNotes}
         initialAnswers={phase === 'revision' && draft && p.revision ? { [p.revision.id]: draft.answer } : undefined} />
     </section>}
   </>
@@ -123,37 +141,58 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
 
 type WordLearning = NonNullable<Lesson['pedagogy']>['vocabulary'][number]
 
-export function VocabularyPractice({ language, card, learning, usage, audio, tasks, busy, submit }: {
-  language: Language; card: VocabularyItem; learning: WordLearning; usage?: string; audio?: WordLearning['audio']
+type VocabularyEntry = { card: VocabularyItem; learning: WordLearning; usage?: string; audio?: WordLearning['audio'] }
+
+export function VocabularyPractice({ language, getEntry, focused, tasks, busy, submit }: {
+  language: Language; getEntry: (id: string) => VocabularyEntry | undefined; focused?: boolean
   tasks: ExerciseTask[]; busy: boolean; submit: (answers: Record<string, Answer>) => Promise<boolean>
 }) {
   const { draft, change } = useStudySession()
   const { step, answers: collected } = draft
-  const stepInCard = step % 4
-  if (!stepInCard) return <article className="surface section word-card">
-    <h2 lang={language}>{card.term}</h2><p>{card.meaning} · {card.partOfSpeech}</p>
+  const steps = tasks.flatMap((task, index) => {
+    if (!focused) return index % 3 === 0 ? [{ kind: 'intro', task }, { kind: 'question', task }] : [{ kind: 'question', task }]
+    const question = { kind: 'question', task }
+    if (task.exercise.kind === 'single') return [question, { kind: 'feedback', task }]
+    return index > 0 && tasks[index - 1].conceptId === task.conceptId ? [question] : [{ kind: 'intro', task }, question]
+  })
+  const current = steps[step]
+  const entry = current && getEntry(current.task.conceptId)
+  if (!entry) return null
+  const { card, learning, usage = card.grammar, audio } = entry
+  const { task, kind } = current
+  const recognized = kind === 'feedback' && assess(task.exercise, collected[task.exercise.id], language).outcome === 'correct'
+  async function next(answers: Record<string, Answer>, instruction = false) {
+    const all = { ...collected, ...answers }
+    if (step + 1 === steps.length) return submit(all)
+    change({ answers: all, step: step + 1, ...(instruction && { supports: { wordInstruction: true } }) })
+    return true
+  }
+  const notes = <>
+    <p>{card.meaning} · {card.partOfSpeech}</p>
     <p lang={language}>{learning.pronunciation}</p><blockquote lang={language}>{card.example}</blockquote>
     <p>{card.context}</p><ul>{learning.collocations.map((value) => <li key={value} lang={language}>{value}</li>)}</ul>
-    {usage && <p>{usage}</p>}
+    {usage && usage !== task.exercise.explanation && <p>{usage}</p>}
     {audio && <AudioPlayer key={card.id} audio={audio} text={card.example} label="Örneği dinle" />}
-    <div className="button-row"><button className="primary" onClick={() =>
-      change({ step: step + 1, supports: { wordInstruction: true } })}>Kelimeyi çalış</button></div>
+  </>
+  if (kind !== 'question') return <article className="surface section word-card">
+    {kind === 'feedback' && <>
+      <p>{recognized ? 'Bağlamdaki anlamı buldun.' : 'Bağlamdaki anlamı gözden geçir.'}</p>
+      <p>{task.exercise.explanation}</p>
+    </>}
+    <h2 lang={language}>{card.term}</h2>
+    {recognized ? <details onToggle={(event) => {
+      if (event.currentTarget.open && !draft.supports.wordInstruction) change({ supports: { wordInstruction: true } })
+    }}><summary>Kullanım örneğini gör</summary>{notes}</details> : notes}
+    <button className="primary" disabled={busy} onClick={() => void next({}, !recognized)}>
+      {step + 1 === steps.length ? 'Çalışmayı bitir' : kind === 'feedback' ? 'Devam et' : 'Kelimeyi çalış'}</button>
   </article>
-
-  const task = tasks[Math.floor(step / 4) * 3 + stepInCard - 1]
-  if (!task) return null
   return <section className="section">
-    <ExerciseForm key={step} tasks={[task]} language={language} busy={busy} submitLabel="Yanıtı kaydet" onSubmit={async (answers) => {
-      const all = { ...collected, ...answers }
-      if (Object.keys(all).length === tasks.length) return submit(all)
-      change({ answers: all, step: step + 1 })
-      return true
-    }} />
+    <ExerciseForm key={step} tasks={[task]} language={language} busy={busy} submitLabel="Yanıtı kaydet" onSubmit={next} />
   </section>
 }
 
-export function PedagogyResults({ lesson, phase, attempts, actions, state, retryListening }: {
-  lesson: Lesson; phase: PedagogyPhase; state: LearningState; attempts: ExerciseAttempt[]; actions: ReactNode; retryListening?: boolean
+export function PedagogyResults({ lesson, phase, attempts, actions, state, renderOpenReview, retryListening }: {
+  lesson: Lesson; phase: PedagogyPhase; state: LearningState; attempts: ExerciseAttempt[]; actions: ReactNode; renderOpenReview: (attempt: ExerciseAttempt) => ReactNode; retryListening?: boolean
 }) {
   const p = lesson.pedagogy!
   const retry = p.receptionRetry?.listening
@@ -179,20 +218,27 @@ export function PedagogyResults({ lesson, phase, attempts, actions, state, retry
     {attempts.map((attempt) => {
       const exercise = exercises.find(({ id }) => id === attempt.exerciseId)
       if (!exercise) return null
+      if (exercise.kind === 'open') return renderOpenReview(attempt)
       const check = p.checks.find(({ conceptId }) => conceptId === attempt.conceptId)
       const wrong = attempt.evidence.outcome === 'incorrect'
+      const activity = contextActivityOf(exercise)
       const coaching = coachingForAnswer(state, lesson, exercise, attempt)
       return <article key={attempt.id} className="surface feedback section">
         <p className={`status ${attempt.evidence.outcome}`}>{wrong ? (finalFailure ? 'Kanıt eksik' : 'Tekrar çalışılacak') :
           attempt.evidence.outcome === 'correct' ? 'Doğru' : 'İnceleme bekliyor'}</p>
-        <h2>{exercise.prompt}</h2><p className="yours" lang={state.profile.language}><strong>Yanıtın</strong> {Array.isArray(attempt.answer) ? attempt.answer.join(' · ') : attempt.answer}</p>
-        {wrong && exercise.kind !== 'open' && <p className="expected"><strong>Beklenen yanıt</strong> {Array.isArray(exercise.accepted) ? exercise.accepted.join(' / ') : exercise.accepted}</p>}
-        {exercise.kind === 'open' && <p className="expected"><strong>Örnek</strong> {exercise.sample}</p>}
+        <h2>{exercise.prompt}</h2>{activity && <ContextSources activity={activity} />}<p className="yours" lang={state.profile.language}><strong>Yanıtın</strong> {Array.isArray(attempt.answer) ? attempt.answer.join(' · ') : attempt.answer}</p>
+        {wrong && <p className="expected"><strong>Beklenen yanıt</strong> {Array.isArray(exercise.accepted) ? exercise.accepted.join(' / ') : exercise.accepted}</p>}
         <p>{exercise.explanation}</p>
-        {wrong && check && phase !== 'foundation' && <>
+        {activity && wrong && <p><strong>Bakılacak ipucu</strong> {activity.cue}</p>}
+        {attempt.evidence.outcome === 'correct' && <p>{usedAnswerSupport(attempt) ? 'Destekli uygulama' :
+          attempt.context === 'transfer' ? 'Yeni bağlamda doğru kullanım' :
+          attempt.context === 'delayed' ? 'Gecikmeli kontrolde doğru yanıt' :
+          assessmentMode(exercise) === 'controlled_production' ? 'Kontrollü uygulama' : 'Kesin yanıtlı görev'}</p>}
+        {wrong && check && phase !== 'foundation' && <details>
+          <summary>Aynı kural için başka örnek</summary>
           <p>{check.misconception} · <s>{check.incorrectExample}</s> → {check.correctExample}</p>
-          <p>{check.correction}</p>
-        </>}
+          {check.correction !== exercise.explanation && <p>{check.correction}</p>}
+        </details>}
         {coaching && <InlineCoaching {...coaching} />}
       </article>
     })}

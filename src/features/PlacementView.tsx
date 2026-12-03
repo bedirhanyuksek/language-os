@@ -6,11 +6,12 @@ import { ExerciseForm } from './ExerciseForm'
 import { skillLabels } from './labels'
 import { useStudySession } from './study-session-context'
 
-export function PlacementView({ item, language, busy, mini, progress, submit, leave, startLearning }: {
+export function PlacementView({ item, language, busy, mini, rescreen, progress, submit, leave, startLearning }: {
   item: AssessmentItem
   language: Language
   busy: boolean
   mini: boolean
+  rescreen?: boolean
   progress?: { current: number; limit: number }
   submit: (status: PlacementResponse, answer?: Answer, audioPlayed?: boolean, transcript?: boolean) => Promise<boolean>
   leave: () => void
@@ -22,9 +23,11 @@ export function PlacementView({ item, language, busy, mini, progress, submit, le
   return <>
     <header className="page-heading"><div>
       <p className="eyebrow">{skillLabels[item.skill]} · {item.focus}</p>
-      <h1>{mini ? 'Başlangıç taraması' : 'Ek değerlendirme'}</h1>
-      <p>{mini ? 'Kısa örnekler ilk dersini seçmeye yardımcı olur.' : 'Bu örnek, sıradaki çalışmalara yön vermek için ilgili beceriyi ayrı inceler.'}</p>
+      <h1>{rescreen ? 'Başlangıç taramasını yenile' : mini ? 'Başlangıç taraması' : 'Ek değerlendirme'}</h1>
+      <p>{rescreen ? 'Dil bilgisi, kelime ve okuma için yeni örnekler toplanır.' :
+        mini ? 'Kısa örnekler ilk dersini seçmeye yardımcı olur.' : 'Bu örnek, sıradaki çalışmalara yön vermek için ilgili beceriyi ayrı inceler.'}</p>
       {progress && <p>{progress.current}. soru · En fazla {progress.limit} soru</p>}
+      {progress && progress.current > 8 && <p>Çalışma düzeyini ve pekiştirilecek konuları ayırmak için birkaç yeni örnek deniyoruz.</p>}
     </div></header>
     {item.passage && <blockquote lang={language} className="surface passage">{item.passage}</blockquote>}
     {item.transcript && <section className="surface section">
@@ -55,7 +58,7 @@ export function PlacementView({ item, language, busy, mini, progress, submit, le
       <button className="link-button" disabled={busy} onClick={() => void submit('skipped')}>Şimdilik geç</button>
       {item.transcript && <button className="link-button" disabled={busy} onClick={() => void submit('unavailable')}>Ses erişilemiyor</button>}
       <button className="link-button" disabled={busy} onClick={leave}>Daha sonra devam et</button>
-      {startLearning && <button className="secondary" disabled={busy} onClick={startLearning}>{mini ? 'Öğretime geç' : 'Bu taramayı bitir'}</button>}
+      {startLearning && <button className="secondary" disabled={busy} onClick={startLearning}>{mini && !rescreen ? 'Öğretime geç' : 'Bu taramayı bitir'}</button>}
     </div>
   </>
 }

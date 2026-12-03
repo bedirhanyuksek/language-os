@@ -1,13 +1,21 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { assessmentBank, assessmentItems, routeLanguage, type AssessmentItem } from '../src/content/assessment/bank'
+import { assessmentBank, assessmentItems, routeLanguage, shortAssessmentBank, type AssessmentItem } from '../src/content/assessment/bank'
 import { exerciseSchema } from '../src/content/exercise-schema'
 import { catalog } from '../src/content/catalog'
 import { assessmentItem, beginPlacementTrack, finishMiniPlacement, independent, nextPlacementItem, placementEntry, placementProfileEvidence,
-  placementDraftContent, placementSkills, recordPlacementSample, shortPlacementStatus, validPlacementTrack, rescreenPlacementTrack, finishPlacementTrack } from '../src/domain/adaptive-placement'
+  familiarPlacementItems, placementDraftContent, placementSkills, recordPlacementSample, shortPlacementProgress, shortPlacementStatus,
+  upcomingPlacement, validPlacementTrack, rescreenPlacementTrack, finishPlacementTrack } from '../src/domain/adaptive-placement'
 import { assess } from '../src/domain/assessment'
-import { dailyPlan, finishLesson, finishPlacement, isUnlocked, lessonTasks, masteryFor, rankEligibleLessons } from '../src/domain/progress'
+import { dailyProgram } from '../src/domain/daily-program'
+import { workingPlacement } from '../src/domain/working-placement'
+import { buildRoadmap } from '../src/domain/roadmap'
+import { buildStudyCenter } from '../src/domain/study-center'
+import { SHORT_PLACEMENT_LIMIT, shortPlacementItemAllowed } from '../src/domain/short-placement'
+import { dailyPlan, finishLesson, finishPedagogy, finishPlacement, isUnlocked, lessonTasks, masteryFor, positionedReading, rankEligibleLessons } from '../src/domain/progress'
+import { phaseTasks } from '../src/domain/pedagogy'
+import { sampleAnswers, teachWords } from './teaching-fixture'
 import { initialState, type LearningState, type Profile } from '../src/domain/state'
 import { exportBackup, parseBackup } from '../src/persistence/repository'
 import { studyContentRevision, type StudyDraft } from '../src/domain/study-session'
@@ -67,7 +75,7 @@ function completeCoreFollowups(state: LearningState) {
 function shortRun(options: Partial<Profile>, succeeds: (item: AssessmentItem) => boolean, useUnknown = false) {
   let state = beginPlacementTrack(profile(options), day1)
   const questions: AssessmentItem[] = []
-  while (!state.placementAt && questions.length < 15) {
+  while (!state.placementAt && questions.length < SHORT_PLACEMENT_LIMIT) {
     const item = offer(state)
     const earlier = questions.filter(({ skill }) => skill === item.skill)
     const level = earlier.at(-1)?.band
@@ -77,7 +85,7 @@ function shortRun(options: Partial<Profile>, succeeds: (item: AssessmentItem) =>
     if (level && item.band !== level) {
       const initialRows = earlier.filter(({ band }) => band === level)
       const upward = ['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(item.band) > ['A1', 'A2', 'B1', 'B2', 'C1'].indexOf(level)
-      expect(new Set(initialRows.filter((candidate) => succeeds(candidate) === upward).map(({ id, family }) =>
+      if (upward) expect(new Set(initialRows.filter(succeeds).map(({ id, family }) =>
         id === 'en.assess.start.gp1' ? id : family)).size).toBeGreaterThanOrEqual(2)
     }
     questions.push(item)
@@ -96,7 +104,7 @@ test.each([
   { name: 'weak EN A1', options: { estimate: 'A1' }, succeeds: () => false,
     count: 6, reason: 'insufficient', bands: [null, null, null], traversed: ['A1'], proposal: null, lesson: 'en.identity' },
   { name: 'strong EN B1', options: { estimate: 'B1' }, succeeds: () => true,
-    count: 12, reason: 'balanced', bands: ['B2', 'B2', 'B2'], traversed: ['B1', 'B2'], proposal: 'B2', lesson: 'en.uncertainty' },
+    count: 18, reason: 'limit', bands: ['C1', 'C1', 'C1'], traversed: ['B1', 'B2', 'C1'], proposal: 'C1', lesson: 'en.evidence' },
   { name: 'EN B2/C1 boundary', options: { estimate: 'B2' },
     succeeds: (item: AssessmentItem) => item.band !== 'C1' || item.id === 'en.assess.adv.cg1',
     count: 12, reason: 'balanced', bands: ['B2', 'B2', 'B2'], traversed: ['B2', 'C1'], proposal: 'B2', lesson: 'en.uncertainty' },
@@ -106,10 +114,10 @@ test.each([
     count: 12, reason: 'balanced', bands: ['B2', 'B2', 'B2'], traversed: ['B1', 'B2'], proposal: 'B2', lesson: 'ru.handover' },
   { name: 'mixed EN', options: { estimate: 'B1' }, succeeds: (item: AssessmentItem) =>
     item.skill === 'reading' || (item.skill === 'vocabulary' && item.band === 'B1') || (item.skill === 'grammar' && item.band === 'A2'),
-  count: 12, reason: 'balanced', bands: ['A2', 'B1', 'B2'], traversed: ['B1', 'A2', 'B2'], proposal: 'A2', lesson: 'en.rebook' },
+  count: 14, reason: 'balanced', bands: ['A2', 'B1', 'C1'], traversed: ['B1', 'B2', 'A2', 'C1'], proposal: 'A2', lesson: 'en.experience' },
   { name: 'EN with insufficient grammar at the cap', options: { estimate: 'B1' }, succeeds: (item: AssessmentItem) =>
     item.skill !== 'grammar' || item.id === 'en.assess.b1.g1' || item.id === 'en.assess.start.g1',
-  count: 15, reason: 'limit', bands: [null, 'B2', 'B2'], traversed: ['B1', 'B2', 'A2', 'A1'], proposal: null, lesson: 'en.identity' },
+  count: 18, reason: 'limit', bands: [null, 'C1', 'C1'], traversed: ['B1', 'B2', 'A2', 'C1', 'A1'], proposal: null, lesson: 'en.return-process' },
 ] as const)('$name stops after $count with skill-specific evidence and a daily entry', (scenario) => {
   const { state, questions } = shortRun(scenario.options, scenario.succeeds, 'useUnknown' in scenario && scenario.useUnknown)
   const result = placementProfileEvidence(state)
@@ -130,14 +138,104 @@ test.each([
 
 test('one answer leaves the short route provisional and the target does not alter the opening question', () => {
   const start = beginPlacementTrack(profile(), day1)
+  const withoutAnswer = workingPlacement(finishMiniPlacement(start, day1))
   expect(offer(beginPlacementTrack(profile({ target: 'A1' }), day1))).toBe(offer(start))
   for (const answered of [correct(start), record(start, { status: 'answered', answer: 'I meet the manager last Tuesday.' })]) {
     expect(offer(answered)).toMatchObject({ band: 'B1', skill: 'reading' })
     const ended = finishMiniPlacement(answered, day1)
     expect(placementEntry(ended)?.id).toBe('en.identity')
     expect(placementProfileEvidence(ended).proposal).toBeNull()
+    expect(workingPlacement(ended)).toMatchObject({ level: withoutAnswer.level, source: 'estimate', gaps: [] })
     expect(shortPlacementStatus(ended.placementTrack!).reason).toBe('manual')
   }
+})
+
+test.each([
+  { name: 'foundation gaps', succeeds: () => false, count: 18, path: ['B1', 'A2', 'A1'],
+    bands: [null, null, null], level: 'A1', lesson: 'en.identity' },
+  { name: 'mixed B1', succeeds: (item: AssessmentItem) => item.band === 'A2' ||
+    (item.band === 'B1' && item.skill !== 'grammar') || ['en.assess.b1.g1', 'en.assess.b1.g6'].includes(item.id),
+  count: 13, path: ['B1', 'B2', 'A2'], bands: ['A2', 'B1', 'B1'], level: 'B1', lesson: 'en.return-process' },
+  { name: 'ready to study toward B2', succeeds: ({ band }: AssessmentItem) => band === 'B1', count: 12,
+    path: ['B1', 'B2'], bands: ['B1', 'B1', 'B1'], level: 'B1', lesson: 'en.experience' },
+  { name: 'B2 with C1 probes', succeeds: ({ band }: AssessmentItem) => band !== 'C1', count: 18,
+    path: ['B1', 'B2', 'C1'], bands: ['B2', 'B2', 'B2'], level: 'B2', lesson: 'en.uncertainty' },
+])('adapts the same B1 initial estimate for $name', ({ succeeds, count, path, bands, level, lesson }) => {
+  const { state, questions } = shortRun({}, succeeds)
+  expect(state.profile.estimate).toBe('B1')
+  expect(questions).toHaveLength(count)
+  expect([...new Set(questions.map(({ band }) => band))]).toEqual(path)
+  expect(workingPlacement(state).level).toBe(level)
+  expect(placementProfileEvidence(state).profiles.map(({ band }) => band)).toEqual([...bands, null, null, null])
+  expect(dailyPlan(state, catalog.en, day1, zone)).toMatchObject({ lessonId: lesson })
+})
+
+test('a saved 6/8 entirely at B1 keeps B1 and targets the passive without claiming B2', () => {
+  const itemIds = ['g1', 'g5', 'g6', 'r1', 'r2', 'r5', 'v1', 'v3'].map((id) => `en.assess.b1.${id}`)
+  const state = finishMiniPlacement(beginPlacementTrack(profile(), day1), day1)
+  const samples = itemIds.map((itemId) => {
+    const exercise = assessmentItem(itemId)!.exercise!
+    const wrong = itemId.endsWith('.g5') || itemId.endsWith('.v3')
+    const answer = wrong ? exercise.kind === 'single' ? exercise.options.find((option) => option !== exercise.accepted)! : 'xyz' :
+      sampleAnswers([{ exercise }])[exercise.id]
+    const result = assess(exercise, answer, 'en').outcome as 'correct' | 'incorrect'
+    return { itemId, at: day1, stage: 'mini' as const, status: 'answered' as const, timing: 'before_teaching' as const,
+      mode: 'text' as const, result, answer }
+  })
+  const restored = parseBackup(exportBackup({ ...state, placementTrack: { ...state.placementTrack!, samples } }))
+  expect(restored.placementTrack?.samples.filter(({ result }) => result === 'correct')).toHaveLength(6)
+  expect(restored.placementTrack?.samples).toEqual(samples)
+  expect(workingPlacement(restored)).toMatchObject({ level: 'B1', source: 'samples' })
+  expect(dailyPlan(restored, catalog.en, day1, zone)).toMatchObject({ lessonId: 'en.return-process' })
+
+  const prior = finishMiniPlacement(beginPlacementTrack(profile({ estimate: 'A2' }), day1), day1).placementTrack!
+  const a2Samples = ['g1', 'g2', 'r1', 'r2', 'v1', 'v2'].map((suffix) => {
+    const itemId = `en.assess.a2.${suffix}`
+    const exercise = assessmentItem(itemId)!.exercise!
+    return { ...samples[0], itemId, answer: sampleAnswers([{ exercise }])[exercise.id], result: 'correct' as const }
+  })
+  const rescreen = parseBackup(exportBackup({ ...restored, placementHistory: [{ ...prior, samples: a2Samples }],
+    placementTrack: { ...restored.placementTrack!, origin: 'existing', startedAt: day2, completedAt: day2, finishedAt: undefined,
+      samples: samples.map((sample) => ({ ...sample, at: day2 })) } }))
+  expect(workingPlacement(rescreen)).toMatchObject({ level: 'B1', source: 'samples', measured: { proposal: 'A2', retained: true } })
+  expect(dailyPlan(rescreen, catalog.en, day2, zone)).toMatchObject({ lessonId: 'en.return-process' })
+})
+
+test('the same B1 estimate yields distinct routes, with a scoped reading task and continuity after transfer', () => {
+  const course = catalog.en
+  const strong = shortRun({}, ({ band }) => band !== 'C1').state
+  const mixed = shortRun({}, (item) => item.skill !== 'grammar' ||
+    item.id === 'en.assess.b1.g1' || item.id === 'en.assess.start.g1').state
+  const weak = shortRun({}, () => false).state
+  expect(workingPlacement(strong)).toMatchObject({ level: 'B2', source: 'supported' })
+  expect(workingPlacement(mixed)).toMatchObject({ level: 'B1', source: 'samples', measured: { proposal: null } })
+  expect(workingPlacement(weak)).toMatchObject({ level: 'A1', source: 'samples', measured: { proposal: null } })
+  for (const minutes of [5, 10, 15, 30, 60]) {
+    const withBudget = (state: LearningState) => ({ ...state, profile: { ...state.profile, minutes } })
+    expect(dailyPlan(withBudget(strong), course, day1, zone)).toMatchObject({ lessonId: 'en.uncertainty' })
+    expect(dailyPlan(withBudget(mixed), course, day1, zone)).toMatchObject({ lessonId: 'en.return-process' })
+  }
+  const reading = positionedReading(mixed, course, day1)
+  expect(reading).toMatchObject({ phase: 'reading', lessonId: 'en.evidence', minutes: 2 })
+  expect(dailyProgram(mixed, course, day1, zone).alternatives).toContainEqual(reading)
+  expect(buildRoadmap(mixed, course).current?.id).toBe('en.return-process')
+  expect(buildStudyCenter(mixed, course, day1, zone, 10).options).toEqual(expect.arrayContaining([
+    expect.objectContaining({ skills: ['reading'], plan: reading }),
+  ]))
+  const readingLesson = course.unit.lessons.find(({ id }) => id === 'en.evidence')!
+  const read = finishPedagogy(mixed, course, readingLesson, 'reading', sampleAnswers(phaseTasks(mixed, readingLesson, 'reading', day1)), day1)
+  expect(read.attempts.map(({ context }) => context)).toEqual(['reading'])
+  expect(isUnlocked(read, course, readingLesson)).toBe(false)
+  expect(positionedReading(read, course, day1)).toBeUndefined()
+  const lesson = course.unit.lessons.find(({ id }) => id === 'en.return-process')!
+  const taught = finishLesson(read, course, lesson, sampleAnswers(lessonTasks(read, lesson)), day1)
+  const prepared = teachWords(taught, course, lesson, day1)
+  const wrote = finishLesson(prepared, course, lesson, sampleAnswers(lessonTasks(prepared, lesson)), day1)
+  const transferred = finishPedagogy(wrote, course, lesson, 'transfer', sampleAnswers(phaseTasks(wrote, lesson, 'transfer', day2)), day2)
+  expect(workingPlacement(transferred).gaps.some(({ lesson: id }) => id === lesson.id)).toBe(false)
+  expect(isUnlocked(transferred, course, lesson)).toBe(true)
+  expect(phaseTasks(transferred, lesson, 'delayed', day2)).toEqual([])
+  expect(phaseTasks(transferred, lesson, 'delayed', day3).length).toBeGreaterThan(0)
 })
 
 test('Russian A2 requires distinct grammar targets before it can support the fallback route', () => {
@@ -163,6 +261,12 @@ test('a short draft retains its item through restore and an early exit preserves
   const restored = parseBackup(exportBackup({ ...state, studyDrafts: [draft] }))
   expect(offer(restored)).toBe(item)
   expect(restored.studyDrafts).toEqual([draft])
+  const olderChoice = shortAssessmentBank.find((candidate) => candidate.id !== item.id &&
+    shortPlacementItemAllowed(candidate, state.profile.language) && !state.placementTrack?.samples.some(({ itemId }) => itemId === candidate.id))!
+  const olderDraft: StudyDraft = { ...draft, task: { kind: 'assessment', itemId: olderChoice.id }, itemIds: [olderChoice.id], answers: {},
+    contentRevision: studyContentRevision(placementDraftContent(state.placementTrack!, olderChoice)) }
+  const restoredOlder = parseBackup(exportBackup({ ...state, studyDrafts: [olderDraft] }))
+  expect(offer(restoredOlder, day3)).toBe(olderChoice)
   const answered = record(restored, { status: 'answered', answer: draft.answers[item.id] })
   expect(answered.placementTrack?.samples.at(-1)).toMatchObject({ itemId: item.id, result: 'correct' })
   const rescreened = rescreenPlacementTrack(finishMiniPlacement(restored, day1), day2)
@@ -366,6 +470,138 @@ test('rescreen preserves prior recommendation and backup history; unanswered run
   expect(dailyPlan(rescreen, catalog.en, day2, zone)).toMatchObject({ kind: before.kind, lessonId: 'en.experience' })
   expect(parseBackup(exportBackup(rescreen))).toEqual(rescreen)
   expect(rescreen.placementTrack?.samples[0]?.itemId).toBe(item.id)
+})
+
+test.each(['en', 'ru'] as const)('%s short rescreen runs on one day, rotates skills and resumes rather than archiving again', (language) => {
+  const initial = finishMiniPlacement(beginPlacementTrack(profile({ language, estimate: 'B1', target: 'A1', days: [1] }), day1), day1)
+  let state = rescreenPlacementTrack(initial, day2)
+  expect(state.placementTrack).toMatchObject({ route: language === 'en' ? 'en-b1' : 'ru-advanced', policy: 'adaptive-v2', origin: 'existing' })
+  expect(rescreenPlacementTrack(state, day2)).toBe(state)
+  state = correct(state, day2)
+  expect(state.placementTrack?.completedAt).toBeUndefined()
+  expect(upcomingPlacement(state, day2, zone)).toBeUndefined()
+  const item = offer(state, day2)
+  const draft: StudyDraft = {
+    id: 'e32ce587-30bc-4fdf-9358-b666ef65d031', task: { kind: 'assessment', itemId: item.id },
+    itemIds: [item.id], reason: 'new_assessment', contentVersion: 2,
+    contentRevision: studyContentRevision(placementDraftContent(state.placementTrack!, item)),
+    minutes: 0, budget: 30, openedAt: day2, updatedAt: day2, revision: 1, step: 0, plays: 0, elapsedSeconds: 1,
+    supports: {}, answers: {},
+  }
+  const restored = parseBackup(exportBackup({ ...state, studyDrafts: [draft] }))
+  expect(rescreenPlacementTrack(restored, day3)).toBe(restored)
+  expect(offer(restored, day3)).toBe(item)
+  expect(restored.studyDrafts).toEqual([draft])
+  expect(state.placementHistory).toEqual([initial.placementTrack])
+  while (!state.placementTrack?.completedAt) state = correct(state, day2)
+  expect(state.placementTrack.samples.length).toBeGreaterThanOrEqual(6)
+  expect(state.placementTrack.samples.length).toBeLessThanOrEqual(SHORT_PLACEMENT_LIMIT)
+  expect(new Set(state.placementTrack.samples.slice(0, 3).map(({ itemId }) => assessmentItem(itemId)?.skill)))
+    .toEqual(new Set(['grammar', 'reading', 'vocabulary']))
+  expect(new Set(state.placementTrack.samples.map(({ itemId }) => itemId)).size).toBe(state.placementTrack.samples.length)
+  expect(state.placementTrack.samples.every(({ stage }) => stage === 'mini')).toBe(true)
+  expect(placementProfileEvidence(state)).toMatchObject({ proposal: language === 'en' ? 'C1' : 'B2', resultAt: day2, retained: false })
+  expect(state.placementAt).toBe(day1)
+  expect(parseBackup(exportBackup(state))).toEqual(state)
+})
+
+test('rescreen prioritizes novel items and keeps the previous result when stopped with too little evidence', () => {
+  const { state: prior } = shortRun({ estimate: 'B1' }, () => true)
+  const before = placementProfileEvidence(prior)
+  let state = rescreenPlacementTrack(prior, day2)
+  const familiar = familiarPlacementItems(state, state.placementTrack!)
+  expect(familiar.has('en.assess.b1.g1')).toBe(true)
+  expect(familiar.has(offer(state, day2).id)).toBe(false)
+  state = correct(state, day2)
+  expect(placementProfileEvidence(state)).toMatchObject({ proposal: before.proposal, profiles: before.profiles, resultAt: day1, retained: true })
+  const closed = finishMiniPlacement(state, day2)
+  expect(placementProfileEvidence(closed)).toMatchObject({ proposal: before.proposal, profiles: before.profiles, resultAt: day1, retained: true })
+  expect(placementEntry(closed)).toEqual(placementEntry(prior))
+})
+
+test('rescreen can use a fresh lower-band probe when its starting band is familiar', () => {
+  const { state: prior } = shortRun({ estimate: 'B1' }, ({ band }) => band === 'B1')
+  const source = prior.placementTrack!
+  const extraAt = '2026-11-13T15:00:00.000Z'
+  const additional = shortAssessmentBank.filter((item) => shortPlacementItemAllowed(item, 'en') &&
+    item.band === 'B1' && !source.samples.some(({ itemId }) => itemId === item.id))
+  const archived = { ...source, origin: 'existing' as const, startedAt: extraAt, completedAt: extraAt, finishedAt: undefined,
+    samples: additional.map(({ id }) => ({ itemId: id, at: extraAt, stage: 'mini' as const, status: 'unknown' as const,
+      timing: 'before_teaching' as const, mode: 'none' as const })) }
+  const rescreen = rescreenPlacementTrack({ ...prior, placementTrack: undefined, placementHistory: [source, archived] }, day2)
+  const first = offer(rescreen, day2)
+  expect(first.band).toBe('A2')
+  expect(familiarPlacementItems(rescreen, rescreen.placementTrack!).has(first.id)).toBe(false)
+})
+
+test('rescreen uses the last new opening-band item without recycling previously seen questions', () => {
+  const { state: prior } = shortRun({ estimate: 'A1' }, () => false)
+  const opening = rescreenPlacementTrack(prior, day2)
+  const item = offer(opening, day2)
+  expect(familiarPlacementItems(opening, opening.placementTrack!).has(item.id)).toBe(false)
+  const state = correct(opening, day2)
+  expect(shortPlacementProgress(state, state.placementTrack!)).toMatchObject({ count: 1, reason: 'insufficient' })
+  expect(placementProfileEvidence(state).profiles.every(({ band }) => !band)).toBe(true)
+  expect(workingPlacement(state).level).toBe('A1')
+})
+
+test('a later rescreen with enough novel evidence replaces the displayed result and keeps the earlier track intact', () => {
+  const { state: prior } = shortRun({ estimate: 'A1' }, ({ band }) => band === 'A1')
+  expect(placementProfileEvidence(prior)).toMatchObject({ proposal: 'A1', resultAt: day1 })
+  let state = rescreenPlacementTrack({ ...prior, profile: { ...prior.profile, estimate: 'B1' } }, day2)
+  while (!state.placementTrack?.completedAt) state = correct(state, day2)
+  expect(placementProfileEvidence(state)).toMatchObject({ proposal: 'C1', resultAt: day2, retained: false })
+  expect(state.placementHistory).toEqual([prior.placementTrack])
+})
+
+test('an exhausted rescreen closes without repeating archived questions or adding confidence', () => {
+  const { state: prior } = shortRun({ estimate: 'B1' }, () => true)
+  const source = prior.placementTrack!
+  const eligible = shortAssessmentBank.filter((item) => shortPlacementItemAllowed(item, 'en'))
+  const archived = Array.from({ length: Math.ceil(eligible.length / 12) }, (_, index) => {
+    const at = new Date(Date.parse(day1) + (index + 1) * 3_600_000).toISOString()
+    return { ...source, origin: 'existing' as const, startedAt: at, completedAt: at, finishedAt: undefined,
+      samples: eligible.slice(index * 12, (index + 1) * 12).map(({ id }) => ({
+        itemId: id, at, stage: 'mini' as const, status: 'unknown' as const, timing: 'before_teaching' as const, mode: 'none' as const,
+      })) }
+  })
+  const state = rescreenPlacementTrack({ ...prior, placementHistory: [source, ...archived], placementTrack: undefined }, day2)
+  const before = placementProfileEvidence(prior)
+  expect(state.placementTrack).toMatchObject({ completedAt: day2, samples: [] })
+  expect(rescreenPlacementTrack(state, day3)).toBe(state)
+  expect(nextPlacementItem(state, day2, zone)).toBeUndefined()
+  expect(placementProfileEvidence(state)).toMatchObject({ proposal: before.proposal, profiles: before.profiles, retained: true })
+  expect(shortPlacementProgress(state, state.placementTrack!).reason).toBe('insufficient')
+  expect(parseBackup(exportBackup(state))).toEqual(state)
+})
+
+test('short rescreen respects the cap with unresolved grammar', () => {
+  const initial = finishMiniPlacement(beginPlacementTrack(profile(), day1), day1)
+  let state = rescreenPlacementTrack(initial, day2)
+  for (let count = 0; !state.placementTrack?.completedAt && count < SHORT_PLACEMENT_LIMIT; count++) {
+    const item = offer(state, day2)
+    state = item.skill !== 'grammar' || ['en.assess.b1.g1', 'en.assess.start.g1'].includes(item.id)
+      ? correct(state, day2) : record(state, { status: 'unknown' }, day2)
+  }
+  expect(shortPlacementProgress(state, state.placementTrack!)).toEqual({ count: SHORT_PLACEMENT_LIMIT, reason: 'limit' })
+  expect(nextPlacementItem(state, day2, zone)).toBeUndefined()
+  expect(placementProfileEvidence(state).proposal).toBeNull()
+})
+
+test('daily supplementary assessment stays on the legacy track with the working-day and two-item rules', () => {
+  const start = profile({ days: [5] })
+  const course = catalog.en
+  const legacy = finishPlacement(start, course, Object.fromEntries(course.placement.map(({ exercise }) => [
+    exercise.id, exercise.kind === 'open' ? exercise.sample : exercise.kind === 'single' ? exercise.accepted : exercise.accepted[0],
+  ])), day1)
+  const daily = beginPlacementTrack(legacy, day1)
+  expect(daily.placementTrack).toMatchObject({ policy: 'adaptive-v1', origin: 'existing' })
+  expect(upcomingPlacement(daily, day1, zone)?.today).toBe(true)
+  const answered = correct(correct(daily))
+  expect(answered.placementTrack?.samples.map(({ stage }) => stage)).toEqual(['followup', 'followup'])
+  expect(nextPlacementItem(answered, day1, zone)).toBeUndefined()
+  expect(upcomingPlacement(answered, day1, zone)?.today).toBe(false)
+  expect(parseBackup(exportBackup(answered))).toEqual(answered)
 })
 
 test('active assessment seconds and fixed per-day limits are independent of daily study minutes', () => {

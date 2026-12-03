@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { assessmentBank, assessmentBankVersion, assessmentItems, routeLanguage, type AssessmentItem, type Route } from '../content/assessment/bank'
+import { assessmentBank, assessmentBankVersion, assessmentItems, previousAssessmentItems, routeLanguage, type AssessmentItem, type Route } from '../content/assessment/bank'
 import { assess } from './assessment'
 import { answerSchema, levelSchema, skillSchema, type Answer, type CEFRLevel, type Skill } from './model'
 import type { PlacementResponse, PlacementSample, PlacementTrack } from './placement-state'
@@ -36,6 +36,58 @@ export function placementDraftContent(track: PlacementTrack, item: AssessmentIte
   return track.policy === 'adaptive-v2' ? [item, track.policy, track.startedAt] : item
 }
 
+export function assessmentDraftItem(track: PlacementTrack, item: AssessmentItem, revision?: string) {
+  const previous = previousAssessmentItems.get(item.id)
+  return previous && revision === studyContentRevision(placementDraftContent(track, previous)) ? previous : item
+}
+
+export function currentAssessmentAnswer(item: AssessmentItem, displayed: AssessmentItem, answer: Answer | undefined) {
+  return displayed !== item && displayed.exercise?.kind === 'single' && item.exercise?.kind === 'single' &&
+    answer === displayed.exercise.accepted ? item.exercise.accepted : answer
+}
+
+export function isShortRescreen(track: PlacementTrack | undefined) {
+  return track?.policy === 'adaptive-v2' && track.origin === 'existing'
+}
+
+function placementRuns(state: LearningState) {
+  return [...(state.placementHistory ?? []), ...(state.placementTrack ? [state.placementTrack] : [])]
+}
+
+export function familiarPlacementItems(state: LearningState, track: PlacementTrack) {
+  const runs = placementRuns(state)
+  const previous = runs.slice(0, Math.max(0, runs.indexOf(track)))
+  const familiar = new Set(previous.flatMap(({ samples }) => samples.map(({ itemId }) => itemId)))
+  const prompts = new Set<string>()
+  const passages = new Set<string>()
+  for (const id of familiar) {
+    const item = assessmentItem(id)
+    if (item?.exercise) prompts.add(item.exercise.prompt)
+    if (item?.passage) passages.add(item.passage)
+  }
+  for (const item of assessmentBank) {
+    if ((item.exercise && prompts.has(item.exercise.prompt)) || (item.passage && passages.has(item.passage))) familiar.add(item.id)
+  }
+  return familiar
+}
+
+function shortFamiliar(state: LearningState, track: PlacementTrack) {
+  return isShortRescreen(track) ? familiarPlacementItems(state, track) : undefined
+}
+
+export function shortPlacementProgress(state: LearningState, track: PlacementTrack) {
+  const progress = shortPlacementStatus(track, shortFamiliar(state, track))
+  if (track !== state.placementTrack || track.completedAt || progress.reason === 'limit' || progress.reason === 'time') return progress
+  // An active draft issued by an earlier selector keeps its original question.
+  for (const draft of state.studyDrafts ?? []) {
+    if (draft.task.kind !== 'assessment') continue
+    const item = assessmentItem(draft.task.itemId)
+    if (item && shortPlacementItemAllowed(item, state.profile.language) && !track.samples.some(({ itemId }) => itemId === item.id) &&
+      draft.contentRevision === studyContentRevision(placementDraftContent(track, item))) return { count: progress.count, item }
+  }
+  return progress
+}
+
 export function hasOpenPlacementDraft(state: LearningState) {
   const completedShortRuns = [...(state.placementHistory ?? []), state.placementTrack]
     .filter((track): track is PlacementTrack => track?.policy === 'adaptive-v2' && Boolean(track.completedAt))
@@ -48,14 +100,21 @@ export function hasOpenPlacementDraft(state: LearningState) {
 
 export function rescreenPlacementTrack(state: LearningState, now: string): LearningState {
   if (!state.placementAt) throw new Error('Bu profil için yeni başlangıç taraması açılamıyor.')
+  if (isShortRescreen(state.placementTrack) && !state.placementTrack?.completedAt) return state
   if (hasOpenPlacementDraft(state)) {
     throw new Error('Önce açık değerlendirme taslağını tamamla veya kapat.')
   }
   const history = [...(state.placementHistory ?? []), ...(state.placementTrack ? [state.placementTrack] : [])]
-  return { ...state, placementHistory: history, placementTrack: {
-    bankVersion: trackVersion(state.profile.language), route: startRoute(state.profile), startedAt: now, targetAtStart: state.profile.target,
-    policy: 'adaptive-v1', origin: 'existing', samples: [],
+  const profile = state.profile
+  const short = profile.language !== 'es'
+  const next: LearningState = { ...state, placementHistory: history, placementTrack: {
+    bankVersion: trackVersion(profile.language), route: startRoute(short ? { ...profile, target: profile.estimate } : profile),
+    startedAt: now, targetAtStart: profile.target, policy: short ? 'adaptive-v2' : 'adaptive-v1', origin: 'existing', samples: [],
   } }
+  if (!short || shortPlacementProgress(next, next.placementTrack!).item) return next
+  if (state.placementTrack?.origin === 'existing' && state.placementTrack.completedAt && !state.placementTrack.samples.length &&
+    state.placementTrack.route === next.placementTrack?.route) return state
+  return finishPlacementTrack(next, now)
 }
 
 const MAX_FOLLOWUP_SAMPLES = 6
@@ -188,7 +247,7 @@ function enoughTextEvidence(skill: Skill, rows: Evidence[]) {
 export function nextPlacementItem(state: LearningState, now: string, timeZone: string) {
   const track = state.placementTrack
   if (!track || track.completedAt) return
-  if (track.policy === 'adaptive-v2') return shortPlacementStatus(track).item
+  if (track.policy === 'adaptive-v2') return shortPlacementProgress(state, track).item
   if (!state.placementAt) return nextMiniItem(state, unused(state))
   const candidates = unused(state, true)
   const day = localDay(now, timeZone)
@@ -266,6 +325,7 @@ export function nextPlacementItem(state: LearningState, now: string, timeZone: s
 }
 
 export function upcomingPlacement(state: LearningState, now: string, timeZone: string) {
+  if (state.placementTrack?.policy === 'adaptive-v2') return
   for (let offset = 0; offset <= 7; offset++) {
     const at = new Date(Date.parse(now) + offset * 86_400_000).toISOString()
     const item = nextPlacementItem(state, at, timeZone)
@@ -274,6 +334,7 @@ export function upcomingPlacement(state: LearningState, now: string, timeZone: s
 }
 
 export function finishMiniPlacement(state: LearningState, now: string): LearningState {
+  if (isShortRescreen(state.placementTrack)) return finishPlacementTrack(state, now)
   if (!state.placementTrack || state.placementTrack.origin !== 'new' || state.placementAt) return state
   return { ...state, placementAt: now, placementTrack: { ...state.placementTrack, finishedAt: now,
     ...(state.placementTrack.policy === 'adaptive-v2' && { completedAt: now }) } }
@@ -309,7 +370,7 @@ export function recordPlacementSample(state: LearningState, id: string, response
     ((task.kind === 'lesson' && item.skill === 'grammar') ||
       (task.kind === 'pedagogy' && task.phase === item.skill)))
   const timing: PlacementSample['timing'] = practiced || exposed ? 'after_teaching' : 'before_teaching'
-  const stage: PlacementSample['stage'] = state.placementAt ? 'followup' : 'mini'
+  const stage: PlacementSample['stage'] = track.policy === 'adaptive-v2' || !state.placementAt ? 'mini' : 'followup'
   const elapsedSeconds = response.elapsedSeconds === undefined ? undefined : z.number().int().min(0).max(3600).parse(response.elapsedSeconds)
   const updatedTrack = { ...track, samples: [...track.samples, { itemId: id, at: now, stage, status, timing, elapsedSeconds, ...scored }] }
   const next: LearningState = { ...state, placementTrack: updatedTrack }
@@ -330,18 +391,35 @@ export function finishPlacementTrack(state: LearningState, now: string): Learnin
   return { ...state, placementTrack: { ...track, completedAt: now } }
 }
 
+const placementCore = ['grammar', 'vocabulary', 'reading'] as const
+const isPlacementComplete = (track: PlacementTrack) => Boolean(track.completedAt || (track.origin === 'new' && track.finishedAt))
+
+function placementBands(state: LearningState, track: PlacementTrack) {
+  if (track.policy === 'adaptive-v2') return shortSkillEvidence(track, shortFamiliar(state, track))
+  const rows = paired({ ...state, placementTrack: track }).filter(({ sample }) =>
+    independent(sample) && (track.bankVersion === 1 || sample.timing === 'before_teaching'))
+  return placementCore.map((skill) => {
+    const match = levelSchema.options.flatMap((band) => {
+      const atBand = rows.filter(({ item }) => item.skill === skill && item.band === band)
+      return enoughTextEvidence(skill, atBand) ? [{ band, rows: atBand }] : []
+    }).at(-1)
+    return { skill, band: match?.band ?? null, rows: match?.rows ?? [] }
+  })
+}
+
+function latestSupportedPlacement(state: LearningState) {
+  return placementRuns(state).reverse().find((track) => isPlacementComplete(track) &&
+    placementBands(state, track).every(({ band }) => band !== null))
+}
+
 export function placementEntry(state: LearningState) {
   if (!state.placementAt) return
-  const isCompleted = (track: NonNullable<LearningState['placementTrack']>) => Boolean(track.completedAt || (track.origin === 'new' && track.finishedAt))
-  const hasIndependentEvidence = (track: NonNullable<LearningState['placementTrack']>) => track.samples.some(independent)
-  const usable = (track: NonNullable<LearningState['placementTrack']>) => track.origin === 'new'
-    ? track.policy === 'adaptive-v2' || track.samples.length > 0 : hasIndependentEvidence(track)
-  const routeTrack = state.placementTrack && isCompleted(state.placementTrack) && usable(state.placementTrack)
-    ? state.placementTrack
-    : [...(state.placementHistory ?? [])].reverse().find((track) => isCompleted(track) && usable(track))
+  const routeTrack = latestSupportedPlacement(state) ?? placementRuns(state).reverse().find((track) => isPlacementComplete(track) &&
+    (track.origin === 'new' ? track.policy === 'adaptive-v2' || track.samples.length > 0 :
+      !isShortRescreen(track) && track.samples.some(independent)))
   if (!routeTrack) return
   if (routeTrack.policy === 'adaptive-v2') {
-    const skills = shortSkillEvidence(routeTrack)
+    const skills = shortSkillEvidence(routeTrack, shortFamiliar(state, routeTrack))
     const matched = skills.every(({ band }) => band !== null)
     const index = (level: CEFRLevel) => levelSchema.options.indexOf(level)
     const supported = matched ? Math.min(...skills.map(({ band }) => index(band!))) : -1
@@ -448,59 +526,51 @@ export type ProfileEvidenceUpdate = {
   source: string
 }
 
-export function placementProfileEvidence(state: LearningState): {
+export function placementProfileEvidence(state: LearningState, includeUpdates = true): {
   proposal: CEFRLevel | null
   profiles: { skill: Skill; band: CEFRLevel | null; confidence: 'low' | 'medium' | null; asOf: string | null; evidenceIds: string[] }[]
   evidenceIds: string[]
   updates: ProfileEvidenceUpdate[]
+  resultAt: string | null
+  retained: boolean
 } {
-  const runs = [...(state.placementHistory ?? []), ...(state.placementTrack ? [state.placementTrack] : [])]
-  const complete = (run: NonNullable<LearningState['placementTrack']>) => Boolean(run.completedAt || (run.origin === 'new' && run.finishedAt))
-  const latestRun = runs.filter((run) => complete(run) && run.samples.some(independent)).at(-1)
-  const allSamples = runs.flatMap((run) => run.samples.flatMap((sample) => {
-    const item = items.get(sample.itemId)
-    if (!item?.exercise) return []
-    return [{ run, sample, item, id: `${run.startedAt}:${sample.itemId}` }]
-  }))
-  const latestSamples = latestRun ? allSamples.filter(({ run, sample }) => run === latestRun && independent(sample) &&
-    (run.bankVersion === 1 || sample.timing === 'before_teaching')) : []
-  const shortSkills = latestRun?.policy === 'adaptive-v2' ? shortSkillEvidence(latestRun) : undefined
+  const runs = placementRuns(state)
+  const latestRun = latestSupportedPlacement(state) ?? runs.filter((run) => isPlacementComplete(run) && run.samples.some(independent)).at(-1)
+  const bands = latestRun ? placementBands(state, latestRun) : []
   const profiles = skillSchema.options.map((skill) => {
-    if (shortSkills && latestRun) {
-      const skillEvidence = shortSkills.find((row) => row.skill === skill)
-      const evidence = skillEvidence?.rows ?? []
-      return { skill, band: skillEvidence?.band ?? null, confidence: evidence.length ? 'low' as const : null,
-        asOf: evidence.map(({ sample }) => sample.at).sort().at(-1) ?? null,
-        evidenceIds: evidence.map(({ item }) => `${latestRun.startedAt}:${item.id}`) }
-    }
-    const qualified = levelSchema.options.flatMap((band) => {
-      const rows = latestSamples.filter(({ item }) => item.skill === skill && item.band === band)
-      return enoughTextEvidence(skill, rows) ? [{ band, rows }] : []
-    })
-    const best = qualified.at(-1)
+    const best = bands.find((row) => row.skill === skill)
     const evidence = best?.rows ?? []
-    return { skill, band: best?.band ?? null, confidence: best ? evidence.length >= 3 ? 'medium' as const : 'low' as const : null,
+    return { skill, band: best?.band ?? null,
+      confidence: evidence.length ? latestRun?.policy !== 'adaptive-v2' && evidence.length >= 3 ? 'medium' as const : 'low' as const : null,
       asOf: evidence.map(({ sample }) => sample.at).sort().at(-1) ?? null,
-      evidenceIds: evidence.map(({ id }) => id) }
+      evidenceIds: evidence.map(({ item }) => `${latestRun?.startedAt}:${item.id}`) }
   })
   const core = profiles.filter(({ skill }) => ['reading', 'grammar', 'vocabulary'].includes(skill))
   const proposal = core.every(({ band }) => band !== null)
     ? core.map(({ band }) => levelSchema.options.indexOf(band!)).sort((a, b) => a - b).map((index) => levelSchema.options[index])[0]
     : null
   const evidenceIds = proposal ? core.flatMap(({ evidenceIds: ids }) => ids) : []
-  const updates: ProfileEvidenceUpdate[] = allSamples.map(({ item, sample, id }) => ({
-    id, at: sample.at, skill: item.skill, label: item.focus, outcome: sample.result ?? sample.status,
-    observation: item.exercise?.kind === 'single' ? 'recognition' : item.exercise?.kind === 'open' ? 'free_production' : 'controlled_production',
-    source: sample.mode === 'transcript' ? 'transcript_assisted' : sample.mode === 'audio' ? 'audio_sample' :
-      sample.mode === 'text' ? 'independent_adaptive_sample' : sample.status === 'practiced' ? 'unscored_practice' : 'no_answer',
-  }))
-  for (const attempt of state.attempts.filter(({ context }) => context === 'transfer' || context === 'delayed')) {
+  const updates: ProfileEvidenceUpdate[] = includeUpdates ? runs.flatMap((run) => {
+    const familiar = familiarPlacementItems(state, run)
+    return run.samples.flatMap((sample) => {
+      const item = items.get(sample.itemId)
+      if (!item?.exercise) return []
+      return [{ id: `${run.startedAt}:${sample.itemId}`, at: sample.at, skill: item.skill, label: item.focus, outcome: sample.result ?? sample.status,
+        observation: item.exercise.kind === 'single' ? 'recognition' : item.exercise.kind === 'open' ? 'free_production' : 'controlled_production',
+        source: sample.mode === 'transcript' ? 'transcript_assisted' : sample.mode === 'audio' ? 'audio_sample' :
+          sample.mode === 'text' ? familiar.has(item.id) ? 'familiar_sample' : 'independent_adaptive_sample' :
+            sample.status === 'practiced' ? 'unscored_practice' : 'no_answer' }]
+    })
+  }) : []
+  for (const attempt of includeUpdates ? state.attempts.filter(({ context }) => context === 'transfer' || context === 'delayed') : []) {
     if (attempt.study?.supports.some((support) => support !== 'instruction' && support !== 'wordInstruction')) continue
     updates.push({ id: attempt.id, at: attempt.at, skill: attempt.evidence.skill, label: attempt.conceptId,
       outcome: attempt.evidence.outcome, observation: attempt.evidence.observation,
       source: attempt.study ? 'independent_daily_transfer' : 'support_source_unknown' })
   }
-  return { proposal, profiles, evidenceIds, updates: updates.sort((a, b) => a.at.localeCompare(b.at)) }
+  return { proposal, profiles, evidenceIds, updates: updates.sort((a, b) => a.at.localeCompare(b.at)),
+    resultAt: latestRun?.completedAt ?? latestRun?.finishedAt ?? null,
+    retained: proposal !== null && latestRun !== state.placementTrack }
 }
 
 export function placementSkills(state: LearningState) {
@@ -523,24 +593,25 @@ export function validPlacementTrack(state: LearningState) {
     (track.completedAt && track.completedAt < track.startedAt)) return false
   const activeSeconds = track.samples.reduce((total, sample) => total + (sample.elapsedSeconds ?? 0), 0)
   if (activeSeconds >= PLACEMENT_ACTIVE_BUDGET_SECONDS && !track.completedAt) return false
-  if (track.policy === 'adaptive-v2' && (track.bankVersion !== 2 || track.origin !== 'new' ||
-    track.samples.length > SHORT_PLACEMENT_LIMIT || track.completedAt !== track.finishedAt ||
-    track.samples.some(({ stage }) => stage !== 'mini') ||
-    (!track.finishedAt && !shortPlacementStatus(track).item))) return false
+  if (track.policy === 'adaptive-v2' && (track.bankVersion !== 2 ||
+    track.samples.length > SHORT_PLACEMENT_LIMIT ||
+    (track.origin === 'new' ? track.completedAt !== track.finishedAt : Boolean(track.finishedAt)) ||
+    track.samples.some(({ stage }) => stage !== 'mini'))) return false
   return track.samples.every((sample) => {
     const item = items.get(sample.itemId)
     const routeAllowed = item && placementRouteAllowed(track, item, state.profile.language)
     if (!routeAllowed || !item) return false
     return sample.at >= track.startedAt &&
-      (sample.stage !== 'mini' || (track.origin === 'new' && (item.stage === 'mini' || track.policy === 'adaptive-v2') &&
+      (sample.stage !== 'mini' || ((track.policy === 'adaptive-v2' || (track.origin === 'new' && item.stage === 'mini')) &&
         (!track.finishedAt || sample.at <= track.finishedAt))) &&
       (sample.stage !== 'followup' || Boolean(state.placementAt && sample.at >= state.placementAt)) &&
       (!track.completedAt || sample.at <= track.completedAt) &&
       (sample.status !== 'unavailable' || Boolean(item.transcript)) &&
       (sample.status !== 'practiced' || item.skill === 'speaking') &&
-      (sample.status !== 'answered' || Boolean(item.exercise && sample.answer &&
-        validAnswer(item.exercise, sample.answer) &&
+      (sample.status !== 'answered' || Boolean(sample.answer &&
         (item.transcript ? sample.mode === 'audio' || sample.mode === 'transcript' : sample.mode === 'text') &&
-        assess(item.exercise, sample.answer, state.profile.language).outcome === sample.result))
+        [item.exercise, previousAssessmentItems.get(item.id)?.exercise].some((exercise) =>
+          exercise && validAnswer(exercise, sample.answer!) &&
+          assess(exercise, sample.answer!, state.profile.language).outcome === sample.result)))
   })
 }

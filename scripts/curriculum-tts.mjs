@@ -21,6 +21,10 @@ function validateRussian(input) {
 }
 
 function turns(text) {
+  const lines = text.trim().split('\n')
+  if (lines.length > 1 && lines.every((line) => /^[\p{L}][\p{L} .-]{0,24}:\s+\S/u.test(line))) {
+    return lines.map((line) => line.slice(line.indexOf(':') + 1).trim())
+  }
   return text.split(/(?:^|\n)\s*[—–]\s+/u).filter((turn) => turn.trim()).map((turn) => turn.trim())
 }
 
@@ -75,7 +79,7 @@ function errorText(cause) {
   return cause.stderr?.toString().trim().slice(-850) || cause.message || String(cause)
 }
 
-export function runCurriculumTts(jobs, { outputDirectory, synthesize, synthesizeBatch, encode, inspect }) {
+export function runCurriculumTts(jobs, { outputDirectory, synthesize, synthesizeBatch, encode, inspect, onComplete }) {
   mkdirSync(outputDirectory, { recursive: true })
   const status = join(outputDirectory, statusFile)
   const lock = join(outputDirectory, '.tts-lock')
@@ -120,6 +124,7 @@ export function runCurriculumTts(jobs, { outputDirectory, synthesize, synthesize
     const reportPath = join(staging, statusFile)
     writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n')
     renameSync(reportPath, status)
+    onComplete?.(items)
     return { items }
   } finally {
     try {
