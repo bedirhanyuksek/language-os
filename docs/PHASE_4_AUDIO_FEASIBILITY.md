@@ -147,3 +147,17 @@ Geliştirme üretimi için `npm run curriculum:audio -- --tts --output /tmp/my-c
 - İlk inceleme için EN kontrollü klip ve RU A diyaloğu seçilebilir. Dil uzmanları hedef ayrıntı, ad vurgusu, ses ayrımı, transkript ve cevap dayanaklarını sesle karşılaştırır. Rusça ad dizilerinde A/B dil yükü ayrıca incelenir.
 - Dokuz adayın çıktı hakları açık kaldı. Piper üretim tercihi dışında bırakıldı. İnsan kayıt yolu için konuşmacı izni, saklama ve atıf koşulları geçerliliğini korur.
 - Gerçek Android cihazda uçak modu ve hazır pilot klibinin oynatılması henüz doğrulanmadı. Üretim, ücretli API veya yeni oynatıcı gerektirmiyor.
+
+### Yerel üretim önizlemesinde ders sesini kullanma
+
+`--local-bundle` ile mevcut EN/RU sentetik bir kayıt Kokoro veya Silero çıktısına bağlanabilir. Model ve Python ortamını `LANGUAGE_OS_KOKORO_DIR`, `LANGUAGE_OS_SILERO_DIR` ve `LANGUAGE_OS_TTS_PYTHON` ile göster. Aşağıdaki örnekte `tts_output` depo dışındaki aday dizinidir.
+
+```sh
+npm run curriculum:audio -- --tts --local-bundle --output "$tts_output" \
+  --ids en.weekend-compromise.listen-compromise.v1,ru.order.input
+LANGUAGE_OS_LOCAL_TTS_DIR="$tts_output" npm run build -- --outDir "$preview_output"
+```
+
+`curriculum-tts-local.json` yalnızca seçilen başarılı adayları içerir. Mevcut iki klibi yeni bir grupla birlikte sunmak için kimlikleri yeniden listele. Üretim girdisi ve dosya özeti eşleşen adaylar tekrar üretilmez. Hatalı veya vurgusu eksik yeni aday varsa yerel dizin yenilenmez. Derleme seçilen dosyaların SHA-256 değerini kontrol eder. Oynatıcı yalnızca kaydın sentetik etiketi, kaynak yolu ve eğitimde kullanılan transkript eşleştiğinde yerel klibi kullanır.
+
+`LANGUAGE_OS_LOCAL_TTS_DIR` verilmediğinde genel derleme mevcut sesleri kullanır. Yerel derleme için depo dışındaki çıktı dizinini yalnızca geri döngü adresinde (`127.0.0.1`) sun. Yerel deneme, genel çevrimdışı ses paketi için insan incelemesi ve yeniden dağıtım denetimlerinin yerine geçmez.

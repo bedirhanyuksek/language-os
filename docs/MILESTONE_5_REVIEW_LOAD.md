@@ -50,7 +50,7 @@ Beş dakikalık normal dönüşte 42. gün sonunda 63–64 yerine 34–35 kartı
 Günlük raporu yeniden üretmek için çalıştırılacak komut:
 
 ```sh
-LANGUAGE_OS_REVIEW_REPORT=1 npm test -- --disableConsoleIntercept tests/review-load.test.ts
+LANGUAGE_OS_REVIEW_REPORT=1 npm run test:simulations -- --disableConsoleIntercept tests/review-load.simulation.test.ts
 ```
 
 ## Öğretim içeriği

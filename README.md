@@ -123,6 +123,10 @@ npm run build
 
 `npm test` tüm Vitest testlerini, `npm run curriculum:check` müfredatla ilgili hedefli Vitest grubunu, `npm run test:e2e` Playwright senaryolarını çalıştırır. `npm run build` TypeScript kontrolünü ve production build'i birlikte yürütür. Playwright yerel `dist/` çıktısını Vite preview üzerinden `127.0.0.1:4173` adresinde test eder; güncel çıktı gerektiğinde önce `npm run build` çalıştırın. E2E senaryoları izole test tarayıcısı kullanır.
 
+Vitest önce kısa doğruluk testlerini çalıştırır. CI bu grupta en fazla iki işçi ve test başına 30 saniye kullanır. Çok haftalı rota ve tekrar senaryoları `*.simulation.test.ts` dosyalarında yer alır ve ardından tek işçide, test başına üç dakikalık üst sınırla çalışır. Her senaryo kendi çalışma günü ve adım sınırlarını korur.
+
+Yalnızca simülasyonları çalıştırmak ve sürelerini görmek için `npm run test:simulations -- --reporter=verbose` kullanın. Tekrar kuyruğunun günlük ölçümleri, `LANGUAGE_OS_REVIEW_REPORT=1 npm run test:simulations -- --disableConsoleIntercept tests/review-load.simulation.test.ts` komutuyla ayrıca alınabilir.
+
 ## Ürün ve geliştirme belgeleri
 
 - [Ürün ve öğrenme Blueprint'i](docs/PRODUCT_LEARNING_BLUEPRINT.md)
