@@ -1,10 +1,11 @@
 import 'fake-indexeddb/auto'
 import { expect, test } from 'vitest'
+import { independentCorrect } from '../src/domain/assessment'
 import { catalog } from '../src/content/catalog'
 import type { Course, Lesson } from '../src/content/schema'
 import { dailyProgram } from '../src/domain/daily-program'
 import { phaseTasks } from '../src/domain/pedagogy'
-import { finishLesson, finishPedagogy, finishPlacement, finishPoolVocabulary, lessonTasks, poolVocabularyTasks } from '../src/domain/progress'
+import { finishLesson, finishPedagogy, finishPlacement, finishPoolVocabulary, lessonTasks, poolVocabularyPlan, poolVocabularyTasks } from '../src/domain/progress'
 import { buildStudyCenter } from '../src/domain/study-center'
 import { initialState } from '../src/domain/state'
 import { studyContentRevision } from '../src/domain/study-session'
@@ -141,4 +142,86 @@ test('a center draft and its activity survive reload and backup without closing 
   } finally {
     await repository.delete()
   }
+})
+
+test.each(['en', 'ru', 'es'] as const)('%s restores unknown vocabulary without changing historic answers', (language) => {
+  const course = catalog[language]
+  const state = learner(course)
+  const [cardId] = poolVocabularyPlan(state, course, at, zone)!.cardIds
+  const tasks = poolVocabularyTasks(course, [cardId])
+  const saved = finishPoolVocabulary(state, course, [cardId], {
+    ...sampleAnswers(tasks), [tasks[0].exercise.id]: 'Bilmiyorum',
+  }, at, zone)
+  const unknown = saved.attempts[state.attempts.length]
+  expect(unknown).toMatchObject({ response: 'unknown', evidence: { outcome: 'review_required', confidence: 'low' } })
+  expect(independentCorrect(unknown)).toBe(false)
+  expect(parseBackup(exportBackup(saved))).toEqual(saved)
+  expect(parseBackup(JSON.stringify({ schemaVersion: 5, state: saved }))).toEqual(saved)
+  const tampered = (patch: Partial<typeof unknown>) => ({
+    ...saved, attempts: saved.attempts.map((attempt) => attempt === unknown ? { ...attempt, ...patch } : attempt),
+  })
+  for (const patch of [
+    { answer: 'A different answer' },
+    { response: undefined },
+    { evidence: { ...unknown.evidence, outcome: 'correct' as const } },
+  ]) expect(() => parseBackup(exportBackup(tampered(patch)))).toThrow(/eşleşmiyor/)
+  const forgedPlacement = { ...state, attempts: state.attempts.map((attempt, index) =>
+    index === 0 ? { ...attempt, response: 'unknown' as const } : attempt) }
+  if (state.attempts.length) expect(() => parseBackup(exportBackup(forgedPlacement))).toThrow(/eşleşmiyor/)
+})
+
+test('skipping every card saves active seconds without scheduling or completing learning', async () => {
+  const course = catalog.es
+  const state = learner(course)
+  const cardIds = poolVocabularyPlan(state, course, at, zone)!.cardIds
+  const tasks = poolVocabularyTasks(course, cardIds, true)
+  const repository = new IndexedLearningRepository('skip-only-vocabulary')
+  try {
+    await repository.create(state)
+    const draft = await repository.openStudy(state.profile.id, {
+      task: { kind: 'vocabulary', cardIds: [...cardIds] }, itemIds: tasks.map(({ exercise }) => exercise.id),
+      contentVersion: 2, contentRevision: studyContentRevision(tasks), reason: 'new_learning', minutes: 5, budget: 5,
+    }, studyCursor(state), at)
+    const saved = await repository.completeStudy(state.profile.id, draft.id, draft.revision, 42, (current) =>
+      finishPoolVocabulary(current, course, cardIds, Object.fromEntries(tasks.map(({ exercise }) => [exercise.id, 'Şimdilik geç'])),
+        at, zone, undefined, undefined, { focused: true, opened: true }))
+    expect(saved.attempts).toEqual(state.attempts)
+    expect(saved.reviews).toEqual(state.reviews)
+    expect(saved.studyDrafts).toEqual([])
+    expect(dailyProgram(saved, course, at, zone)).toMatchObject({ finishedTasks: 0, targetReached: false })
+    expect(saved.activity.at(-1)).toMatchObject({ minutes: 0, elapsedSeconds: 42 })
+    expect(poolVocabularyPlan(saved, course, at, zone, 0, cardIds)?.cardIds).toEqual(cardIds)
+    expect(parseBackup(exportBackup(saved))).toEqual(saved)
+  } finally { await repository.delete() }
+})
+
+test('a mixed group preserves only the hinted answer’s support and leaves skipped cards available', async () => {
+  const course = catalog.es
+  const initial = learner(course)
+  const state = { ...initial, profile: { ...initial.profile, minutes: 15 } }
+  const cardIds = poolVocabularyPlan(state, course, at, zone)!.cardIds
+  expect(cardIds).toHaveLength(3)
+  const tasks = poolVocabularyTasks(course, cardIds, true)
+  const hinted = tasks[0].exercise.id
+  const independent = tasks[1].exercise.id
+  const answers = Object.fromEntries(Object.entries(sampleAnswers(tasks)).map(([id, answer]) =>
+    [id, tasks.find(({ exercise }) => exercise.id === id)?.conceptId === cardIds[2] ? 'Şimdilik geç' : answer]))
+  const repository = new IndexedLearningRepository('mixed-vocabulary-help')
+  try {
+    await repository.create(state)
+    const draft = await repository.openStudy(state.profile.id, {
+      task: { kind: 'vocabulary', cardIds: [...cardIds] }, itemIds: tasks.map(({ exercise }) => exercise.id),
+      contentVersion: 2, contentRevision: studyContentRevision(tasks), reason: 'new_learning', minutes: 15, budget: 15,
+    }, studyCursor(state), at)
+    const opened = await repository.saveStudy(state.profile.id, draft.id, draft.revision, {
+      supports: { ['opened:wordHint:' + hinted]: true },
+    }, at)
+    const saved = await repository.completeStudy(state.profile.id, draft.id, opened.studyDrafts![0].revision, 75, (current) =>
+      finishPoolVocabulary(current, course, cardIds, answers, at, zone, undefined, undefined, { focused: true, opened: true }))
+    expect(saved.attempts.find(({ exerciseId }) => exerciseId === hinted)?.study?.supports).toEqual(['wordHint:' + hinted])
+    expect(independentCorrect(saved.attempts.find(({ exerciseId }) => exerciseId === independent))).toBe(true)
+    expect(saved.reviews.map(({ cardId }) => cardId)).toEqual(cardIds.slice(0, 2))
+    expect(saved.attempts.some(({ conceptId }) => conceptId === cardIds[2])).toBe(false)
+    expect(poolVocabularyPlan(saved, course, at, zone, 0, [cardIds[2]], 15)?.cardIds).toEqual([cardIds[2]])
+  } finally { await repository.delete() }
 })

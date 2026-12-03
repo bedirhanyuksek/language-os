@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { beginPlacementTrack, finishMiniPlacement } from '../../src/domain/adaptive-placement'
 import { listeningSources } from '../../src/content/assessment/listening-practice'
 import { dailyProgram } from '../../src/domain/daily-program'
 import { finishLesson, finishPlacement, lessonTasks } from '../../src/domain/progress'
@@ -111,4 +112,41 @@ test('VOA dialogue plays offline and its credit appears with result feedback', a
   const replay = page.getByLabel('Onarım için kaydı yeniden dinle')
   await replay.evaluate((element: HTMLAudioElement) => element.load())
   await expect.poll(() => replay.evaluate((element: HTMLAudioElement) => element.currentTime)).toBeGreaterThan(8)
+})
+
+
+test('Russian A1 opens the next daily recommendation after day-one supported listening', async ({ page }) => {
+  const firstDay = '2026-12-01T10:00:00.000Z'
+  const state = finishMiniPlacement(beginPlacementTrack(initialState({
+    id: 'c35794c8-918c-41a4-9511-11f29ca600c1', language: 'ru', estimate: 'A1', target: 'A2', selfEstimateUnknown: true,
+    minutes: 30, goals: ['general'], days: [0, 1, 2, 3, 4, 5, 6],
+  }), firstDay), firstDay)
+  const source = listeningSources(catalog.ru).find(({ id }) => id === 'ru.intro.listen-practice.v1')!
+  await page.clock.setFixedTime(new Date(firstDay))
+  await page.goto('/')
+  await page.getByText('Önceden kaydedilmiş bir yedeğin var mı?').click()
+  await page.getByLabel('Yedek dosyası').setInputFiles({ name: 'beginner.json', mimeType: 'application/json',
+    buffer: Buffer.from(exportBackup(state)) })
+  await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
+  const alternate = page.getByText('Neden bu çalışma?', { exact: true })
+  await alternate.click()
+  await page.getByRole('button', { name: /Kayıttan anlama çalışması ile devam et/ }).click()
+  await page.getByRole('button', { name: 'Metinle çalışmaya geç' }).click()
+  for (const [index, item] of source.items.entries()) {
+    if (item.choices) await page.getByRole('radio', { name: item.accepted[0], exact: true }).check()
+    else await page.getByRole('textbox').fill(item.accepted[0])
+    await page.getByRole('button', { name: index === 0 ? 'Sonraki soruya geç' : 'Dinlemeyi değerlendir' }).click()
+  }
+  await expect(page.getByRole('heading', { name: 'Dinleme sonucu' })).toBeVisible()
+  expect((await storedLearning(page)).listeningPractice?.at(-1)).toMatchObject({ taskId: source.id, transcript: true })
+
+  await page.clock.setFixedTime(new Date('2026-12-02T10:00:00.000Z'))
+  await page.reload()
+  await expect(page.getByRole('heading', { name: 'Bugünkü plan' })).toBeVisible()
+  await page.getByText('Neden bu çalışma?', { exact: true }).click()
+  await expect(page.getByRole('button', { name: /Kayıttan anlama çalışması ile devam et/ })).toHaveCount(0)
+  await page.getByRole('button', { name: /^(Derse başla|Pratiğe başla|Çalışmayı aç)$/ }).first().click()
+  await expect(page.getByRole('heading', { name: 'Bugünkü plan' })).toHaveCount(0)
+  await expect(page.getByText(/Bu çalışma değişti/)).toHaveCount(0)
+  expect((await storedLearning(page)).studyDrafts?.length).toBeGreaterThan(0)
 })

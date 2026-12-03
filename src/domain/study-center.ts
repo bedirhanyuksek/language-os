@@ -128,7 +128,7 @@ export function buildStudyCenter(state: LearningState, course: Course, now: stri
     ...topics.flatMap((topic) => topic.options)]
     .sort((a, b) => ranks.get(b.id)! - ranks.get(a.id)!)
   const vocabulary = vocabularyIndex(course)
-  const history = state.activity.filter(({ extraDay }) => extraDay).slice().reverse().map((activity) => ({
+  const history = state.activity.filter(({ extraDay, minutes }) => extraDay && minutes > 0).slice().reverse().map((activity) => ({
     ...activity,
     title: activity.kind === 'lesson' ? course.unit.lessons.find(({ id }) => id === activity.itemId)?.title ?? 'Ders çalışması' :
       activity.kind === 'speaking' ? course.unit.lessons.find(({ id }) =>

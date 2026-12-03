@@ -1,7 +1,7 @@
-import { listeningSources } from '../content/assessment/listening-practice'
+import { listeningSources, type ListeningSource } from '../content/assessment/listening-practice'
 import { episodeForLesson, episodeForSource, episodeForVoice } from '../content/assessment/spoken-episodes'
 import { speakingTask } from '../content/assessment/speaking-practice'
-import type { Course, Lesson } from '../content/schema'
+import type { Course } from '../content/schema'
 import type { ListeningPracticeResult } from './listening-practice'
 import type { StudyPlan } from './model'
 import { dayMs } from './review'
@@ -11,14 +11,14 @@ import { workingLevelIndex, workingPlacement } from './working-placement'
 
 type VoicePlan = Extract<StudyPlan, { kind: 'speaking' }>
 
-export function episodeListeningSource(state: LearningState, course: Course, route: StudyPlan, now: string, unlocked: (lesson: Lesson) => boolean) {
-  const recent = new Set(state.activity.filter(({ kind, at }) => kind === 'lesson' && at <= now).slice(-4).map(({ itemId }) => itemId))
+export function episodeListeningSource(state: LearningState, course: Course, route: StudyPlan, now: string, canOpen: (source: ListeningSource) => boolean) {
+  const recent = new Set(state.activity.filter(({ kind, at, minutes }) => kind === 'lesson' && minutes > 0 && at <= now).slice(-4).map(({ itemId }) => itemId))
   const band = Math.min(workingLevelIndex(workingPlacement(state).level), workingLevelIndex(state.profile.target))
   const relevant = new Set(course.unit.lessons.filter((lesson) =>
     (recent.has(lesson.id) || ('lessonId' in route && route.lessonId === lesson.id && 'minutes' in route)) &&
-    episodeForLesson(lesson.id) && unlocked(lesson)).map(({ id }) => id))
+    episodeForLesson(lesson.id)).map(({ id }) => id))
   return listeningSources(course).find((source) => source.decision && workingLevelIndex(source.band) === band &&
-    relevant.has(source.lessonId) &&
+    relevant.has(source.lessonId) && canOpen(source) &&
     !state.listeningPractice?.some(({ taskId }) => taskId === source.id))
 }
 

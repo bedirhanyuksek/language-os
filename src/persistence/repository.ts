@@ -14,7 +14,7 @@ import { validSpeakingLink } from '../domain/spoken-episode-progress'
 import { validListeningPractice } from '../domain/listening-practice'
 import { validListeningPilot } from '../domain/listening-pilot'
 import { validWritingPilot } from '../domain/writing-pilot'
-import { assess, type AssessmentRules } from '../domain/assessment'
+import { assess, assessUnknownVocabulary, type AssessmentRules } from '../domain/assessment'
 import { evidenceSchema, type Language } from '../domain/model'
 import { validSpeakingSession, validateSpeakingReport, type SpeakingAssessmentRepository } from '../domain/speaking'
 import { studyKey, type StudyDefinition, type StudyDraft, type StudyPatch } from '../domain/study-session'
@@ -215,10 +215,12 @@ export class IndexedLearningRepository implements LearningRepository {
           ? { ...item, elapsedSeconds: Math.max(draft.elapsedSeconds, elapsedSeconds),
             ...(draft.extraDay && { extraDay: draft.extraDay }), ...(draft.extraOrigin && { extraOrigin: draft.extraOrigin }) } : item)
         : next.activity
-      const opened = Object.keys(draft.supports).filter((key) => key.startsWith('opened:')).map((key) => key.slice(7))
+      const opened = Object.entries(draft.supports).flatMap(([key, value]) =>
+        value && key.startsWith('opened:') ? [key.slice(7)] : [])
       const attempts = next.attempts.map((attempt, index) => index < state.attempts.length ? attempt : {
         ...attempt, study: { sessionId: id, plays: draft.plays, supports: opened.filter((key) =>
-          !key.startsWith('activityHint:') || key === `activityHint:${attempt.exerciseId}`) },
+          !['activityHint:', 'wordHint:', 'wordUnknown:'].some((prefix) =>
+            key.startsWith(prefix) && key !== prefix + attempt.exerciseId)) },
       })
       const studyDrafts = (state.studyDrafts ?? []).filter((item) => item.id !== id)
       return { ...next, activity, attempts, studyDrafts }
@@ -347,14 +349,19 @@ export function parseBackup(raw: string): LearningState {
       } else definition = checks.find(matches)?.exercise
     }
     const stored = JSON.stringify(attempt.evidence)
+    const unknown = attempt.context === 'vocabulary' && attempt.answer === 'Bilmiyorum'
     const matchesEvidence = (exercise: Exercise) => {
-      const matchesRules = (rules: AssessmentRules) =>
-        stored === JSON.stringify(evidenceSchema.parse(assess(exercise, attempt.answer, state.profile.language, rules)))
+      const matchesRules = (rules: AssessmentRules) => {
+        const expected = unknown ? assessUnknownVocabulary(exercise, state.profile.language, rules) :
+          assess(exercise, attempt.answer, state.profile.language, rules)
+        return stored === JSON.stringify(evidenceSchema.parse(expected))
+      }
       return matchesRules('current') || matchesRules('legacy')
     }
     const previous = previousCurriculumExercises.get(attempt.exerciseId)
     const earlierAlternatives = beforeNaturalAlternatives(definition)
-    if (!definition || definition.id !== attempt.exerciseId || !validOpenReview(course, attempt, definition) ||
+    if (unknown !== (attempt.response === 'unknown') ||
+      !definition || definition.id !== attempt.exerciseId || !validOpenReview(course, attempt, definition) ||
       !(matchesEvidence(definition) || (previous && matchesEvidence(previous)) || (earlierAlternatives && matchesEvidence(earlierAlternatives)))) {
       throw new Error('Alıştırma kaydı içerik veya değerlendirme kurallarıyla eşleşmiyor.')
     }

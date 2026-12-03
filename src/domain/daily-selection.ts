@@ -50,7 +50,7 @@ function skillsIn({ lesson, plan }: DailyCandidate, state: LearningState, now: s
 export function balancedDailyChoice(state: LearningState, course: Course, candidates: DailyCandidate[],
   position: ReturnType<typeof workingPlacement>, entryId: string | undefined, now: string, guidedTasks: typeof lessonTasks) {
   const lessons = new Map(course.unit.lessons.map((lesson) => [lesson.id, lesson]))
-  const recent = state.activity.filter(({ at }) => at <= now).slice(-6)
+  const recent = state.activity.filter(({ at, minutes }) => minutes > 0 && at <= now).slice(-6)
   const recentStages = recent.flatMap((item) => {
     if (item.kind !== 'lesson') return [item.kind]
     const attempt = state.attempts.filter(({ lessonId, at }) => lessonId === item.itemId && at === item.at).at(-1)

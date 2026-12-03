@@ -15,12 +15,12 @@ const reviewEventSchema = z.strictObject({
 }).refine(({ mode, answer }) => (mode === 'typed') === Boolean(answer))
 
 const activitySchema = z.strictObject({
-  id: idSchema, at: dateSchema, minutes: z.number().int().positive(),
+  id: idSchema, at: dateSchema, minutes: z.number().int().nonnegative(),
   kind: z.enum(['lesson', 'review', 'speaking', 'vocabulary']), itemId: idSchema,
   elapsedSeconds: z.number().int().nonnegative().optional(),
   extraDay: studyDaySchema.optional(),
   extraOrigin: z.literal('center').optional(),
-})
+}).refine(({ kind, minutes }) => minutes > 0 || kind === 'lesson' || kind === 'vocabulary')
 
 const unique = <T>(items: T[], getId: (item: T) => string) =>
   new Set(items.map(getId)).size === items.length

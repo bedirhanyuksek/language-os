@@ -98,7 +98,7 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
   const choices = requested ? requested.flatMap((id) => pool.get(id) ?? []) : [...pool.values()]
   const candidates = choices.filter(({ card, sense }) =>
     bands.indexOf(sense.band) <= level && !encountered.has(sense.id) && !knownMeanings.has(key(card.term, card.meaning)))
-  const recentContexts = state.activity.filter(({ kind, at }) => kind === 'vocabulary' && at <= now).slice(-4)
+  const recentContexts = state.activity.filter(({ kind, at, minutes }) => kind === 'vocabulary' && minutes > 0 && at <= now).slice(-4)
     .map(({ itemId }) => pool.get(itemId)?.sense.context)
   const recentUse = (context: string) => recentContexts.filter((value) => value === context).length
   if (!requested) candidates.sort((a, b) => bands.indexOf(b.sense.band) - bands.indexOf(a.sense.band) ||

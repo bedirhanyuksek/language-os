@@ -75,6 +75,10 @@ export function mapPlacement(attempts: ExerciseAttempt[]): Assessment[] {
 }
 
 /** Instruction is part of guided practice. Optional hints or revealed answers are extra support. */
+export function assessUnknownVocabulary(exercise: Exercise, language: Language, rules?: AssessmentRules): AssessmentEvidence {
+  return { ...assess(exercise, 'Bilmiyorum', language, rules), outcome: 'review_required', confidence: 'low' }
+}
+
 export function usedAnswerSupport(attempt: ExerciseAttempt) {
   return Boolean(attempt.study?.supports.some((name) => name !== 'instruction' && name !== 'wordInstruction' && name !== 'audioStarted'))
 }

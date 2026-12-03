@@ -1,9 +1,10 @@
 import { z } from 'zod'
 import { listeningSources, type ListeningSource } from '../content/assessment/listening-practice'
-import type { Course } from '../content/schema'
-import type { Exercise } from '../content/schema'
+import { episodeForSource } from '../content/assessment/spoken-episodes'
+import type { Course, Exercise } from '../content/schema'
 import { assess } from './assessment'
 import { dateSchema, idSchema, type Answer } from './model'
+import { isUnlocked } from './progress'
 import { dayMs } from './review'
 import type { LearningState } from './state'
 import { studyContentRevision, type StudyDraft } from './study-session'
@@ -44,6 +45,13 @@ export function listeningStage(state: LearningState, source: ListeningSource, op
   return Date.parse(openedAt) - Date.parse(previous.at) >= dayMs ? 'delayed' : 'fresh'
 }
 
+export function canOpenListeningSource(state: LearningState, course: Course, source: ListeningSource, resumeRevision?: string) {
+  const lesson = course.unit.lessons.find(({ id }) => id === source.lessonId)
+  return Boolean(state.placementAt && source.language === state.profile.language && lesson &&
+    (isUnlocked(state, course, lesson) || resumeRevision === studyContentRevision(source) &&
+      episodeForSource(source.id)?.lessonId === lesson.id))
+}
+
 export function nextListeningSource(state: LearningState, course: Course, now: string, day: string, timeZone: string, minutes: number) {
   if (!state.placementAt || minutes < listeningMinutes ||
     state.dayChoices?.day === day && state.dayChoices.deferred?.includes('listening')) return
@@ -57,7 +65,8 @@ export function nextListeningSource(state: LearningState, course: Course, now: s
   if (last && (last.at > now || formatter.format(new Date(last.at)) === day)) return
   const elapsed = last ? Date.parse(now) - Date.parse(last.at) : Infinity
   const active = state.studyDrafts?.slice().reverse().find(({ task, contentRevision }) => task.kind === 'listening-practice' &&
-    sources.some((source) => task.sourceId === source.id && contentRevision === studyContentRevision(source)))
+    sources.some((source) => task.sourceId === source.id && task.lessonId === source.lessonId &&
+      contentRevision === studyContentRevision(source) && canOpenListeningSource(state, course, source, contentRevision)))
   if (active) return sources.find(({ id }) => active.task.kind === 'listening-practice' && active.task.sourceId === id)
 
   const independent = history.filter(independentListening)
@@ -70,11 +79,12 @@ export function nextListeningSource(state: LearningState, course: Course, now: s
   if (!weak && independent.length >= 2 && elapsed < 2 * dayMs) return
   const missing = last && lastSource?.items.filter(({ exercise }) => last.hints.includes(exercise.id) ||
     last.answers.some(({ itemId, outcome }) => itemId === exercise.id && outcome === 'incorrect')).map(({ focus }) => focus)
-  const eligible = sources.filter((source) => !source.decision && workingLevelIndex(source.band) <= workingLevelIndex(state.profile.target))
+  const eligible = sources.filter((source) => !source.decision &&
+    workingLevelIndex(source.band) <= workingLevelIndex(state.profile.target) && canOpenListeningSource(state, course, source))
   const unseen = eligible.filter((source) => !listeningSourceSeen(state, source))
   const available = unseen.length ? unseen : elapsed >= 7 * dayMs ? eligible.filter(({ sourceId }) => sourceId !== last?.sourceId) : []
   const preferredLevel = Math.min(workingLevelIndex(preferred), workingLevelIndex(state.profile.target))
-  const recentPractice = new Set(state.activity.slice(-6).filter(({ kind }) => kind === 'lesson').map(({ itemId }) => itemId))
+  const recentPractice = new Set(state.activity.filter(({ minutes }) => minutes > 0).slice(-6).filter(({ kind }) => kind === 'lesson').map(({ itemId }) => itemId))
   return available.map((source, index) => ({ source, index, score: Number(workingLevelIndex(source.band) === preferredLevel) * 6 +
     3 * source.items.filter(({ focus }) => missing?.includes(focus)).length +
     Number(recentPractice.has(source.lessonId)) + Number(Boolean(source.recording)) })).sort((a, b) => b.score - a.score || a.index - b.index)[0]?.source

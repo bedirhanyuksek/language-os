@@ -11,7 +11,7 @@ import { canAccelerate, hasPendingDelayedReview, pedagogyPlan, phaseTasks, grade
 import { bridgeLesson, isLessonEvidence, needsBridge, nextDiagnostic } from './diagnostic'
 import { familiarPlacementItems, independent, placementEntry } from './adaptive-placement'
 import { workingLevelIndex, workingPlacement } from './working-placement'
-import { assess, independentCorrect } from './assessment'
+import { assess, assessUnknownVocabulary, independentCorrect } from './assessment'
 import { wordsPrepared } from './instruction'
 import { answerSchema, levelSchema, type Answer, type ErrorRecord, type ExerciseAttempt, type Skill, type LearningGoal, type SkillMastery, type StudyPlan, type PedagogyPhase } from './model'
 import { phaseMinutes, vocabularyCardLimit } from './study-session'
@@ -39,7 +39,7 @@ function recordAttempts(
     if (!parsed.success || (exercise.kind === 'open' && typeof parsed.data !== 'string')) throw new Error('Devam etmek için bütün soruları yanıtla.')
     attempts.push({ id: `${state.profile.id}.attempt.${state.attempts.length + attempts.length + 1}`, context,
       contentVersion, lessonId, exerciseId: exercise.id, conceptId, answer: parsed.data,
-      at: now, evidence: unknown ? { ...assess(exercise, parsed.data, state.profile.language), outcome: 'review_required', confidence: 'low' } :
+      at: now, evidence: unknown ? assessUnknownVocabulary(exercise, state.profile.language) :
         assess(exercise, parsed.data, state.profile.language),
       ...(unknown && { response: 'unknown' as const }),
       ...(exercise.kind === 'open' && { openReview: openReviewSnapshot(exercise) }) })
@@ -223,12 +223,15 @@ export function finishPedagogy(
   if (vocabularyCardIds && Object.keys(answers).length !== tasks.length) throw new Error('Kelime grubu değişti.')
   const attempts = recordAttempts(state, tasks, answers, now, phase, course.version, lesson.id)
   const newCards = phase === 'vocabulary'
-    ? lesson.vocabulary.filter(({ id }) => tasks.some(({ conceptId }) => conceptId === id) &&
+    ? lesson.vocabulary.filter(({ id }) => attempts.some(({ conceptId }) => conceptId === id) &&
       !state.reviews.some(({ cardId }) => cardId === id))
     : []
+  const workedCards = new Set(attempts.map(({ conceptId }) => conceptId)).size
+  const minutes = phase !== 'vocabulary' ? phaseMinutes[phase] : !workedCards ? 0 :
+    vocabularyCardIds ? vocabularyMinutes(workedCards) : phaseMinutes[phase]
   return spend({ ...state, attempts: [...state.attempts, ...attempts], reviews: [
     ...state.reviews, ...newCards.map(({ id }) => ({ cardId: id, step: 0, dueAt: firstReviewAt(now), introducedAt: now })),
-  ] }, 'lesson', lesson.id, vocabularyCardIds ? vocabularyMinutes(vocabularyCardIds.length) : phaseMinutes[phase], now)
+  ] }, 'lesson', lesson.id, minutes, now)
 }
 
 export function finishTypedReview(state: LearningState, course: Course, cardId: string, answer: string, now: string) {
@@ -290,10 +293,11 @@ export function finishPoolVocabulary(state: LearningState, course: Course, cardI
     throw new Error('Kelime grubu veya bugünkü çalışma bütçesi değişti.')
   }
   const attempts = recordAttempts(state, tasks, answers, now, 'vocabulary', course.version)
+  const workedCards = [...new Set(attempts.map(({ conceptId }) => conceptId))]
   const dueAt = firstReviewAt(now)
   return spend({ ...state, attempts: [...state.attempts, ...attempts],
-    reviews: [...state.reviews, ...cardIds.map((cardId) => ({ cardId, step: 0, dueAt, introducedAt: now }))],
-  }, 'vocabulary', cardIds[0], vocabularyMinutes(cardIds.length), now, extraDay)
+    reviews: [...state.reviews, ...workedCards.map((cardId) => ({ cardId, step: 0, dueAt, introducedAt: now }))],
+  }, 'vocabulary', workedCards[0] ?? cardIds[0], workedCards.length ? vocabularyMinutes(workedCards.length) : 0, now, extraDay)
 }
 
 export function recurringErrors(state: LearningState, lesson: Lesson): ErrorRecord[] {
@@ -497,7 +501,7 @@ export function dailyStudyProgress(state: LearningState, now: string, timeZone: 
   const continued = state.activity.some(({ extraDay, extraOrigin, at }) => !extraOrigin && extraDay === day && Date.parse(at) <= timestamp) ||
     (state.studyDrafts ?? []).some(({ extraDay, extraOrigin, openedAt }) => !extraOrigin && extraDay === day && Date.parse(openedAt) <= timestamp) ||
     state.speakingSessions.some(({ extraDay, extraOrigin, createdAt }) => !extraOrigin && extraDay === day && Date.parse(createdAt) <= timestamp)
-  return { day, activity, targetMinutes, targetUsed: targetMinutes, targetElapsedSeconds, extraMinutes, extraElapsedSeconds, elapsedSeconds, continued }
+  return { day, activity: activity.filter(({ minutes }) => minutes > 0), targetMinutes, targetUsed: targetMinutes, targetElapsedSeconds, extraMinutes, extraElapsedSeconds, elapsedSeconds, continued }
 }
 
 export function needsEnglishStarter(state: LearningState) {
@@ -693,7 +697,7 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
       (attempt.context === 'placement' || attempt.context === 'diagnostic') &&
       attempt.conceptId === lesson.objective.id && attempt.evidence.outcome === 'incorrect').length
     const entry = access.entry
-    const completedLessons = [...new Set(state.activity.slice().reverse().filter(({ kind }) => kind === 'lesson').map(({ itemId }) => itemId))].slice(0, 4)
+    const completedLessons = [...new Set(state.activity.slice().reverse().filter(({ kind, minutes }) => kind === 'lesson' && minutes > 0).map(({ itemId }) => itemId))].slice(0, 4)
     const contexts = completedLessons.map((id) => course.unit.lessons.find((lesson) => lesson.id === id)?.speaking?.context)
     const repeatedContext = (lesson: Lesson) => contexts.filter((context) => context && context === lesson.speaking?.context).length >= 2 ? 1 : 0
     const choices = rankEligibleLessons(unlocked.filter((lesson) => masteryFor(state, lesson).status === 'not_assessed'),
@@ -737,7 +741,7 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
   let reviewFocus = false
   if (!extra && state.profile.minutes === 5 && cards.length >= 10) {
     const todayKey = date.format(today)
-    const previous = state.activity.filter(({ at }) => date.format(new Date(at)) !== todayKey)
+    const previous = state.activity.filter(({ at, minutes }) => minutes > 0 && date.format(new Date(at)) !== todayKey)
     const lastActivity = previous.at(-1)
     if (lastActivity) {
       const lastDay = date.format(new Date(lastActivity.at))

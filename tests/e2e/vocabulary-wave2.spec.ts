@@ -80,6 +80,14 @@ for (const language of ['en', 'ru'] as const) {
     expect(saved.reviews.find(({ cardId }) => cardId === id)).toMatchObject({ dueAt: due, introducedAt: now })
     expect(saved.attempts.slice(0, state.attempts.length)).toEqual(JSON.parse(JSON.stringify(state.attempts)))
 
+    await page.getByRole('button', { name: 'Ayarlar', exact: true }).click()
+    const download = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Yedeği indir' }).click()
+    await page.getByLabel('Yedek dosyası').setInputFiles((await (await download).path())!)
+    await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
+    await expect(page.getByRole('status')).toContainText('Yedek geri yüklendi')
+    expect((await storedLearning(page)).attempts).toEqual(saved.attempts)
+
     await page.clock.setFixedTime(new Date('2026-12-01T09:59:59.999Z'))
     await page.reload()
     await expect(page.getByRole('heading', { name: 'Bugünkü plan' })).toBeVisible()
@@ -95,3 +103,38 @@ for (const language of ['en', 'ru'] as const) {
     expect(reviewed.reviews).toContainEqual(state.reviews[0])
   })
 }
+
+
+test('skipping the whole Spanish vocabulary group keeps the card available', async ({ page }) => {
+  const state = finishPlacement(initialState({ id: '2eb3a9bf-2bcb-4408-9835-e4f97bebfda6', language: 'es',
+    estimate: 'A1', target: 'A1', minutes: 5, goals: ['general'], days: [0, 1, 2, 3, 4, 5, 6],
+  }), catalog.es, null, now)
+  await page.clock.setFixedTime(new Date(now))
+  await page.goto('/')
+  await page.getByText('Önceden kaydedilmiş bir yedeğin var mı?').click()
+  await page.getByLabel('Yedek dosyası').setInputFiles({
+    name: 'beginner.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ schemaVersion: 5, state })),
+  })
+  await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
+  const openWords = async () => {
+    await page.getByRole('button', { name: 'Çalışma Merkezi', exact: true }).click()
+    await page.getByRole('button', { name: 'Kelime', exact: true }).click()
+    await page.getByRole('button', { name: /^Yeni kelimeler/ }).click()
+    await page.getByRole('radio', { name: '5 dk', exact: true }).check()
+    await page.getByRole('button', { name: 'Başla', exact: true }).click()
+    const intro = page.getByRole('button', { name: 'Kelimeyi çalış', exact: true })
+    if (await intro.count()) await intro.click()
+    await expect(page.getByRole('button', { name: 'Şimdilik geç', exact: true })).toBeVisible()
+  }
+  await openWords()
+  const initial = (await storedLearning(page)).studyDrafts![0]
+  await page.getByRole('button', { name: 'Şimdilik geç', exact: true }).click()
+  await expect(page.getByText('Atladığın kelimeler daha sonra yeniden çalışılabilir.')).toBeVisible()
+  const saved = await storedLearning(page)
+  expect(saved.attempts).toEqual([])
+  expect(saved.reviews).toEqual([])
+  await page.getByRole('button', { name: 'Günlük plana dön', exact: true }).click()
+  await openWords()
+  expect((await storedLearning(page)).studyDrafts![0].task).toEqual(initial.task)
+})

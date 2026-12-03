@@ -1,11 +1,11 @@
 import { episodeForSource } from '../content/assessment/spoken-episodes'
 import { episodeListeningSource, episodeVoicePlan } from './spoken-episode-progress'
 import { dailySpeakingPlan } from './speaking-plan'
-import { listeningMinutes, nextListeningSource, listeningStage } from './listening-practice'
+import { canOpenListeningSource, listeningMinutes, nextListeningSource, listeningStage } from './listening-practice'
 import { usedAnswerSupport } from './assessment'
 import type { Course } from '../content/schema'
 import type { StudyPlan } from './model'
-import { canOpenPositionedReading, dailyPlan, dailyStudyProgress, dueCards, isUnlocked, lessonTasks, masteryFor, poolVocabularyPlan, positionedReading } from './progress'
+import { canOpenPositionedReading, dailyPlan, dailyStudyProgress, dueCards, lessonTasks, masteryFor, poolVocabularyPlan, positionedReading } from './progress'
 import type { LearningState } from './state'
 import { phaseTasks } from './pedagogy'
 import { wordsPrepared } from './instruction'
@@ -59,11 +59,12 @@ export function dailyProgram(state: LearningState, course: Course, now: string, 
     poolVocabularyPlan(state, course, now, timeZone, 'minutes' in routePlan ? routePlan.minutes : 0)
   const canOpenMedia = !goalClosed && routePlan.kind !== 'rest'
   const mediaBudget = Math.min(remaining, Math.floor(remainingActiveSeconds / 60))
+  const listeningBudget = Math.min(mediaBudget, state.profile.minutes - used)
   const localDay = new Intl.DateTimeFormat('sv-SE', { timeZone })
-  const episodeAudio = canOpenMedia && mediaBudget >= listeningMinutes && !dayChoices?.deferred?.includes('listening') &&
+  const episodeAudio = canOpenMedia && listeningBudget >= listeningMinutes && !dayChoices?.deferred?.includes('listening') &&
     !state.listeningPractice?.some(({ at }) => at <= now &&
-      localDay.format(new Date(at)) === progress.day) ? episodeListeningSource(state, course, routePlan, now, (lesson) => isUnlocked(state, course, lesson)) : undefined
-  const source = episodeAudio || (canOpenMedia && nextListeningSource(state, course, now, progress.day, timeZone, mediaBudget))
+      localDay.format(new Date(at)) === progress.day) ? episodeListeningSource(state, course, routePlan, now, (source) => canOpenListeningSource(state, course, source)) : undefined
+  const source = episodeAudio || (canOpenMedia && nextListeningSource(state, course, now, progress.day, timeZone, listeningBudget))
   const listening: StudyPlan | undefined = source ? { kind: 'listening-practice', sourceId: source.id, lessonId: source.lessonId,
     minutes: listeningMinutes, reason: source.decision ? 'İki konuşmacıyı dinle, bir iletişim kararı ver ve konuşma adımına hazırlan.' : listeningStage(state, source, now) === 'delayed'
       ? 'Daha önceki çalışmayı farklı bir kayıtla kontrol et.' : 'Kısa bir kayıttan ana fikri ve kritik bilgiyi çıkar.' } : undefined
@@ -77,8 +78,8 @@ export function dailyProgram(state: LearningState, course: Course, now: string, 
         .find((plan) => plan && plan.minutes <= mediaBudget) : undefined
   const speaking = linkedVoice ?? (canOpenMedia ? dailySpeakingPlan(state, course, now, progress.day, timeZone, mediaBudget) : undefined)
   const workedToday = progress.activity.some(({ extraDay }) => !extraDay)
-  const shortVoiceDay = state.profile.minutes < 15 && !workedToday && state.activity.some(({ kind, extraDay, at }) =>
-    kind === 'lesson' && !extraDay && at < now)
+  const shortVoiceDay = state.profile.minutes < 15 && !workedToday && state.activity.some(({ kind, extraDay, at, minutes }) =>
+    kind === 'lesson' && minutes > 0 && !extraDay && at < now)
   const urgent = routePlan.kind === 'review' || routePlan.kind === 'pedagogy' && ['foundation', 'delayed'].includes(routePlan.phase)
   const prioritizeSpeaking = speaking && (routePlan.kind === 'speaking' || linkedVoice && !urgent ||
     (state.profile.prioritySkills?.includes('speaking') && (state.profile.minutes >= 15 ? workedToday : shortVoiceDay) &&

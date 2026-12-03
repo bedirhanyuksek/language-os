@@ -22,7 +22,7 @@ export function speakingOptions(state: LearningState, course: Course, minutes: n
   const completed = new Map(state.speakingAssessments.map((assessment) => [assessment.report.sessionId, assessment]))
   const sessions = state.speakingSessions.filter(({ taskId }) => taskId)
   const prior = sessions.at(-1)?.taskId
-  const recentLesson = state.activity.filter(({ itemId, kind }) => kind === 'lesson' && relatedSocialVoice.has(itemId)).at(-1)
+  const recentLesson = state.activity.filter(({ itemId, kind, minutes }) => kind === 'lesson' && minutes > 0 && relatedSocialVoice.has(itemId)).at(-1)
   const relatedTask = preferred === 'social' && recentLesson && relatedSocialVoice.get(recentLesson.itemId)
   return speakingTasks(course).filter(({ lesson, entry }) => workingLevelIndex(lesson.objective.level) === taskBand &&
     !episodeForVoice(entry.id) && entry.minutes <= minutes && (!context || entry.context === context)).map(({ entry, lesson }) => {

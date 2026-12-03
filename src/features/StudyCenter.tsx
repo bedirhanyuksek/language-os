@@ -196,7 +196,7 @@ export function StudyCenter({ course, state, now, timeZone, selection, onSelecti
         </section>}
       </div>}
     </div>
-    {state.activity.some(({ extraDay }) => extraDay) && <details className="section">
+    {state.activity.some(({ extraDay, minutes }) => extraDay && minutes > 0) && <details className="section">
       <summary>Ek çalışma geçmişi</summary>
       <CenterHistory state={state} course={course} now={now} timeZone={timeZone} limit={historyLimit}
         existing={browse?.history} onMore={() => setHistoryLimit(historyLimit + pageSize)} />

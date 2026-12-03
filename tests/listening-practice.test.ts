@@ -1,3 +1,4 @@
+import { beginPlacementTrack, finishMiniPlacement } from '../src/domain/adaptive-placement'
 import { independentCorrect } from '../src/domain/assessment'
 import { skillProfile } from '../src/domain/skill-profile'
 import { createHash } from 'node:crypto'
@@ -7,7 +8,7 @@ import { listeningSources, type ListeningSource } from '../src/content/assessmen
 import { catalog } from '../src/content/catalog'
 import { dailyProgram } from '../src/domain/daily-program'
 import { finishListeningPractice, independentListening, listeningMinutes, listeningSourceSeen, nextListeningSource } from '../src/domain/listening-practice'
-import { finishLesson, finishPlacement, lessonTasks } from '../src/domain/progress'
+import { finishLesson, finishPlacement, isUnlocked, lessonTasks } from '../src/domain/progress'
 import { initialState } from '../src/domain/state'
 import { studyContentRevision, type StudyDraft } from '../src/domain/study-session'
 import { exportBackup, parseBackup } from '../src/persistence/repository'
@@ -31,8 +32,14 @@ function draft(source: ListeningSource, index = 1, at = now, patch: Partial<Stud
     step: 0, answers: {}, plays: 1, revision: 0, supports: {}, ...patch }
 }
 
-function next(state: ReturnType<typeof records>, n: number, minutes = 30) {
-  return nextListeningSource(state, catalog[state.profile.language], day(n), day(n).slice(0, 10), zone, minutes)
+function next(state: ReturnType<typeof records>, n: number, minutes = 30, available = catalog[state.profile.language]) {
+  return nextListeningSource(state, available, day(n), day(n).slice(0, 10), zone, minutes)
+}
+
+// Isolate the ranking tests from lesson progression. The two-day route test uses the live prerequisites.
+function openCourse(language: 'en' | 'ru') {
+  const course = catalog[language]
+  return { ...course, unit: { ...course.unit, lessons: course.unit.lessons.map((lesson) => ({ ...lesson, prerequisites: [] })) } }
 }
 
 it('requires full playback metadata, distinguishes support, and keeps one record for the two answers', () => {
@@ -67,7 +74,7 @@ it('chooses varied B1, B2 and A1 clips, advances after two distinct B1 successes
   let en = records('en', 'B1')
   const trace: string[] = []
   for (const n of [0, 1, 3]) {
-    const source = next(en, n)!
+    const source = next(en, n, 30, openCourse('en'))!
     trace.push(source.lessonId)
     expect(source.band).toBe(n < 3 ? 'B1' : 'B2')
     expect(listeningSourceSeen(en, source)).toBe(false)
@@ -78,10 +85,10 @@ it('chooses varied B1, B2 and A1 clips, advances after two distinct B1 successes
   expect(trace).toEqual(['en.experience', 'en.story', 'en.report'])
   expect(new Set(trace).size).toBe(3)
   expect(en.listeningPractice?.map(({ stage }) => stage)).toEqual(['practice', 'delayed', 'delayed'])
-  expect(next(en, 4)?.band).toBe('B1')
+  expect(next(en, 4, 30, openCourse('en'))?.band).toBe('B1')
   let ru = records('ru', 'A1')
   for (const n of [0, 1]) {
-    const source = next(ru, n)!
+    const source = next(ru, n, 30, openCourse('ru'))!
     expect(source.band).toBe('A1')
     const answer = draft(source, n + 1, day(n))
     ru = finishListeningPractice(ru, source, answer, sampleAnswers(source.items), day(n))
@@ -93,13 +100,13 @@ it('chooses varied B1, B2 and A1 clips, advances after two distinct B1 successes
 it('collects two B2 successes from separate recordings before suggesting a C1 recording', () => {
   let state = records('en', 'B2')
   for (const n of [0, 1]) {
-    const source = next(state, n)!
+    const source = next(state, n, 30, openCourse('en'))!
     expect(source.band).toBe('B2')
     state = finishListeningPractice(state, source, draft(source, n + 1, day(n)), sampleAnswers(source.items), day(n))
   }
-  expect(next(state, 2)).toBeUndefined()
-  expect(next(state, 3)?.band).toBe('C1')
-  expect(next({ ...state, profile: { ...state.profile, target: 'B2' } }, 3)?.band).toBe('B2')
+  expect(next(state, 2, 30, openCourse('en'))).toBeUndefined()
+  expect(next(state, 3, 30, openCourse('en'))?.band).toBe('C1')
+  expect(next({ ...state, profile: { ...state.profile, target: 'B2' } }, 3, 30, openCourse('en'))?.band).toBe('B2')
 })
 
 it('preserves resumed playback and familiarity, and forbids repeating a recording as independent evidence', () => {
@@ -107,7 +114,7 @@ it('preserves resumed playback and familiarity, and forbids repeating a recordin
   const source = sources.find(({ legacyExerciseIds, band }) => legacyExerciseIds.length && band === 'B2')!
   const current = draft(source)
   const resumed = { ...state, studyDrafts: [current] }
-  expect(next(resumed, 0)?.id).toBe(source.id)
+  expect(next(resumed, 0, 30, openCourse('en'))?.id).toBe(source.id)
   expect(listeningSourceSeen(resumed, source, current.id)).toBe(false)
   expect(parseBackup(exportBackup(resumed))).toEqual(resumed)
   const legacyExposure = { ...state, studyDrafts: [draft(source, 2, day(-1), {
@@ -176,4 +183,24 @@ it('does not treat historical playback bookkeeping as help, while transcript exp
   const attempt = { ...base, context: 'listening' as const, evidence: { ...base.evidence, outcome: 'correct' as const, skill: 'listening' as const } }
   expect(independentCorrect({ ...attempt, study: { sessionId: base.id, plays: 1, supports: ['audioStarted'] } })).toBe(true)
   expect(independentCorrect({ ...attempt, study: { sessionId: base.id, plays: 1, supports: ['audioStarted', 'transcript'] } })).toBe(false)
+})
+
+it('only recommends openable listening on the first two days of a new Russian A1 route', () => {
+  const course = catalog.ru
+  const state = finishMiniPlacement(beginPlacementTrack(initialState({
+    ...records('ru', 'A1').profile, selfEstimateUnknown: true,
+  }), day(-1)), day(-1))
+  const firstPlan = dailyProgram(state, course, now, zone)
+  const recommended = [firstPlan.current, ...firstPlan.alternatives].find((plan) => plan.kind === 'listening-practice')
+  expect(recommended?.sourceId).toBe('ru.intro.listen-practice.v1')
+  const source = listeningSources(course).find(({ id }) => id === recommended?.sourceId)!
+  const done = finishListeningPractice(state, source, draft(source, 1, now, { plays: 0, supports: { transcript: true } }),
+    sampleAnswers(source.items), now)
+  const secondPlan = dailyProgram(done, course, day(1), zone)
+  const tasks = [secondPlan.current, ...secondPlan.alternatives]
+  const order = course.unit.lessons.find(({ id }) => id === 'ru.order')!
+  expect(isUnlocked(done, course, order)).toBe(false)
+  expect(tasks.some((plan) => plan.kind === 'listening-practice' && plan.lessonId === order.id)).toBe(false)
+  expect(tasks.some((plan) => 'lessonId' in plan && course.unit.lessons.some((lesson) =>
+    lesson.id === plan.lessonId && isUnlocked(done, course, lesson)))).toBe(true)
 })

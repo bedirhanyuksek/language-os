@@ -1,10 +1,9 @@
 import { episodeVoicePlan } from '../domain/spoken-episode-progress'
-import { episodeForSource } from '../content/assessment/spoken-episodes'
 import { speakingTask } from '../content/assessment/speaking-practice'
 import { speakingOptions } from '../domain/speaking-plan'
 import { checkedSpeakingTargets, speakingSuccesses } from '../domain/speaking'
 import { listeningSources } from '../content/assessment/listening-practice'
-import { finishListeningPractice, independentListening, listeningMinutes, listeningSourceSeen, listeningStage, listeningResultLabel, listeningStageLabel } from '../domain/listening-practice'
+import { canOpenListeningSource, finishListeningPractice, independentListening, listeningMinutes, listeningSourceSeen, listeningStage, listeningResultLabel, listeningStageLabel } from '../domain/listening-practice'
 import { ListeningPracticeResults, ListeningPracticeView } from './ListeningPracticeView'
 import type { ExerciseTask } from '../domain/pedagogy'
 import { OpenReviewView } from './OpenReviewView'
@@ -103,8 +102,7 @@ function vocabularyTaskVersion(versions: ExerciseTask[][], itemIds: string[]) {
 
 function defineStudy(state: LearningState, course: Course, task: StudyTask, now: string, resumeRevision?: string): ResolvedStudy | undefined {
   const lesson = 'lessonId' in task ? course.unit.lessons.find(({ id }) => id === task.lessonId) : undefined
-  if (lesson && !isUnlocked(state, course, lesson) &&
-    !(task.kind === 'listening-practice' && resumeRevision && episodeForSource(task.sourceId)?.lessonId === lesson.id) &&
+  if (task.kind !== 'listening-practice' && lesson && !isUnlocked(state, course, lesson) &&
     !(task.kind === 'pedagogy' && task.phase === 'reading' && canOpenPositionedReading(state, course, lesson))) return
   const selected = task.kind === 'pedagogy' ? task.vocabularyCardIds : undefined
   const supplemental = new Set(lesson?.vocabulary.filter((card) => card.supplemental).map(({ id }) => id))
@@ -132,9 +130,9 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
       reason = 'new_assessment'
     }
   }
-  if (task.kind === 'listening-practice' && state.placementAt) {
+  if (task.kind === 'listening-practice') {
     const source = listeningSources(course).find(({ id, lessonId }) => id === task.sourceId && lessonId === task.lessonId)
-    if (source) {
+    if (source && canOpenListeningSource(state, course, source, resumeRevision)) {
       itemIds = [...source.items.map(({ exercise }) => exercise.id), ...(source.decision ? [source.decision.id] : [])]
       content = source
       minutes = listeningMinutes
@@ -846,7 +844,7 @@ export function App() {
             }),
             (saved) => go({ type: 'pedagogy-results', ...extraStudy(session.draft), phase: screen.phase, lessonId: lesson.id, previousLesson,
               retryListening: screen.phase === 'listening' && Boolean(receptionTask(state, lesson, 'listening')?.previous.length),
-              attempts: listening === 'unavailable' ? [] : saved.attempts.slice(-tasks.length) }))} />
+              attempts: saved.attempts.filter(({ study }) => study?.sessionId === session.draft.id) }))} />
       })
     } else if (screen.type === 'pedagogy-results' && lesson && lesson.pedagogy) {
       content = <PedagogyResults lesson={screen.previousLesson ?? lesson} phase={screen.phase} state={state} attempts={screen.attempts} renderOpenReview={renderOpenReview} retryListening={screen.retryListening} actions={returnActions(screen, screen.phase === 'revision')} />
@@ -863,13 +861,14 @@ export function App() {
           <VocabularyPractice language={course.language} focused={focused} getEntry={(id) => vocabularyPool(course).get(id)}
             tasks={tasks} busy={busy} submit={(answers) => completeStudy(session, (current) =>
               finishPoolVocabulary(current, course, cardIds, answers, nowISO(), timeZone, session.draft.extraDay, session.draft.extraBudget, { focused, opened: true, adaptiveAt: version === 0 ? session.draft.openedAt : undefined }),
-            (saved) => go({ type: 'vocabulary-results', ...extraStudy(session.draft), cardIds, attempts: saved.attempts.slice(-tasks.length) }))} />
+            (saved) => go({ type: 'vocabulary-results', ...extraStudy(session.draft), cardIds, attempts: saved.attempts.filter(({ study }) => study?.sessionId === session.draft.id) }))} />
         </>
       })
     } else if (screen.type === 'vocabulary-results') {
       const tasks = poolVocabularyTasks(course, screen.cardIds)
       content = <>
-        <header className="page-heading"><div><h1>Kelime çalışmasının sonucu</h1><p>İlk yazılı tekrar en az 24 saat sonra açılır.</p></div></header>
+        <header className="page-heading"><div><h1>Kelime çalışmasının sonucu</h1><p>{screen.attempts.length ? 'İlk yazılı tekrar en az 24 saat sonra açılır.' :
+          'Atladığın kelimeler daha sonra yeniden çalışılabilir.'}</p></div></header>
         {tasks.map(({ exercise, label }) => {
           const attempt = screen.attempts.find(({ exerciseId }) => exerciseId === exercise.id)
           if (!attempt) return null
