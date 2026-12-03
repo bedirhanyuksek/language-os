@@ -46,9 +46,15 @@ export function Dashboard({ state, course, program, start, choose, continueLearn
   }[plan.kind]
   const action = { lesson: 'Derse başla', practice: 'Pratiğe başla', speaking: 'Konuşmayı hazırla',
     'listening-practice': 'Dinlemeyi aç', review: 'Kelimeleri tekrar et', vocabulary: 'Kelimeleri çalış', pedagogy: 'Çalışmayı aç' }
-  const canContinue = continuation && 'minutes' in continuation
+  const primaryContinuation = continuation && 'minutes' in continuation ? continuation :
+    (targetReached || stopped ? continuationChoices[0]?.task : undefined)
+  const canContinue = primaryContinuation && 'minutes' in primaryContinuation
   const title = resume?.title ?? (stopped ? 'Bugünlük bitti' : targetReached ? 'Süre hedefi tamamlandı' : planComplete ? 'Günlük plan tamamlandı' : headline)
   const continuationTitle = targetReached || stopped ? 'Ek çalışmaya devam et' : `${state.profile.minutes} dakikalık hedefime devam et`
+  const continuationLabel = (label: string, task: StudyPlan) => {
+    const activity = activityLabel(task)
+    return activity.toLocaleLowerCase('tr').startsWith(label.toLocaleLowerCase('tr')) ? activity : `${label} · ${activity}`
+  }
   const reason = plan.kind === 'pedagogy' && plan.phase === 'listening' && lesson?.teaching?.audioMode === 'script-practice'
     ? 'Konuşmacıların görüşlerini metinden karşılaştır ve cevaplarını kontrol et.' : plan.reason
 
@@ -62,17 +68,18 @@ export function Dashboard({ state, course, program, start, choose, continueLearn
           {resume ? <p className="today-context">{resume.description}</p> : !planComplete && lesson && plan.kind !== 'lesson' &&
             <p className="today-context">{lesson.title}</p>}
           {resume ? <button className="light-button" onClick={resume.action}><LearningIcon name="play" />Kaldığın yerden devam et</button> :
-            canContinue ? <button className="light-button" onClick={() => continueLearning(continuation)}><LearningIcon name="play" />{continuationTitle}</button> :
+            canContinue ? <button className="light-button" onClick={() => continueLearning(primaryContinuation)}><LearningIcon name="play" />{continuationTitle}</button> :
               'minutes' in plan ? <button className="light-button" onClick={start}><LearningIcon name="play" />{action[plan.kind]}</button> :
                 plan.kind === 'assessment_gap' && <button className="light-button" onClick={start}>Açıklamayı yeniden aç</button>}
           {targetReached && planComplete && <p>Günlük plan da tamamlandı.</p>}
           {targetReached && !planComplete && <p>Planında açık çalışma var. İstersen ek olarak devam edebilirsin.</p>}
-          {stopped && <p>{planComplete ? 'Günlük plan tamamlandı.' : 'Günlük planda açık çalışmalar var.'}</p>}
+          {stopped && <p>{canContinue ? 'Bugünlük durdurdun. İstersen yeni bir çalışmayla devam edebilirsin.' :
+            continuationChoices.length ? 'Bugünlük durdurdun. İstersen ek çalışma seçebilirsin.' : 'Bugün için yeni uygun çalışma kalmadı.'}</p>}
           {!targetReached && (planComplete || stopped) && <p>Süre hedefinden {formatActiveTime(remainingActiveSeconds)} kaldı.</p>}
           {!resume && onDefer && <button className="light-button" onClick={onDefer}>{onQuiet ? 'Konuşmayı bugünlük ertele' : 'Bugünlük ertele ve sessiz çalışmaya dön'}</button>}
           {!resume && onQuiet && <button className="light-button" onClick={onQuiet}>Sessiz çalışmayla devam et</button>}
           {!stopped && !targetReached && finishedTasks > 0 && onStop && <button className="light-button" onClick={onStop}>Bugünlük bitir</button>}
-          {!resume && canContinue && <p className="today-context">Sırada {activityLabel(continuation).toLocaleLowerCase('tr')} · Yaklaşık {continuation.minutes} dk</p>}
+          {!resume && canContinue && <p className="today-context">Sırada {activityLabel(primaryContinuation).toLocaleLowerCase('tr')} · Yaklaşık {primaryContinuation.minutes} dk</p>}
           {!resume && !canContinue && 'minutes' in plan && <p className="today-context">Yaklaşık {plan.minutes} dk</p>}
         </div>
       </section>
@@ -80,6 +87,7 @@ export function Dashboard({ state, course, program, start, choose, continueLearn
         <div className="today-goal-title"><LearningIcon name="target" /><h2>Günlük hedef</h2></div>
         <p className="plan-budget"><strong>{progress.targetElapsedSeconds === undefined ? 'Henüz ölçülmedi' :
           formatActiveTime(progress.targetElapsedSeconds)} / {state.profile.minutes} dk</strong></p>
+        {!targetReached && <p className="today-context">Hedefe {formatActiveTime(remainingActiveSeconds)} etkin çalışma kaldı.</p>}
         <progress aria-label="Ölçülen etkin süre hedefi" value={Math.min(progress.targetElapsedSeconds ?? 0, state.profile.minutes * 60)} max={state.profile.minutes * 60} />
         <dl className="today-summary">
           <div><dt><LearningIcon name="center" />Vadesi gelen tekrar</dt><dd>{program.due}</dd></div>
@@ -91,8 +99,8 @@ export function Dashboard({ state, course, program, start, choose, continueLearn
       </section>
     </div>
     {!resume && continuationChoices.length > 0 && <div className="button-row section">
-      {continuationChoices.map(({ label, task }) => <button className="secondary" key={label} onClick={() => startExtra(task)}>
-        {label} · {activityLabel(task)}</button>)}
+      {continuationChoices.filter(({ task }) => task !== primaryContinuation).map(({ label, task }) => <button className="secondary" key={label} onClick={() => startExtra(task)}>
+        {continuationLabel(label, task)}</button>)}
     </div>}
     {!resume && program.reinforcementToday && !planComplete && !targetReached && !stopped &&
       <button className="secondary" onClick={() => choose(program.reinforcementToday!)}>
@@ -222,7 +230,7 @@ export function LessonStudy({ lesson, state, tasks, busy, onSubmit }: {
 
 export function LessonNotes({ lesson, state }: { lesson: Lesson; state: LearningState }) {
   return <article className="surface notes">
-    <h2>Önce hatırla</h2><p>{lesson.recall}</p>
+    <h2>Ön bilgini yokla</h2><p>{lesson.recall}</p><p><small>Bu düşünme sorusu puanlanmaz; yanıtın öğrenme kaydı oluşturmaz.</small></p>
     <h2>Kural ve kullanım</h2>
     {lesson.pedagogy ? lesson.pedagogy.sections.map(({ title, explanation, example }) => <section className="section" key={title}>
       <h3>{title}</h3><p>{explanation}</p><blockquote lang={lesson.pedagogy?.language}>{example}</blockquote>

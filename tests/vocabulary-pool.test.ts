@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { catalog } from '../src/content/catalog'
 import { registerVocabularySenses, vocabularyIndex, vocabularyPool } from '../src/content/vocabulary'
-import { assess } from '../src/domain/assessment'
+import { assess, independentCorrect, usedAnswerSupport } from '../src/domain/assessment'
 import { dailyProgram } from '../src/domain/daily-program'
 import { dailyPlan, finishPlacement, finishPoolVocabulary, finishTypedReview, poolVocabularyPlan, poolVocabularyTasks } from '../src/domain/progress'
 import { initialState } from '../src/domain/state'
@@ -82,6 +82,28 @@ test('standalone study separates recognition, typed recall, and unreviewed indep
     '2026-11-30T11:00:00.000Z', zone)
   expect(laterPlan).toBeDefined()
   expect(laterPlan!.cardIds).not.toContain(cardId)
+})
+
+test('unknown vocabulary is recorded as a learning need, a skip creates no evidence, and hints remove independence', () => {
+  const course = catalog.en
+  const state = learner('en')
+  const cardId = 'en.pool-everyday.1.card'
+  const tasks = poolVocabularyTasks(course, [cardId])
+  const answers = sampleAnswers(tasks)
+  answers[tasks[0].exercise.id] = 'Bilmiyorum'
+  answers[tasks[1].exercise.id] = 'Şimdilik geç'
+  const saved = finishPoolVocabulary(state, course, [cardId], answers, now, zone)
+  const unknown = saved.attempts.find(({ exerciseId }) => exerciseId === tasks[0].exercise.id)!
+  expect(unknown).toMatchObject({ response: 'unknown', answer: 'Bilmiyorum', evidence: { outcome: 'review_required' } })
+  expect(independentCorrect(unknown)).toBe(false)
+  expect(saved.attempts.some(({ exerciseId }) => exerciseId === tasks[1].exercise.id)).toBe(false)
+  expect(saved.attempts.some(({ exerciseId }) => exerciseId === tasks[2].exercise.id)).toBe(true)
+  expect(saved.reviews).toEqual([{ cardId, step: 0, dueAt: tomorrow, introducedAt: now }])
+
+  const correct = finishPoolVocabulary(state, course, [cardId], sampleAnswers(tasks), now, zone)
+  const supported = { ...correct.attempts[0], study: { sessionId: '2a5534e9-5cb2-44d1-9077-738880aad887', supports: ['wordHint:en.pool-everyday.1.card.recognize'], plays: 0 } }
+  expect(usedAnswerSupport(supported)).toBe(true)
+  expect(independentCorrect(supported)).toBe(false)
 })
 
 test('pool vocabulary opens its first typed review at 24 hours and records the recall separately', () => {

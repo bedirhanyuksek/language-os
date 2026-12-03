@@ -178,17 +178,18 @@ test('continuation does not bring a delayed check forward or open a locked lesso
   expect(dailyPlan(state, fixture, nextDay, zone, false, true)).toMatchObject({ kind: 'pedagogy', phase: 'delayed', lessonId: starter.id })
 })
 
-test('28 estimated minutes with nine measured minutes closes the task budget but leaves the duration goal open', () => {
+test('28 estimated task minutes do not consume the duration target when only nine minutes were measured', () => {
   const state = completedActivity(learner(30), 28)
   state.activity[0].elapsedSeconds = 538
   const program = dailyProgram(state, course, at, zone)
-  expect(program).toMatchObject({ planComplete: true, targetReached: false, finishedTasks: 1, remainingActiveSeconds: 1262,
+  expect(program).toMatchObject({ planComplete: false, targetReached: false, finishedTasks: 1, remainingActiveSeconds: 1262,
     progress: { targetMinutes: 28, targetElapsedSeconds: 538 } })
-  expect(program.continuation).toMatchObject({ kind: 'lesson', lessonId: starter.id })
+  expect(program.current).toMatchObject({ kind: 'budget' })
+  expect(program.continuation || program.continuationChoices.length).toBeTruthy()
   const extra = { ...state, dayChoices: { day: '2026-11-30', stopped: true as const },
     activity: [...state.activity, { ...state.activity[0], id: 'extra', minutes: 28, elapsedSeconds: 360, extraDay: '2026-11-30' }] }
   const restored = parseBackup(exportBackup(extra))
-  expect(dailyProgram(restored, course, at, zone)).toMatchObject({ stopped: true, planComplete: true, targetReached: false,
+  expect(dailyProgram(restored, course, at, zone)).toMatchObject({ stopped: true, planComplete: false, targetReached: false,
     progress: { targetElapsedSeconds: 538, extraElapsedSeconds: 360 } })
   expect(dailyProgram(restored, course, nextDay, zone).stopped).toBe(false)
   expect(dailyProgram({ ...state, dayChoices: extra.dayChoices,

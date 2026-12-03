@@ -11,7 +11,7 @@ import { sampleAnswers } from './teaching-fixture'
 
 const languages = ['en', 'ru'] as const
 const bandCounts = [['A1', 50], ['A2', 50], ['B1', 25], ['B2', 25]] as const
-const oldTotals = { en: 361, ru: 357, es: 222 }
+const oldTotals = { en: 366, ru: 357, es: 222 }
 const now = '2026-11-30T10:00:00.000Z'
 const due = '2026-12-01T10:00:00.000Z'
 const early = '2026-12-01T09:59:59.999Z'

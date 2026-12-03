@@ -107,7 +107,7 @@ test.each([
     count: 18, reason: 'limit', bands: ['C1', 'C1', 'C1'], traversed: ['B1', 'B2', 'C1'], proposal: 'C1', lesson: 'en.evidence' },
   { name: 'EN B2/C1 boundary', options: { estimate: 'B2' },
     succeeds: (item: AssessmentItem) => item.band !== 'C1' || item.id === 'en.assess.adv.cg1',
-    count: 12, reason: 'balanced', bands: ['B2', 'B2', 'B2'], traversed: ['B2', 'C1'], proposal: 'B2', lesson: 'en.uncertainty' },
+    count: 12, reason: 'balanced', bands: ['B2', 'B2', 'B2'], traversed: ['B2', 'C1'], proposal: 'B2', lesson: 'en.weekend-compromise' },
   { name: 'novice RU A1', options: { language: 'ru', estimate: 'A1', target: 'B2' }, succeeds: () => false, useUnknown: true,
     count: 6, reason: 'insufficient', bands: [null, null, null], traversed: ['A1'], proposal: null, lesson: 'ru.cyrillic' },
   { name: 'strong RU B1', options: { language: 'ru', estimate: 'B1', target: 'B2' }, succeeds: () => true,
@@ -159,7 +159,7 @@ test.each([
   { name: 'ready to study toward B2', succeeds: ({ band }: AssessmentItem) => band === 'B1', count: 12,
     path: ['B1', 'B2'], bands: ['B1', 'B1', 'B1'], level: 'B1', lesson: 'en.experience' },
   { name: 'B2 with C1 probes', succeeds: ({ band }: AssessmentItem) => band !== 'C1', count: 18,
-    path: ['B1', 'B2', 'C1'], bands: ['B2', 'B2', 'B2'], level: 'B2', lesson: 'en.uncertainty' },
+    path: ['B1', 'B2', 'C1'], bands: ['B2', 'B2', 'B2'], level: 'B2', lesson: 'en.weekend-compromise' },
 ])('adapts the same B1 initial estimate for $name', ({ succeeds, count, path, bands, level, lesson }) => {
   const { state, questions } = shortRun({}, succeeds)
   expect(state.profile.estimate).toBe('B1')
@@ -212,7 +212,7 @@ test('the same B1 estimate yields distinct routes, with a scoped reading task an
   expect(workingPlacement(weak)).toMatchObject({ level: 'A1', source: 'samples', measured: { proposal: null } })
   for (const minutes of [5, 10, 15, 30, 60]) {
     const withBudget = (state: LearningState) => ({ ...state, profile: { ...state.profile, minutes } })
-    expect(dailyPlan(withBudget(strong), course, day1, zone)).toMatchObject({ lessonId: 'en.uncertainty' })
+    expect(dailyPlan(withBudget(strong), course, day1, zone)).toMatchObject({ lessonId: 'en.weekend-compromise' })
     expect(dailyPlan(withBudget(mixed), course, day1, zone)).toMatchObject({ lessonId: 'en.return-process' })
   }
   const reading = positionedReading(mixed, course, day1)

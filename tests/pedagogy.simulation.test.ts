@@ -2,7 +2,8 @@ import { expect, test } from 'vitest'
 import { catalog } from '../src/content/catalog'
 import type { Course, Lesson } from '../src/content/schema'
 import { phaseTasks } from '../src/domain/pedagogy'
-import { dailyPlan, finishLesson, finishPedagogy, finishPlacement, finishTypedReview, lessonTasks, masteryFor } from '../src/domain/progress'
+import { dailyPlan, finishLesson, finishPedagogy, finishPlacement, finishTypedReview, lessonTasks, masteryFor,
+  routeLessons } from '../src/domain/progress'
 import { initialState } from '../src/domain/state'
 import { sampleAnswers } from './teaching-fixture'
 
@@ -20,10 +21,8 @@ test.each(Object.values(catalog))('keeps a five minute $language learner progres
     .map(({ exercise }) => [exercise.id, 'Bilmiyorum']))
   let state = start(course, placementErrors)
   state = { ...state, profile: { ...state.profile, days: [1, 2, 3, 4, 5], minutes: 5, target: 'C1' } }
-  const beginnerOnlyEnglish = new Set(['en.rebook', 'en.detour', 'en.symptoms', 'en.appointment', 'en.invite', 'en.host',
-    'en.instructions', 'en.make-it-up', 'en.course-choice', 'en.everyday-past'])
-  const route = course.unit.lessons.filter(({ id, objective }) => objective.level !== 'C2' &&
-    (course.language !== 'en' || (objective.level !== 'A1' && !beginnerOnlyEnglish.has(id))))
+  const route = course.language === 'en' ? routeLessons(state, course) : course.unit.lessons.filter(({ objective }) =>
+    objective.level !== 'C2')
   const lessonById = new Map(course.unit.lessons.map((lesson) => [lesson.id, lesson]))
   const recallByCardId = new Map(course.unit.lessons.flatMap(({ pedagogy }) =>
     (pedagogy?.vocabulary ?? []).map(({ cardId, recall }) => [cardId, recall] as const)))

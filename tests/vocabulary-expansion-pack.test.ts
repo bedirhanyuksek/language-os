@@ -10,7 +10,7 @@ import { exportBackup, parseBackup } from '../src/persistence/repository'
 import { sampleAnswers } from './teaching-fixture'
 
 const languages = ['en', 'ru', 'es'] as const
-const totals = { en: 361, ru: 357, es: 222 }
+const totals = { en: 366, ru: 357, es: 222 }
 const now = '2026-11-30T10:00:00.000Z'
 const due = '2026-12-01T10:00:00.000Z'
 const zone = 'Europe/Istanbul'

@@ -43,7 +43,7 @@ export const openFollowupSchema = z.strictObject({
 export const attemptSchema = z.strictObject({
   id: idSchema, contentVersion: z.union([z.literal(1), z.literal(2)]),
   context: z.enum(['placement', 'lesson', 'transfer', 'foundation', 'reading', 'listening', 'vocabulary', 'delayed', 'revision', 'diagnostic' ]), lessonId: idSchema.optional(),
-  conceptId: idSchema, exerciseId: idSchema, answer: answerSchema,
+  conceptId: idSchema, exerciseId: idSchema, answer: answerSchema, response: z.literal('unknown').optional(),
   at: dateSchema, evidence: evidenceSchema,
   openReview: z.strictObject({
     revision: reviewReferenceSchema,

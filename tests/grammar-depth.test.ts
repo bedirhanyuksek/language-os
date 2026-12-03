@@ -58,8 +58,10 @@ test.each(topics)('%s %s %s supports teaching, guided repair, independent transf
     const learner = initialState({ id: 'a8d66e50-f948-45b4-bca4-4e3efc743cc5', language, estimate: band, target: band,
       minutes: 60, goals: ['general'], days: [0, 1, 2, 3, 4, 5, 6] })
     const placed = finishPlacement(learner, course, sampleAnswers(course.placement), previousDay)
-    expect(isUnlocked(placed, course, lesson)).toBe(false)
-    expect(buildStudyCenter(placed, course, now, zone, 10).topics.find((topic) => topic.id === id))
+    const entryLesson = lesson.id === 'en.venue-rules'
+    expect(isUnlocked(placed, course, lesson)).toBe(entryLesson)
+    if (entryLesson) expect(buildStudyCenter(placed, course, now, zone, 10).topics.find((topic) => topic.id === id)?.options.length).toBeGreaterThan(0)
+    else expect(buildStudyCenter(placed, course, now, zone, 10).topics.find((topic) => topic.id === id))
       .toMatchObject({ options: [], unavailable: expect.stringMatching(/Önce tamamla/) })
     const prepared = completePrerequisites(placed, course, lesson, previousDay)
     expect(isUnlocked(prepared, course, lesson)).toBe(true)

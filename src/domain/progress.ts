@@ -29,14 +29,22 @@ function recordAttempts(
   state: LearningState, tasks: AnsweredExercise[], answers: Record<string, Answer>,
   now: string, context: ExerciseAttempt['context'], contentVersion: 1 | 2, lessonId?: string,
 ): ExerciseAttempt[] {
-  return tasks.map(({ exercise, conceptId }, index) => {
-    const parsed = answerSchema.safeParse(answers[exercise.id])
+  const attempts: ExerciseAttempt[] = []
+  for (const { exercise, conceptId } of tasks) {
+    const raw = answers[exercise.id]
+    // A learner may defer a vocabulary item. It produces no attempt or evidence.
+    if (context === 'vocabulary' && raw === 'Şimdilik geç') continue
+    const unknown = context === 'vocabulary' && raw === 'Bilmiyorum'
+    const parsed = answerSchema.safeParse(raw)
     if (!parsed.success || (exercise.kind === 'open' && typeof parsed.data !== 'string')) throw new Error('Devam etmek için bütün soruları yanıtla.')
-    return { id: `${state.profile.id}.attempt.${state.attempts.length + index + 1}`, context,
+    attempts.push({ id: `${state.profile.id}.attempt.${state.attempts.length + attempts.length + 1}`, context,
       contentVersion, lessonId, exerciseId: exercise.id, conceptId, answer: parsed.data,
-      at: now, evidence: assess(exercise, parsed.data, state.profile.language),
-      ...(exercise.kind === 'open' && { openReview: openReviewSnapshot(exercise) }) }
-  })
+      at: now, evidence: unknown ? { ...assess(exercise, parsed.data, state.profile.language), outcome: 'review_required', confidence: 'low' } :
+        assess(exercise, parsed.data, state.profile.language),
+      ...(unknown && { response: 'unknown' as const }),
+      ...(exercise.kind === 'open' && { openReview: openReviewSnapshot(exercise) }) })
+  }
+  return attempts
 }
 
 export function finishPlacement(state: LearningState, course: Course, answers: Record<string, Answer> | null, now: string): LearningState {
@@ -502,6 +510,7 @@ export function needsEnglishStarter(state: LearningState) {
 
 export function routeLessons(state: LearningState, course: Course, entry = positionedEntry(state, course)) {
   const targetIndex = levelSchema.options.indexOf(state.profile.target)
+  const position = workingPlacement(state)
   const bridge = bridgeLesson(course)
   const includeBridge = bridge && needsBridge(course, state, bridge)
   const skipStarter = course.language === 'en' && !needsEnglishStarter(state)
@@ -509,6 +518,13 @@ export function routeLessons(state: LearningState, course: Course, entry = posit
   return course.unit.lessons.filter((lesson) => {
     if (entry?.guidedEntry && lesson.id === entry.id || hasPositionedLessonProgress(state, lesson)) {
       return levelSchema.options.indexOf(lesson.objective.level) <= targetIndex
+    }
+    // B2 general lessons need the same placement evidence to enter the route
+    // that isUnlocked requires. Keeping them eligible while locked strands the
+    // planner on prerequisite_wait after all supported work is complete.
+    if (course.language === 'en' && englishB2GeneralIds.has(lesson.id) && !hasAdvancedStart(position, 3)) {
+      excludedObjectives.add(lesson.objective.id)
+      return false
     }
     // The catalog orders prerequisites before their dependents.
     if ((lesson === bridge && !includeBridge) || (skipStarter && lesson.objective.level === 'A1') ||
@@ -707,7 +723,14 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
   if (balanced) task = balancedDailyChoice(state, course, candidates.filter((candidate) =>
     !selection?.repairOnly || isReinforcement(state, candidate, now)),
     access.position, access.entry?.id, now, lessonTasks)?.plan
-  if (!selection?.repairOnly) task ??= guidedRetry
+  if (!selection?.repairOnly) {
+    if (!selection?.newLessonOnly && guidedRetry) task = guidedRetry
+    else task ??= guidedRetry
+  }
+  const pausedLesson = developingLessons.find(pausedToday)
+  if (!task && pausedLesson && !selection?.lessonId && !selection?.newLessonOnly) {
+    return { kind: 'budget', limit: 'repair', reason: 'Bugün bu alıştırmada birkaç kez zorlandın. Kısa açıklamayı inceleyebilir veya sonraki çalışma gününde yeniden deneyebilirsin.' }
+  }
   const cards = dueCards(state, now)
   // A five-minute assignment can consume the whole session. Under sustained pressure,
   // alternate with a review-focused study day so neither queue is starved.
@@ -741,9 +764,13 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     }
   }
   const recoveryQuota = Math.ceil((cards.length + reviewedToday) / 2) + failures
-  const reviewSlots = Math.min(available - reserve, selection?.reviewOnly ? Math.max(1, Math.floor(available / 2)) : extra ? 5 :
+  const reviewRoom = Math.max(0, available - reserve)
+  const reviewCap = selection?.reviewOnly ? Math.max(1, Math.floor(available / 2)) :
+    task ? Math.floor(reviewRoom / 2) : extra ? 5 : available
+  const reviewSlots = Math.min(reviewRoom, reviewCap, selection?.reviewOnly ? Math.max(1, Math.floor(available / 2)) : extra ? 5 :
     state.profile.minutes <= 5 || !task ? available : Math.max(reportCards.size, recoveryQuota - reviewedToday))
-  if (includeReviews && cards.length && reviewSlots > 0) {
+  const urgentRouteTask = task?.kind === 'pedagogy' && ['foundation', 'delayed'].includes(task.phase)
+  if (includeReviews && cards.length && reviewSlots > 0 && !urgentRouteTask) {
     const failed = new Set(state.reviews.filter(({ lastResult }) => lastResult === 'again').map(({ cardId }) => cardId))
     const cardIds = cards.sort((a, b) => (reportCards.get(b) ?? 0) - (reportCards.get(a) ?? 0) || Number(failed.has(b)) - Number(failed.has(a))).slice(0, reviewSlots)
     const fromSpeaking = cardIds.find((id) => reportCards.has(id))
@@ -774,6 +801,14 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
     : task
   if (deferredVocabulary) return { kind: 'budget', limit: available < vocabularyMinutes(1) ? 'time' : 'vocabulary',
     reason: 'Yeni kelimeler için bugünkü süre veya çalışma yükü sınırına ulaştın. Kalan kelimeler sırada.' }
+  // Exhausted independent variants do not make the learner repeat the explanation
+  // screen when a guided task can still be revisited safely.
+  if (assessmentGap && !selection?.reviewOnly) {
+    const retryTasks = lessonTasks(state, assessmentGap)
+    if (retryTasks.length) return { kind: 'practice', lessonId: assessmentGap.id,
+      minutes: retryTasks.every(({ exercise }) => exercise.kind === 'open') ? 3 : assessmentGap.minutes,
+      reason: 'Bu kazanım için yeni bir soru kalmadı. Rehberli alıştırmayı yeniden deneyebilir veya başka çalışmaya geçebilirsin.' }
+  }
   if (assessmentGap) return { kind: 'assessment_gap', lessonId: assessmentGap.id,
     reason: 'Bu kazanım için yeni bağımsız örnek kalmadı. Açıklamayı yeniden çalışabilir veya uygun diğer çalışmalara dönebilirsin.' }
   if (unlocked.some((lesson) => masteryFor(state, lesson).status === 'developing')) {
@@ -793,8 +828,15 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
   const pendingReview = awaitingRetention.find((lesson) => hasPendingDelayedReview(state, lesson, now))
   if (pendingReview) return { kind: 'review_wait', lessonId: pendingReview.id,
     reason: 'Gecikmeli kontrolün zamanı geldiğinde günlük plana eklenecek.' }
-  if (awaitingRetention.length) return { kind: 'assessment_gap', lessonId: awaitingRetention[0].id,
+  if (awaitingRetention.length) {
+    const lesson = awaitingRetention[0]
+    const retryTasks = lessonTasks(state, lesson)
+    if (retryTasks.length) return { kind: 'practice', lessonId: lesson.id,
+      minutes: retryTasks.every(({ exercise }) => exercise.kind === 'open') ? 3 : lesson.minutes,
+      reason: 'Gecikmeli kontrol için yeni örnek kalmadı. Rehberli alıştırmaya devam edebilir veya başka çalışmaya geçebilirsin.' }
+    return { kind: 'assessment_gap', lessonId: lesson.id,
     reason: 'Yeni gecikmeli kontrol örneği kalmadı. Açıklamayı yeniden çalışabilirsin.' }
+  }
   const hasTargetLessons = eligible.some(({ objective }) => objective.level === state.profile.target)
   return { kind: 'complete', reason: 'Yayımlanan rotanın ilk turu bitti. Vadesi gelen kazanım kontrolleri ve kelime tekrarları plana eklenir.' +
     (hasTargetLessons ? ' Bu bantta yayımlanan kazanımlar seçilidir.' : ` ${state.profile.target} hedefi için bu dilde ders henüz yayımlanmadı.`) }

@@ -136,7 +136,8 @@ test('Spanish controlled forms preserve accents, variants, unique contexts and o
   const order = course.unit.lessons[5].concepts[0].variants[0]
   for (const variant of ['Quiero', 'Quisiera']) expect(assess(order, variant, 'es').outcome).toBe('correct')
   const recent = course.unit.lessons[8].pedagogy!.checks[1].delayed[0]
-  for (const variant of ['Todavía', 'Aún']) expect(assess(recent, variant, 'es').outcome).toBe('correct')
+  const accepted = 'accepted' in recent ? recent.accepted : [recent.sample]
+  for (const variant of accepted) expect(assess(recent, variant, 'es').outcome).toBe('correct')
 })
 
 test('unavailable Spanish recordings never create listening evidence', () => {

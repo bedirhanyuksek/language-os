@@ -42,7 +42,9 @@ test('exhausted guided variants request support after same-day misses and can be
   expect(tried.size).toBeGreaterThan(1)
   expect(reused).toBe(true)
   expect(dailyPlan(state, independent, at, zone)).toMatchObject({ kind: 'lesson', lessonId: extra.id })
-  expect(dailyPlan(state, course, at, zone).kind).toBe('budget')
+  const sameDayAlternative = dailyPlan(state, course, at, zone)
+  expect(sameDayAlternative.kind).toBe('lesson')
+  expect('lessonId' in sameDayAlternative && sameDayAlternative.lessonId).not.toBe(lesson.id)
   const monday = '2026-11-16T10:00:00.000Z'
   expect(dailyPlan(state, course, monday, zone)).toMatchObject({
     kind: 'practice', lessonId: lesson.id, reason: expect.stringContaining('öğrenme desteği gerekiyor'),

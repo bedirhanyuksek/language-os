@@ -51,7 +51,7 @@ export function dailyProgram(state: LearningState, course: Course, now: string, 
   const dayChoices = state.dayChoices?.day === progress.day ? state.dayChoices : undefined
   const stopped = Boolean(dayChoices?.stopped)
   const goalClosed = targetReached || stopped
-  const remaining = goalClosed ? 0 : Math.max(0, state.profile.minutes - used)
+  const remaining = goalClosed ? 0 : Math.floor(remainingActiveSeconds / 60)
   const routePlan = dailyPlan(state, course, now, timeZone)
   const alreadyPracticedPool = progress.activity.some(({ kind }) => kind === 'vocabulary')
   const pool = goalClosed || routePlan.kind === 'rest' ||
@@ -83,12 +83,18 @@ export function dailyProgram(state: LearningState, course: Course, now: string, 
   const prioritizeSpeaking = speaking && (routePlan.kind === 'speaking' || linkedVoice && !urgent ||
     (state.profile.prioritySkills?.includes('speaking') && (state.profile.minutes >= 15 ? workedToday : shortVoiceDay) &&
       routePlan.kind !== 'review' && !(routePlan.kind === 'pedagogy' && ['foundation', 'delayed'].includes(routePlan.phase))))
-  const planned: StudyPlan = prioritizeSpeaking ? speaking : prioritizeListening ? listening : pool && !alreadyPracticedPool && !('minutes' in routePlan) && routePlan.kind !== 'assessment_gap' ? pool : routePlan
+  // Independent vocabulary is an explicit option when route work is exhausted. It
+  // must not become an automatic task that can keep the day open indefinitely.
+  function chooseCurrent(): StudyPlan {
+    if (prioritizeSpeaking && speaking) return speaking
+    if (prioritizeListening && listening) return listening
+    return routePlan
+  }
+  const planned = chooseCurrent()
   const current: StudyPlan = goalClosed && planned.kind !== 'rest' ? { kind: 'budget', limit: 'time', reason: 'Bugünkü çalışma kaydedildi.' } : planned
   const finishedTasks = progress.activity.filter(({ extraDay }) => !extraDay).length
   const noUnfinishedAction = !('minutes' in planned) && planned.kind !== 'assessment_gap' && planned.kind !== 'rest'
-  const planComplete = finishedTasks > 0 && (used >= state.profile.minutes || noUnfinishedAction)
-  const allowContinuation = current.kind !== 'rest' && (goalClosed || noUnfinishedAction)
+  const allowContinuation = current.kind !== 'rest' && (goalClosed || noUnfinishedAction || current.kind === 'assessment_gap')
   const continuationBudget = goalClosed ? 15 : Math.max(5, Math.min(15, Math.ceil(remainingActiveSeconds / 60)))
   const last = progress.activity.at(-1)
   const nextLesson = allowContinuation ? dailyPlan(state, course, now, timeZone, false, { minutes: continuationBudget }) : undefined
@@ -101,13 +107,15 @@ export function dailyProgram(state: LearningState, course: Course, now: string, 
   const lessonChoice = nextLesson && 'minutes' in nextLesson ? nextLesson : undefined
   const reviewChoice = dueReview?.kind === 'review' ? dueReview : undefined
   const continuation = last?.kind === 'review' ? lessonChoice ?? reviewChoice : reviewChoice ?? lessonChoice
-  const continuationReason = allowContinuation && !continuation && !freePractice
-    ? 'Şu anda yeni uygun çalışma yok. Vadesi gelince tekrarlar ve hazır olan dersler burada açılır.' : undefined
   const reinforcement = reviewChoice ?? (skillRepair && 'minutes' in skillRepair ? skillRepair : undefined)
   const continuationChoices: { label: string; task: StudyPlan }[] = []
   if (newLesson && 'minutes' in newLesson) continuationChoices.push({ label: 'Sonraki müfredat dersi', task: newLesson })
   if (reinforcement) continuationChoices.push({ label: 'Eksiklerimi pekiştir', task: reinforcement })
   if (freePractice) continuationChoices.push({ label: 'Serbest kelime pratiği', task: freePractice })
+  const planComplete = finishedTasks > 0 && (targetReached ||
+    ((noUnfinishedAction || current.kind === 'assessment_gap') && continuationChoices.length === 0))
+  const continuationReason = allowContinuation && continuationChoices.length === 0
+    ? 'Şu anda yeni uygun çalışma yok. Vadesi gelince tekrarlar ve hazır olan dersler burada açılır.' : undefined
   const learning = current.kind === 'review' ? dailyPlan(state, course, now, timeZone, false) : undefined
   const vocabulary = vocabularyLoad(state, course, now, timeZone, remaining)
   const sequence = [current]

@@ -30,9 +30,9 @@ test('choosing instruction preserves overdue reviews and distinguishes an opened
   await page.getByText('Bugünkü çalışma sırası', { exact: true }).click()
   await expect(page.locator('details[aria-label="Günlük çalışma sırası"]')).toContainText('Vadesi gelen tekrar')
   await page.getByRole('button', { name: /Kelime edinimi · \d+ ifade ile devam et/ }).click()
-  await expect(page.getByRole('heading', { name: 'lead a workshop', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Kelimeyi çalış' }).click()
-  await expect(page.getByText('Taslak bu cihazda kaydedildi.', { exact: true })).toBeVisible()
+  await expect(page.getByRole('group', { name: /Anlamı bağlamdan çıkar/ })).toContainText('lead a workshop')
+  await expect(page.getByRole('button', { name: 'Yanıtı kaydet', exact: true })).toBeVisible()
+  expect((await storedLearning(page)).attempts).toEqual(state.attempts)
   await page.reload()
   await page.getByRole('button', { name: 'Kaldığın yerden devam et', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Yanıtı kaydet', exact: true })).toBeVisible()
@@ -41,10 +41,9 @@ test('choosing instruction preserves overdue reviews and distinguishes an opened
   expect(saved.reviewHistory).toEqual([])
   expect(saved.attempts).toEqual(state.attempts)
   await page.getByRole('button', { name: 'Gelişimim', exact: true }).click()
-  const vocabulary = page.getByRole('heading', { name: 'Kelime', exact: true }).first().locator('..')
-  await vocabulary.getByText('Değerlendirme ayrıntıları', { exact: true }).click()
-  await expect(vocabulary.getByText(/Öğretim örneğiyle çalışıldı/)).toBeVisible()
-  await page.screenshot({ path: test.info().outputPath('instruction-and-debt.png'), fullPage: true })
+  await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
+  await expect(page.getByText('lead a workshop', { exact: true })).toHaveCount(0)
+  expect((await storedLearning(page)).attempts).toEqual(state.attempts)
 })
 
 test('measured time and the daily plan stay separate through continuation and stopping', async ({ page }) => {
@@ -60,15 +59,16 @@ test('measured time and the daily plan stay separate through continuation and st
   await page.getByText('Önceden kaydedilmiş bir yedeğin var mı?').click()
   await page.getByLabel('Yedek dosyası').setInputFiles({ name: 'program-v3.json', mimeType: 'application/json', buffer: Buffer.from(exportBackup(state)) })
   await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
-  await expect(page.getByRole('heading', { name: 'Günlük plan tamamlandı' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Bugünkü plan', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Günlük plan tamamlandı' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Kayıttan anlama çalışması', exact: true })).toBeVisible()
   const meter = page.getByRole('progressbar', { name: 'Ölçülen etkin süre hedefi' })
   await expect(meter).toHaveAttribute('value', '538')
   await expect(meter).toHaveAttribute('max', '1800')
   await expect(page.getByText('28 dk', { exact: true })).toBeVisible()
-  await page.getByRole('button', { name: '30 dakikalık hedefime devam et', exact: true }).click()
+  await page.getByRole('button', { name: 'Dinlemeyi aç', exact: true }).click()
   await expect(page.getByText('Bugünkü çalışma', { exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Kelimeleri öğren', exact: true })).toBeVisible()
-  await expect(page.getByText('Deneyimden ayrıntıya', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Dinleme çalışması', exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Bugün', exact: true }).click()
   await page.getByRole('button', { name: 'Bugünlük bitir', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Bugünlük bitti' })).toBeVisible()
@@ -133,7 +133,7 @@ test('explicit next curriculum lesson after nominal completion stays extra', asy
     goals: ['general'], days: [0, 1, 2, 3, 4, 5, 6],
   }), catalog.es, null, at)
   const state = { ...placed, activity: [
-    { id: 'finished', kind: 'lesson' as const, itemId: 'es.saludos', at, minutes: 5, elapsedSeconds: 25 },
+    { id: 'finished', kind: 'lesson' as const, itemId: 'es.saludos', at, minutes: 5, elapsedSeconds: 300 },
   ] }
   await page.clock.setFixedTime(new Date(at))
   await page.goto('/')
@@ -141,8 +141,8 @@ test('explicit next curriculum lesson after nominal completion stays extra', asy
   await page.getByLabel('Yedek dosyası').setInputFiles({ name: 'extra.json', mimeType: 'application/json',
     buffer: Buffer.from(exportBackup(state)) })
   await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
-  await expect(page.getByRole('heading', { name: 'Günlük plan tamamlandı' })).toBeVisible()
-  await expect(page.getByRole('button', { name: '5 dakikalık hedefime devam et' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Süre hedefi tamamlandı' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Ek çalışmaya devam et', exact: true })).toBeVisible()
   await page.getByRole('button', { name: /^Sonraki müfredat dersi/ }).click()
   await expect(page.getByText('Ek çalışma', { exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Sonraki örnek' }).click()

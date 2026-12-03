@@ -46,8 +46,9 @@ function practiceDay(initial: LearningState, course: Course, minutes: number) {
   let state: LearningState = { ...initial, profile: { ...initial.profile, minutes },
     dayChoices: { day: '2026-12-01', deferred: ['listening', 'speaking'] } }
   const trace: string[] = []
+  let elapsedSeconds = 0
   for (let step = 0; step < 30; step++) {
-    const tick = new Date(Date.parse(at) + step * 1000).toISOString()
+    const tick = new Date(Date.parse(at) + elapsedSeconds * 1000).toISOString()
     const action = dailyProgram(state, course, tick, zone).current
     if (!('minutes' in action)) break
     const lesson = 'lessonId' in action ? course.unit.lessons.find(({ id }) => id === action.lessonId) : undefined
@@ -64,14 +65,19 @@ function practiceDay(initial: LearningState, course: Course, minutes: number) {
       state = finishLesson(state, course, lesson!, sampleAnswers(lessonTasks(state, lesson!)), tick)
     } else if (action.kind === 'pedagogy') {
       const tasks = phaseTasks(state, lesson!, action.phase, tick, action.vocabularyCardIds, true, course)
-      state = finishPedagogy(state, course, lesson!, action.phase, sampleAnswers(tasks), at,
+      state = finishPedagogy(state, course, lesson!, action.phase, sampleAnswers(tasks), tick,
         action.phase === 'listening' ? 'played' : undefined, tick, action.vocabularyCardIds, { focusedVocabulary: true, adaptiveVocabulary: true, deferListening: true })
     } else {
       throw new Error('Speaking should be deferred by this synthetic profile')
     }
+    const activity = state.activity.at(-1)
+    if (activity && activity.at === tick) {
+      activity.elapsedSeconds = action.minutes * 60
+      elapsedSeconds += action.minutes * 60
+    }
     trace.push([lesson?.id, action.kind === 'pedagogy' ? action.phase : action.kind].filter(Boolean).join('/'))
   }
-  const progress = dailyStudyProgress(state, new Date(Date.parse(at) + 30_000).toISOString(), zone)
+  const progress = dailyStudyProgress(state, new Date(Date.parse(at) + Math.max(30, elapsedSeconds) * 1000).toISOString(), zone)
   expect(progress.targetMinutes).toBeLessThanOrEqual(minutes)
   expect(progress.extraMinutes).toBe(0)
   expect(trace.some((action) => action.endsWith('/delayed'))).toBe(false)
@@ -82,9 +88,10 @@ function practiceDay(initial: LearningState, course: Course, minutes: number) {
 describe('MVP-6E routes and activities', () => {
   it('opens B1 routes without interview mastery and leaves the B2 graph gated', () => {
     const strong = b1()
-    const { unlocked } = studyRouteAccess(strong, catalog.en)
+    const { eligible, unlocked } = studyRouteAccess(strong, catalog.en)
     expect(unlocked.map(({ id }) => id)).toEqual(expect.arrayContaining(['en.experience', 'en.story', 'en.opinion', 'en.venue-rules']))
     expect(unlocked.some(({ objective }) => objective.level === 'B2')).toBe(false)
+    expect(eligible.some(({ id }) => id === 'en.weekend-compromise')).toBe(false)
     const center = buildStudyCenter(strong, catalog.en, at, zone, 15)
     expect(center.topics.filter(({ id }) => ['en.story', 'en.opinion', 'en.venue-rules'].includes(id)).every(({ options }) => options.length)).toBe(true)
     expect(studyRouteAccess(place({ language: 'en', estimate: 'B2', target: 'B2' }, () => false), catalog.en)
@@ -208,14 +215,14 @@ it('compares bounded 5, 15, 30 and 60 minute days for five synthetic learning pr
 it('reserves explicit after-plan choices for eligible new lessons and extra practice', () => {
   const state = b1()
   const finished: LearningState = { ...state, profile: { ...state.profile, minutes: 5 }, activity: [
-    { id: 'completed', at, itemId: 'en.story', kind: 'lesson', minutes: 5, elapsedSeconds: 30 },
+    { id: 'completed', at, itemId: 'en.story', kind: 'lesson', minutes: 5, elapsedSeconds: 300 },
   ] }
   const program = dailyProgram(finished, catalog.en, at, zone)
   expect(program.planComplete).toBe(true)
-  expect(program.targetReached).toBe(false)
+  expect(program.targetReached).toBe(true)
   expect(program.continuationChoices).toEqual(expect.arrayContaining([
     expect.objectContaining({ label: 'Sonraki müfredat dersi', task: expect.objectContaining({ kind: 'lesson' }) }),
     expect.objectContaining({ label: 'Serbest kelime pratiği', task: expect.objectContaining({ kind: 'vocabulary' }) }),
   ]))
-  expect(program.progress).toMatchObject({ targetMinutes: 5, targetElapsedSeconds: 30, extraMinutes: 0 })
+  expect(program.progress).toMatchObject({ targetMinutes: 5, targetElapsedSeconds: 300, extraMinutes: 0 })
 })

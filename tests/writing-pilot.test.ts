@@ -151,6 +151,6 @@ test.each([5, 15])('a daily writing submission counts once toward %i minutes wit
   expect(restored.attempts).toEqual(submitted.attempts)
   const program = dailyProgram(restored, course, at, zone)
   expect(program.progress.targetUsed).toBe(5)
-  if (minutes === 5) expect(program).toMatchObject({ planComplete: true, targetReached: false })
+  if (minutes === 5) expect(program).toMatchObject({ planComplete: false, targetReached: false })
   else expect(program.current).toMatchObject({ kind: 'pedagogy', phase: 'transfer', lessonId: lesson.id })
 })

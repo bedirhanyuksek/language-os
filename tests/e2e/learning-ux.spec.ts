@@ -27,10 +27,10 @@ test('the daily action is in the first viewport and browsing does not record lea
     await expect(action).toBeInViewport({ ratio: 1 })
     await expect(page.locator('.curriculum-row')).toHaveCount(0)
     await expect(page.locator('.plan-cover button')).toHaveCount(1)
-    const dailyGoal = page.getByRole('progressbar', { name: 'Günlük hedef' })
-    await expect(dailyGoal).toHaveAttribute('max', '15')
+    const dailyGoal = page.getByRole('progressbar', { name: 'Ölçülen etkin süre hedefi' })
+    await expect(dailyGoal).toHaveAttribute('max', '900')
     await expect(dailyGoal).toHaveAttribute('value', '0')
-    await expect(page.getByRole('region', { name: 'Günlük çalışma özeti' }).getByText('Kayıt yok', { exact: true })).toBeVisible()
+    await expect(page.locator('.today-summary div').filter({ hasText: 'Tamamlanan günlük etkinlik' }).locator('dd')).toHaveText('0')
     const menuBox = (await nav.boundingBox())!
     if (viewport.width < 900) {
       expect(Math.round(menuBox.y + menuBox.height)).toBe(viewport.height)
@@ -59,22 +59,20 @@ test('the daily action is in the first viewport and browsing does not record lea
 
     await nav.getByRole('button', { name: 'Gelişimim', exact: true }).click()
     await expect(page.locator('.progress-overview .skill-card')).toHaveCount(6)
-    await expect(page.getByRole('heading', { name: 'Başlangıç tahmini' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Hedef seviyesi' })).toBeVisible()
-    await expect(page.locator('.progress-overview').getByText('Değerlendirme bekliyor').first()).toBeVisible()
-    await expect(page.getByText('Başlangıç değerlendirmesi ayrıntıları', { exact: true }).locator('..')).not.toHaveAttribute('open', '')
-    await expect(page.getByRole('button', { name: 'Kelime çalış', exact: true })).toBeVisible()
+    const position = page.getByRole('region', { name: 'Çalışma başlangıcı' })
+    await expect(position.getByRole('heading', { name: 'Önerilen çalışma başlangıcı' })).toBeVisible()
+    await expect(position.getByText('Başlangıç tahmini', { exact: true })).toBeVisible()
+    await expect(position.getByText('Hedef seviyesi', { exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Son taramam' })).toBeVisible()
+    await expect(page.getByText('Tarama özeti henüz yok.', { exact: true })).toBeVisible()
+    await expect(page.locator('.progress-overview .skill-card')).toHaveCount(6)
     const progressViewport = await page.evaluate(() => ({ width: document.documentElement.scrollWidth,
-      levelCards: [...document.querySelectorAll('.progress-level-card')].map((card) => Math.round(card.getBoundingClientRect().width)),
+      levelCards: [...document.querySelectorAll('.progress-position')].map((card) => Math.round(card.getBoundingClientRect().width)),
       skills: [...document.querySelectorAll('.progress-overview .skill-card')].map((card) => Math.round(card.getBoundingClientRect().width)),
     }))
     expect(progressViewport.width).toBe(viewport.width)
     console.log(JSON.stringify({ viewport, progressViewport }))
     await page.screenshot({ path: testInfo.outputPath(`progress-${viewport.width}.png`), animations: 'disabled', fullPage: true })
-    await page.getByRole('button', { name: 'Kelime çalış', exact: true }).click()
-    await expect(page.getByRole('heading', { name: 'Kelime', exact: true })).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Kelime', exact: true })).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByRole('group', { name: 'Ek çalışma süresi' })).toHaveCount(0)
     expect(await storedLearning(page)).toEqual(learning)
   }
 })

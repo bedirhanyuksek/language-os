@@ -47,7 +47,7 @@ test('vocabulary load scales new-item capacity down with due review pressure and
     minutes: 30, goals: ['general'], days: [0, 1, 2, 3, 4, 5, 6] })
   const clear = vocabularyLoad(base, course, now, zone, 8)
   const debt = { ...base, reviews: Array.from({ length: 8 }, (_, i) => ({
-    cardId: `en.review.${i}`, step: 0, dueAt: now, introducedAt: now,
+    cardId: `en.review.${i}`, step: 0, dueAt: now, introducedAt: new Date(Date.parse(now) - 86_400_000).toISOString(),
   })) }
   const loaded = vocabularyLoad(debt, course, now, zone, 8)
   const shortDay = vocabularyLoad(base, course, now, zone, 5)

@@ -167,7 +167,7 @@ it('audits seven bounded 30-minute days for six real placement profiles using pu
       expect(result.program.progress.extraMinutes).toBe(0)
       expect(result.program.progress.targetElapsedSeconds ?? 0).toBe(result.program.progress.targetMinutes * 37)
       expect(result.program.targetReached).toBe(false)
-      expect(result.program.planComplete).toBe(true)
+      expect(result.program.planComplete).toBe(result.program.targetReached || result.program.continuationChoices.length === 0)
       expect(result.trace.length).toBeLessThan(24)
       if (day < (persona.quietDays ?? 0)) expect(result.trace.some(({ skills }) => skills.includes('listening') || skills.includes('speaking'))).toBe(false)
       results.push(result)
@@ -233,7 +233,7 @@ it('compares five budgeted general and professional B2 days using real placement
       const result = logDay(state, course, persona, day)
       state = result.state
       expect(result.program.progress.targetMinutes).toBeLessThanOrEqual(30)
-      expect(result.program.planComplete).toBe(true)
+      expect(result.program.planComplete).toBe(result.program.targetReached || result.program.continuationChoices.length === 0)
       return result
     })
     const trace = days.flatMap(({ trace }) => trace)

@@ -148,7 +148,7 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
   tasks: ExerciseTask[]; busy: boolean; submit: (answers: Record<string, Answer>) => Promise<boolean>
 }) {
   const { draft, change } = useStudySession()
-  const { step, answers: collected } = draft
+  const { step, answers: collected, supports } = draft
   const steps = tasks.flatMap((task, index) => {
     if (!focused) return index % 3 === 0 ? [{ kind: 'intro', task }, { kind: 'question', task }] : [{ kind: 'question', task }]
     const question = { kind: 'question', task }
@@ -161,11 +161,30 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
   const { card, learning, usage = card.grammar, audio } = entry
   const { task, kind } = current
   const recognized = kind === 'feedback' && assess(task.exercise, collected[task.exercise.id], language).outcome === 'correct'
-  async function next(answers: Record<string, Answer>, instruction = false) {
-    const all = { ...collected, ...answers }
-    if (step + 1 === steps.length) return submit(all)
-    change({ answers: all, step: step + 1, ...(instruction && { supports: { wordInstruction: true } }) })
+  const unknownKey = `wordUnknown:${task.exercise.id}`
+  const hintKey = `wordHint:${task.exercise.id}`
+  const unknown = Boolean(supports[unknownKey])
+  const allSaved = () => ({ ...collected, ...draft.answers })
+  async function moveTo(nextStep: number, answers: Record<string, Answer>) {
+    if (nextStep >= steps.length) return submit(answers)
+    change({ answers, step: nextStep })
     return true
+  }
+  async function next(answers: Record<string, Answer>, instruction = false) {
+    const all = { ...allSaved(), ...answers }
+    if (instruction) change({ supports: { wordInstruction: true } })
+    return moveTo(step + 1, all)
+  }
+  async function skipWord() {
+    const all = allSaved()
+    for (const related of tasks.filter(({ conceptId }) => conceptId === task.conceptId)) all[related.exercise.id] = 'Şimdilik geç'
+    const nextStep = steps.findIndex((item, index) => index > step && item.task.conceptId !== task.conceptId)
+    return moveTo(nextStep === -1 ? steps.length : nextStep, all)
+  }
+  async function continueAfterUnknown() {
+    const all = allSaved()
+    const nextStep = steps.findIndex((item, index) => index > step && item.task.exercise.id !== task.exercise.id)
+    return moveTo(nextStep === -1 ? steps.length : nextStep, all)
   }
   const notes = <>
     <p>{card.meaning} · {card.partOfSpeech}</p>
@@ -174,6 +193,12 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
     {usage && usage !== task.exercise.explanation && <p>{usage}</p>}
     {audio && <AudioPlayer key={card.id} audio={audio} text={card.example} label="Örneği dinle" />}
   </>
+  if (unknown) return <article className="surface section word-card">
+    <p className="notice">Bu ifade öğrenme ihtiyacı olarak kaydedildi; bağımsız başarı sayılmayacak.</p>
+    <h2 lang={language}>{card.term}</h2>{notes}
+    <button className="primary" disabled={busy} onClick={() => void continueAfterUnknown()}>
+      {step + 1 === steps.length ? 'Çalışmayı bitir' : 'Devam et'}</button>
+  </article>
   if (kind !== 'question') return <article className="surface section word-card">
     {kind === 'feedback' && <>
       <p>{recognized ? 'Bağlamdaki anlamı buldun.' : 'Bağlamdaki anlamı gözden geçir.'}</p>
@@ -188,6 +213,21 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
   </article>
   return <section className="section">
     <ExerciseForm key={step} tasks={[task]} language={language} busy={busy} submitLabel="Yanıtı kaydet" onSubmit={next} />
+    <div className="button-row word-help-actions">
+      <button type="button" className="secondary" disabled={busy} onClick={() => change({ answers: { [task.exercise.id]: 'Bilmiyorum' }, supports: { [unknownKey]: true } })}>
+        Bilmiyorum
+      </button>
+      <button type="button" className="link-button" disabled={busy} onClick={() => void skipWord()}>
+        Şimdilik geç
+      </button>
+    </div>
+    <details className="word-hint" open={supports[hintKey] ?? false} onToggle={(event) => {
+      if (event.currentTarget.open !== Boolean(supports[hintKey])) change({ supports: { [hintKey]: event.currentTarget.open } })
+    }}>
+      <summary>İpucu göster</summary>
+      <p>{card.context}</p>
+      {learning.collocations[0] && <p lang={language}>Birlikte kullanım: {learning.collocations[0]}</p>}
+    </details>
   </section>
 }
 

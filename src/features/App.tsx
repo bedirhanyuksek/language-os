@@ -794,12 +794,20 @@ export function App() {
         setNotice('Yedek geri yüklendi.')
       })} />
     </>
-    else if (screen.type === 'explanation' && lesson) content = <>
-      <header className="page-heading"><div><h1>{lesson.title}</h1>
-        <p>Önceki örnekleri ve açıklamaları puanlama olmadan gözden geçir.</p></div></header>
-      <LessonNotes lesson={lesson} state={state} />
-      <button className="primary" onClick={() => go({ type: 'home' })}>Günlük plana dön</button>
-    </>
+    else if (screen.type === 'explanation' && lesson) {
+      const nextExercise = program.continuation && 'minutes' in program.continuation ? program.continuation :
+        program.continuationChoices.find(({ task }) => 'minutes' in task)?.task
+      content = <>
+        <header className="page-heading"><div><h1>{lesson.title}</h1>
+          <p>Önceki örnekleri ve açıklamaları puanlama olmadan gözden geçir.</p></div></header>
+        <LessonNotes lesson={lesson} state={state} />
+        <div className="button-row section">
+          <button className="secondary" onClick={() => go({ type: 'home' })}>Günlük plana dön</button>
+          {nextExercise && <button className="primary" onClick={() => start(nextExercise,
+            program.targetReached || program.stopped ? true : 'target')}>Alıştırmaya devam et</button>}
+        </div>
+      </>
+    }
     else if (screen.type === 'lesson' && lesson) {
       content = study({ kind: 'lesson', lessonId: lesson.id }, (session, previousLesson) => {
         const activeLesson = previousLesson ?? lesson

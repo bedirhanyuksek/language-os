@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { catalog } from '../../src/content/catalog'
 import { vocabularyPool } from '../../src/content/vocabulary'
+import { independentCorrect, usedAnswerSupport } from '../../src/domain/assessment'
 import { finishPlacement, finishPoolVocabulary, finishTypedReview, poolVocabularyTasks } from '../../src/domain/progress'
 import { initialState } from '../../src/domain/state'
 import { sampleAnswers } from '../teaching-fixture'
@@ -11,7 +12,7 @@ const due = '2026-12-01T10:00:00.000Z'
 const zone = 'Europe/Istanbul'
 
 for (const language of ['en', 'ru'] as const) {
-  test(`${language} learns and recalls a wave-two card while preserving prior vocabulary`, async ({ page }) => {
+  test(`${language} can mark a wave-two word unknown without independent success`, async ({ page }) => {
     const course = catalog[language]
     const oldId = `${language}.pool-everyday.1.card`
     const old = vocabularyPool(course).get(oldId)!
@@ -36,7 +37,7 @@ for (const language of ['en', 'ru'] as const) {
 
     if (language === 'en') {
       await page.getByText('Neden bu çalışma?', { exact: true }).click()
-      await page.getByRole('button', { name: /Bağımsız kelime çalışması.*ile devam et/ }).click()
+      await page.getByRole('button', { name: /Serbest kelime pratiği.*devam et/ }).click()
     } else {
       await page.getByRole('button', { name: 'Çalışma Merkezi', exact: true }).click()
       await page.getByRole('button', { name: 'Kelime', exact: true }).click()
@@ -45,7 +46,8 @@ for (const language of ['en', 'ru'] as const) {
       await page.getByRole('button', { name: 'Başla', exact: true }).click()
     }
 
-    await expect(page.getByRole('button', { name: 'Kelimeyi çalış', exact: true })).toBeVisible()
+    const intro = page.getByRole('button', { name: 'Kelimeyi çalış', exact: true })
+    if (await intro.count()) await intro.click()
     const draft = (await storedLearning(page)).studyDrafts?.find(({ task }) => task.kind === 'vocabulary')
     if (draft?.task.kind !== 'vocabulary') throw new Error('Expected a vocabulary draft')
     const { cardIds } = draft.task
@@ -53,20 +55,27 @@ for (const language of ['en', 'ru'] as const) {
     const [id] = cardIds
     expect(id).toContain(`${language}.pool-wave2-b2.`)
     const entry = vocabularyPool(course).get(id)!
-    const { recognize, recall, use } = entry.learning
-    if (recognize.kind !== 'single' || recall.kind !== 'fill' || use.kind !== 'open') throw new Error('Unexpected task type')
+    const { recall } = entry.learning
+    if (recall.kind !== 'fill' && recall.kind !== 'short') throw new Error('Expected typed recall')
 
-    await expect(page.getByRole('heading', { name: entry.card.term, exact: true })).toBeVisible()
-    await page.getByRole('button', { name: 'Kelimeyi çalış', exact: true }).click()
-    await page.getByRole('radio', { name: recognize.accepted, exact: true }).check()
-    await page.getByRole('button', { name: 'Yanıtı kaydet', exact: true }).click()
-    await page.getByPlaceholder('Yanıtını yaz…').fill(recall.accepted.at(-1)!)
-    await page.getByRole('button', { name: 'Yanıtı kaydet', exact: true }).click()
-    await page.getByRole('textbox', { name: 'Yanıtın' }).fill(use.sample)
-    await page.getByRole('button', { name: 'Yanıtı kaydet', exact: true }).click()
+    await expect(page.getByRole('group', { name: /Anlamı bağlamdan çıkar/ })).toContainText(entry.card.term)
+    await page.locator('details.word-hint summary').click()
+    await expect(page.locator('details.word-hint')).toContainText(entry.card.context)
+    for (let index = 0; index < 3 && await page.getByRole('button', { name: 'Bilmiyorum', exact: true }).count(); index++) {
+      await page.getByRole('button', { name: 'Bilmiyorum', exact: true }).click()
+      await expect(page.locator('.word-card')).toContainText('Bu ifade öğrenme ihtiyacı olarak kaydedildi')
+      await expect(page.locator('.word-card')).toContainText(entry.card.meaning)
+      await page.getByRole('button', { name: /^(Devam et|Çalışmayı bitir)$/ }).click()
+    }
+    await expect(page.getByRole('button', { name: 'Günlük plana dön', exact: true })).toBeVisible()
     await expect(page.getByText('İnceleme bekliyor', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Günlük plana dön', exact: true }).click()
     const saved = await storedLearning(page)
+    const wordAttempts = saved.attempts.filter(({ conceptId }) => conceptId === id)
+    const unknown = wordAttempts.find(({ response }) => response === 'unknown')!
+    expect(unknown).toMatchObject({ evidence: { outcome: 'review_required' } })
+    expect(independentCorrect(unknown)).toBe(false)
+    expect(wordAttempts.some(usedAnswerSupport)).toBe(true)
     expect(saved.reviews).toContainEqual(state.reviews[0])
     expect(saved.reviews.find(({ cardId }) => cardId === id)).toMatchObject({ dueAt: due, introducedAt: now })
     expect(saved.attempts.slice(0, state.attempts.length)).toEqual(JSON.parse(JSON.stringify(state.attempts)))
