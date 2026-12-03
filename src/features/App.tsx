@@ -1,3 +1,5 @@
+import { teachingPaths } from '../content/teaching-path'
+import { usesShortPlacement } from '../domain/placement-state'
 import { episodeVoicePlan } from '../domain/spoken-episode-progress'
 import { speakingTask } from '../content/assessment/speaking-practice'
 import { speakingOptions } from '../domain/speaking-plan'
@@ -14,7 +16,7 @@ import { useCallback, type ReactNode, lazy, Suspense, useEffect, useRef, useStat
 import { catalog } from '../content/catalog'
 import { listeningPilotFor } from '../content/assessment/listening-pilot'
 import { writingPilotFor } from '../content/assessment/writing-pilot'
-import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
+import { vocabularyIndex, vocabularyPool, vocabularyReviewExercise } from '../content/vocabulary'
 import { beginSpeaking, markSpeakingSession, canOpenPositionedReading, finishLesson, finishPlacement, finishDiagnostic, finishReview, finishPedagogy, finishTypedReview, finishPoolVocabulary, importReport, lessonTasks, isUnlocked, poolVocabularyTasks } from '../domain/progress'
 import { dailyProgram } from '../domain/daily-program'
 import { assessmentDraftItem, currentAssessmentAnswer, assessmentItem, beginPlacementTrack, finishMiniPlacement, finishPlacementTrack, hasOpenPlacementDraft, isShortRescreen, nextPlacementItem, placementDraftContent, placementRouteAllowed, recordPlacementSample, rescreenPlacementTrack, SHORT_PLACEMENT_LIMIT } from '../domain/adaptive-placement'
@@ -122,7 +124,7 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
   if (task.kind === 'placement') reason = 'new_assessment'
   if (task.kind === 'assessment') {
     const item = assessmentItem(task.itemId)
-    if (item && state.placementTrack && (state.placementTrack.policy !== 'adaptive-v2' || !state.placementTrack.completedAt) &&
+    if (item && state.placementTrack && (!usesShortPlacement(state.placementTrack) || !state.placementTrack.completedAt) &&
       placementRouteAllowed(state.placementTrack, item, state.profile.language) &&
       !state.placementTrack.samples.some(({ itemId }) => itemId === item.id)) {
       itemIds = [item.id]
@@ -207,7 +209,7 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
     const entry = vocabularyIndex(course).get(task.cardId)
     if (entry) {
       itemIds = [task.cardId]
-      content = [entry.card, entry.learning]
+      content = entry.delayedRecall ? [entry.card, entry.learning, entry.delayedRecall] : [entry.card, entry.learning]
     }
     minutes = 1
     reason = 'due_review'
@@ -405,13 +407,14 @@ export function App() {
     return study({ kind: 'assessment', itemId: item.id }, (session) => {
       const displayed = state?.placementTrack ? assessmentDraftItem(state.placementTrack, item, session.draft.contentRevision) : item
       return <PlacementView item={displayed} language={course.language} busy={busy} mini={mini} rescreen={rescreen}
-        progress={state?.placementTrack?.policy === 'adaptive-v2'
+        allowGuess={state?.placementTrack?.policy === 'adaptive-v3'}
+        progress={state?.placementTrack && usesShortPlacement(state.placementTrack)
           ? { current: state.placementTrack.samples.length + 1, limit: SHORT_PLACEMENT_LIMIT } : undefined}
-        submit={(status, answer, audioPlayed, transcript) => completeStudy(session, (current) =>
+        submit={(status, answer, audioPlayed, transcript, guessed) => completeStudy(session, (current) =>
           recordPlacementSample(current, item.id, { status, answer: currentAssessmentAnswer(item, displayed, answer),
-            audioPlayed, transcript, elapsedSeconds: session.snapshot().elapsedSeconds }, nowISO(), timeZone),
+            audioPlayed, transcript, guessed, elapsedSeconds: session.snapshot().elapsedSeconds }, nowISO(), timeZone),
           (saved) => go(mini && (rescreen ? !saved.placementTrack?.completedAt : !saved.placementAt)
-            ? { type: 'assessment' } : { type: mini && saved.placementTrack?.policy === 'adaptive-v2' ? 'placement-results' : 'skills' }))}
+            ? { type: 'assessment' } : { type: mini && usesShortPlacement(saved.placementTrack) ? 'placement-results' : 'skills' }))}
         leave={() => go({ type: rescreen ? 'skills' : mini ? 'assessment-paused' : 'home' })}
         startLearning={() => void update((current) => mini ? finishMiniPlacement(current, nowISO()) : finishPlacementTrack(current, nowISO()),
           (saved) => go(rescreen && saved.placementTrack?.samples.length ? { type: 'placement-results' } : mini ? { type: 'skills' } : { type: 'home' }))}
@@ -507,12 +510,17 @@ export function App() {
       else if (dailyDraft) resumeDraft(dailyDraft)
       else start(plan)
     }
-    function returnActions(extra: ExtraStudy, writing = false) {
+    function returnActions(extra: ExtraStudy, writing = false, lessonId?: string) {
       const fromCenter = extra.extraOrigin === 'center'
+      const next = lessonId && teachingPaths[lessonId] && 'lessonId' in plan && plan.lessonId === lessonId &&
+        'minutes' in plan && hasDailyNext ? plan : undefined
+      const nextLabel = next?.kind === 'pedagogy' && next.phase === 'transfer' ? 'Yeni bağlamda uygula' :
+        next?.kind === 'practice' ? 'Hedefli alıştırmaya geç' : 'Dersin sıradaki adımına geç'
       return <div className="button-row">
         {fromCenter && <button className="primary" onClick={() => go({ type: 'center' })}>Çalışma Merkezi’ne dön</button>}
+        {next && !extra.extraDay && !writing && <button className="primary" onClick={continueDaily}>{nextLabel}</button>}
         {writing && !extra.extraDay && hasDailyNext && <button className="primary" onClick={continueDaily}>Günlük çalışmaya devam et</button>}
-        <button className={fromCenter || (writing && !extra.extraDay && hasDailyNext) ? 'secondary' : 'primary'}
+        <button className={fromCenter || next && !extra.extraDay || (writing && !extra.extraDay && hasDailyNext) ? 'secondary' : 'primary'}
           onClick={() => go({ type: 'home' })}>Günlük plana dön</button>
       </div>
     }
@@ -767,7 +775,7 @@ export function App() {
       submit={(id, answer, played) => completeStudy(session, (current) => finishDiagnostic(current, course, id, answer, nowISO(), played),
         (saved) => go({ type: nextDiagnostic(course, saved) ? 'diagnostic' : 'skills' }))} />)
     else if (screen.type === 'skills') {
-      content = <SkillProfile state={state} course={course} plan={plan} timeZone={timeZone} onStart={start} alternatives={program.alternatives}
+      content = <SkillProfile state={state} course={course} now={now} plan={plan} timeZone={timeZone} onStart={start} alternatives={program.alternatives}
         onSkill={(skill) => go({ type: 'skill-detail', skill })} onResult={() => go({ type: 'placement-results' })}
         onHistory={() => go({ type: 'progress-history' })} onEdit={() => go({ type: 'settings' })} actions={<>
         {assessmentAction}
@@ -821,7 +829,7 @@ export function App() {
         </>
       })
     } else if (screen.type === 'results' && lesson) content = <LessonResults lesson={screen.previousLesson ?? lesson} state={state}
-      attempts={screen.attempts} renderOpenReview={renderOpenReview} actions={returnActions(screen, screen.attempts.some(({ evidence }) => evidence.skill === 'writing'))} />
+      attempts={screen.attempts} renderOpenReview={renderOpenReview} actions={returnActions(screen, screen.attempts.some(({ evidence }) => evidence.skill === 'writing'), lesson.id)} />
     else if (screen.type === 'pedagogy' && lesson && lesson.pedagogy) {
       const selected = screen.vocabularyCardIds
       content = study({ kind: 'pedagogy', lessonId: lesson.id, phase: screen.phase, ...(selected && { vocabularyCardIds: selected }) }, (session, previousLesson) => {
@@ -847,7 +855,7 @@ export function App() {
               attempts: saved.attempts.filter(({ study }) => study?.sessionId === session.draft.id) }))} />
       })
     } else if (screen.type === 'pedagogy-results' && lesson && lesson.pedagogy) {
-      content = <PedagogyResults lesson={screen.previousLesson ?? lesson} phase={screen.phase} state={state} attempts={screen.attempts} renderOpenReview={renderOpenReview} retryListening={screen.retryListening} actions={returnActions(screen, screen.phase === 'revision')} />
+      content = <PedagogyResults lesson={screen.previousLesson ?? lesson} phase={screen.phase} state={state} attempts={screen.attempts} renderOpenReview={renderOpenReview} retryListening={screen.retryListening} actions={returnActions(screen, screen.phase === 'revision', lesson.id)} />
     } else if (screen.type === 'vocabulary') {
       const { cardIds } = screen
       content = study({ kind: 'vocabulary', cardIds }, (session) => {
@@ -888,7 +896,9 @@ export function App() {
     } else if (screen.type === 'review') {
       const entry = vocabularyIndex(course).get(screen.cardIds[screen.index])
       if (entry) {
-        const { card, learning } = entry
+        const { card } = entry
+        const recall = vocabularyReviewExercise(entry)
+        const learning = entry.learning && recall ? { ...entry.learning, recall } : undefined
         const afterReview = (draft: StudyDraft) => () => {
           if (screen.index + 1 < screen.cardIds.length) go({ ...screen, ...extraStudy(draft), index: screen.index + 1 })
           else { go({ type: draft.extraOrigin === 'center' ? 'center' : 'home' }); setNotice('Kelime tekrarları kaydedildi.') }
@@ -896,6 +906,7 @@ export function App() {
         content = study({ kind: 'review', cardId: card.id }, (session) => <>
           <header className="page-heading"><div><h1>Kelime tekrarı</h1><p>Kart {screen.index + 1} / {screen.cardIds.length}</p></div></header>
           {learning ? <TypedReview key={card.id} card={card} learning={learning} language={course.language} busy={busy}
+            delayedContext={entry.sense && 'expansion' in entry.sense ? entry.sense.expansion?.delayed.context : undefined}
             grade={(answer) => gradeVocabularyRecall(learning.recall, answer, course.language)}
             onRate={(answer) => completeStudy(session, (current) => finishTypedReview(current, course, card.id, answer, nowISO()), afterReview(session.draft))} />
             : <ReviewCard key={card.id} card={card} index={screen.index} total={screen.cardIds.length} busy={busy}

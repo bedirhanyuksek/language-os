@@ -1,3 +1,4 @@
+import { usesShortPlacement } from './placement-state'
 import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
 import type { Course } from '../content/schema'
 import { levelSchema } from './model'
@@ -88,7 +89,7 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
   }
   const placement = placementEntry(state)
   const entryBand = course.unit.lessons.find(({ id }) => id === placement?.id)?.objective.level
-  const position = state.placementTrack?.policy === 'adaptive-v2' ? workingPlacement(state) : undefined
+  const position = usesShortPlacement(state.placementTrack) ? workingPlacement(state) : undefined
   const estimate = (position?.track ? position.level : entryBand) ?? (state.profile.selfEstimateUnknown ? 'A1' : state.profile.estimate)
   const level = Math.min(bands.indexOf(state.profile.target),
     Math.max(0, Math.max(bands.indexOf(estimate), demonstratedBand) + Math.min(0, load.performance)))

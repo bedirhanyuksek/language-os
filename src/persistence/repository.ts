@@ -4,7 +4,7 @@ import Dexie, { type IndexableType, type Table } from 'dexie'
 import { z } from 'zod'
 import { catalog, legacyCatalog } from '../content/catalog'
 import { previousCurriculumExercises } from '../content/curriculum/practice-history'
-import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
+import { vocabularyIndex, vocabularyPool, vocabularyReviewExercise } from '../content/vocabulary'
 import { dayMs } from '../domain/review'
 import { pedagogyExercises, receptionExercises, type Exercise } from '../content/schema'
 import { diagnosticTasks } from '../domain/diagnostic'
@@ -378,7 +378,7 @@ export function parseBackup(raw: string): LearningState {
         !state.attempts.some(({ context, lessonId, evidence }) => context === 'listening' && lessonId === id && evidence.outcome === 'incorrect')) ||
     state.reviewHistory.some(({ cardId, at, result, mode, answer }) => {
       const schedule = reviewSchedules.get(cardId)
-      const recall = cards.get(cardId)?.learning?.recall
+      const recall = vocabularyReviewExercise(cards.get(cardId))
       return !schedule || at < schedule.introducedAt ||
         (pool.has(cardId) && (mode !== 'typed' || Date.parse(at) - Date.parse(schedule.introducedAt) < dayMs)) ||
         (mode === 'typed' &&

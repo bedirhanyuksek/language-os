@@ -8,6 +8,7 @@ export const placementSampleSchema = z.strictObject({
   elapsedSeconds: z.number().int().min(0).max(3600).optional(),
   stage: z.enum(['mini', 'followup']),
   status: responseStatus,
+  guessed: z.literal(true).optional(),
   answer: answerSchema.optional(),
   result: z.enum(['correct', 'incorrect', 'review_required']).optional(),
   mode: z.enum(['text', 'audio', 'transcript', 'none']),
@@ -18,7 +19,7 @@ export const placementSampleSchema = z.strictObject({
 
 export const placementTrackSchema = z.strictObject({
   bankVersion: z.union([z.literal(1), z.literal(2)]),
-  policy: z.enum(['adaptive-v1', 'adaptive-v2']).optional(),
+  policy: z.enum(['adaptive-v1', 'adaptive-v2', 'adaptive-v3']).optional(),
   route: z.enum(['en-start', 'en-a2', 'en-b1', 'en-advanced', 'ru-start', 'ru-a2', 'ru-advanced', 'es-start', 'es-medium']),
   origin: z.enum(['new', 'existing']),
   startedAt: dateSchema,
@@ -31,3 +32,7 @@ export const placementTrackSchema = z.strictObject({
 export type PlacementTrack = z.infer<typeof placementTrackSchema>
 export type PlacementSample = z.infer<typeof placementSampleSchema>
 export type PlacementResponse = z.infer<typeof responseStatus>
+
+export function usesShortPlacement(track: PlacementTrack | undefined) {
+  return track?.policy === 'adaptive-v2' || track?.policy === 'adaptive-v3'
+}

@@ -6,14 +6,15 @@ import { ExerciseForm } from './ExerciseForm'
 import { skillLabels } from './labels'
 import { useStudySession } from './study-session-context'
 
-export function PlacementView({ item, language, busy, mini, rescreen, progress, submit, leave, startLearning }: {
+export function PlacementView({ item, language, busy, mini, rescreen, progress, allowGuess, submit, leave, startLearning }: {
   item: AssessmentItem
   language: Language
   busy: boolean
   mini: boolean
   rescreen?: boolean
   progress?: { current: number; limit: number }
-  submit: (status: PlacementResponse, answer?: Answer, audioPlayed?: boolean, transcript?: boolean) => Promise<boolean>
+  allowGuess?: boolean
+  submit: (status: PlacementResponse, answer?: Answer, audioPlayed?: boolean, transcript?: boolean, guessed?: boolean) => Promise<boolean>
   leave: () => void
   startLearning?: () => void
 }) {
@@ -44,9 +45,14 @@ export function PlacementView({ item, language, busy, mini, rescreen, progress, 
       {transcriptOpen && <blockquote lang={language}>{item.transcript}</blockquote>}
     </section>}
     {item.exercise && ready && <section className="section">
+      {allowGuess && item.exercise.kind === 'single' && <label className="section">
+        <input type="checkbox" checked={Boolean(draft.supports.placementGuess)} disabled={busy}
+          onChange={(event) => change({ supports: { placementGuess: event.currentTarget.checked } })} />
+        Tahmin ettim
+      </label>}
       <ExerciseForm tasks={[{ exercise: item.exercise, conceptId: item.family, label: skillLabels[item.skill] }]}
         language={language} busy={busy} submitLabel="Yanıtı kaydet"
-        onSubmit={(answers) => submit('answered', answers[item.id], draft.plays > 0, transcriptOpen)} />
+        onSubmit={(answers) => submit('answered', answers[item.id], draft.plays > 0, transcriptOpen, allowGuess && item.exercise?.kind === 'single' && Boolean(draft.supports.placementGuess))} />
     </section>}
     {item.spokenPrompt && <section className="surface section">
       <p>{item.spokenPrompt}</p>

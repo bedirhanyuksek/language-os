@@ -1,3 +1,4 @@
+import { usesShortPlacement } from './placement-state'
 import { independentCorrect } from './assessment'
 import { assessmentItem, familiarPlacementItems, independent, placementProfileEvidence } from './adaptive-placement'
 import type { AssessmentItem } from '../content/assessment/bank'
@@ -12,7 +13,7 @@ const core = new Set<Skill>(['grammar', 'vocabulary', 'reading'])
 
 export function latestShortPlacement(state: LearningState) {
   return [state.placementTrack, ...(state.placementHistory ?? []).slice().reverse()].find((track) =>
-    track?.policy === 'adaptive-v2' && Boolean(track.completedAt))
+    usesShortPlacement(track) && Boolean(track?.completedAt))
 }
 
 export function workingPlacement(state: LearningState) {
@@ -25,7 +26,7 @@ export function workingPlacement(state: LearningState) {
       (track.origin === 'new' && sample.timing !== 'before_teaching')) return []
     return [{ item, result: sample.result }]
   }) ?? []
-  const max = state.profile.language === 'ru' ? 3 : 4
+  const max = state.profile.language === 'es' && track?.policy === 'adaptive-v3' ? 1 : state.profile.language === 'ru' ? 3 : 4
   const estimate = state.profile.selfEstimateUnknown ? 0 : Math.min(max, workingLevelIndex(state.profile.estimate))
   const anchor = track ? { 'en-start': 0, 'en-a2': 1, 'en-b1': 2, 'en-advanced': 3,
     'ru-start': 0, 'ru-a2': 1, 'ru-advanced': 2, 'es-start': 0, 'es-medium': 1 }[track.route] : estimate
@@ -41,7 +42,10 @@ export function workingPlacement(state: LearningState) {
     const tested = new Set(atBand.map(({ item }) => item.skill))
     const strong = [...tested].filter((skill) => {
       const skillRows = atBand.filter(({ item }) => item.skill === skill)
-      const successes = new Set(skillRows.filter(({ result }) => result === 'correct').map(({ item }) => item.family))
+      const correctRows = skillRows.filter(({ result }) => result === 'correct')
+      if (track?.policy === 'adaptive-v3' && skill === 'reading' && index >= 2 &&
+        !correctRows.some(({ item }) => item.exercise?.kind === 'short')) return false
+      const successes = new Set(correctRows.map(({ item }) => item.family))
       return successes.size >= 2 && successes.size > skillRows.length / 2
     })
     const weak = [...tested].filter((skill) => {

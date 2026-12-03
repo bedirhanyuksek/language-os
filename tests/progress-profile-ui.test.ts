@@ -110,3 +110,16 @@ test('pending writing stays on the relevant detail screen and in v1–v5 backups
     expect(writing).not.toContain('Düşük güven')
   }
 })
+
+test.each(['en', 'ru', 'es'] as const)('%s shows an honest confidence, source and next evidence for all six skills', (language) => {
+  const course = catalog[language]
+  const state = initialState(profile({ language }))
+  const html = renderToStaticMarkup(createElement(SkillProfile, {
+    state, course, plan: dailyPlan(state, course, now, timeZone), timeZone, onSkill: noop, onResult: noop, onHistory: noop,
+  }))
+  expect(html.match(/Henüz doğrulanmadı/g)).toHaveLength(6)
+  expect(html.match(/Henüz kayıt yok/g)).toHaveLength(6)
+  expect(html).toContain('Yardımsız farklı kayıtlar')
+  expect(html).toContain('İncelenmiş bağımsız metinler')
+  expect(html).toContain('Bağımsız konuşma örnekleri')
+})

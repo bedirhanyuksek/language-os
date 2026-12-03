@@ -124,7 +124,7 @@ test('rescreening advances after an answer and resumes without archiving again',
   expect(after.placementHistory).toHaveLength((before.placementHistory?.length ?? 0) + 1)
   expect(after.placementTrack?.samples).toHaveLength(1)
   expect(after.placementTrack?.origin).toBe('existing')
-  expect(after.placementTrack?.policy).toBe('adaptive-v2')
+  expect(after.placementTrack?.policy).toBe('adaptive-v3')
 
   // Populate only this isolated Playwright profile with a larger archive.
   await button(page, 'Daha sonra devam et').click()

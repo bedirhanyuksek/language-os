@@ -4,8 +4,8 @@ import type { Course } from '../content/schema'
 import { assessmentItem, familiarPlacementItems, shortPlacementProgress } from '../domain/adaptive-placement'
 import { activityLabel } from '../domain/daily-program'
 import { skillSchema, type Answer, type Skill, type StudyPlan } from '../domain/model'
-import type { PlacementTrack } from '../domain/placement-state'
-import { skillProfile } from '../domain/skill-profile'
+import { usesShortPlacement, type PlacementTrack } from '../domain/placement-state'
+import { skillProfile, type SkillRow } from '../domain/skill-profile'
 import type { LearningState } from '../domain/state'
 import { workingPlacement, workingLevelIndex } from '../domain/working-placement'
 import { languageLabels, skillLabels } from './labels'
@@ -33,7 +33,7 @@ function assessmentRows(track: PlacementTrack) {
 }
 
 function topicSummary(rows: ReturnType<typeof assessmentRows>) {
-  const topics = (correct: boolean) => [...new Set(rows.filter(({ sample }) => correct ? sample.result === 'correct' :
+  const topics = (correct: boolean) => [...new Set(rows.filter(({ sample }) => correct ? sample.result === 'correct' && !sample.guessed :
     sample.result === 'incorrect' || sample.status === 'unknown').map(({ item }) => item.focus))].slice(0, 3)
   return { strengths: topics(true), gaps: topics(false) }
 }
@@ -56,14 +56,16 @@ export function PlacementResultSummary({ state, timeZone, track, latest }: {
   const familiar = familiarPlacementItems(state, track)
   const rows = assessmentRows(track)
   const levels = [...new Set(rows.map(({ item }) => item.band))].sort((a, b) => workingLevelIndex(a) - workingLevelIndex(b))
+  const guesses = rows.filter(({ sample }) => sample.guessed).length
   const repeated = rows.filter(({ item }) => familiar.has(item.id)).length
   const { strengths, gaps } = topicSummary(rows.filter(({ item }) => !familiar.has(item.id)))
   const position = latest ? workingPlacement(state) : undefined
   return <>
     <p>{resultLine(track, timeZone)}</p>
     {levels.length > 0 && <p>Denediğin düzeyler · {levels.join(', ')}</p>}
+    {guesses > 0 && <p>Tahmin olarak işaretlenen {guesses} yanıt düzey kanıtına eklenmedi.</p>}
     {repeated > 0 && <p>Daha önce gördüğün {repeated} soru seviye için yeni kanıt sayılmadı.</p>}
-    {track.policy === 'adaptive-v2' && shortPlacementProgress(state, track).reason === 'insufficient' &&
+    {usesShortPlacement(track) && shortPlacementProgress(state, track).reason === 'insufficient' &&
       <p>Bu taramada düzeyi doğrulamak için yeterli yeni örnek birikmedi.</p>}
     <ul className="profile-assessment-skills">{coreSkills.map((skill) => {
       const samples = rows.filter(({ item }) => item.skill === skill)
@@ -132,12 +134,32 @@ export function ProgressHistory({ state, course, now, timeZone, onResult, back }
   </>
 }
 
+const skillVerification: Record<Skill, string> = {
+  vocabulary: 'Farklı bağlamlarda anlam ve yazılı hatırlama',
+  grammar: 'Farklı cümlelerde tanıma ve yazılı kullanım',
+  reading: 'Farklı metinlerde anlama ve çıkarım',
+  listening: 'Yardımsız farklı kayıtlar',
+  writing: 'İncelenmiş bağımsız metinler',
+  speaking: 'Bağımsız konuşma örnekleri',
+}
+
+function skillReadout(skill: Skill, measured: ReturnType<typeof workingPlacement>['skills'][number] | undefined,
+  latest: SkillRow | undefined) {
+  const label = measured?.band ? `${measured.band} · ${measured.confidence === 'medium' ? 'Orta güven' : 'Düşük güven'}` :
+    'Henüz doğrulanmadı'
+  const source = measured?.band ? `Başlangıç taraması · ${measured.evidenceIds.length} bağımsız örnek` :
+    latest ? `${latest.stage}${latest.help ? ` · ${latest.help}` : ''}` : 'Henüz kayıt yok'
+  const needed = measured?.band ? 'Yeni bağlamda doğrulama' : skillVerification[skill]
+  return { label, source, needed }
+}
+
 export function ProgressSkill({ state, course, now, skill, action, back, onReview }: {
   state: LearningState; course: Course; now: string; skill: Skill; action: ReactNode; back: () => void; onReview?: (attemptId: string) => void
 }) {
   const position = workingPlacement(state)
   const measured = position.skills.find((row) => row.skill === skill)
   const recent = skillProfile(state, course, now).find((row) => row.skill === skill)?.latest ?? []
+  const readout = skillReadout(skill, measured, recent.at(-1))
   const familiar = position.track && familiarPlacementItems(state, position.track)
   const strengths = position.track ? topicSummary(assessmentRows(position.track)
     .filter(({ item }) => item.skill === skill && !familiar?.has(item.id))).strengths : []
@@ -156,7 +178,7 @@ export function ProgressSkill({ state, course, now, skill, action, back, onRevie
     <header className="page-heading learning-heading"><h1>{skillLabels[skill]}</h1></header>
     <button className="link-button" onClick={back}>Gelişimime dön</button>
     <section className="surface section">
-      {measured?.band && <p><strong>{measured.band}</strong> · {measured.confidence === 'medium' ? 'Orta güven' : 'Düşük güven'}</p>}
+      <p><strong>{readout.label}</strong></p><p>Kanıt · {readout.source}</p><p>Gerekli doğrulama · {readout.needed}</p>
       {strengths.length > 0 && <p>Doğru yanıtladığın konular · {strengths.join(', ')}</p>}
       {gaps.length > 0 && <p>Pekiştirilecek konular · {gaps.join(', ')}</p>}
       {action}
@@ -179,12 +201,13 @@ export function ProgressSkill({ state, course, now, skill, action, back, onRevie
 }
 
 export function SkillProfile({ state, course, plan, timeZone, onEdit, onSkill, onResult, onHistory, onStart,
-  alternatives = [], actions }: {
+  alternatives = [], actions, now = new Date().toISOString() }: {
   state: LearningState; course: Course; plan: StudyPlan; timeZone: string
   onEdit?: () => void; onSkill: (skill: Skill) => void; onResult: () => void; onHistory: () => void
-  onStart?: (plan: StudyPlan) => void; alternatives?: StudyPlan[]; actions?: ReactNode
+  onStart?: (plan: StudyPlan) => void; alternatives?: StudyPlan[]; actions?: ReactNode; now?: string
 }) {
   const position = workingPlacement(state)
+  const evidence = skillProfile(state, course, now)
   const assessment = progressPlacementRuns(state).at(-1)
   const recommendations = [plan, ...alternatives].filter((task) => 'minutes' in task || task.kind === 'assessment_gap').slice(0, 3)
   return <>
@@ -205,11 +228,10 @@ export function SkillProfile({ state, course, plan, timeZone, onEdit, onSkill, o
       <h2>Becerilerim</h2>
       <div className="skill-grid">{skillSchema.options.map((skill) => {
         const measured = position.skills.find((row) => row.skill === skill)
+        const readout = skillReadout(skill, measured, evidence.find((row) => row.skill === skill)?.latest.at(-1))
         return <button className="surface skill-card progress-skill-link" key={skill} onClick={() => onSkill(skill)}>
           <span><LearningIcon name={skill} />{skillLabels[skill]}</span>
-          <small>{measured?.band ? `${measured.band} · ${measured.confidence === 'medium' ? 'Orta güven' : 'Düşük güven'}` :
-            skill === 'writing' && state.writingPilot ? 'Yazma kaydını aç' :
-              skill === 'listening' && (state.listeningPilot || state.listeningPractice?.length) ? 'Dinleme kaydını aç' : 'Çalışma seçenekleri'}</small>
+          <small>{readout.label}</small><small>{readout.source}</small><small>{readout.needed}</small>
         </button>
       })}</div>
     </section>

@@ -109,3 +109,69 @@ test.each(languages)('%s new senses reach both planners and preserve earlier evi
   expect(finishTypedReview(reloaded, course, newCard, recall.accepted[0], due).reviewHistory.at(-1))
     .toMatchObject({ cardId: newCard, at: due, mode: 'typed', result: 'remembered' })
 })
+
+test('the next-wave contract validates a lexical identity, two contexts, alternatives and media metadata', async () => {
+  const { vocabularyExpansionMetadata } = await import('../src/content/vocabulary')
+  const valid = {
+    communication: { domain: 'daily', objectiveId: 'en.identity.form', outcome: 'Ask where a safety kit is kept' },
+    delayed: { context: 'At a campsite, ask the host for a safety kit', prompt: 'Ask where to find the ___.', alternatives: ['first-aid kit'] },
+    media: { pronunciation: 'first aid kit', audio: { kind: 'synthesis', locale: 'en-US', rate: .85 } },
+  }
+  expect(vocabularyExpansionMetadata.safeParse(valid).success).toBe(true)
+  expect(vocabularyExpansionMetadata.safeParse({ ...valid, delayed: { ...valid.delayed, prompt: '' } }).success).toBe(false)
+  expect(vocabularyExpansionMetadata.safeParse({ ...valid, communication: { ...valid.communication, domain: 'general' } }).success).toBe(false)
+  expect(vocabularyExpansionMetadata.safeParse({ ...valid, media: { ...valid.media, audio: { ...valid.media.audio, rate: 5 } } }).success).toBe(false)
+})
+
+test('all 1242 existing normalized headwords remain addressable by their original cards', () => {
+  const unique = languages.flatMap((language) => [...new Set([...vocabularyIndex(catalog[language]).values()]
+    .map(({ card, sense }) => language + ':' + (sense?.lemma ?? card.term).normalize('NFC').trim().toLocaleLowerCase(language)))])
+  expect(unique).toHaveLength(1242)
+})
+
+test('a validated future card schedules its distinct recall and leaves old card identities intact', async () => {
+  const { registerVocabularySenses, validateVocabularyExpansionPack, vocabularyReviewExercise } = await import('../src/content/vocabulary')
+  const { studyContentRevision } = await import('../src/domain/study-session')
+  const { exerciseSchema } = await import('../src/content/exercise-schema')
+  const course = catalog.en
+  const objective = course.unit.lessons.find(({ id }) => id === 'en.identity')!.objective
+  const id = 'en.pool-package2-fixture.1'
+  const meaning = 'durulamak'
+  const lemma = 'rinse'
+  const usage = 'Rinse, suyla durulamak anlamına gelir.'
+  const recognition = { prompt: 'A sign says “Rinse the cups.” What must you do?', distractors: ['bardakları saymak', 'bardakları saklamak'], answerPosition: 0 }
+  const recall = { prompt: 'You washed the mug. Now ___ it under clean water.' }
+  const use = { prompt: 'Leave a brief cleanup note for a colleague.', sample: 'Please rinse the jug.', criterion: 'Notta durulama işlemi anlaşılmalı.' }
+  const delayed = { context: 'At a campsite, after washing a cooking pan', prompt: 'Keep the pan under clean running water to ___ it.', alternatives: ['rinse off'] }
+  const exercise = (suffix: string, fields: object) => exerciseSchema.parse({ id: `${id}.card.${suffix}`, skill: 'vocabulary', ...fields })
+  const entry = { id, language: 'en', band: objective.level, lemma, partOfSpeech: 'verb', forms: { past: 'rinsed' }, meaning,
+    example: 'Rinse the cups in cold water.', usage, revision: 1, change: 'Fixture', links: [],
+    context: 'Cleaning reusable cups after a work meeting', goals: ['general'], useSkills: ['writing'], pronunciation: 'rinse',
+    collocations: ['rinse the cups', 'rinse with water'], recognition, recall, use,
+    expansion: { communication: { domain: 'daily', objectiveId: objective.id, outcome: 'Give a simple cleanup instruction.' },
+      media: { pronunciation: 'rinse' }, delayed },
+    assessmentRevision: studyContentRevision([lemma, meaning,
+      exercise('recognize', { kind: 'single', prompt: recognition.prompt, options: [meaning, ...recognition.distractors], accepted: meaning, explanation: usage }),
+      exercise('recall', { kind: 'fill', prompt: recall.prompt, accepted: [lemma], explanation: usage }),
+      exercise('use', { kind: 'open', prompt: use.prompt, sample: use.sample, explanation: use.criterion }),
+      exercise('delayed', { kind: 'fill', prompt: delayed.prompt, accepted: [lemma, ...delayed.alternatives], explanation: usage }),
+    ]),
+  }
+  expect(validateVocabularyExpansionPack([entry], catalog)).toHaveLength(1)
+  expect(() => validateVocabularyExpansionPack([entry, { ...entry, id: 'en.pool-package2-fixture.2', lemma: 'rinsed', forms: {} }], catalog)).toThrow(/sözleşmesi/)
+  expect(() => validateVocabularyExpansionPack([{ ...entry, expansion: { ...entry.expansion,
+    delayed: { ...delayed, context: entry.context } } }], catalog)).toThrow(/sözleşmesi/)
+  const scratch = { ...catalog, en: { ...course } }
+  registerVocabularySenses(scratch, [entry, ...languages.filter((language) => language !== 'en')
+    .flatMap((language) => [...vocabularyPool(catalog[language]).values()].map(({ sense }) => sense))])
+  const cardId = `${id}.card`
+  expect(vocabularyReviewExercise(vocabularyIndex(scratch.en).get(cardId))?.prompt).toBe(delayed.prompt)
+  const learner = finishPlacement(initialState({
+    id: 'a6e19883-5e9f-44be-bf6e-fcfaa3ead21d', language: 'en', estimate: 'A1', target: 'A1',
+    minutes: 15, goals: ['general'], days: [0, 1, 2, 3, 4, 5, 6],
+  }), scratch.en, sampleAnswers(scratch.en.placement), now)
+  const taught = finishPoolVocabulary(learner, scratch.en, [cardId], sampleAnswers(poolVocabularyTasks(scratch.en, [cardId])),
+    now, zone, undefined, undefined, { opened: true })
+  expect(() => finishTypedReview(taught, scratch.en, cardId, 'rinse off', now)).toThrow()
+  expect(finishTypedReview(taught, scratch.en, cardId, 'rinse off', due).reviewHistory.at(-1)?.result).toBe('remembered')
+})

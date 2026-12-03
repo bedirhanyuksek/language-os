@@ -59,7 +59,7 @@ export function skillProfile(state: LearningState, course: Course, now: string) 
       const item = assessmentItem(sample.itemId)
       if (item?.skill !== skill) continue
       const observation = item.exercise?.kind === 'single' ? 'Tanıma' : item.exercise?.kind === 'open' ? 'Serbest üretim' : 'Kontrollü üretim'
-      const assistance = sample.mode === 'transcript' ? 'Metin yardımıyla' : sample.mode === 'audio' ? 'Ses kaydıyla' :
+      const assistance = sample.guessed ? 'Tahmin edildi' : sample.mode === 'transcript' ? 'Metin yardımıyla' : sample.mode === 'audio' ? 'Ses kaydıyla' :
         sample.mode === 'text' ? familiar.has(item.id) ? 'Daha önce görülen madde' : 'Bağımsız yanıt' : 'Yanıt yok'
       rows.push({ id: `${run.startedAt}:${sample.itemId}`, at: sample.at, label: item.focus,
         stage: `${sample.timing === 'before_teaching' ? 'Öğretim öncesi' : 'Öğretim sonrası'} · ${observation}`,

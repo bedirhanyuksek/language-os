@@ -72,8 +72,9 @@ function completeCoreFollowups(state: LearningState) {
   return state
 }
 
-function shortRun(options: Partial<Profile>, succeeds: (item: AssessmentItem) => boolean, useUnknown = false) {
+function shortRun(options: Partial<Profile>, succeeds: (item: AssessmentItem) => boolean, useUnknown = false, legacy = false) {
   let state = beginPlacementTrack(profile(options), day1)
+  if (legacy) state = { ...state, placementTrack: { ...state.placementTrack!, policy: 'adaptive-v2' } }
   const questions: AssessmentItem[] = []
   while (!state.placementAt && questions.length < SHORT_PLACEMENT_LIMIT) {
     const item = offer(state)
@@ -109,7 +110,7 @@ test.each([
     succeeds: (item: AssessmentItem) => item.band !== 'C1' || item.id === 'en.assess.adv.cg1',
     count: 12, reason: 'balanced', bands: ['B2', 'B2', 'B2'], traversed: ['B2', 'C1'], proposal: 'B2', lesson: 'en.weekend-compromise' },
   { name: 'novice RU A1', options: { language: 'ru', estimate: 'A1', target: 'B2' }, succeeds: () => false, useUnknown: true,
-    count: 6, reason: 'insufficient', bands: [null, null, null], traversed: ['A1'], proposal: null, lesson: 'ru.cyrillic' },
+    count: 8, reason: 'insufficient', bands: [null, null, null], traversed: ['A1'], proposal: null, lesson: 'ru.cyrillic' },
   { name: 'strong RU B1', options: { language: 'ru', estimate: 'B1', target: 'B2' }, succeeds: () => true,
     count: 12, reason: 'balanced', bands: ['B2', 'B2', 'B2'], traversed: ['B1', 'B2'], proposal: 'B2', lesson: 'ru.handover' },
   { name: 'mixed EN', options: { estimate: 'B1' }, succeeds: (item: AssessmentItem) =>
@@ -182,7 +183,7 @@ test('a saved 6/8 entirely at B1 keeps B1 and targets the passive without claimi
     return { itemId, at: day1, stage: 'mini' as const, status: 'answered' as const, timing: 'before_teaching' as const,
       mode: 'text' as const, result, answer }
   })
-  const restored = parseBackup(exportBackup({ ...state, placementTrack: { ...state.placementTrack!, samples } }))
+  const restored = parseBackup(exportBackup({ ...state, placementTrack: { ...state.placementTrack!, policy: 'adaptive-v2', samples } }))
   expect(restored.placementTrack?.samples.filter(({ result }) => result === 'correct')).toHaveLength(6)
   expect(restored.placementTrack?.samples).toEqual(samples)
   expect(workingPlacement(restored)).toMatchObject({ level: 'B1', source: 'samples' })
@@ -475,7 +476,7 @@ test('rescreen preserves prior recommendation and backup history; unanswered run
 test.each(['en', 'ru'] as const)('%s short rescreen runs on one day, rotates skills and resumes rather than archiving again', (language) => {
   const initial = finishMiniPlacement(beginPlacementTrack(profile({ language, estimate: 'B1', target: 'A1', days: [1] }), day1), day1)
   let state = rescreenPlacementTrack(initial, day2)
-  expect(state.placementTrack).toMatchObject({ route: language === 'en' ? 'en-b1' : 'ru-advanced', policy: 'adaptive-v2', origin: 'existing' })
+  expect(state.placementTrack).toMatchObject({ route: language === 'en' ? 'en-b1' : 'ru-advanced', policy: 'adaptive-v3', origin: 'existing' })
   expect(rescreenPlacementTrack(state, day2)).toBe(state)
   state = correct(state, day2)
   expect(state.placementTrack?.completedAt).toBeUndefined()
@@ -726,4 +727,49 @@ test('workdays, early teaching, existing assessment and v4 validation preserve l
   const modified = JSON.parse(exportBackup(answered))
   modified.state.placementTrack.samples[0].result = 'incorrect'
   expect(() => parseBackup(JSON.stringify(modified))).toThrow(/kanıtı/)
+})
+
+test('new RU A1 runs verify the weak vocabulary area instead of asking 8 reading, 3 grammar and 2 vocabulary items', () => {
+  const runProfile = (legacy = false) => {
+    let grammar = 0
+    return shortRun({ language: 'ru', estimate: 'A1', target: 'B2' }, ({ skill, band }) =>
+      skill === 'reading' ? band !== 'B2' : skill === 'grammar' && ++grammar === 2, false, legacy)
+  }
+  const distribution = (questions: AssessmentItem[]) => Object.fromEntries(['reading', 'grammar', 'vocabulary'].map((skill) =>
+    [skill, questions.filter((item) => item.skill === skill).length]))
+  const legacy = runProfile(true)
+  expect(distribution(legacy.questions)).toEqual({ reading: 8, grammar: 3, vocabulary: 2 })
+  expect(parseBackup(exportBackup(legacy.state))).toEqual(legacy.state)
+  const run = runProfile()
+  const counts = distribution(run.questions)
+  expect(counts).toEqual({ reading: 6, grammar: 3, vocabulary: 3 })
+  expect(run.questions.length).toBeLessThanOrEqual(SHORT_PLACEMENT_LIMIT)
+  expect(placementProfileEvidence(run.state).proposal).toBeNull()
+})
+
+test('Spanish uses the short selector and requires distinct and varied evidence per skill', () => {
+  const run = shortRun({ language: 'es', estimate: 'A1', target: 'B2' }, ({ band }) => band === 'A1')
+  expect(run.state.placementTrack?.policy).toBe('adaptive-v3')
+  expect(new Set(run.questions.map(({ skill }) => skill))).toEqual(new Set(['grammar', 'reading', 'vocabulary']))
+  expect(placementProfileEvidence(run.state).profiles.map(({ band }) => band)).toEqual(['A1', 'A1', 'A1', null, null, null])
+  expect(parseBackup(exportBackup(run.state))).toEqual(run.state)
+})
+
+test('a declared correct guess is recorded and excluded from independent placement', () => {
+  let state = beginPlacementTrack(profile({ estimate: 'B2' }), day1)
+  while (offer(state).exercise?.kind !== 'single') state = correct(state)
+  const item = offer(state)
+  if (item.exercise?.kind !== 'single') throw new Error('Expected a choice')
+  state = record(state, { status: 'answered', answer: item.exercise.accepted, guessed: true })
+  const sample = state.placementTrack!.samples.at(-1)!
+  expect(sample).toMatchObject({ result: 'correct', guessed: true })
+  expect(independent(sample)).toBe(false)
+  expect(parseBackup(exportBackup(state))).toEqual(state)
+})
+
+test('new reading bands require retrieval as well as recognition at B1 and above', () => {
+  const { questions, state } = shortRun({ estimate: 'B2' }, (item) => item.skill === 'reading'
+    ? item.exercise?.kind === 'single' : true)
+  expect(questions.some(({ skill, exercise }) => skill === 'reading' && exercise?.kind === 'short')).toBe(true)
+  expect(placementProfileEvidence(state).profiles.find(({ skill }) => skill === 'reading')?.band).toBeNull()
 })

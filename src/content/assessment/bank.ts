@@ -345,8 +345,43 @@ const russianA2Past = recall('ru-a2', 'A2', 'followup', 'ru.assess.a2.gp3', 'pas
   'Bir vardiya notunda geçmiş zaman ve özne uyumu', 'ru.weekend', 'grammar',
   'Katya’nın dünkü vardiyasını anlat: «Вчера Катя ___ до шести, а сегодня у неё выходной.» (работать)',
   ['работала'], 'Катя dişil tekil, вчера ise geçmiş zamanı gösterir. Bu yüzden работала kullanılır.')
+const shortPlacementAdditions = [
+  question('es-medium', 'A2', 'mini', 'es.assess.a2.g2', 'comparison', 'Dos horarios comparados', 'es.direcciones', 'grammar',
+    'El autobús tarda veinte minutos y el metro diez. El metro es ___ rápido que el autobús.', ['tan', 'muy', 'más'], 2,
+    { explanation: 'Más rápido que, iki ulaşım yolundan birinin daha hızlı olduğunu gösterir.' }),
+  recall('es-start', 'A1', 'mini', 'es.assess.start.gp2', 'location', 'Buluşma yerini konumlandırma', 'es.saludos', 'grammar',
+    'Completa con estar: «La mesa ___ junto a la ventana.»', ['está'], 'Konum belirtirken tekil la mesa ile está kullanılır.'),
+  recall('es-start', 'A1', 'mini', 'es.assess.start.vp2', 'drinks', 'Kafede içecek isteme', 'es.cafe', 'vocabulary',
+    'Tamamla: «Un vaso de ___, por favor.» Bir bardak su istiyorsun.', ['agua'], 'Agua su demektir. Un vaso de agua bir bardak sudur.'),
+  recall('es-medium', 'A2', 'mini', 'es.assess.a2.vp2', 'availability', 'Yer ayırtmayı hatırlama', 'es.direcciones', 'vocabulary',
+    'Tamamla: «Quiero ___ una mesa para dos.» İki kişilik masa ayırtmak istiyorsun.', ['reservar'], 'Reservar, bir yeri önceden ayırtmak demektir.'),
+  recall('ru-start', 'A1', 'mini', 'ru.assess.a1.vp3', 'time-words', 'Buluşmada gün bilgisi', 'ru.meeting', 'vocabulary',
+    '«Мы встретимся ___.» Boşluğa “yarın” sözcüğünü Rusça yaz.', ['завтра'], 'Завтра yarın demektir.'),
+  { ...recall('en-b1', 'B1', 'mini', 'en.assess.b1.rt1', 'return-condition', 'İade için gereken belge', 'en.return-process', 'reading',
+    'The tag is missing. What does the customer need to show?', ['the email receipt', 'email receipt', 'an email receipt', 'receipt', 'the receipt'],
+    'Etiketi olmayan ürünü iade etmek için e-posta makbuzu gösterilmeli.'),
+    passage: 'Returns are accepted within 30 days. Please leave the tag attached. If the tag is missing, show your email receipt at the desk.' },
+  { ...recall('en-advanced', 'B2', 'mini', 'en.assess.adv.rt1', 'temporary-responsibility', 'Geçici sorumluluğun sınırı', 'en.report', 'reading',
+    'Until Monday, which team can correct an address?', ['the support team', 'support team', 'support', 'customer support'],
+    'Geçici süreçte adresi değiştirme yetkisi destek ekibinde. Depo ekibi değişikliği yalnızca kaydedebilir.'),
+    passage: 'The dispatch system is read-only for warehouse staff until Monday. They should log address changes without editing the order. During the outage, only customer support can correct an address.' },
+  { ...recall('en-advanced', 'C1', 'mini', 'en.assess.adv.crt1', 'unresolved-explanation', 'Raporun açık bıraktığı açıklama', 'en.evidence', 'reading',
+    'What feature of the trial might account for the apparent improvement? Name the change in a few words.',
+    ['the change in how incidents were recorded', 'the change in reporting', 'changes in reporting', 'the reporting change', 'the new reporting form', 'the new form', 'the change in recording'],
+    'Gerçek düşüşe alternatif açıklama, olayları kaydetme biçiminin değişmesi.'),
+    passage: 'Incidents fell after the trial began, but the reporting form was replaced at the same time. Since the new form excludes minor faults, the figures alone cannot establish that the trial improved safety.' },
+  { ...recall('ru-advanced', 'B1', 'mini', 'ru.assess.b1.rt1', 'pickup-exception', 'Teslim için gereken belge', 'ru.service', 'reading',
+    'Что нужно показать, если номер заказа потерян?', ['паспорт', 'свой паспорт', 'показать паспорт'],
+    'Sipariş numarası kayıpsa teslim masasında pasaport gösterilir.'),
+    passage: 'Заказ можно забрать до семи вечера. Если вы потеряли номер заказа, покажите паспорт. Без номера и документа заказ не выдадут.' },
+  { ...recall('ru-advanced', 'B2', 'mini', 'ru.assess.b2.rt1', 'measurement-change', 'Kayıt değişikliğinin sonucu', 'ru.handover', 'reading',
+    'С какого дня в журнале отмечают только опоздания дольше десяти минут?', ['со среды', 'с среды', 'в среду', 'среда'],
+    'Sayım kuralı çarşamba değişti. Önceki ve sonraki sayılar aynı tür olayları kapsamıyor.'),
+    passage: 'С понедельника по вторник в журнал вносили все опоздания. Со среды записывают только задержки дольше десяти минут. Поэтому снижение числа записей ещё не доказывает, что работа ускорилась.' },
+]
+export const shortAssessmentBankV3: readonly AssessmentItem[] = [...shortPlacementAdditions, ...currentBank, russianA2Past]
 export const shortAssessmentBank: readonly AssessmentItem[] = [...currentBank, russianA2Past]
-export const assessmentBank: readonly AssessmentItem[] = [...legacyBank, ...englishWave, ...russianWave, russianA2Past]
+export const assessmentBank: readonly AssessmentItem[] = [...legacyBank, ...englishWave, ...russianWave, russianA2Past, ...shortPlacementAdditions]
 export function assessmentItems(version: 1 | 2): readonly AssessmentItem[] {
   return version === 1 ? legacyBank : currentBank
 }

@@ -11,7 +11,6 @@ test.setTimeout(75_000)
 const item = (id: string) => assessmentBank.find((entry) => entry.id === id)!
 const field = (page: Page, id: string) => page.locator(`fieldset[id="${id}"]`)
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
-const skill = (page: Page, name: string) => page.getByRole('heading', { name, exact: true }).first().locator('..')
 const fixedDay = (page: Page, day: number) => page.clock.setFixedTime(new Date(`2026-11-${12 + day}T10:00:00Z`))
 
 async function onboard(page: Page, language: 'en' | 'ru', estimate: string, target: string, minutes: number) {
@@ -61,7 +60,7 @@ async function answerText(page: Page, id: string, answer: string) {
 }
 
 async function waitForNextSample(page: Page, previous: string | null) {
-  await expect.poll(async () => page.locator('main .page-heading .eyebrow').textContent()).not.toBe(previous)
+  await expect.poll(async () => (await page.locator('main .page-heading .eyebrow').allTextContents())[0]).not.toBe(previous ?? undefined)
 }
 
 async function unknownAndWait(page: Page) {
@@ -97,17 +96,32 @@ async function stored(page: Page): Promise<LearningState> {
   }))
 }
 
+async function checkSkill(page: Page, name: string, ...texts: (string | RegExp)[]) {
+  const overview = page.getByRole('heading', { name: 'Gelişimim', exact: true })
+  if (!(await overview.isVisible())) await button(page, 'Gelişimim').click()
+  await expect(overview).toBeVisible()
+  await page.getByRole('button', { name: new RegExp('^' + name + ' ') }).click()
+  await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+  for (const text of texts) await expect(page.getByRole('main')).toContainText(text)
+  await button(page, 'Gelişimime dön').click()
+}
+
 async function firstLesson(page: Page, language: 'en' | 'ru', lessonId: string, since: number) {
   const lesson = catalog[language].unit.lessons.find(({ id }) => id === lessonId)!
   expect((await stored(page)).attempts).toEqual([])
-  await button(page, 'Günlük planı aç').click()
+  await button(page, 'Bugün').click()
   await expect(page.getByRole('heading', { name: lesson.title, exact: true })).toBeVisible()
   await button(page, 'Derse başla').click()
-  await expect(page.getByText(lesson.teaching!.models[0].phrase, { exact: true }).first()).toBeVisible()
+  const examples = button(page, 'Örneklerle başla')
+  const model = page.getByText(lesson.teaching!.models[0].phrase, { exact: true }).first()
+  await expect(examples.or(model).first()).toBeVisible()
+  if (await examples.isVisible()) await examples.click()
+  await expect(model).toBeVisible()
   console.log(`Assessment to ${lessonId} first model (${test.info().project.name}): ${((performance.now() - since) / 1000).toFixed(1)}s`)
 }
 
 async function followup(page: Page) {
+  if (!(await page.getByRole('heading', { name: 'Bugünkü plan', exact: true }).isVisible())) await button(page, 'Bugün').click()
   const collapsed = page.locator('details:not([open]) > summary').filter({ hasText: /^Ek değerlendirme$/ })
   await expect(collapsed.or(button(page, 'Ek değerlendirmeyi aç')).filter({ visible: true }).first()).toBeVisible()
   if (await collapsed.isVisible()) await collapsed.click()
@@ -117,6 +131,11 @@ async function followup(page: Page) {
 
 async function finishMini(page: Page) {
   for (let index = 0; index < 12 && !(await page.getByRole('heading', { name: 'Gelişimim', exact: true }).count()); index++) {
+    const result = page.getByRole('heading', { name: 'Tarama tamamlandı', exact: true })
+    if (await result.isVisible()) {
+      await button(page, 'Gelişimime dön').click()
+      break
+    }
     const previous = await page.locator('main .page-heading .eyebrow').textContent()
     const unknown = button(page, 'Bilmiyorum')
     if (await unknown.count()) {
@@ -147,10 +166,10 @@ test('Russian A1 with no Cyrillic evidence resumes an unfinished sample and rece
   await button(page, 'Şimdilik geç').click()
   await expect(field(page, 'ru.assess.a1.vr1')).toBeVisible()
   await finishMini(page)
-  await expect(skill(page, 'Okuma')).toContainText('Bilmiyorum')
-  await expect(skill(page, 'Dil bilgisi')).toContainText('Ertelendi')
-  await expect(skill(page, 'Dinleme')).toContainText('Henüz ölçülmedi')
-  await expect(skill(page, 'Konuşma')).toContainText('Henüz ölçülmedi')
+  await checkSkill(page, 'Okuma', 'Bilmiyorum')
+  await checkSkill(page, 'Dil bilgisi', 'Ertelendi')
+  await checkSkill(page, 'Dinleme', 'Henüz doğrulanmadı')
+  await checkSkill(page, 'Konuşma', 'Henüz doğrulanmadı')
   await firstLesson(page, 'ru', 'ru.cyrillic', since)
 })
 
@@ -199,8 +218,7 @@ test('English B1 bank v1 evidence reaches successful listening, a harder recordi
   await choose(page, 'en.assess.adv.g1')
   await choose(page, 'en.assess.b1.r3')
   await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
-  await expect(skill(page, 'Dinleme')).toContainText('Yanıt doğru')
-  await expect(skill(page, 'Dinleme')).toContainText('Ses kaydıyla')
+  await checkSkill(page, 'Dinleme', /· Doğru/, 'Ses kaydıyla')
   await firstLesson(page, 'en', 'en.experience', since)
 
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
@@ -220,16 +238,17 @@ test('English B1 bank v1 evidence reaches successful listening, a harder recordi
   await expect(field(page, 'en.assess.b1.l3')).toBeVisible()
   await expect(page.getByText('Taslak bu cihazda kaydedildi.', { exact: true })).toBeVisible()
   await page.reload()
-  await button(page, 'Kaldığın yerden devam et').click()
+  await followup(page)
   await expect(page.getByText(item('en.assess.b1.l3').transcript!, { exact: true })).toBeVisible()
   await choose(page, 'en.assess.b1.l3')
-  await expect(skill(page, 'Dinleme')).toContainText('Metin yardımıyla')
+  await checkSkill(page, 'Dinleme', 'Metin yardımıyla')
   await fixedDay(page, 3)
   await page.reload()
   await followup(page)
   await answerText(page, 'en.assess.b1.g2', 'have worked')
-  await expect(skill(page, 'Dil bilgisi')).toContainText('Öğretim sonrası çalışma · Kontrollü üretim · Yanıt doğru')
+  await checkSkill(page, 'Dil bilgisi', /Tarihi belirtilmeyen deneyimi kurma · Doğru/)
   const samples = (await stored(page)).placementTrack!.samples
+  expect(samples.find(({ itemId }) => itemId === 'en.assess.b1.g2')).toMatchObject({ timing: 'after_teaching', mode: 'text', result: 'correct' })
   expect(samples.find(({ itemId }) => itemId === 'en.assess.b1.l3')).toMatchObject({ mode: 'transcript', timing: 'before_teaching' })
   expect(new Set(samples.map(({ itemId }) => itemId)).size).toBe(samples.length)
 })
@@ -241,7 +260,7 @@ test('English C1 bank v1 reaches a source lesson, then leaves original writing p
   await choose(page, 'en.assess.adv.v1')
   await expect(page.getByLabel('Değerlendirme sesini dinle')).toBeVisible()
   await button(page, 'Şimdilik geç').click()
-  await expect(skill(page, 'Okuma')).toContainText('Yanıt doğru')
+  await checkSkill(page, 'Okuma', /· Doğru/)
   await firstLesson(page, 'en', 'en.evidence', since)
 
   await fixedDay(page, 2)
@@ -251,7 +270,7 @@ test('English C1 bank v1 reaches a source lesson, then leaves original writing p
   await followup(page)
   await expect(field(page, 'en.assess.b1.r1')).toBeVisible()
   await choose(page, 'en.assess.b1.r1', false)
-  await expect(skill(page, 'Okuma')).toContainText('Duyuruda eylem ve ayrıntı')
+  await checkSkill(page, 'Okuma', 'Duyuruda eylem ve ayrıntı')
   await fixedDay(page, 3)
   await page.reload()
   await followup(page)
@@ -263,14 +282,14 @@ test('English C1 bank v1 reaches a source lesson, then leaves original writing p
   await page.reload()
   await followup(page)
   await answerText(page, 'en.assess.adv.v2', 'grain')
-  await expect(skill(page, 'Kelime')).toContainText('Kalıbı bağımsız hatırlama')
+  await checkSkill(page, 'Kelime', 'Kalıbı bağımsız hatırlama')
   await followup(page)
   await field(page, 'en.assess.adv.write').getByRole('textbox').fill(
     'I would test the reminder on a second site before expanding it. One library reported fewer late returns, but that change alone cannot tell us whether the reminder caused the decrease.',
   )
   await button(page, 'Yanıtı kaydet').click()
-  await expect(skill(page, 'Yazma')).toContainText('Değerlendirme bekliyor')
-  await expect(skill(page, 'Konuşma')).toContainText('Henüz ölçülmedi')
+  await checkSkill(page, 'Yazma', 'İnceleme bekliyor')
+  await checkSkill(page, 'Konuşma', 'Henüz doğrulanmadı')
   const state = await stored(page)
   expect(state.attempts).toEqual([])
   expect(state.placementTrack?.samples.some(({ itemId }) => itemId === 'en.assess.adv.r3')).toBe(false)

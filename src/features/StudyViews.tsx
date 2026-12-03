@@ -1,3 +1,4 @@
+import { teachingPaths } from '../content/teaching-path'
 import { contextActivityOf } from '../content/exercise-schema'
 import { ContextSources } from './ContextExercise'
 import { assessmentMode, usedAnswerSupport } from '../domain/assessment'
@@ -131,12 +132,13 @@ export function LessonStudy({ lesson, state, tasks, busy, onSubmit }: {
 }) {
   const writing = tasks.length === 1 && tasks[0].exercise.kind === 'open'
   const teaching = lesson.teaching
+  const learningPath = teachingPaths[lesson.id]
   const repairs = lesson.pedagogy?.checks.filter(({ conceptId }) => tasks.some((task) => task.conceptId === conceptId) &&
     state.attempts.filter((attempt) => attempt.lessonId === lesson.id && attempt.conceptId === conceptId &&
       attempt.context === 'lesson').at(-1)?.evidence.outcome === 'incorrect') ?? []
   const session = useStudySession()
   const { step, supports } = session.draft
-  const contextual = tasks.some(({ exercise }) => contextActivityOf(exercise))
+  const contextual = Boolean(learningPath) || tasks.some(({ exercise }) => contextActivityOf(exercise))
   const priorGuided = contextual && state.attempts.some(({ lessonId, context }) => lessonId === lesson.id && context === 'lesson')
   const shortCheck = contextual && !supports.instruction && (priorGuided || step >= (teaching?.models.length ?? 0))
   const guided = shortCheck || !teaching || repairs.length > 0 || step >= teaching.models.length
@@ -152,6 +154,8 @@ export function LessonStudy({ lesson, state, tasks, busy, onSubmit }: {
     {teaching && chooseInstruction && <section className="surface section">
       <h2>Önce kısa kontrol</h2>
       <p>{teaching.situation} Bu kullanıma aşinaysan örnekleri açmadan deneyebilirsin.</p>
+      {learningPath && <><p><strong>Bu dersin hedefi</strong> · {learningPath.focus}</p>
+        <p>Bilmiyorsan örnekle başla. Kısa kontrolde takılırsan aynı ekrandan yardım açabilirsin.</p></>}
       <div className="button-row">
         <button type="button" className="primary" onClick={() => session.change({ step: teaching.models.length })}>Örnekleri atla ve dene</button>
         <button type="button" className="secondary" onClick={() => session.change({ supports: { instruction: true } })}>Örneklerle başla</button>
@@ -216,7 +220,7 @@ export function LessonStudy({ lesson, state, tasks, busy, onSubmit }: {
     {!teaching && !writing && <LessonNotes lesson={lesson} state={state} />}
     {(writing || guided) && <section className="section"><h2>{writing ? 'Kendi mesajını yaz' : shortCheck && !repairs.length ? 'Kısa kontrol' : 'Rehberli pratik'}</h2>
       {shortCheck && repairs.length === 0 && <button type="button" className="link-button"
-        onClick={() => session.change({ step: 0, supports: { instruction: true } })}>Kullanım örneklerini aç</button>}
+        onClick={() => session.change({ step: 0, supports: { instruction: true } })}>{learningPath ? 'Örneklerle yardım al' : 'Kullanım örneklerini aç'}</button>}
       {writing && grammar && <p>{grammar.writingFocus}</p>}
       {writing && lesson.pedagogy && <details open={supports.rubric ?? false} onToggle={(event) => {
         if (event.currentTarget.open !== (supports.rubric ?? false)) session.change({ supports: { rubric: event.currentTarget.open } })

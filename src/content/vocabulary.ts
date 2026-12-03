@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { goalSchema, idSchema, languageSchema, levelSchema, skillSchema } from '../domain/model'
 import { studyContentRevision } from '../domain/study-session'
 import { exerciseSchema, type Course, type VocabularyItem } from './schema'
-import type { Pedagogy } from './pedagogy-schema'
+import { audioSchema, type Pedagogy } from './pedagogy-schema'
 
 const text = z.string().trim().min(1)
 const senseSchema = z.strictObject({
@@ -22,10 +22,21 @@ const senseSchema = z.strictObject({
     assessmentRevision: z.string().regex(/^[a-f0-9]{1,8}$/),
   })).min(1),
 })
+export const vocabularyExpansionMetadata = z.strictObject({
+  communication: z.strictObject({
+    domain: z.enum(['daily', 'social', 'education', 'work']),
+    objectiveId: idSchema,
+    outcome: text,
+  }),
+  delayed: z.strictObject({ context: text, prompt: text, alternatives: z.array(text).optional() }),
+  media: z.strictObject({ pronunciation: text, audio: audioSchema.optional() }),
+})
+
 const poolSenseSchema = senseSchema.omit({ links: true }).extend({
   id: idSchema.regex(/^(en|ru|es)\.pool-[a-z0-9-]+\.[a-z0-9-]+$/),
   links: z.tuple([]),
   context: text,
+  expansion: vocabularyExpansionMetadata.optional(),
   goals: z.array(goalSchema).min(1),
   useSkills: z.array(skillSchema).min(1),
   pronunciation: text,
@@ -58,20 +69,32 @@ function poolEntry(sense: PoolSense) {
     use: exerciseSchema.parse({ kind: 'open', id: `${cardId}.use`, skill, prompt: sense.use.prompt,
       sample: sense.use.sample, explanation: sense.use.criterion }),
   }
-  return { card, learning, senseId: sense.id, sense }
+  const delayedRecall = sense.expansion ? exerciseSchema.parse({
+    kind: 'fill', id: `${cardId}.delayed`, skill, prompt: sense.expansion.delayed.prompt,
+    accepted: [sense.lemma, ...(sense.expansion.delayed.alternatives ?? [])], explanation: sense.usage,
+  }) : undefined
+  return { card, learning, senseId: sense.id, sense, delayedRecall, audio: sense.expansion?.media.audio }
 }
 
 export function validateVocabularySenses(input: unknown, courses: Record<Course['language'], Course>) {
   const senses = z.array(vocabularySenseSchema).parse(input)
   const ids = new Set<string>()
   const meanings = new Set<string>()
+  const lexicalForms = new Map<string, Set<string>>()
   const cards = new Set<string>()
   const catalogs = new Map(Object.values(courses).map((course) =>
     [course.language, new Map(course.unit.lessons.map((lesson) => [lesson.id, lesson]))]))
   const poolIds = new Set(Object.values(courses).flatMap((course) => course.unit.lessons
     .flatMap((lesson) => lesson.vocabulary.map(({ id }) => id))))
   for (const sense of senses) {
-    const normalize = (value: string) => value.normalize('NFC').toLocaleLowerCase(sense.language)
+    const forms = lexicalForms.get(sense.language) ?? new Set<string>()
+    for (const form of Object.values(sense.forms ?? {})) {
+      if (vocabularyHeadword(form, sense.language) !== vocabularyHeadword(sense.lemma, sense.language)) forms.add(vocabularyHeadword(form, sense.language))
+    }
+    lexicalForms.set(sense.language, forms)
+  }
+  for (const sense of senses) {
+    const normalize = (value: string) => vocabularyHeadword(value, sense.language)
     const meaningKey = JSON.stringify([sense.language, normalize(sense.lemma), normalize(sense.partOfSpeech), normalize(sense.meaning)])
     if (!sense.id.startsWith(sense.language + '.') || ids.has(sense.id) || meanings.has(meaningKey)) {
       throw new Error(`Tekrarlanan veya geçersiz kelime anlamı: ${sense.id}`)
@@ -79,10 +102,27 @@ export function validateVocabularySenses(input: unknown, courses: Record<Course[
     ids.add(sense.id)
     meanings.add(meaningKey)
     if ('assessmentRevision' in sense) {
-      const { card, learning } = poolEntry(sense)
+      const { card, learning, delayedRecall } = poolEntry(sense)
+      if (sense.expansion) {
+        const { communication, delayed, media } = sense.expansion
+        const lessons = catalogs.get(sense.language)
+        const objective = [...lessons?.values() ?? []].find(({ objective }) => objective.id === communication.objectiveId)?.objective
+        const contexts = [sense.context, delayed.context].map(normalize)
+        const prompts = [sense.recognition.prompt, sense.recall.prompt, sense.use.prompt, delayed.prompt].map(normalize)
+        const alternatives = [sense.recall.alternatives, delayed.alternatives].map((options) => [sense.lemma, ...options ?? []].map(normalize))
+        if (objective?.level !== sense.band || contexts[0] === contexts[1] || new Set(prompts).size !== prompts.length ||
+          alternatives.some((list) => new Set(list).size !== list.length) ||
+          lexicalForms.get(sense.language)?.has(normalize(sense.lemma)) ||
+          normalize(media.pronunciation) !== normalize(sense.pronunciation) ||
+          media.audio && media.audio.locale.split('-')[0] !== sense.language) {
+          throw new Error(`Geçersiz kelime genişletme sözleşmesi: ${sense.id}`)
+        }
+      }
+      const revision = [card.term, card.meaning, learning.recognize, learning.recall, learning.use]
+      if (delayedRecall) revision.push(delayedRecall)
       // Published exercises remain resolvable when further packages are registered.
       if (poolIds.has(card.id) ||
-          sense.assessmentRevision !== studyContentRevision([card.term, card.meaning, learning.recognize, learning.recall, learning.use])) {
+          sense.assessmentRevision !== studyContentRevision(revision)) {
         throw new Error(`Çakışan veya sürümlenmemiş havuz kartı: ${sense.id}`)
       }
       poolIds.add(card.id)
@@ -112,11 +152,34 @@ type Entry = {
   lesson?: Course['unit']['lessons'][number]
   card: VocabularyItem
   learning?: Learning
+  delayedRecall?: Learning['recall']
   senseId: string
   sense?: VocabularySense
 }
 type CourseIndex = { authored: Map<string, VocabularySense>; pool: Map<string, ReturnType<typeof poolEntry>>; cards?: Map<string, Entry> }
 const indexes = new WeakMap<Course, CourseIndex>()
+
+export function vocabularyHeadword(value: string, language: Course['language']) {
+  return value.normalize('NFC').trim().toLocaleLowerCase(language).replace(/\s+/g, ' ')
+}
+
+export function validateVocabularyExpansionPack(input: unknown, courses: Record<Course['language'], Course>) {
+  const senses = z.array(poolSenseSchema.required({ expansion: true })).min(1).parse(input)
+  const existing = Object.values(courses).flatMap((course) => [...vocabularyIndex(course).values()])
+  for (const sense of senses) {
+    const normalized = (value: string) => vocabularyHeadword(value, sense.language)
+    if ([...vocabularyIndex(courses[sense.language]).values()].some(({ card, sense: authored }) =>
+      !authored && normalized(card.term) === normalized(sense.lemma) && normalized(card.meaning) === normalized(sense.meaning))) {
+      throw new Error(`Var olan kelime kartıyla çakışıyor: ${sense.id}`)
+    }
+  }
+  const verified = validateVocabularySenses([...new Map(existing.flatMap(({ sense }) => sense ? [[sense.id, sense] as const] : [])).values(), ...senses], courses)
+  return verified.slice(-senses.length)
+}
+
+export function vocabularyReviewExercise(entry: Entry | undefined) {
+  return entry?.delayedRecall ?? entry?.learning?.recall
+}
 
 export function registerVocabularySenses(courses: Record<Course['language'], Course>, input: unknown) {
   const senses = validateVocabularySenses(input, courses)

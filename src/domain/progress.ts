@@ -1,3 +1,4 @@
+import { usesShortPlacement } from './placement-state'
 import { speakingTask } from '../content/assessment/speaking-practice'
 import { episodeForLesson, episodeForVoice } from '../content/assessment/spoken-episodes'
 import { episodeVoicePlan, validSpeakingLink } from './spoken-episode-progress'
@@ -18,7 +19,7 @@ import { phaseMinutes, vocabularyCardLimit } from './study-session'
 import { dayMs, firstReviewAt, reviewDueAt, scheduleReview } from './review'
 import { reportSchema, validateSpeakingReport, pendingSpeakingCorrections, speakingFocus, speakingSuccesses, speakingWordGaps, type SpeakingReport, type SpeakingSession } from './speaking'
 import type { LearningState, StudySession } from './state'
-import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
+import { vocabularyIndex, vocabularyPool, vocabularyReviewExercise } from '../content/vocabulary'
 import { focusedWordActivities, selectPoolCards, vocabularyLoad, vocabularyMinutes } from './vocabulary-load'
 
 type AnsweredExercise = { exercise: Exercise; conceptId: string }
@@ -236,7 +237,7 @@ export function finishPedagogy(
 
 export function finishTypedReview(state: LearningState, course: Course, cardId: string, answer: string, now: string) {
   if (!answer.trim() || answer.length > 2000) throw new Error('Geçerli bir hatırlama yanıtı yaz.')
-  const exercise = vocabularyIndex(course).get(cardId)?.learning?.recall
+  const exercise = vocabularyReviewExercise(vocabularyIndex(course).get(cardId))
   if (!exercise) throw new Error('Kelime üretim görevi bulunamadı.')
   return finishReview(state, cardId, gradeVocabularyRecall(exercise, answer, course.language), now, answer.trim())
 }
@@ -433,7 +434,7 @@ export function canOpenPositionedReading(state: LearningState, course: Course, l
 }
 
 function hasPositionedLessonProgress(state: LearningState, lesson: Lesson) {
-  return state.profile.language !== 'es' && state.placementTrack?.policy === 'adaptive-v2' &&
+  return state.profile.language !== 'es' && usesShortPlacement(state.placementTrack) &&
     state.attempts.some(({ lessonId, context }) => lessonId === lesson.id && (context === 'lesson' || context === 'transfer'))
 }
 
@@ -448,7 +449,7 @@ export function isUnlocked(state: LearningState, course: Course, lesson: Lesson,
     if (workingLevelIndex(position.level) < 2 ||
       (position.track && position.skills.every(({ band }) => !band || workingLevelIndex(band) < 2))) return false
   }
-  if (lesson.id === 'en.report' && state.placementTrack?.policy === 'adaptive-v2') {
+  if (lesson.id === 'en.report' && usesShortPlacement(state.placementTrack)) {
     const position = workingPlacement(state)
     const prior = course.unit.lessons.find(({ id }) => id === 'en.uncertainty')
     const track = position.track

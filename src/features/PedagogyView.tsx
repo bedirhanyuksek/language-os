@@ -1,3 +1,4 @@
+import { teachingPaths } from '../content/teaching-path'
 import { contextActivityOf } from '../content/exercise-schema'
 import { ContextSources } from './ContextExercise'
 import { assessmentMode, usedAnswerSupport } from '../domain/assessment'
@@ -25,6 +26,8 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
 }) {
   const session = useStudySession()
   const { step, plays, answers: collected, supports } = session.draft
+  const path = teachingPaths[lesson.id]
+  const stagePurpose = phase === 'transfer' ? path?.transfer : phase === 'delayed' ? path?.delayed : undefined
   const unavailable = supports.audioUnavailable
   const p = lesson.pedagogy!
   const reception = phase === 'reading' || phase === 'listening' ? receptionTask(state, lesson, phase) : undefined
@@ -53,7 +56,7 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
   }
 
   return <>
-    <header className="page-heading"><div><p className="eyebrow">{lesson.title}</p><h1>{pedagogyLabel(phase, scriptPractice)}</h1></div></header>
+    <header className="page-heading"><div><p className="eyebrow">{lesson.title}</p><h1>{pedagogyLabel(phase, scriptPractice)}</h1>{stagePurpose && <p>{stagePurpose}</p>}</div></header>
     {!!reception?.previous.length && <section className="surface">
       <h2>Farklı bir yolla dene</h2>
       {reception.previous.map(({ id, answer }, index) => <div key={id}>
@@ -292,11 +295,12 @@ export function PedagogyResults({ lesson, phase, attempts, actions, state, rende
   </>
 }
 
-export function TypedReview({ card, learning, language, busy, grade, onRate }: {
+export function TypedReview({ card, learning, language, busy, grade, onRate, delayedContext }: {
   language: Language
   card: Lesson['vocabulary'][number]
   learning: NonNullable<Lesson['pedagogy']>['vocabulary'][number]
   busy: boolean
+  delayedContext?: string
   grade: (answer: string) => 'remembered' | 'again'
   onRate: (answer: string) => Promise<boolean>
 }) {
@@ -304,7 +308,7 @@ export function TypedReview({ card, learning, language, busy, grade, onRate }: {
   const answer = String(draft.answers[card.id] ?? '')
   const feedback = draft.supports.feedback
   return <article className="surface review-card">
-    <h2>İfadeyi hatırla</h2><p>{learning.recall.prompt}</p>
+    <h2>İfadeyi hatırla</h2>{delayedContext && <p>{delayedContext}</p>}<p>{learning.recall.prompt}</p>
     {!feedback ? <form onSubmit={(event) => { event.preventDefault(); change({ supports: { feedback: true } }) }}>
       <TextAnswer language={language} label="Hatırladığın ifade" value={answer}
         onChange={(value) => change({ answers: { [card.id]: value } })} required />
