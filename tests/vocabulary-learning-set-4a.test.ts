@@ -14,13 +14,18 @@ const due = '2026-12-05T08:00:00.000Z'
 const zone = 'Europe/Istanbul'
 const previousPackage = '.pool-year-one-next-'
 const currentPackage = '.pool-year-one-z-'
+const latestPackage = '.pool-year-one-zz-'
+const packageOrder = [previousPackage, currentPackage, latestPackage]
+const latestCounts = { en: [95, 91], ru: [100, 94], es: [120, 120, 120, 118] }
 const slices = languages.flatMap((language) => [
   ...[1, 2].map((slice) => ({ language, slice, packageId: previousPackage, count: 125 })),
   ...[1, 2].map((slice) => ({ language, slice, packageId: currentPackage, count: slice === 1 ? 150 : 100 })),
+  ...latestCounts[language].map((count, index) => ({ language, slice: index + 1, packageId: latestPackage, count })),
 ])
 const countsBefore = {
   [previousPackage]: { en: 814, ru: 806, es: 522 },
   [currentPackage]: { en: 1064, ru: 1056, es: 772 },
+  [latestPackage]: { en: 1314, ru: 1306, es: 1022 },
 }
 
 test.each(slices)('$packageId$language/$slice uses unique vocabulary and assessable contexts', ({ language, slice, packageId, count }) => {
@@ -32,15 +37,21 @@ test.each(slices)('$packageId$language/$slice uses unique vocabulary and assessa
     if (language === 'ru') return key.normalize('NFD').replace(/\u0301/gu, '').normalize('NFC').replace(/ё/gu, 'е')
     return key
   }
-  const previous = [...vocabularyIndex(course).values()].filter(({ senseId }) => !senseId.includes(currentPackage) && (packageId === currentPackage || !senseId.includes(previousPackage)))
-  expect(new Set(previous.map(({ card, sense }) => vocabularyHeadword(sense?.lemma ?? card.term, language))).size).toBe(countsBefore[packageId === currentPackage ? currentPackage : previousPackage][language])
+  const index = [...vocabularyIndex(course).values()]
+  const before = packageOrder.slice(packageOrder.indexOf(packageId))
+  const previous = index.filter(({ senseId }) => !before.some((prefix) => senseId.includes(prefix)))
+  expect(new Set(previous.map(({ card, sense }) => vocabularyHeadword(sense?.lemma ?? card.term, language))).size)
+    .toBe(countsBefore[packageId as keyof typeof countsBefore][language])
+  expect(new Set(index.map(({ card, sense }) => vocabularyHeadword(sense?.lemma ?? card.term, language))).size).toBe(1500)
   const outside = [...vocabularyIndex(course).values()].filter(({ senseId }) => !senseId.includes(selected))
   const known = new Set(outside.flatMap(({ card, sense }) =>
     [card.term, sense?.lemma ?? card.term, ...Object.values(sense?.forms ?? {})].map(normalize)))
   const prompt = new Set<string>()
   const entries = [...vocabularyPool(course).values()].filter(({ senseId }) => senseId.includes(selected))
   expect(entries).toHaveLength(count)
-  expect(new Set(entries.map(({ sense }) => sense.expansion?.communication.domain)).size).toBe(6)
+  const domains = [...vocabularyPool(course).values()].filter(({ senseId }) => senseId.includes(packageId))
+    .map(({ sense }) => sense.expansion?.communication.domain)
+  expect(new Set(domains).size).toBe(6)
   for (const { sense, learning, delayedRecall } of entries) {
     expect(known.has(normalize(sense.lemma)), sense.id).toBe(false)
     known.add(normalize(sense.lemma))
@@ -48,6 +59,8 @@ test.each(slices)('$packageId$language/$slice uses unique vocabulary and assessa
     if (recognize.kind !== 'single' || recall.kind !== 'fill' || use.kind !== 'open' || delayedRecall?.kind !== 'fill') throw new Error(sense.id)
     expect(sense.expansion?.media.audio).toBeUndefined()
     expect(delayedRecall.prompt).toContain('___')
+    expect(sense.recognition.prompt).toContain(sense.example)
+    expect(sense.use.sample).toBe(sense.example)
     expect(delayedRecall.prompt.replace('___', sense.lemma)).not.toContain(sense.example)
     for (const exercise of [recognize, recall, use, delayedRecall]) {
       expect(prompt.has(exercise.prompt), sense.id).toBe(false)

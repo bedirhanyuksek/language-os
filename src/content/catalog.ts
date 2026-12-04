@@ -81,6 +81,14 @@ import spanishLearningSet4B1 from './vocabulary-pool/es-year-one-z-1.json' with 
 import spanishLearningSet4B2 from './vocabulary-pool/es-year-one-z-2.json' with { type: 'json' }
 import russianLearningSet4B1 from './vocabulary-pool/ru-year-one-z-1.json' with { type: 'json' }
 import russianLearningSet4B2 from './vocabulary-pool/ru-year-one-z-2.json' with { type: 'json' }
+import englishLearningSet4C1 from './vocabulary-pool/en-year-one-zz-1.json' with { type: 'json' }
+import englishLearningSet4C2 from './vocabulary-pool/en-year-one-zz-2.json' with { type: 'json' }
+import russianLearningSet4C1 from './vocabulary-pool/ru-year-one-zz-1.json' with { type: 'json' }
+import russianLearningSet4C2 from './vocabulary-pool/ru-year-one-zz-2.json' with { type: 'json' }
+import spanishLearningSet4C1 from './vocabulary-pool/es-year-one-zz-1.json' with { type: 'json' }
+import spanishLearningSet4C2 from './vocabulary-pool/es-year-one-zz-2.json' with { type: 'json' }
+import spanishLearningSet4C3 from './vocabulary-pool/es-year-one-zz-3.json' with { type: 'json' }
+import spanishLearningSet4C4 from './vocabulary-pool/es-year-one-zz-4.json' with { type: 'json' }
 
 export function publishCourse(data: unknown): Course {
   const course = courseSchema.parse(data)
@@ -162,6 +170,8 @@ const poolSenses = [
   ...englishLearningSet4A1, ...englishLearningSet4A2, ...russianLearningSet4A1, ...russianLearningSet4A2,
   ...spanishLearningSet4A1, ...spanishLearningSet4A2,
   ...englishLearningSet4B1, ...englishLearningSet4B2, ...russianLearningSet4B1, ...russianLearningSet4B2, ...spanishLearningSet4B1, ...spanishLearningSet4B2,
+  ...englishLearningSet4C1, ...englishLearningSet4C2, ...russianLearningSet4C1, ...russianLearningSet4C2,
+  ...spanishLearningSet4C1, ...spanishLearningSet4C2, ...spanishLearningSet4C3, ...spanishLearningSet4C4,
 ]
 export function registerFullCatalogVocabulary(courses: Record<Language, Course>) {
   registerVocabularySenses(courses, [...vocabularyPilot, ...vocabularyPhase5, ...vocabularyPhase5Second, ...vocabularyBeginnerCommunication,
