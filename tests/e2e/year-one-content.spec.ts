@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { beginPlacementTrack, finishMiniPlacement } from '../../src/domain/adaptive-placement'
+import yearOneTts from '../../src/content/year-one-tts-recordings.json' with { type: 'json' }
 import { vocabularyPool } from '../../src/content/vocabulary'
 import { finishPlacement } from '../../src/domain/progress'
 import { initialState, type LearningState } from '../../src/domain/state'
@@ -52,6 +53,7 @@ test('Cyrillic model uses upright text and keeps Turkish reading assistance in i
 for (const [pack, isNew] of [
   ['Paket 3', (id: string) => /\.pool-year-one-[123]\./u.test(id)],
   ['Paket 4A', (id: string) => /\.pool-year-one-next-[12]\./u.test(id)],
+  ['Paket 4B', (id: string) => /\.pool-year-one-z-\d+\./u.test(id)],
 ] as const) {
   test(`Spanish ${pack} pool card reaches own production without a missing recording control`, async ({ page }) => {
     const course = catalog.es
@@ -86,6 +88,9 @@ for (const [pack, isNew] of [
     await page.locator(`fieldset[id="${use.id}"]`).getByRole('textbox').fill(use.sample)
     await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
     await expect(page.getByRole('heading', { name: 'Kelime çalışmasının sonucu' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'İnceleme bekliyor' }).last()).toBeVisible()
+    await page.getByText('Kendi cümleni kontrol et', { exact: true }).click()
+    await expect(page.getByText(use.explanation, { exact: true })).toBeVisible()
     const saved = await storedLearning(page)
     expect(saved.attempts.at(-1)?.evidence.outcome).toBe('review_required')
     expect(saved.reviews.at(-1)).toMatchObject({ cardId: id, dueAt: '2026-12-04T08:00:00.000Z' })
@@ -106,4 +111,32 @@ test('Russian beginner listening plays its Silero recording', async ({ page }) =
     await element.play()
   })
   await expect(page.getByText(/Tamamlanan dinleme: 1/)).toBeVisible()
+})
+
+test('Paket 4B offline production cache decodes every approved synthetic replacement', async ({ page, context }) => {
+  await page.goto('/')
+  await page.evaluate(async () => { await navigator.serviceWorker.ready })
+  await page.reload()
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
+  await context.setOffline(true)
+  const files = Object.values(yearOneTts).map(({ file }) => file)
+  const decoded = await page.evaluate(async (names) => {
+    const cacheName = (await caches.keys()).find((key) => key.startsWith('language-os-'))
+    if (!cacheName) throw new Error('Missing production offline cache')
+    const cache = await caches.open(cacheName)
+    const entries = await cache.keys()
+    const audio = new AudioContext()
+    try {
+      return await Promise.all(names.map(async (name) => {
+        const prefix = name.replace(/\.mp3$/u, '-')
+        const request = entries.find(({ url }) => new URL(url).pathname.split('/').at(-1)?.startsWith(prefix))
+        if (!request) throw new Error(`Uncached asset: ${name}`)
+        const response = await fetch(request)
+        const buffer = await audio.decodeAudioData(await response.arrayBuffer())
+        return { name, duration: buffer.duration }
+      }))
+    } finally { await audio.close() }
+  }, files)
+  expect(decoded).toHaveLength(24)
+  expect(decoded.every(({ duration }) => duration > 1)).toBe(true)
 })

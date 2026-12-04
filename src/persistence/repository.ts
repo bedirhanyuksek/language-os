@@ -3,6 +3,7 @@ import { validOpenReview } from '../domain/open-review'
 import Dexie, { type IndexableType, type Table } from 'dexie'
 import { z } from 'zod'
 import { catalog, legacyCatalog } from '../content/catalog'
+import { beforeYearOneRepairs } from '../content/curriculum/year-one-repair-practice'
 import { previousCurriculumExercises } from '../content/curriculum/practice-history'
 import { vocabularyIndex, vocabularyPool, vocabularyReviewExercise } from '../content/vocabulary'
 import { dayMs } from '../domain/review'
@@ -359,10 +360,12 @@ export function parseBackup(raw: string): LearningState {
       return matchesRules('current') || matchesRules('legacy')
     }
     const previous = previousCurriculumExercises.get(attempt.exerciseId)
+    const beforeRepair = beforeYearOneRepairs.get(attempt.exerciseId)
     const earlierAlternatives = beforeNaturalAlternatives(definition)
     if (unknown !== (attempt.response === 'unknown') ||
       !definition || definition.id !== attempt.exerciseId || !validOpenReview(course, attempt, definition) ||
-      !(matchesEvidence(definition) || (previous && matchesEvidence(previous)) || (earlierAlternatives && matchesEvidence(earlierAlternatives)))) {
+      !(matchesEvidence(definition) || (previous && matchesEvidence(previous)) || (beforeRepair && matchesEvidence(beforeRepair)) ||
+        (earlierAlternatives && matchesEvidence(earlierAlternatives)))) {
       throw new Error('Alıştırma kaydı içerik veya değerlendirme kurallarıyla eşleşmiyor.')
     }
   }

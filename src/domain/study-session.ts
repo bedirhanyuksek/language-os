@@ -1,3 +1,4 @@
+import { beforeYearOneRepairs } from '../content/curriculum/year-one-repair-practice'
 import { beforeNaturalAlternatives } from '../content/curriculum/natural-alternatives'
 import { strategyItems } from '../content/curriculum/strategy-wave'
 import { qualityWaveIds } from '../content/curriculum/context-activities'
@@ -67,8 +68,9 @@ export function studyContentRevision(content: unknown) {
 export function resolveExerciseStudy(lesson: Lesson, tasks: ExerciseTask[], context: unknown[], savedRevision?: string) {
   const contentRevision = studyContentRevision([tasks, ...context])
   if (!savedRevision || savedRevision === contentRevision ||
-    !tasks.some(({ exercise }) => previousCurriculumExercises.has(exercise.id))) return { contentRevision }
+    !tasks.some(({ exercise }) => (previousCurriculumExercises.has(exercise.id) || beforeYearOneRepairs.has(exercise.id)))) return { contentRevision }
 
+  const beforeRepairs = tasks.map((task) => ({ ...task, exercise: beforeYearOneRepairs.get(task.exercise.id) ?? task.exercise }))
   const original = tasks.map((task) => ({ ...task, exercise: previousCurriculumExercises.get(task.exercise.id) ?? task.exercise }))
   const recent = tasks.map((task) => ({ ...task, exercise: previousExperienceDraftExercises.get(task.exercise.id) ?? task.exercise }))
   const beforeAlternativeExpansion = tasks.map((task) => ({
@@ -79,7 +81,7 @@ export function resolveExerciseStudy(lesson: Lesson, tasks: ExerciseTask[], cont
   const beforeWave = beforeQualityWave.map((task, index) => contextWaveExerciseIds.has(task.exercise.id) ? original[index] : task)
   const singleUpdates = tasks.flatMap((task, index) => original[index].exercise !== task.exercise
     ? [tasks.map((current, slot) => slot === index ? original[slot] : current)] : [])
-  const previous = [original, recent, beforeAlternativeExpansion, beforeStrategyWave, beforeQualityWave, beforeWave, ...singleUpdates]
+  const previous = [beforeRepairs, original, recent, beforeAlternativeExpansion, beforeStrategyWave, beforeQualityWave, beforeWave, ...singleUpdates]
     .find((version) => studyContentRevision([version, ...context]) === savedRevision)
   if (!previous) return { contentRevision }
 

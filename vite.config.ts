@@ -16,7 +16,15 @@ let localTtsDirectory: string | undefined
 const simulationTests = 'tests/**/*.simulation.test.ts'
 
 export default defineConfig({
-  build: { assetsInlineLimit: (file) => isPilotAudioFile(basename(file)) ? false : undefined },
+  build: {
+    assetsInlineLimit: (file) => isPilotAudioFile(basename(file)) ? false : undefined,
+    rolldownOptions: { output: { codeSplitting: { groups: [
+      { name: (id) => {
+        const language = /\/content\/(?:vocabulary-pool\/|packs\/)?(en|ru|es)[.-].*\.json$/u.exec(id)?.[1]
+        return language ? `curriculum-${language}` : null
+      }, test: /\/content\/(?:vocabulary-pool\/|packs\/)?(?:en|ru|es)[.-].*\.json$/u, maxSize: 480_000 },
+    ] } } },
+  },
   plugins: [react(), {
     name: 'local-tts-bundle',
     configResolved(config) {

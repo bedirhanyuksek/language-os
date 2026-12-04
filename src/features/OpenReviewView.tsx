@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Course } from '../content/schema'
+import { vocabularyIndex } from '../content/vocabulary'
 import type { ExerciseAttempt } from '../domain/model'
 import { buildOpenReviewRequest, connectedOpenReview, followupSnapshot, nextOpenFollowup, openReviewFor, openReviewInput,
   openReviewRubric, openReviewStatus, phaseTitles, validateOpenReview, type OpenFollowupTask } from '../domain/open-review'
@@ -32,15 +33,29 @@ export function OpenReviewView({ course, attempt, save, onSettings, at, onFollow
   }
   const lesson = course.unit.lessons.find(({ id }) => id === attempt.lessonId)
   const lessonCriteria = (attempt.context === 'lesson' || attempt.context === 'revision') && lesson?.pedagogy?.rubric
+  const word = attempt.context === 'vocabulary' ? vocabularyIndex(course).get(attempt.conceptId) : undefined
+  const wordExercise = word?.learning?.use
+  const wordReview = wordExercise?.kind === 'open' && wordExercise.id === attempt.exerciseId && wordExercise.prompt === review.prompt ? word : undefined
   return <section className="surface section">
     <h2>{openReviewStatus(course, attempt, at)}</h2>
     <p>{review.prompt}</p>
     {!attempt.openReview && <p>Bu eski kayıtta soru sürümü saklanmamış. Aşağıdaki örnek güncel görevden.</p>}
     <p lang={course.language}><strong>Yanıtın</strong> {String(attempt.answer)}</p>
     <p>Etkinlik tamamlandı. Açık yanıt incelemesi günlük çalışmayı durdurmaz ve beceri puanı üretmez.</p>
-    <details><summary>Örnek çözüm ve ölçütler</summary>
+    <details><summary>{wordReview ? 'Kendi cümleni kontrol et' : 'Örnek çözüm ve ölçütler'}</summary>
+      {wordReview && <>
+        <p><strong lang={course.language}>{wordReview.card.term}</strong> · {wordReview.card.meaning}</p>
+        <p>{wordReview.card.grammar}</p>
+        <p>Örneği kendi yanıtınla karşılaştır. Önce mesajın istenen durumu anlatıyor mu, sonra ifade bu anlamı taşıyor mu diye bak.</p>
+      </>}
       <p lang={course.language}>{review.sample}</p>
-      <ul>{(lessonCriteria || openReviewRubric).map(({ criterion, example }) => <li key={criterion}>{criterion} · {example}</li>)}</ul>
+      {wordReview && wordExercise?.kind === 'open' ? <>
+        <ul>
+          <li>{wordExercise.explanation}</li>
+          <li>İsim, edat ve fiil biçimini cümlendeki göreve göre kontrol et. Kendi örneğinde farklı bir biçim gerekebilir.</li>
+        </ul>
+        <p>Örneği kapatıp farklı bir yerde veya farklı biriyle aynı mesajı yeniden kur.</p>
+      </> : <ul>{(lessonCriteria || openReviewRubric).map(({ criterion, example }) => <li key={criterion}>{criterion} · {example}</li>)}</ul>}
     </details>
     {tutor(review, attempt.id)}
     {review.followups?.map((child) => {

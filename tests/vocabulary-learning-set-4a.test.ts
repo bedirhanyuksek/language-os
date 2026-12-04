@@ -12,11 +12,18 @@ const languages = ['en', 'ru', 'es'] as const
 const at = '2026-12-04T08:00:00.000Z'
 const due = '2026-12-05T08:00:00.000Z'
 const zone = 'Europe/Istanbul'
-const packageId = '.pool-year-one-next-'
-const baseline = { en: 814, ru: 806, es: 522 }
-const slices = languages.flatMap((language) => [1, 2].map((slice) => ({ language, slice })))
+const previousPackage = '.pool-year-one-next-'
+const currentPackage = '.pool-year-one-z-'
+const slices = languages.flatMap((language) => [
+  ...[1, 2].map((slice) => ({ language, slice, packageId: previousPackage, count: 125 })),
+  ...[1, 2].map((slice) => ({ language, slice, packageId: currentPackage, count: slice === 1 ? 150 : 100 })),
+])
+const countsBefore = {
+  [previousPackage]: { en: 814, ru: 806, es: 522 },
+  [currentPackage]: { en: 1064, ru: 1056, es: 772 },
+}
 
-test.each(slices)('$language/$slice uses unique vocabulary and assessable contexts', ({ language, slice }) => {
+test.each(slices)('$packageId$language/$slice uses unique vocabulary and assessable contexts', ({ language, slice, packageId, count }) => {
   const course = catalog[language]
   const selected = `${packageId}${slice}.`
   const normalize = (word: string) => {
@@ -25,14 +32,14 @@ test.each(slices)('$language/$slice uses unique vocabulary and assessable contex
     if (language === 'ru') return key.normalize('NFD').replace(/\u0301/gu, '').normalize('NFC').replace(/ё/gu, 'е')
     return key
   }
-  const previous = [...vocabularyIndex(course).values()].filter(({ senseId }) => !senseId.includes(packageId))
-  expect(new Set(previous.map(({ card, sense }) => vocabularyHeadword(sense?.lemma ?? card.term, language))).size).toBe(baseline[language])
+  const previous = [...vocabularyIndex(course).values()].filter(({ senseId }) => !senseId.includes(currentPackage) && (packageId === currentPackage || !senseId.includes(previousPackage)))
+  expect(new Set(previous.map(({ card, sense }) => vocabularyHeadword(sense?.lemma ?? card.term, language))).size).toBe(countsBefore[packageId === currentPackage ? currentPackage : previousPackage][language])
   const outside = [...vocabularyIndex(course).values()].filter(({ senseId }) => !senseId.includes(selected))
   const known = new Set(outside.flatMap(({ card, sense }) =>
     [card.term, sense?.lemma ?? card.term, ...Object.values(sense?.forms ?? {})].map(normalize)))
   const prompt = new Set<string>()
   const entries = [...vocabularyPool(course).values()].filter(({ senseId }) => senseId.includes(selected))
-  expect(entries).toHaveLength(125)
+  expect(entries).toHaveLength(count)
   expect(new Set(entries.map(({ sense }) => sense.expansion?.communication.domain)).size).toBe(6)
   for (const { sense, learning, delayedRecall } of entries) {
     expect(known.has(normalize(sense.lemma)), sense.id).toBe(false)
@@ -56,7 +63,7 @@ test.each(slices)('$language/$slice uses unique vocabulary and assessable contex
   }
 })
 
-test.each(slices)('$language/$slice opens from the daily plan, closes once and keeps the 24h review', ({ language, slice }) => {
+test.each(slices)('$packageId$language/$slice opens from the daily plan, closes once and keeps the 24h review', ({ language, slice, packageId }) => {
   const course = catalog[language]
   const selected = `${packageId}${slice}.`
   const level = language === 'en' ? 'B1' : 'A2'

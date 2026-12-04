@@ -6,6 +6,7 @@ import { catalog } from '../src/content/catalog'
 import { englishB2GeneralIds } from '../src/content/curriculum/b2-general-en'
 import { qualityWaveIds } from '../src/content/curriculum/context-activities'
 import { strategyItems, strategyWave } from '../src/content/curriculum/strategy-wave'
+import { beforeYearOneRepairs } from '../src/content/curriculum/year-one-repair-practice'
 import { previousCurriculumExercises } from '../src/content/curriculum/practice-history'
 import { contextActivityOf } from '../src/content/exercise-schema'
 import { pedagogyExercises, type Exercise } from '../src/content/schema'
@@ -72,14 +73,23 @@ const examples: Record<string, [string, string]> = {
 
 describe('teaching quality audit', () => {
   it('checks the loaded catalog and reports measured changes with item IDs', () => {
-    const actual = audits()
-    const previous = new Map<string, Exercise>([...strategyItems.keys()].map((id) => [id, previousCurriculumExercises.get(id)!]))
+    const afterYearOneRepairs = audits()
+    const actual = teachingQuality(courses, { recordingExists, overrides: beforeYearOneRepairs })
+    const previous = new Map<string, Exercise>(beforeYearOneRepairs)
+    for (const id of strategyItems.keys()) previous.set(id, previousCurriculumExercises.get(id)!)
     expect([...previous].filter(([, exercise]) => !exercise).map(([id]) => id)).toEqual([])
     const baseline = teachingQuality(courses, { recordingExists, overrides: previous })
     expect(actual.lessons.length).toBe(258)
     expect(actual.lessons.filter(({ id, families, singleSlotCount }) =>
       englishB2GeneralIds.has(id) && Object.keys(families).length === 3 && singleSlotCount === 0)).toHaveLength(5)
     expect(actual.issues.filter(({ severity }) => severity === 'error')).toEqual([])
+    expect(afterYearOneRepairs.issues.filter(({ severity }) => severity === 'error')).toEqual([])
+    for (const language of ['en', 'ru', 'es']) {
+      expect([...beforeYearOneRepairs.keys()].filter((id) => id.startsWith(language + '.'))).toHaveLength(15)
+    }
+    const countSingle = (report: typeof actual) => report.lessons.reduce((total, lesson) => total + lesson.singleSlotCount, 0)
+    expect(countSingle(afterYearOneRepairs)).toBe(countSingle(actual) - 43)
+    console.info('Paket 4B tek sözcüklü kontrol', { before: countSingle(actual), after: countSingle(afterYearOneRepairs) })
     expect(() => validateCurriculumAudioPacks('public')).not.toThrow()
     expect(baseline.lessons.filter(({ families }) => Object.keys(families).length)).toHaveLength(29)
     expect(actual.lessons.filter(({ families }) => Object.keys(families).length)).toHaveLength(69)

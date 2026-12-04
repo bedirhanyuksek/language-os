@@ -1,3 +1,4 @@
+import { addYearOneRepairPractice } from './curriculum/year-one-repair-practice'
 import { addContextActivities } from './curriculum/context-activities'
 import en from './en.json' with { type: 'json' }
 import ru from './ru.json' with { type: 'json' }
@@ -74,6 +75,12 @@ import russianLearningSet4A1 from './vocabulary-pool/ru-year-one-next-1.json' wi
 import russianLearningSet4A2 from './vocabulary-pool/ru-year-one-next-2.json' with { type: 'json' }
 import spanishLearningSet4A1 from './vocabulary-pool/es-year-one-next-1.json' with { type: 'json' }
 import spanishLearningSet4A2 from './vocabulary-pool/es-year-one-next-2.json' with { type: 'json' }
+import englishLearningSet4B1 from './vocabulary-pool/en-year-one-z-1.json' with { type: 'json' }
+import englishLearningSet4B2 from './vocabulary-pool/en-year-one-z-2.json' with { type: 'json' }
+import spanishLearningSet4B1 from './vocabulary-pool/es-year-one-z-1.json' with { type: 'json' }
+import spanishLearningSet4B2 from './vocabulary-pool/es-year-one-z-2.json' with { type: 'json' }
+import russianLearningSet4B1 from './vocabulary-pool/ru-year-one-z-1.json' with { type: 'json' }
+import russianLearningSet4B2 from './vocabulary-pool/ru-year-one-z-2.json' with { type: 'json' }
 
 export function publishCourse(data: unknown): Course {
   const course = courseSchema.parse(data)
@@ -136,13 +143,13 @@ function extend(language: 'en' | 'ru', extension: typeof enExperience | typeof r
     ...continuity[language], ...authored]
   const ordered = [...existing, ...additionsFor(language, existing.map(({ id }) => id), packs),
     ...(language === 'en' ? englishB2General : [])]
-  return publishCourse({ ...course, unit: { ...course.unit, lessons: ordered.map((lesson) => addContextActivities(lessonSchema.parse(lesson))) } })
+  return publishCourse({ ...course, unit: { ...course.unit, lessons: ordered.map((lesson) => addYearOneRepairPractice(addContextActivities(lessonSchema.parse(lesson)))) } })
 }
 
 export function createCatalog(packs: typeof packedLessons): Record<Language, Course> {
   return { en: extend('en', enExperience, packs), ru: extend('ru', ruExperience, packs),
     es: publishCourse({ ...spanishCourse, unit: { ...spanishCourse.unit, title: 'İspanyolca öğrenme rotası',
-      lessons: [...spanishCourse.unit.lessons, ...additionsFor('es', spanishCourse.unit.lessons.map(({ id }) => id), packs)].map(addContextActivities) } }) }
+      lessons: [...spanishCourse.unit.lessons, ...additionsFor('es', spanishCourse.unit.lessons.map(({ id }) => id), packs)].map((lesson) => addYearOneRepairPractice(addContextActivities(lesson))) } }) }
 }
 
 const poolSenses = [
@@ -154,6 +161,7 @@ const poolSenses = [
   ...englishYearOne1, ...englishYearOne2, ...englishYearOne3, ...russianYearOne1, ...russianYearOne2, ...russianYearOne3, ...spanishYearOne1, ...spanishYearOne2, ...spanishYearOne3,
   ...englishLearningSet4A1, ...englishLearningSet4A2, ...russianLearningSet4A1, ...russianLearningSet4A2,
   ...spanishLearningSet4A1, ...spanishLearningSet4A2,
+  ...englishLearningSet4B1, ...englishLearningSet4B2, ...russianLearningSet4B1, ...russianLearningSet4B2, ...spanishLearningSet4B1, ...spanishLearningSet4B2,
 ]
 export function registerFullCatalogVocabulary(courses: Record<Language, Course>) {
   registerVocabularySenses(courses, [...vocabularyPilot, ...vocabularyPhase5, ...vocabularyPhase5Second, ...vocabularyBeginnerCommunication,
