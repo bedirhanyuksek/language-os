@@ -1,4 +1,5 @@
 import type { Lesson } from '../content/schema'
+import { conceptAttempts, latestWordReview, lessonAttempts } from './learning-history'
 import { assess } from './assessment'
 import type { LearningState } from './state'
 
@@ -6,10 +7,10 @@ import type { LearningState } from './state'
 export function wordPreparation(state: LearningState, lesson: Lesson) {
   return lesson.vocabulary.map((card) => {
     const learning = lesson.pedagogy?.vocabulary.find(({ cardId }) => cardId === card.id)
-    const attempts = state.attempts.filter(({ conceptId, context }) => conceptId === card.id && context === 'vocabulary')
+    const attempts = conceptAttempts(state, card.id).filter(({ context }) => context === 'vocabulary')
     const recall = attempts.find(({ exerciseId }) => exerciseId === learning?.recall.id)
     const use = attempts.find(({ exerciseId }) => exerciseId === learning?.use.id)
-    const lastReview = state.reviewHistory.filter(({ cardId }) => cardId === card.id).at(-1)
+    const lastReview = latestWordReview(state, card.id)
     const known = lastReview?.mode === 'typed' && lastReview.result === 'remembered' && learning &&
       typeof lastReview.answer === 'string' && assess(learning.recall, lastReview.answer, state.profile.language).outcome === 'correct'
     return { card, introduced: attempts.length > 0, practiced: Boolean(use),
@@ -21,12 +22,12 @@ export function wordPreparation(state: LearningState, lesson: Lesson) {
 export function wordsPrepared(state: LearningState, lesson: Lesson) {
   const vocabulary = lesson.pedagogy?.vocabulary
   if (!vocabulary) return true
-  const used = new Set(state.attempts.filter(({ lessonId, context }) => lessonId === lesson.id && context === 'vocabulary')
+  const used = new Set(lessonAttempts(state, lesson.id).filter(({ context }) => context === 'vocabulary')
     .map(({ exerciseId }) => exerciseId))
   const supplemental = new Set(lesson.vocabulary.filter((card) => card.supplemental).map(({ id }) => id))
   return vocabulary.every((entry) => {
     if (supplemental.has(entry.cardId) || used.has(entry.use.id) || used.has(entry.recall.id)) return true
-    const review = [...state.reviewHistory].reverse().find(({ cardId }) => cardId === entry.cardId)
+    const review = latestWordReview(state, entry.cardId)
     return review?.mode === 'typed' && review.result === 'remembered' && typeof review.answer === 'string' &&
       assess(entry.recall, review.answer, state.profile.language).outcome === 'correct'
   })

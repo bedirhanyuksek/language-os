@@ -15,9 +15,9 @@ import { StudyContext } from '../src/features/study-session-context'
 
 const at = '2026-12-03T10:00:00.000Z'
 test.each([
-  ['en', 'en.return-process'], ['en', 'en.weekend-compromise'],
-  ['ru', 'ru.cyrillic'], ['ru', 'ru.weekend'],
-  ['es', 'es.saludos'], ['es', 'es.direcciones'],
+  ['en', 'en.return-process'], ['en', 'en.weekend-compromise'], ['en', 'en.schedule-uncertainty'],
+  ['ru', 'ru.cyrillic'], ['ru', 'ru.weekend'], ['ru', 'ru.home'],
+  ['es', 'es.saludos'], ['es', 'es.direcciones'], ['es', 'es.cafe'],
 ] as const)('%s %s has a supported entry and clear transitions into its existing exercises', (language, lessonId) => {
   const course = catalog[language]
   const lesson = course.unit.lessons.find(({ id }) => id === lessonId)!
@@ -42,6 +42,15 @@ test.each([
     expect(teaching).toContain('<details class="russian-reading-help">')
     expect(practice).not.toContain('Vurgu ve yaklaşık okunuşu göster')
   }
+  const example: Record<string, string> = {
+    'en.schedule-uncertainty': 'The booking may fall through',
+    'ru.home': 'Кни́га на по́лке',
+    'es.cafe': 'Quisiera una botella de agua',
+  }
+  if (example[lessonId]) {
+    expect(render({ ...draft, supports: { instruction: true } })).toContain(example[lessonId])
+    expect(practice).not.toContain(example[lessonId])
+  }
   const transfer = phaseTasks(state, lesson, 'transfer', at)
   const delayed = lesson.pedagogy!.checks.flatMap(({ delayed }) => delayed)
   expect(transfer.length).toBeGreaterThan(0)
@@ -49,7 +58,8 @@ test.each([
   expect(delayed.some(({ prompt }) => transfer.some(({ exercise }) => exercise.prompt === prompt))).toBe(false)
 })
 
-test.each([['en', 'en.return-process'], ['ru', 'ru.cyrillic'], ['es', 'es.saludos']] as const)('%s %s moves through wrong answer, practice, transfer and delayed evidence', async (language, lessonId) => {
+test.each([['en', 'en.return-process'], ['ru', 'ru.cyrillic'], ['es', 'es.saludos'],
+  ['en', 'en.schedule-uncertainty'], ['ru', 'ru.home'], ['es', 'es.cafe']] as const)('%s %s moves through wrong answer, practice, transfer and delayed evidence', async (language, lessonId) => {
   const { finishLesson, finishPedagogy, finishPlacement } = await import('../src/domain/progress')
   const { completePrerequisites, sampleAnswers, teachWords } = await import('./teaching-fixture')
   const course = catalog[language]

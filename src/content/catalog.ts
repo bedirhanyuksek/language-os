@@ -68,6 +68,12 @@ import russianYearOne3 from './vocabulary-pool/ru-year-one-3.json' with { type: 
 import spanishYearOne1 from './vocabulary-pool/es-year-one-1.json' with { type: 'json' }
 import spanishYearOne2 from './vocabulary-pool/es-year-one-2.json' with { type: 'json' }
 import spanishYearOne3 from './vocabulary-pool/es-year-one-3.json' with { type: 'json' }
+import englishLearningSet4A1 from './vocabulary-pool/en-year-one-next-1.json' with { type: 'json' }
+import englishLearningSet4A2 from './vocabulary-pool/en-year-one-next-2.json' with { type: 'json' }
+import russianLearningSet4A1 from './vocabulary-pool/ru-year-one-next-1.json' with { type: 'json' }
+import russianLearningSet4A2 from './vocabulary-pool/ru-year-one-next-2.json' with { type: 'json' }
+import spanishLearningSet4A1 from './vocabulary-pool/es-year-one-next-1.json' with { type: 'json' }
+import spanishLearningSet4A2 from './vocabulary-pool/es-year-one-next-2.json' with { type: 'json' }
 
 export function publishCourse(data: unknown): Course {
   const course = courseSchema.parse(data)
@@ -146,6 +152,8 @@ const poolSenses = [
   ...englishWave2A1, ...englishWave2A2, ...englishWave2B1, ...englishWave2B2,
   ...russianWave2A1, ...russianWave2A2, ...russianWave2B1, ...russianWave2B2,
   ...englishYearOne1, ...englishYearOne2, ...englishYearOne3, ...russianYearOne1, ...russianYearOne2, ...russianYearOne3, ...spanishYearOne1, ...spanishYearOne2, ...spanishYearOne3,
+  ...englishLearningSet4A1, ...englishLearningSet4A2, ...russianLearningSet4A1, ...russianLearningSet4A2,
+  ...spanishLearningSet4A1, ...spanishLearningSet4A2,
 ]
 export function registerFullCatalogVocabulary(courses: Record<Language, Course>) {
   registerVocabularySenses(courses, [...vocabularyPilot, ...vocabularyPhase5, ...vocabularyPhase5Second, ...vocabularyBeginnerCommunication,

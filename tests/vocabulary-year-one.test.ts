@@ -9,7 +9,7 @@ import { exportBackup, parseBackup } from '../src/persistence/repository'
 import { sampleAnswers } from './teaching-fixture'
 
 const languages = ['en', 'ru', 'es'] as const
-const yearOne = (id: string) => id.includes('.pool-year-one-')
+const yearOne = (id: string) => /\.pool-year-one-[123]\./u.test(id)
 const at = '2026-12-03T08:00:00.000Z'
 const due = '2026-12-04T08:00:00.000Z'
 const zone = 'Europe/Istanbul'

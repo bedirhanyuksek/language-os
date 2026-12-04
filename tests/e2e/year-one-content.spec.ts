@@ -49,43 +49,48 @@ test('Cyrillic model uses upright text and keeps Turkish reading assistance in i
   await expect(help).toHaveCount(0)
 })
 
-test('Spanish new pool card reaches own production and has no missing recording control', async ({ page }) => {
-  const course = catalog.es
-  const state = finishPlacement(initialState({ ...profile, language: 'es' }), course, null, at)
-  const older = [...vocabularyPool(course).values()].filter(({ sense }) => !sense.id.includes('.pool-year-one-') && sense.band === 'A1')
-  await restore(page, { ...state, reviews: older.map(({ card }) => ({
-    cardId: card.id, step: 0, introducedAt: '2026-12-02T08:00:00.000Z', dueAt: '2026-12-05T08:00:00.000Z',
-  })) })
-  await page.getByRole('button', { name: 'Çalışma Merkezi', exact: true }).click()
-  await page.getByRole('button', { name: 'Kelime', exact: true }).click()
-  await page.getByRole('button', { name: /^Yeni kelimeler/ }).click()
-  await page.getByRole('radio', { name: '5 dk', exact: true }).check()
-  await page.getByRole('button', { name: 'Başla', exact: true }).click()
-  const question = page.getByRole('group', { name: /Anlamı bağlamdan çıkar/ })
-  await expect(question).toBeVisible()
-  const draft = (await storedLearning(page)).studyDrafts?.find(({ task }) => task.kind === 'vocabulary')
-  if (draft?.task.kind !== 'vocabulary') throw new Error('Expected a vocabulary draft')
-  const [id] = draft.task.cardIds
-  expect(id).toContain('es.pool-year-one-')
-  const entry = vocabularyPool(course).get(id)!
-  const { recognize, recall, use } = entry.learning
-  if (recognize.kind !== 'single' || recall.kind !== 'fill' || use.kind !== 'open') throw new Error('Expected all four learning operations')
-  await question.getByRole('radio', { name: recognize.accepted, exact: true }).check()
-  await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
-  await page.getByText('Kullanım örneğini gör').click()
-  await expect(page.getByText(entry.card.example, { exact: true })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Örneği dinle' })).toHaveCount(0)
-  await expect(page.locator('audio')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Devam et', exact: true }).click()
-  await page.locator(`fieldset[id="${recall.id}"]`).getByRole('textbox').fill(entry.card.term)
-  await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
-  await page.locator(`fieldset[id="${use.id}"]`).getByRole('textbox').fill(use.sample)
-  await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
-  await expect(page.getByRole('heading', { name: 'Kelime çalışmasının sonucu' })).toBeVisible()
-  const saved = await storedLearning(page)
-  expect(saved.attempts.at(-1)?.evidence.outcome).toBe('review_required')
-  expect(saved.reviews.at(-1)).toMatchObject({ cardId: id, dueAt: '2026-12-04T08:00:00.000Z' })
-})
+for (const [pack, isNew] of [
+  ['Paket 3', (id: string) => /\.pool-year-one-[123]\./u.test(id)],
+  ['Paket 4A', (id: string) => /\.pool-year-one-next-[12]\./u.test(id)],
+] as const) {
+  test(`Spanish ${pack} pool card reaches own production without a missing recording control`, async ({ page }) => {
+    const course = catalog.es
+    const state = finishPlacement(initialState({ ...profile, language: 'es' }), course, null, at)
+    const older = [...vocabularyPool(course).values()].filter(({ sense }) => !isNew(sense.id) && sense.band === 'A1')
+    await restore(page, { ...state, reviews: older.map(({ card }) => ({
+      cardId: card.id, step: 0, introducedAt: '2026-12-02T08:00:00.000Z', dueAt: '2026-12-05T08:00:00.000Z',
+    })) })
+    await page.getByRole('button', { name: 'Çalışma Merkezi', exact: true }).click()
+    await page.getByRole('button', { name: 'Kelime', exact: true }).click()
+    await page.getByRole('button', { name: /^Yeni kelimeler/ }).click()
+    await page.getByRole('radio', { name: '5 dk', exact: true }).check()
+    await page.getByRole('button', { name: 'Başla', exact: true }).click()
+    const question = page.getByRole('group', { name: /Anlamı bağlamdan çıkar/ })
+    await expect(question).toBeVisible()
+    const draft = (await storedLearning(page)).studyDrafts?.find(({ task }) => task.kind === 'vocabulary')
+    if (draft?.task.kind !== 'vocabulary') throw new Error('Expected a vocabulary draft')
+    const [id] = draft.task.cardIds
+    expect(isNew(id)).toBe(true)
+    const entry = vocabularyPool(course).get(id)!
+    const { recognize, recall, use } = entry.learning
+    if (recognize.kind !== 'single' || recall.kind !== 'fill' || use.kind !== 'open') throw new Error('Expected all four learning operations')
+    await question.getByRole('radio', { name: recognize.accepted, exact: true }).check()
+    await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
+    await page.getByText('Kullanım örneğini gör').click()
+    await expect(page.getByText(entry.card.example, { exact: true })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Örneği dinle' })).toHaveCount(0)
+    await expect(page.locator('audio')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Devam et', exact: true }).click()
+    await page.locator(`fieldset[id="${recall.id}"]`).getByRole('textbox').fill(entry.card.term)
+    await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
+    await page.locator(`fieldset[id="${use.id}"]`).getByRole('textbox').fill(use.sample)
+    await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
+    await expect(page.getByRole('heading', { name: 'Kelime çalışmasının sonucu' })).toBeVisible()
+    const saved = await storedLearning(page)
+    expect(saved.attempts.at(-1)?.evidence.outcome).toBe('review_required')
+    expect(saved.reviews.at(-1)).toMatchObject({ cardId: id, dueAt: '2026-12-04T08:00:00.000Z' })
+  })
+}
 
 test('Russian beginner listening plays its Silero recording', async ({ page }) => {
   const state = finishMiniPlacement(beginPlacementTrack(initialState({ ...profile, language: 'ru', selfEstimateUnknown: true }), at), at)

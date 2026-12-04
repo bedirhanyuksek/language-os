@@ -218,6 +218,7 @@ export function LessonStudy({ lesson, state, tasks, busy, onSubmit }: {
       {repairs.map((check) => <section key={check.conceptId}>
         <h3>{check.misconception}</h3>
         <p lang={language}><s>{check.incorrectExample}</s> → {check.correctExample}</p><p>{check.correction}</p>
+        {grammar?.useInGuidedRepair && <p>{grammar.notes[lesson.concepts.findIndex(({ id }) => id === check.conceptId)]?.mistake}</p>}
       </section>)}
       {writing && <><p>Önceki kontrollü pratik tamamlandı. Bu yeni metin inceleme bekleyecek.</p><details open={supports.vocabulary ?? false} onToggle={(event) => {
         if (event.currentTarget.open !== Boolean(supports.vocabulary)) session.change({ supports: { vocabulary: event.currentTarget.open } })

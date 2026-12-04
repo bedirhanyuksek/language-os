@@ -59,7 +59,7 @@ export function dailyProgram(state: LearningState, course: Course, now: string, 
     poolVocabularyPlan(state, course, now, timeZone, 'minutes' in routePlan ? routePlan.minutes : 0)
   const canOpenMedia = !goalClosed && routePlan.kind !== 'rest'
   const mediaBudget = Math.min(remaining, Math.floor(remainingActiveSeconds / 60))
-  const listeningBudget = Math.min(mediaBudget, state.profile.minutes - used)
+  const listeningBudget = progress.targetElapsedSeconds === undefined ? Math.min(mediaBudget, state.profile.minutes - used) : mediaBudget
   const localDay = new Intl.DateTimeFormat('sv-SE', { timeZone })
   const episodeAudio = canOpenMedia && listeningBudget >= listeningMinutes && !dayChoices?.deferred?.includes('listening') &&
     !state.listeningPractice?.some(({ at }) => at <= now &&
@@ -68,7 +68,8 @@ export function dailyProgram(state: LearningState, course: Course, now: string, 
   const listening: StudyPlan | undefined = source ? { kind: 'listening-practice', sourceId: source.id, lessonId: source.lessonId,
     minutes: listeningMinutes, reason: source.decision ? 'İki konuşmacıyı dinle, bir iletişim kararı ver ve konuşma adımına hazırlan.' : listeningStage(state, source, now) === 'delayed'
       ? 'Daha önceki çalışmayı farklı bir kayıtla kontrol et.' : 'Kısa bir kayıttan ana fikri ve kritik bilgiyi çıkar.' } : undefined
-  const prioritizeListening = listening && (episodeAudio && routePlan.kind === 'speaking' ||!('minutes' in routePlan) && routePlan.kind !== 'assessment_gap' ||
+  const listeningBeyondPlan = listening && listening.minutes > state.profile.minutes - used
+  const prioritizeListening = listening && !listeningBeyondPlan && (episodeAudio && routePlan.kind === 'speaking' ||!('minutes' in routePlan) && routePlan.kind !== 'assessment_gap' ||
     routePlan.kind === 'pedagogy' && routePlan.phase === 'listening' ||
     progress.activity.some(({ extraDay }) => !extraDay) && state.profile.minutes >= 15 && routePlan.kind !== 'review' &&
       !(routePlan.kind === 'pedagogy' && (routePlan.phase === 'foundation' || routePlan.phase === 'delayed')))
@@ -107,9 +108,11 @@ export function dailyProgram(state: LearningState, course: Course, now: string, 
   const freePractice = allowContinuation && !alreadyPracticedPool ? poolVocabularyPlan(state, course, now, timeZone, 0, undefined, continuationBudget) : undefined
   const lessonChoice = nextLesson && 'minutes' in nextLesson ? nextLesson : undefined
   const reviewChoice = dueReview?.kind === 'review' ? dueReview : undefined
-  const continuation = last?.kind === 'review' ? lessonChoice ?? reviewChoice : reviewChoice ?? lessonChoice
+  const measuredListening = noUnfinishedAction && listeningBeyondPlan ? listening : undefined
+  const continuation = measuredListening ?? (last?.kind === 'review' ? lessonChoice ?? reviewChoice : reviewChoice ?? lessonChoice)
   const reinforcement = reviewChoice ?? (skillRepair && 'minutes' in skillRepair ? skillRepair : undefined)
   const continuationChoices: { label: string; task: StudyPlan }[] = []
+  if (measuredListening) continuationChoices.push({ label: 'Kayıttan anlama çalışması', task: measuredListening })
   if (newLesson && 'minutes' in newLesson) continuationChoices.push({ label: 'Sonraki müfredat dersi', task: newLesson })
   if (reinforcement) continuationChoices.push({ label: 'Eksiklerimi pekiştir', task: reinforcement })
   if (freePractice) continuationChoices.push({ label: 'Serbest kelime pratiği', task: freePractice })
@@ -122,7 +125,7 @@ export function dailyProgram(state: LearningState, course: Course, now: string, 
   const sequence = [current]
   if (learning && 'minutes' in learning && current.kind === 'review' && current.minutes + learning.minutes <= remaining) sequence.push(learning)
   const alternatives: StudyPlan[] = []
-  if (listening && current !== listening) alternatives.push(listening)
+  if (listening && !listeningBeyondPlan && current !== listening) alternatives.push(listening)
   if (speaking && current !== speaking) alternatives.push(speaking)
   if (current === speaking && 'minutes' in routePlan && routePlan.minutes <= remaining && routePlan.kind !== 'speaking') alternatives.push(routePlan)
   if (current === listening && 'minutes' in routePlan && routePlan.minutes <= remaining &&

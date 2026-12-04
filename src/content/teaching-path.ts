@@ -9,6 +9,16 @@ export const teachingPaths: Readonly<Record<string, { focus: string; transfer: s
     transfer: 'Yeni koşullarda iki tarafın da kabul edebileceği bir öneri kur.',
     delayed: 'Yeni bir anlaşmazlıkta ihtiyaçları bir araya getiren bir yanıt ver.',
   },
+  'en.schedule-uncertainty': {
+    focus: 'Olası bir gecikmeyi bildir, önceden yapılacak hazırlığı ve gecikme olursa atılacak adımı ayır.',
+    transfer: 'Yeni bir ekip durumunda ihtimali ve hangi eylemin ne zaman yapılacağını kendin ifade et.',
+    delayed: 'Başka bir aksaklık ihtimalinde hazırlık ve koşula bağlı adım arasındaki farkı hatırla.',
+  },
+  'ru.home': {
+    focus: 'Önce eşyanın yerini seç, sonra “nerede?” sorusuna uygun edat ve isim sonunu kullan.',
+    transfer: 'Farklı eşya ve yerlerle nerede olduğunu yardımsız söyle.',
+    delayed: 'Yeni bir odada eşyanın yerini doğru edat ve isim sonuyla bildir.',
+  },
   'ru.cyrillic': {
     focus: 'Gördüğün harfi tanı, sesini hatırla ve bir sözcükte kullan.',
     transfer: 'Harflerin sesini yeni bir sözcükte eşleştir.',
@@ -23,6 +33,11 @@ export const teachingPaths: Readonly<Record<string, { focus: string; transfer: s
     focus: 'Karşındaki kişiye göre uygun selamı ve kendini tanıtma biçimini seç.',
     transfer: 'Yeni karşılaşmada bir örneğe bakmadan selamlaş ve kendini tanıt.',
     delayed: 'Farklı bir karşılaşmada uygun selamı ve tanışma biçimini hatırla.',
+  },
+  'es.cafe': {
+    focus: 'Ürünü, eklenen veya çıkarılan malzemeyi ve hesabı ayrı ayrı ifade et.',
+    transfer: 'Yeni bir siparişte içeceği doğru artikel ile iste ve malzeme tercihini ekle.',
+    delayed: 'Başka bir kafede ürün, tercih ve hesap isteme kalıplarını hatırla.',
   },
   'es.direcciones': {
     focus: 'Bir yerin konumunu ve oraya gitmek için izlenecek adımı ayır.',

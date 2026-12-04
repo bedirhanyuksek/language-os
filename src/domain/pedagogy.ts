@@ -1,3 +1,4 @@
+import { lessonAttempts } from './learning-history'
 import { activityReason, freshExercise } from './context-activities'
 import { reviewDueAt } from './review'
 import type { Course, Exercise, Lesson } from '../content/schema'
@@ -26,7 +27,7 @@ export function canAccelerate(state: LearningState, course: Course, lesson: Less
 export function receptionTask(state: LearningState, lesson: Lesson, phase: 'reading' | 'listening') {
   const p = lesson.pedagogy
   if (!p) return
-  const attempts = state.attempts.filter((item) => item.lessonId === lesson.id && item.context === phase)
+  const attempts = lessonAttempts(state, lesson.id).filter((item) => item.context === phase)
   if (phase === 'listening' && state.skippedListening.includes(lesson.id)) return
   const initial = phase === 'reading' ? p.reading : p.listening
   const listeningAudio = p.listening.audio
@@ -49,7 +50,7 @@ function delayedTasks(state: LearningState, lesson: Lesson, matchesDueTime: (due
   const pedagogy = lesson.pedagogy
   if (!pedagogy) return []
   return pedagogy.checks.flatMap(({ conceptId, delayed }) => {
-    const related = state.attempts.filter((item) => item.lessonId === lesson.id && item.conceptId === conceptId)
+    const related = lessonAttempts(state, lesson.id).filter((item) => item.conceptId === conceptId)
     const transfer = related.filter((attempt) => attempt.context === 'transfer' && independentCorrect(attempt)).at(-1)
     if (!transfer) return []
     const anchor = related.slice(related.indexOf(transfer) + 1).filter(({ context }) => context === 'delayed').at(-1) ?? transfer
@@ -76,7 +77,7 @@ export function phaseTasks(state: LearningState, lesson: Lesson, phase: Pedagogy
   }
   const task = (exercise: Exercise, conceptId: string, label: string) => ({ exercise, conceptId, label })
   const objective = lesson.objective.id
-  const previous = state.attempts.filter((item) => item.lessonId === lesson.id && item.context === phase)
+  const previous = lessonAttempts(state, lesson.id).filter((item) => item.context === phase)
   const pending = (exercise: Exercise, conceptId: string, label: string) =>
     previous.some(({ exerciseId }) => exerciseId === exercise.id) ? [] : [task(exercise, conceptId, label)]
   if (phase === 'reading' || phase === 'listening') {
@@ -132,7 +133,7 @@ export function phaseTasks(state: LearningState, lesson: Lesson, phase: Pedagogy
     const concept = lesson.concepts.find(({ id }) => id === check.conceptId)!
     const history = previous.filter(({ conceptId }) => conceptId === concept.id)
     const last = history.at(-1)
-    const related = state.attempts.filter((item) => item.lessonId === lesson.id && item.conceptId === concept.id)
+    const related = lessonAttempts(state, lesson.id).filter((item) => item.conceptId === concept.id)
     if (phase === 'foundation') {
       const foundation = check.foundation
       if (!foundation || last) return []
@@ -182,20 +183,21 @@ export function pedagogyPlan(state: LearningState, course: Course, lesson: Lesso
     const prior = course.unit.lessons.find((item) => item.concepts.some((concept) => concept.id === id))
     return phase('foundation', `Yanıtın önceki kazanımda bir eksik gösterdi. Önce “${prior?.title}” konusuna dön.`)
   }
-  const hasGuided = lesson.concepts.every(({ id }) => state.attempts.some(({ lessonId, conceptId, context, evidence }) =>
-    lessonId === lesson.id && conceptId === id && ['lesson', 'transfer'].includes(context) && evidence.outcome === 'correct'))
+  const attempts = lessonAttempts(state, lesson.id)
+  const hasGuided = lesson.concepts.every(({ id }) => attempts.some(({ conceptId, context, evidence }) =>
+    conceptId === id && ['lesson', 'transfer'].includes(context) && evidence.outcome === 'correct'))
   if ((hasGuided || canAccelerate(state, course, lesson)) && !wordsPrepared(state, lesson)) {
     return vocabulary('Kendi mesajından önce gerekli ifadeleri bağlamda gör ve hatırlamayı dene.', false)
   }
-  const triedTransfer = state.attempts.some(({ lessonId, context }) => lessonId === lesson.id && context === 'transfer')
+  const triedTransfer = attempts.some(({ context }) => context === 'transfer')
   const guidedReady = !lesson.teaching || triedTransfer || canAccelerate(state, course, lesson) ||
-    lesson.concepts.every(({ id }) => state.attempts.some(({ lessonId, conceptId, context, evidence }) =>
-      lessonId === lesson.id && conceptId === id && context === 'lesson' &&
+    lesson.concepts.every(({ id }) => attempts.some(({ conceptId, context, evidence }) =>
+      conceptId === id && context === 'lesson' &&
       evidence.observation === 'controlled_production' && evidence.outcome === 'correct'))
   const transfer = guidedReady ? phaseTasks(state, lesson, 'transfer', now) : []
   if (transfer.length) {
     const relevant = new Set(transfer.map(({ conceptId }) => conceptId))
-    const previous = state.attempts.filter(({ lessonId, conceptId, context }) => lessonId === lesson.id &&
+    const previous = attempts.filter(({ conceptId, context }) =>
       relevant.has(conceptId) && (context === 'lesson' || context === 'transfer')).at(-1)
     const reportError = pendingSpeakingCorrections(state, lesson).find(({ conceptId }) => relevant.has(conceptId))
     if (reportError) return phase('transfer', `Konuşma raporunda şu gözlem var: ${reportError.description} Aynı yapıyı yeni bağlamda dene.`)

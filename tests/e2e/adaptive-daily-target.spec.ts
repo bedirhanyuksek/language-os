@@ -53,6 +53,7 @@ test('measured target survives a legacy vocabulary draft and two extra activitie
   await expect(page.getByRole('heading', { name: 'Süre hedefi tamamlandı' })).toBeVisible()
   await page.getByRole('button', { name: 'Ek çalışmaya devam et', exact: true }).click()
   await expect(page.getByText('Ek çalışma', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Örneklerle başla', exact: true }).click()
   await page.getByRole('button', { name: 'Sonraki örnek' }).click()
   await page.getByRole('button', { name: 'Rehberli pratiğe geç' }).click()
   await page.locator('fieldset[id="es.saludos.form.1.guided.1"]').getByRole('textbox').fill('Buenos')

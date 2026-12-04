@@ -1,3 +1,4 @@
+import { conceptAttempts, latestWordReview, lessonAttempts } from './learning-history'
 import { usesShortPlacement } from './placement-state'
 import { speakingTask } from '../content/assessment/speaking-practice'
 import { episodeForLesson, episodeForVoice } from '../content/assessment/spoken-episodes'
@@ -71,7 +72,7 @@ export function finishDiagnostic(state: LearningState, course: Course, exerciseI
 }
 
 function getConceptState(state: LearningState, lesson: Lesson, conceptId: string) {
-  const attempts = state.attempts.filter((attempt) => attempt.lessonId === lesson.id && attempt.conceptId === conceptId &&
+  const attempts = lessonAttempts(state, lesson.id).filter((attempt) => attempt.conceptId === conceptId &&
     (attempt.context === 'lesson' || attempt.context === 'transfer'))
   const last = attempts.at(-1)
   return {
@@ -82,7 +83,7 @@ function getConceptState(state: LearningState, lesson: Lesson, conceptId: string
 }
 
 export function masteryFor(state: LearningState, lesson: Lesson): SkillMastery {
-  const attempts = state.attempts.filter((attempt) => attempt.lessonId === lesson.id && isLessonEvidence(attempt))
+  const attempts = lessonAttempts(state, lesson.id).filter(isLessonEvidence)
   const observations: SkillMastery['observations'] = {}
   for (const { evidence } of attempts) {
     observations[evidence.observation] = (observations[evidence.observation] ?? 0) + 1
@@ -436,7 +437,7 @@ export function canOpenPositionedReading(state: LearningState, course: Course, l
 
 function hasPositionedLessonProgress(state: LearningState, lesson: Lesson) {
   return state.profile.language !== 'es' && usesShortPlacement(state.placementTrack) &&
-    state.attempts.some(({ lessonId, context }) => lessonId === lesson.id && (context === 'lesson' || context === 'transfer'))
+    lessonAttempts(state, lesson.id).some(({ context }) => context === 'lesson' || context === 'transfer')
 }
 
 export function isUnlocked(state: LearningState, course: Course, lesson: Lesson, entry = positionedEntry(state, course)): boolean {
@@ -626,7 +627,7 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
   }
   const developingLessons = unlocked.filter((lesson) => masteryFor(state, lesson).status === 'developing')
   const pausedToday = (lesson: Lesson) => lesson.concepts.some(({ id }) => {
-    const recent = state.attempts.filter(({ at, conceptId, context }) => conceptId === id &&
+    const recent = conceptAttempts(state, id).filter(({ at, context }) =>
       (context === 'lesson' || context === 'transfer') && date.format(new Date(at)) === date.format(today)).slice(-3)
     return recent.length === 3 && recent.every(({ evidence }) => evidence.outcome === 'incorrect')
   })
@@ -786,9 +787,9 @@ export function dailyPlan(state: LearningState, course: Course, now: string, tim
         reason: `Konuşma raporunda “${term}” için kelime veya kalıp eksiği görüldü. İfadeyi hatırla ve kullanım örneğini incele.` }
     }
     const missed = cardIds.find((id) => {
-      const previousReview = state.reviewHistory.filter(({ cardId }) => cardId === id).at(-1)
+      const previousReview = latestWordReview(state, id)
       if (previousReview) return previousReview.result === 'again'
-      return state.attempts.some(({ conceptId, context, evidence }) => conceptId === id && context === 'vocabulary' &&
+      return conceptAttempts(state, id).some(({ context, evidence }) => context === 'vocabulary' &&
         evidence.observation === 'controlled_production' && evidence.outcome === 'incorrect')
     })
     const term = missed && vocabularyIndex(course).get(missed)?.card.term

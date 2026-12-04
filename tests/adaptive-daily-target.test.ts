@@ -243,44 +243,49 @@ test('free vocabulary is offered explicitly and does not become an automatic con
   expect(learned.reviews.every(({ dueAt }) => dueAt === nextDay)).toBe(true)
 })
 
-test.each([5, 15, 30, 60])('B1 has a bounded, teachable route for a %i-minute goal', (minutes) => {
-  const en = catalog.en
+const dailyProfiles = (['en', 'ru', 'es'] as const).flatMap((language) =>
+  (language === 'en' ? [5, 15, 30, 60] : [5, 15, 30]).map((minutes) => ({ language, minutes })))
+
+test.each(dailyProfiles)('$language has a bounded, teachable route for a $minutes-minute goal', ({ language, minutes }) => {
+  const course = catalog[language]
+  const estimate = language === 'en' ? 'B1' : 'A1'
+  const target = language === 'en' ? 'B2' : 'A2'
   let state = finishPlacement(initialState({
-    id: '68abb815-0856-4dc5-95be-862517eba186', language: 'en', estimate: 'B1', target: 'B2', minutes,
+    id: '68abb815-0856-4dc5-95be-862517eba186', language, estimate, target, minutes,
     goals: ['general', 'professional', 'exam'], days: [0, 1, 2, 3, 4, 5, 6],
-  }), en, sampleAnswers(en.placement), yesterday)
+  }), course, language === 'es' ? null : sampleAnswers(course.placement), yesterday)
   const seen: string[] = []
   const categories = new Set<string>()
   for (let index = 0; index < 32; index++) {
-    const program = dailyProgram(state, en, at, zone)
+    const program = dailyProgram(state, course, at, zone)
     if (program.targetReached) break
     const plan = 'minutes' in program.current ? program.current : program.continuation
     if (!plan || !('minutes' in plan)) break
     const before = state.activity.length
     if (plan.kind === 'review') {
-      const word = vocabularyPool(en).get(plan.cardIds[0])?.learning.recall
+      const word = vocabularyPool(course).get(plan.cardIds[0])?.learning.recall
       if (!word || word.kind !== 'fill') {
         state = finishReview(state, plan.cardIds[0], 'remembered', at)
-      } else state = finishTypedReview(state, en, plan.cardIds[0], word.accepted[0], at)
+      } else state = finishTypedReview(state, course, plan.cardIds[0], word.accepted[0], at)
       categories.add('review')
     } else if (plan.kind === 'vocabulary') {
-      const tasks = poolVocabularyTasks(en, plan.cardIds, true)
-      state = finishPoolVocabulary(state, en, plan.cardIds, sampleAnswers(tasks), at, zone, undefined, undefined, { focused: true, opened: true })
+      const tasks = poolVocabularyTasks(course, plan.cardIds, true)
+      state = finishPoolVocabulary(state, course, plan.cardIds, sampleAnswers(tasks), at, zone, undefined, undefined, { focused: true, opened: true })
       categories.add('pool')
       seen.push(plan.cardIds.join(','))
     } else if (plan.kind === 'listening-practice') {
-      const source = listeningSources(en).find(({ id }) => id === plan.sourceId)!
+      const source = listeningSources(course).find(({ id }) => id === plan.sourceId)!
       state = finishListeningPractice(state, source, {
         id: 'e0255bae-d821-4c18-8cf6-77966ac128a4',
         task: { kind: plan.kind, lessonId: source.lessonId, sourceId: source.id }, reason: 'new_learning',
-        itemIds: source.items.map(({ exercise }) => exercise.id), contentVersion: en.version, contentRevision: studyContentRevision(source),
+        itemIds: source.items.map(({ exercise }) => exercise.id), contentVersion: course.version, contentRevision: studyContentRevision(source),
         minutes: plan.minutes, budget: minutes, openedAt: at, updatedAt: at, revision: 0, step: 0, plays: 1,
         answers: {}, supports: {}, elapsedSeconds: 0,
       }, sampleAnswers(source.items), at)
       categories.add('listening')
       seen.push(source.id)
     } else {
-      const lesson = en.unit.lessons.find(({ id }) => id === plan.lessonId)!
+      const lesson = course.unit.lessons.find(({ id }) => id === plan.lessonId)!
       if (plan.kind === 'speaking') {
         state = { ...state, dayChoices: { day: '2026-11-30', deferred: ['speaking'] } }
         categories.add('speaking-deferred')
@@ -288,14 +293,14 @@ test.each([5, 15, 30, 60])('B1 has a bounded, teachable route for a %i-minute go
       }
       if (plan.kind === 'pedagogy') {
         const tasks = phaseTasks(state, lesson, plan.phase, at, plan.vocabularyCardIds, true)
-        state = finishPedagogy(state, en, lesson, plan.phase, sampleAnswers(tasks), at, plan.phase === 'listening' ? 'played' : undefined,
+        state = finishPedagogy(state, course, lesson, plan.phase, sampleAnswers(tasks), at, plan.phase === 'listening' ? 'played' : undefined,
           at, plan.vocabularyCardIds, { focusedVocabulary: true })
         categories.add(plan.phase)
         seen.push(tasks.map(({ exercise }) => exercise.id).join(','))
       } else {
         const tasks = lessonTasks(state, lesson)
         categories.add(tasks.every(({ exercise }) => exercise.kind === 'open') ? 'writing' : 'instruction')
-        state = finishLesson(state, en, lesson, sampleAnswers(tasks), at)
+        state = finishLesson(state, course, lesson, sampleAnswers(tasks), at)
         seen.push(tasks.map(({ exercise }) => exercise.id).join(','))
       }
     }
@@ -306,12 +311,33 @@ test.each([5, 15, 30, 60])('B1 has a bounded, teachable route for a %i-minute go
   expect(seen.length).toBeGreaterThan(0)
   expect(new Set(seen).size).toBe(seen.length)
   expect([...categories].some((category) => ['instruction', 'vocabulary', 'transfer'].includes(category))).toBe(true)
-  if (minutes >= 30) expect([...categories]).toEqual(expect.arrayContaining(['vocabulary', 'writing', 'transfer', 'reading']))
-  if (minutes <= 30) expect(dailyProgram(state, en, at, zone).targetReached).toBe(true)
+  if (language === 'en' && minutes >= 30) expect([...categories]).toEqual(expect.arrayContaining(['vocabulary', 'writing', 'transfer', 'reading']))
+  if (minutes <= 30) expect(dailyProgram(state, course, at, zone).targetReached).toBe(true)
   expect(state.attempts.filter(({ evidence }) => evidence.observation === 'free_production')
     .every(({ evidence }) => evidence.outcome === 'review_required')).toBe(true)
   expect(parseBackup(exportBackup(state))).toEqual(state)
-  console.info(`B1 ${minutes} min · ${[...categories].join(', ')} · ${dailyStudyProgress(state, at, zone).targetElapsedSeconds} s`)
+  console.info(`${language} ${estimate} ${minutes} min · ${[...categories].join(', ')} · ${dailyStudyProgress(state, at, zone).targetElapsedSeconds} s`)
+})
+
+test('listening can use measured time remaining after large planning estimates', () => {
+  const course = catalog.en
+  const state = finishPlacement(initialState({
+    id: '3320d688-4265-4aba-b198-0ff90807cd31', language: 'en', estimate: 'B1', target: 'B2', minutes: 30,
+    goals: ['general', 'professional', 'exam'], days: [0, 1, 2, 3, 4, 5, 6],
+  }), course, sampleAnswers(course.placement), yesterday)
+  const item = { id: 'prior', kind: 'lesson' as const, itemId: 'en.experience', at, minutes: 28 }
+  const legacy = dailyProgram({ ...state, activity: [item] }, course, at, zone)
+  expect(legacy.current.kind).not.toBe('listening-practice')
+  expect(legacy.alternatives.some(({ kind }) => kind === 'listening-practice')).toBe(false)
+  const measured = dailyProgram({ ...state, activity: [{ ...item, elapsedSeconds: 538 }] }, course, at, zone)
+  expect(measured.current.kind).toBe('budget')
+  expect(measured.continuation?.kind).toBe('listening-practice')
+  expect(measured.planComplete).toBe(false)
+  expect(measured.remainingActiveSeconds).toBe(1262)
+  expect(measured.used).toBe(28)
+  const completed = dailyProgram({ ...state, activity: [{ ...item, elapsedSeconds: 1800 }] }, course, at, zone)
+  expect(completed.current.kind).toBe('budget')
+  expect(completed.alternatives.some(({ kind }) => kind === 'listening-practice')).toBe(false)
 })
 
 test('a legacy same-day first review waits 24 hours without rewriting old review debt', () => {

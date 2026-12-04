@@ -9,6 +9,7 @@ type GrammarNote = {
 type GrammarSupport = {
   notes: readonly [GrammarNote, GrammarNote]
   writingFocus: string
+  useInGuidedRepair?: true
 }
 
 export const grammarDepth: Readonly<Partial<Record<string, GrammarSupport>>> = {
@@ -58,19 +59,52 @@ export const grammarDepth: Readonly<Partial<Record<string, GrammarSupport>>> = {
     writingFocus: 'Kuralları bir ziyaretçinin uygulayacağı şekilde yaz. Mesajından ayrı olarak basılı biletin isteğe bağlı olması ile yiyecek yasağı arasındaki anlam farkını açıkla.',
   },
   'en.schedule-uncertainty': {
+    useInGuidedRepair: true,
     notes: [
       {
         explanation: 'Might veya may + yalın fiil, eldeki bilgiyle bir ihtimali bildirir. Kip özneye göre değişmez. Durum tahmininde may not, olumsuz sonucun mümkün olduğunu gösterir. Bir yetkili “Visitors may not enter” derse aynı söz dizimi yasak bildirebilir.',
-        example: 'The technician may not arrive before six. Visitors may not enter the workshop without goggles.',
-        mistake: 'The technician might to arrive late yazma. Might sonrasında to kullanma.',
+        example: 'No one has confirmed the room yet. → The booking may fall through. → I’ll warn the team now.',
+        mistake: '“The booking might to fall through” yazma. Might sonrasında to kullanılmaz. Kesinleşmemiş aksaklığı “The booking might fall through” diye bildir.',
       },
       {
         explanation: 'In case ile tedbiri ihtimal gerçekleşmeden alırsın. If ile ikinci adımı koşul gerçekleştiğinde atarsın. Bir mesajda ikisi de varsa ekip hangi işi hemen yapacağını bilir.',
-        example: 'Charge the spare phone in case the power goes out. If the power goes out, call reception.',
-        mistake: 'Hazır bir yedek istiyorsan If the power goes out, charge the spare phone deme. Bu talimat şarjı kesinti sonrasına bırakır.',
+        example: 'Save a copy now in case the connection drops. If it drops, use the saved copy.',
+        mistake: 'İnternet kesilmeden yedek istiyorsan “If the connection drops, save a copy” yanlış sırayı verir. In case ile yedeği şimdi al, if ile yedeği hangi koşulda kullanacağını söyle.',
       },
     ],
     writingFocus: 'Ekip mesajında bir olasılık, şimdi yapılacak bir hazırlık ve koşula bağlı bir adım yaz. Mesajından ayrı olarak hangi adımın beklemeden yapılacağını açıkla.',
+  },
+  'ru.home': {
+    useInGuidedRepair: true,
+    notes: [
+      {
+        explanation: '“Где?” sorusu bir şeyin bulunduğu yeri sorar. Bir yüzey için «на» kullan. «Полка» sözlük biçimi, «на полке» ise “rafta” demektir. Önce edatı, sonra yer bildiren isim sonunu seç.',
+        example: 'Вот по́лка. Где кни́га? → Кни́га на по́лке.',
+        mistake: '«Книга на полка» soruya doğru edatla başlar ama ismi sözlük biçiminde bırakır. Burada «на полке» kullan.',
+      },
+      {
+        explanation: 'Birçok oda adıyla «в» kullanılır. «В спальне» “yatak odasında” demektir. «Кухня» için yerleşik kullanım farklıdır: «на кухне» “mutfakta” demektir.',
+        example: 'Где су́мка? → Су́мка в спа́льне. Где ча́шка? → Ча́шка на ку́хне.',
+        mistake: 'Her oda adına otomatik olarak «в» ekleme. Bu iki yer için kalıpları birlikte hatırla: «в спальне» ve «на кухне».',
+      },
+    ],
+    writingFocus: 'Evde arayan birine iki eşyanın yerini yaz. Biri bir yüzeyin üzerinde, diğeri bir odanın içinde olsun.',
+  },
+  'es.cafe': {
+    useInGuidedRepair: true,
+    notes: [
+      {
+        explanation: 'Önce ürünü seç. «Un» veya «una» ismin cinsiyetine uyar. «Una botella de agua» içinde artikel şişeye, yani «botella» sözcüğüne aittir. İsteğini «Quisiera», «Quiero» veya «Para mí» ile başlatabilirsin.',
+        example: 'Para mí, un té, por favor. / Quisiera una botella de agua, por favor.',
+        mistake: '«Un botella» yazma. «Botella» dişil olduğu için «una botella» kullan.',
+      },
+      {
+        explanation: '«Con» bir şeyin eklenmesini, «sin» çıkarılmasını ister. İki farklı tercihi aynı siparişte birleştir. Hesabı ayrı bir istek olarak «La cuenta, por favor» ile söyle.',
+        example: 'Quiero un té con limón y sin azúcar. / ¿Me trae la cuenta, por favor?',
+        mistake: 'Şeker istemiyorsan «sin azúcar» de. «Con azúcar» tam tersine şeker eklenmesini ister.',
+      },
+    ],
+    writingFocus: 'Garsona kısa bir sipariş yaz. Bir içecek seç, bir malzeme ekle veya çıkar ve hesabı ayrı cümlede iste.',
   },
   'ru.product-fit': {
     notes: [
