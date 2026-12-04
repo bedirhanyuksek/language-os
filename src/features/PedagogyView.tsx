@@ -163,6 +163,7 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
   if (!entry) return null
   const { card, learning, usage = card.grammar, audio } = entry
   const { task, kind } = current
+  const collocations = learning.collocations.filter((value) => value !== card.term && value !== card.example)
   const recognized = kind === 'feedback' && assess(task.exercise, collected[task.exercise.id], language).outcome === 'correct'
   const unknownKey = `wordUnknown:${task.exercise.id}`
   const hintKey = `wordHint:${task.exercise.id}`
@@ -191,8 +192,8 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
   }
   const notes = <>
     <p>{card.meaning} · {card.partOfSpeech}</p>
-    <p lang={language}>{learning.pronunciation}</p><blockquote lang={language}>{card.example}</blockquote>
-    <p>{card.context}</p><ul>{learning.collocations.map((value) => <li key={value} lang={language}>{value}</li>)}</ul>
+    {learning.pronunciation !== card.term && <p lang={language}>{learning.pronunciation}</p>}<blockquote lang={language}>{card.example}</blockquote>
+    <p>{card.context}</p>{collocations.length > 0 && <ul>{collocations.map((value) => <li key={value} lang={language}>{value}</li>)}</ul>}
     {usage && usage !== task.exercise.explanation && <p>{usage}</p>}
     {audio && <AudioPlayer key={card.id} audio={audio} text={card.example} label="Örneği dinle" />}
   </>
@@ -229,7 +230,7 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
     }}>
       <summary>İpucu göster</summary>
       <p>{card.context}</p>
-      {learning.collocations[0] && <p lang={language}>Birlikte kullanım: {learning.collocations[0]}</p>}
+      {collocations[0] && <p lang={language}>Birlikte kullanım: {collocations[0]}</p>}
     </details>
   </section>
 }

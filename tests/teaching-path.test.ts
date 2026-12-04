@@ -1,6 +1,10 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, test } from 'vitest'
+import russianRecordings from '../src/content/russian-tts-recordings.json'
+import { russianBeginnerGuides } from '../src/content/russian-beginner-guides'
 import { catalog } from '../src/content/catalog'
 import { phaseTasks } from '../src/domain/pedagogy'
 import { lessonTasks } from '../src/domain/progress'
@@ -32,6 +36,12 @@ test.each([
   const practice = render({ ...draft, step: lesson.teaching!.models.length })
   expect(practice).toContain('Kısa kontrol')
   expect(practice).toContain('Örneklerle yardım al')
+  if (lessonId === 'ru.cyrillic') {
+    const teaching = render({ ...draft, supports: { instruction: true } })
+    expect(teaching).toContain('Рома́н · Ни́на · Со́ня')
+    expect(teaching).toContain('<details class="russian-reading-help">')
+    expect(practice).not.toContain('Vurgu ve yaklaşık okunuşu göster')
+  }
   const transfer = phaseTasks(state, lesson, 'transfer', at)
   const delayed = lesson.pedagogy!.checks.flatMap(({ delayed }) => delayed)
   expect(transfer.length).toBeGreaterThan(0)
@@ -64,4 +74,26 @@ test.each([['en', 'en.return-process'], ['ru', 'ru.cyrillic'], ['es', 'es.saludo
   const delayed = phaseTasks(state, lesson, 'delayed', tomorrow)
   expect(delayed.length).toBeGreaterThan(0)
   expect(delayed.every(({ exercise }) => transfer.every(({ exercise: prior }) => prior.id !== exercise.id))).toBe(true)
+})
+
+
+test('ten RU A1 teaching guides leave assessments intact and the two Silero recordings match their original exercise transcripts', () => {
+  const lessons = catalog.ru.unit.lessons.filter(({ objective }) => objective.level === 'A1').slice(0, 10)
+  expect(new Set(lessons.map(({ id }) => id))).toEqual(new Set(Object.keys(russianBeginnerGuides)))
+  for (const guide of Object.values(russianBeginnerGuides)) {
+    expect(guide?.note).toMatch(/[çğıöşü]/i)
+    for (const [example, reading] of guide?.examples ?? []) {
+      expect(example).toMatch(/\p{Script=Cyrillic}/u)
+      expect(reading).not.toMatch(/\p{Script=Cyrillic}/u)
+    }
+  }
+  for (const [path, item] of Object.entries(russianRecordings)) {
+    const material = lessons.find(({ pedagogy }) =>
+      pedagogy?.listening.audio.kind === 'recording' && pedagogy.listening.audio.src === path)?.pedagogy?.listening
+    expect(material?.transcript).toBe(item.text)
+    const file = new URL(`../src/content/audio/${item.file}`, import.meta.url)
+    expect(createHash('sha256').update(readFileSync(file)).digest('hex')).toBe(item.sha256)
+    expect(item.model.id).toBe('silero-v5-cis-base')
+    expect(item.acousticReview).toBe('pending_human_review')
+  }
 })

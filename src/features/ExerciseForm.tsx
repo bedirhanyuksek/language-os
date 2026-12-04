@@ -103,7 +103,7 @@ export function ExerciseForm({ tasks, language, busy, onSubmit, placement = fals
     setError('')
     await onSubmit(validated)
   }
-  return <form className="exercise-form" onSubmit={submit}>
+  return <form className="exercise-form" data-learning-language={language} onSubmit={submit}>
     {tasks.map(({ exercise, label }, index) => {
       const activity = contextActivityOf(exercise)
       const support = `activityHint:${exercise.id}`

@@ -20,8 +20,8 @@ const normal = (value: string, language: string) =>
 
 test.each(languages)('%s expansion adds 50 distinct, assessable senses with fixed task IDs', (language) => {
   const course = catalog[language]
-  const entries = [...vocabularyIndex(course).values()].filter(({ senseId }) => !senseId.startsWith(`${language}.pool-wave2-`))
-  const pool = [...vocabularyPool(course).values()].filter(({ senseId }) => !senseId.startsWith(`${language}.pool-wave2-`))
+  const entries = [...vocabularyIndex(course).values()].filter(({ senseId }) => !senseId.includes('.pool-year-one-') && !senseId.startsWith(`${language}.pool-wave2-`))
+  const pool = [...vocabularyPool(course).values()].filter(({ senseId }) => !senseId.includes('.pool-year-one-') && !senseId.startsWith(`${language}.pool-wave2-`))
   const expansion = pool.filter(({ senseId }) => isExpansion(senseId))
   const lemmaKey = (value: string) => {
     const key = normal(value, language)
@@ -125,7 +125,7 @@ test('the next-wave contract validates a lexical identity, two contexts, alterna
 
 test('all 1242 existing normalized headwords remain addressable by their original cards', () => {
   const unique = languages.flatMap((language) => [...new Set([...vocabularyIndex(catalog[language]).values()]
-    .map(({ card, sense }) => language + ':' + (sense?.lemma ?? card.term).normalize('NFC').trim().toLocaleLowerCase(language)))])
+    .filter(({ senseId }) => !senseId.includes('.pool-year-one-')).map(({ card, sense }) => language + ':' + (sense?.lemma ?? card.term).normalize('NFC').trim().toLocaleLowerCase(language)))])
   expect(unique).toHaveLength(1242)
 })
 

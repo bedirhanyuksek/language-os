@@ -24,7 +24,7 @@ const senseSchema = z.strictObject({
 })
 export const vocabularyExpansionMetadata = z.strictObject({
   communication: z.strictObject({
-    domain: z.enum(['daily', 'social', 'education', 'work']),
+    domain: z.enum(['daily', 'social', 'education', 'work', 'travel', 'problem']),
     objectiveId: idSchema,
     outcome: text,
   }),

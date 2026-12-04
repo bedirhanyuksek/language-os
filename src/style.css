@@ -98,7 +98,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; width: min(10
 .specimen::before { content: ""; position: absolute; inset: 0; transform-origin: left; background: linear-gradient(to bottom, transparent calc(28% - 1px), var(--rule) calc(28% - 1px), var(--rule) 28%, transparent 28%, transparent calc(52% - 1px), var(--rule) calc(52% - 1px), var(--rule) 52%, transparent 52%, transparent calc(82% - 1px), var(--red) calc(82% - 1px), var(--red) 82%, transparent 82%); }
 .specimen-glyph { position: absolute; bottom: calc(18% - .06em); font: 400 clamp(8rem, 22vw, 17rem)/1 var(--serif); letter-spacing: -.09em; clip-path: inset(-20% -10% 0); }
 .specimen-latin { left: max(0px, calc(50% - 1.05em)); z-index: 1; color: var(--ink); -webkit-text-stroke: 1.5px var(--ink); }
-.specimen-cyrillic { left: calc(50% - .1em); color: transparent; -webkit-text-stroke: 1.5px var(--red); font-style: italic; }
+.specimen-cyrillic { left: calc(50% - .1em); color: transparent; -webkit-text-stroke: 1.5px var(--red); font-family: var(--sans); font-style: normal; }
 .onboarding:has(input[name="language"][value="ru"]:checked) .specimen-latin { color: transparent; }
 .onboarding:has(input[name="language"][value="ru"]:checked) .specimen-cyrillic { color: var(--red); z-index: 2; }
 .specimen-note { position: absolute; top: 0; font: .7rem/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -121,7 +121,7 @@ footer { display: flex; justify-content: space-between; gap: 16px; width: min(10
 .language-option strong { font-size: .92rem; font-weight: 600; }
 .language-option small { margin-top: 4px; font-size: .72rem; letter-spacing: .02em; }
 .language-mark { flex: 0 0 auto; font: 400 2rem/1.2 var(--serif); letter-spacing: -.05em; }
-.language-mark[lang="ru"] { font-style: italic; }
+.language-mark[lang="ru"] { font-family: var(--sans); font-style: normal; }
 .language-option:has(input:checked), .chips label:has(input:checked) { border: 2px solid var(--ink); background: var(--blue-wash); }
 .language-option:has(input:checked) { padding: 29px 13px 15px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -816,3 +816,13 @@ audio { display: block; width: 100%; max-width: 520px; margin-block: 16px; }
 .context-sources p { margin: 0; }
 
 .source-synthesis-answer span { display: block; margin-bottom: .35rem; font-weight: 600; }
+
+/* The upright Cyrillic glyphs are kept in learning text, with the serif retained for display headings. */
+.notes [lang="ru"], .passage[lang="ru"], blockquote[lang="ru"], .yours[lang="ru"],
+.exercise-form[data-learning-language="ru"] .exercise-prompt {
+  font-family: var(--sans);
+  font-style: normal;
+  line-height: 1.65;
+}
+.russian-reading-help dt { font-weight: 600; }
+.russian-reading-help dd { margin: 0 0 .5rem; }

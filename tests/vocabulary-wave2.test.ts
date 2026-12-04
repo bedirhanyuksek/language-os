@@ -16,6 +16,7 @@ const now = '2026-11-30T10:00:00.000Z'
 const due = '2026-12-01T10:00:00.000Z'
 const early = '2026-12-01T09:59:59.999Z'
 const zone = 'Europe/Istanbul'
+const isYearOne = (id: string) => id.includes('.pool-year-one-')
 const isWave2 = (id: string) => id.includes('.pool-wave2-')
 const countKey = (value: string, language: string) =>
   value.normalize('NFC').toLocaleLowerCase(language).replace(/[¿?¡!.,]/g, '').replace(/\s+/g, ' ').trim()
@@ -25,8 +26,8 @@ const lemmaKey = (value: string, language: string) =>
 
 test.each(languages)('%s adds 150 lexical senses without duplicating a catalogue lemma', (language) => {
   const course = catalog[language]
-  const entries = [...vocabularyIndex(course).values()]
-  const pool = [...vocabularyPool(course).values()]
+  const entries = [...vocabularyIndex(course).values()].filter(({ senseId }) => !isYearOne(senseId))
+  const pool = [...vocabularyPool(course).values()].filter(({ senseId }) => !isYearOne(senseId))
   const wave = pool.filter(({ senseId }) => isWave2(senseId))
   const old = entries.filter(({ senseId }) => !isWave2(senseId))
   const uniqueCount = (rows: typeof entries) => new Set(rows.map(({ card, sense }) =>
@@ -91,9 +92,9 @@ test.each(languages)('%s adds 150 lexical senses without duplicating a catalogue
   expect(allTaskIds.size).toBe(450)
 })
 
-test('the Spanish pool and inventory stay at their previous size', () => {
-  expect(vocabularyPool(catalog.es).size).toBe(54)
-  expect(vocabularyIndex(catalog.es).size).toBe(oldTotals.es)
+test('the Spanish historical pool and inventory keep their earlier cards', () => {
+  expect([...vocabularyPool(catalog.es).keys()].filter((id) => !isYearOne(id))).toHaveLength(54)
+  expect([...vocabularyIndex(catalog.es).values()].filter(({ senseId }) => !isYearOne(senseId))).toHaveLength(oldTotals.es)
 })
 
 test('all 27 CEFR-band editorial review markers remain open', () => {

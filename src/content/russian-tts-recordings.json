@@ -1,0 +1,38 @@
+{
+  "/audio/ru.intro.mp3": {
+    "file": "ru.intro.silero.mp3",
+    "text": "Здравствуйте! Меня зовут Анна. Как вас зовут? Меня зовут Максим.",
+    "sha256": "e5cb58f70cb9e2f7755b81ee8a3225bb47d52e92284efd1778a2a6193578fee3",
+    "model": {
+      "id": "silero-v5-cis-base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT"
+    },
+    "segmentStarts": [
+      0,
+      3.988
+    ],
+    "speakers": [
+      "ru_aigul",
+      "ru_alexandr"
+    ],
+    "acousticReview": "pending_human_review"
+  },
+  "/audio/ru.cyrillic.mp3": {
+    "file": "ru.cyrillic.silero.mp3",
+    "text": "Нина. Роман. Соня.",
+    "sha256": "f2093bc86651e6344c32e75d57190161cd869dfea4bedc331dc2076d3f30ed5a",
+    "model": {
+      "id": "silero-v5-cis-base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT"
+    },
+    "segmentStarts": [
+      0
+    ],
+    "speakers": [
+      "ru_aigul"
+    ],
+    "acousticReview": "pending_human_review"
+  }
+}

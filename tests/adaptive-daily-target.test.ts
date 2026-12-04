@@ -222,7 +222,9 @@ test('an audible lesson can be postponed for this day and the silent task record
 
 test('free vocabulary is offered explicitly and does not become an automatic continuation loop', () => {
   const empty = { ...course, unit: { ...course.unit, lessons: [] } }
-  registerVocabularySenses({ en: { ...catalog.en }, ru: { ...catalog.ru }, es: empty }, [...vocabularyPool(course).values()].map(({ sense }) => sense))
+  // This no-lesson fixture can register stand-alone cards only. Expansion cards require a course objective.
+  const standAlone = [...vocabularyPool(course).values()].map(({ sense }) => sense).filter(({ expansion }) => !expansion)
+  registerVocabularySenses({ en: { ...catalog.en }, ru: { ...catalog.ru }, es: empty }, standAlone)
   const state = completedActivity(learner(30), 30)
   const initial = dailyProgram(state, empty, at, zone)
   expect(initial.continuation).toBeUndefined()

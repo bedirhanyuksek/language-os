@@ -59,6 +59,15 @@ import russianWave2A1 from './vocabulary-pool/ru-a1-wave2.json' with { type: 'js
 import russianWave2A2 from './vocabulary-pool/ru-a2-wave2.json' with { type: 'json' }
 import russianWave2B1 from './vocabulary-pool/ru-b1-wave2.json' with { type: 'json' }
 import russianWave2B2 from './vocabulary-pool/ru-b2-wave2.json' with { type: 'json' }
+import englishYearOne1 from './vocabulary-pool/en-year-one-1.json' with { type: 'json' }
+import englishYearOne2 from './vocabulary-pool/en-year-one-2.json' with { type: 'json' }
+import englishYearOne3 from './vocabulary-pool/en-year-one-3.json' with { type: 'json' }
+import russianYearOne1 from './vocabulary-pool/ru-year-one-1.json' with { type: 'json' }
+import russianYearOne2 from './vocabulary-pool/ru-year-one-2.json' with { type: 'json' }
+import russianYearOne3 from './vocabulary-pool/ru-year-one-3.json' with { type: 'json' }
+import spanishYearOne1 from './vocabulary-pool/es-year-one-1.json' with { type: 'json' }
+import spanishYearOne2 from './vocabulary-pool/es-year-one-2.json' with { type: 'json' }
+import spanishYearOne3 from './vocabulary-pool/es-year-one-3.json' with { type: 'json' }
 
 export function publishCourse(data: unknown): Course {
   const course = courseSchema.parse(data)
@@ -130,18 +139,26 @@ export function createCatalog(packs: typeof packedLessons): Record<Language, Cou
       lessons: [...spanishCourse.unit.lessons, ...additionsFor('es', spanishCourse.unit.lessons.map(({ id }) => id), packs)].map(addContextActivities) } }) }
 }
 
-export const catalog = createCatalog(packedLessons)
-// Append packages here so browser and raw Node consumers resolve the same pool cards.
 const poolSenses = [
   ...englishPool, ...englishEverydayA1, ...englishErrandsA2,
   ...russianPool, ...russianEverydayA1, ...russianErrandsA2,
   ...spanishPool, ...spanishEverydayA1, ...spanishErrandsA2,
   ...englishWave2A1, ...englishWave2A2, ...englishWave2B1, ...englishWave2B2,
   ...russianWave2A1, ...russianWave2A2, ...russianWave2B1, ...russianWave2B2,
+  ...englishYearOne1, ...englishYearOne2, ...englishYearOne3, ...russianYearOne1, ...russianYearOne2, ...russianYearOne3, ...spanishYearOne1, ...spanishYearOne2, ...spanishYearOne3,
 ]
-// The raw Node catalog used by Playwright fixtures has no Vite pack loader.
-registerVocabularySenses(catalog, import.meta.env
-  ? [...vocabularyPilot, ...vocabularyPhase5, ...vocabularyPhase5Second, ...vocabularyBeginnerCommunication,
+export function registerFullCatalogVocabulary(courses: Record<Language, Course>) {
+  registerVocabularySenses(courses, [...vocabularyPilot, ...vocabularyPhase5, ...vocabularyPhase5Second, ...vocabularyBeginnerCommunication,
       ...vocabularyMvp2bFirstWave, ...vocabularyEsMvp2bFirstWave, ...vocabularyRuMvp2bFirstWave,
-      ...vocabularyMvp2bSecondWave, ...vocabularyMvp2bThirdWave, ...vocabularyMvp2bFourthWave, ...poolSenses]
-  : [...vocabularyPilot, ...poolSenses])
+      ...vocabularyMvp2bSecondWave, ...vocabularyMvp2bThirdWave, ...vocabularyMvp2bFourthWave, ...poolSenses])
+}
+
+export const catalog = createCatalog(packedLessons)
+if (import.meta.env) {
+  registerFullCatalogVocabulary(catalog)
+} else {
+  // Raw Node has no Vite pack loader. Its partial catalog can only link to objectives it contains.
+  const objectives = new Set(Object.values(catalog).flatMap(({ unit }) => unit.lessons.map(({ objective }) => objective.id)))
+  registerVocabularySenses(catalog, [...vocabularyPilot, ...poolSenses.filter((sense) =>
+    !('expansion' in sense) || objectives.has(sense.expansion.communication.objectiveId))])
+}

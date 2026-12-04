@@ -248,11 +248,12 @@ export function poolVocabularyTasks(course: Course, cardIds: readonly string[], 
   if (!cardIds.length || cardIds.length > vocabularyCardLimit ||
       new Set(cardIds).size !== cardIds.length || cardIds.some((id) => !pool.has(id))) return []
   return cardIds.flatMap((conceptId, index) => {
-    const { recognize, recall, use } = pool.get(conceptId)!.learning
+    const { learning: { recognize, recall, use }, sense } = pool.get(conceptId)!
     const recognition = { conceptId, exercise: recognize, label: 'Anlamı bağlamdan çıkar' }
     const retrieval = { conceptId, exercise: recall, label: 'İfadeyi yazılı hatırla' }
     const production = { conceptId, exercise: use, label: 'Yeni durumda kendi cümleni kur' }
     if (!focused) return [{ ...recognition, label: 'Anlamı tanı' }, retrieval, production]
+    if (sense.expansion) return [recognition, retrieval, production]
     const baseline = index % 3 === 0 ? ['recognize'] as const : index % 3 === 1 ? ['recall'] as const : ['recognize', 'recall'] as const
     const kinds = adaptive ? focusedWordActivities(adaptive.state, course, conceptId, adaptive.at, [...baseline], true) : baseline
     const choices = { recognize: recognition, recall: retrieval, use: production }

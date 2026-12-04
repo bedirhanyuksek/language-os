@@ -1,0 +1,104 @@
+import { expect, test, type Page } from '@playwright/test'
+import { beginPlacementTrack, finishMiniPlacement } from '../../src/domain/adaptive-placement'
+import { vocabularyPool } from '../../src/content/vocabulary'
+import { finishPlacement } from '../../src/domain/progress'
+import { initialState, type LearningState } from '../../src/domain/state'
+import { exportBackup } from '../../src/persistence/repository'
+import { catalog } from './catalog-fixture'
+import { storedLearning } from './teaching'
+
+const at = '2026-12-03T08:00:00.000Z'
+const profile = {
+  id: '2eb3a9bf-2bcb-4408-9835-e4f97bebfda6',
+  estimate: 'A1' as const, target: 'A1' as const, minutes: 15, goals: ['general' as const], days: [0, 1, 2, 3, 4, 5, 6],
+}
+
+async function restore(page: Page, state: LearningState) {
+  await page.clock.setFixedTime(new Date(at))
+  await page.goto('/')
+  await page.getByText('Önceden kaydedilmiş bir yedeğin var mı?').click()
+  await page.getByLabel('Yedek dosyası').setInputFiles({
+    name: 'synthetic-year-one.json', mimeType: 'application/json', buffer: Buffer.from(exportBackup(state)),
+  })
+  await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
+  await expect(page.getByRole('heading', { name: 'Bugünkü plan' })).toBeVisible()
+}
+
+test('Cyrillic model uses upright text and keeps Turkish reading assistance in instruction', async ({ page }, info) => {
+  const state = finishMiniPlacement(beginPlacementTrack(initialState({ ...profile, language: 'ru', selfEstimateUnknown: true }), at), at)
+  await restore(page, state)
+  await page.getByRole('button', { name: 'Derse başla', exact: true }).click()
+  await page.getByRole('button', { name: 'Örneklerle başla' }).click()
+  await expect(page.getByRole('heading', { name: 'Kısa Türkçe açıklama' })).toBeVisible()
+  const help = page.locator('details.russian-reading-help')
+  await expect(help).not.toHaveAttribute('open', '')
+  const marked = page.getByText('Рома́н · Ни́на · Со́ня', { exact: true })
+  await expect(marked).toBeHidden()
+  await help.locator('summary').click()
+  await expect(marked).toBeVisible()
+  const rendered = await marked.evaluate(async (node) => {
+    await document.fonts.ready
+    const style = getComputedStyle(node)
+    return { family: style.fontFamily, style: style.fontStyle, fits: document.documentElement.scrollWidth <= innerWidth }
+  })
+  expect(rendered).toMatchObject({ family: /Onest/, style: 'normal', fits: true })
+  await page.screenshot({ path: info.outputPath('cyrillic-instruction.png') })
+  await page.getByRole('button', { name: 'Sonraki örnek' }).click()
+  await page.getByRole('button', { name: 'Rehberli pratiğe geç' }).click()
+  await expect(page.getByRole('heading', { name: 'Rehberli pratik' })).toBeVisible()
+  await expect(help).toHaveCount(0)
+})
+
+test('Spanish new pool card reaches own production and has no missing recording control', async ({ page }) => {
+  const course = catalog.es
+  const state = finishPlacement(initialState({ ...profile, language: 'es' }), course, null, at)
+  const older = [...vocabularyPool(course).values()].filter(({ sense }) => !sense.id.includes('.pool-year-one-') && sense.band === 'A1')
+  await restore(page, { ...state, reviews: older.map(({ card }) => ({
+    cardId: card.id, step: 0, introducedAt: '2026-12-02T08:00:00.000Z', dueAt: '2026-12-05T08:00:00.000Z',
+  })) })
+  await page.getByRole('button', { name: 'Çalışma Merkezi', exact: true }).click()
+  await page.getByRole('button', { name: 'Kelime', exact: true }).click()
+  await page.getByRole('button', { name: /^Yeni kelimeler/ }).click()
+  await page.getByRole('radio', { name: '5 dk', exact: true }).check()
+  await page.getByRole('button', { name: 'Başla', exact: true }).click()
+  const question = page.getByRole('group', { name: /Anlamı bağlamdan çıkar/ })
+  await expect(question).toBeVisible()
+  const draft = (await storedLearning(page)).studyDrafts?.find(({ task }) => task.kind === 'vocabulary')
+  if (draft?.task.kind !== 'vocabulary') throw new Error('Expected a vocabulary draft')
+  const [id] = draft.task.cardIds
+  expect(id).toContain('es.pool-year-one-')
+  const entry = vocabularyPool(course).get(id)!
+  const { recognize, recall, use } = entry.learning
+  if (recognize.kind !== 'single' || recall.kind !== 'fill' || use.kind !== 'open') throw new Error('Expected all four learning operations')
+  await question.getByRole('radio', { name: recognize.accepted, exact: true }).check()
+  await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
+  await page.getByText('Kullanım örneğini gör').click()
+  await expect(page.getByText(entry.card.example, { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Örneği dinle' })).toHaveCount(0)
+  await expect(page.locator('audio')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Devam et', exact: true }).click()
+  await page.locator(`fieldset[id="${recall.id}"]`).getByRole('textbox').fill(entry.card.term)
+  await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
+  await page.locator(`fieldset[id="${use.id}"]`).getByRole('textbox').fill(use.sample)
+  await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
+  await expect(page.getByRole('heading', { name: 'Kelime çalışmasının sonucu' })).toBeVisible()
+  const saved = await storedLearning(page)
+  expect(saved.attempts.at(-1)?.evidence.outcome).toBe('review_required')
+  expect(saved.reviews.at(-1)).toMatchObject({ cardId: id, dueAt: '2026-12-04T08:00:00.000Z' })
+})
+
+test('Russian beginner listening plays its Silero recording', async ({ page }) => {
+  const state = finishMiniPlacement(beginPlacementTrack(initialState({ ...profile, language: 'ru', selfEstimateUnknown: true }), at), at)
+  await restore(page, state)
+  await page.getByText('Neden bu çalışma?', { exact: true }).click()
+  await page.getByRole('button', { name: /Kayıttan anlama çalışması ile devam et/ }).click()
+  const audio = page.getByLabel('Dinleme kaydı', { exact: true })
+  const local = process.env.LOS_EXPECT_LOCAL_TTS === '1'
+  await expect(audio).toHaveAttribute('src', local ? /[a-f0-9]{64}\.[a-f0-9]{64}/ : /ru\.intro\.silero/)
+  await expect(page.getByText(/Sentetik ses · Silero/)).toBeVisible()
+  await audio.evaluate(async (element: HTMLAudioElement) => {
+    element.playbackRate = 2
+    await element.play()
+  })
+  await expect(page.getByText(/Tamamlanan dinleme: 1/)).toBeVisible()
+})
