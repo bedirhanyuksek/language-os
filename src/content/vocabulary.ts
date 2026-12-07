@@ -5,6 +5,7 @@ import { assess } from '../domain/assessment'
 import { exerciseSchema, type Course, type Exercise, type VocabularyItem } from './schema'
 import { audioSchema, type Pedagogy } from './pedagogy-schema'
 import { canonicalVocabularyAliases, poolRepairs } from './vocabulary-repairs'
+import { contextualVocabularyReviews } from './contextual-vocabulary-reviews'
 
 const text = z.string().trim().min(1)
 const senseSchema = z.strictObject({
@@ -185,6 +186,7 @@ type Entry = {
   card: VocabularyItem
   learning?: Learning
   delayedRecall?: Learning['recall']
+  contextualReview?: (typeof contextualVocabularyReviews)[string]
   senseId: string
   sense?: VocabularySense
 }
@@ -216,6 +218,20 @@ export function validateVocabularyExpansionPack(input: unknown, courses: Record<
 
 export function vocabularyReviewExercise(entry: Entry | undefined) {
   return entry?.delayedRecall ?? entry?.learning?.recall
+}
+
+export function vocabularyReviewStudy(entry: Entry, savedRevision?: string) {
+  const before = [entry.card, entry.learning]
+  const oldRevision = entry.contextualReview && savedRevision ? studyContentRevision(before) : undefined
+  if (oldRevision && oldRevision === savedRevision) {
+    return { revision: oldRevision, exercise: entry.learning?.recall, context: undefined }
+  }
+  return {
+    revision: studyContentRevision(entry.delayedRecall ? [...before, entry.delayedRecall] : before),
+    exercise: vocabularyReviewExercise(entry),
+    context: entry.contextualReview?.situation ??
+      (entry.sense && 'expansion' in entry.sense ? entry.sense.expansion?.delayed.context : undefined),
+  }
 }
 
 export function registerVocabularySenses(courses: Record<Course['language'], Course>, input: unknown) {
@@ -250,7 +266,15 @@ export function vocabularyIndex(course: Course): ReadonlyMap<string, Entry> {
         cards.set(card.id, { lesson, card, learning: learning.get(card.id), senseId: sense?.id ?? `legacy:${card.id}`, sense })
       }
     }
-    for (const [id, entry] of index.pool) cards.set(id, entry)
+    for (const [id, entry] of index.pool) {
+      const authored = contextualVocabularyReviews[id]
+      const contextualReview = !entry.delayedRecall && authored
+      const delayedRecall = contextualReview ? exerciseSchema.parse({
+        id: entry.learning.recall.id, skill: 'vocabulary', kind: 'fill',
+        prompt: contextualReview.sentence, accepted: contextualReview.accepted, explanation: contextualReview.guidance,
+      }) : entry.delayedRecall
+      cards.set(id, contextualReview ? { ...entry, contextualReview, delayedRecall } : entry)
+    }
     index.cards = cards
     indexes.set(course, index)
   }

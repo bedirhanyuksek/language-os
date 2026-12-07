@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { Course } from '../content/schema'
 import { vocabularyIndex } from '../content/vocabulary'
+import { vocabularySelfCheck } from '../domain/vocabulary-feedback'
 import type { ExerciseAttempt } from '../domain/model'
 import { buildOpenReviewRequest, connectedOpenReview, followupSnapshot, nextOpenFollowup, openReviewFor, openReviewInput,
   openReviewRubric, openReviewStatus, phaseTitles, validateOpenReview, type OpenFollowupTask } from '../domain/open-review'
@@ -45,14 +46,13 @@ export function OpenReviewView({ course, attempt, save, onSettings, at, onFollow
     <details><summary>{wordReview ? 'Kendi cümleni kontrol et' : 'Örnek çözüm ve ölçütler'}</summary>
       {wordReview && <>
         <p><strong lang={course.language}>{wordReview.card.term}</strong> · {wordReview.card.meaning}</p>
-        <p>{wordReview.card.grammar}</p>
         <p>Örneği kendi yanıtınla karşılaştır. Önce mesajın istenen durumu anlatıyor mu, sonra ifade bu anlamı taşıyor mu diye bak.</p>
       </>}
       <p lang={course.language}>{review.sample}</p>
       {wordReview && wordExercise?.kind === 'open' ? <>
         <ul>
           <li>{wordExercise.explanation}</li>
-          <li>İsim, edat ve fiil biçimini cümlendeki göreve göre kontrol et. Kendi örneğinde farklı bir biçim gerekebilir.</li>
+          <li>{vocabularySelfCheck[course.language]}</li>
         </ul>
         <p>Örneği kapatıp farklı bir yerde veya farklı biriyle aynı mesajı yeniden kur.</p>
       </> : <ul>{(lessonCriteria || openReviewRubric).map(({ criterion, example }) => <li key={criterion}>{criterion} · {example}</li>)}</ul>}

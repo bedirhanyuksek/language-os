@@ -17,6 +17,7 @@ import { TextAnswer } from './TextAnswer'
 import { pedagogyLabel } from './labels'
 import { useStudySession } from './study-session-context'
 import { audioLocales } from '../content/teaching'
+import { vocabularyFeedback, vocabularyTeachingNote } from '../domain/vocabulary-feedback'
 
 export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state, focusedVocabulary, onDefer }: {
   course: Course; lesson: Lesson; phase: PedagogyPhase; state: LearningState; tasks: ExerciseTask[]; busy: boolean
@@ -162,12 +163,18 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
   const entry = current && getEntry(current.task.conceptId)
   if (!entry) return null
   const { card, learning, usage = card.grammar, audio } = entry
+  const teachingNote = vocabularyTeachingNote(card, usage)
   const { task, kind } = current
   const collocations = learning.collocations.filter((value) => value !== card.term && value !== card.example)
   const recognized = kind === 'feedback' && assess(task.exercise, collected[task.exercise.id], language).outcome === 'correct'
   const unknownKey = `wordUnknown:${task.exercise.id}`
   const hintKey = `wordHint:${task.exercise.id}`
   const unknown = Boolean(supports[unknownKey])
+  const feedback = vocabularyFeedback({
+    stage: task.exercise.kind === 'single' ? 'recognition' : 'recall',
+    card, exercise: task.exercise, language, answer: collected[task.exercise.id], correct: recognized,
+    supported: Boolean(supports[`opened:${hintKey}`]), unknown,
+  })
   const allSaved = () => ({ ...collected, ...draft.answers })
   async function moveTo(nextStep: number, answers: Record<string, Answer>) {
     if (nextStep >= steps.length) return submit(answers)
@@ -194,19 +201,20 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
     <p>{card.meaning} · {card.partOfSpeech}</p>
     {learning.pronunciation !== card.term && <p lang={language}>{learning.pronunciation}</p>}<blockquote lang={language}>{card.example}</blockquote>
     <p>{card.context}</p>{collocations.length > 0 && <ul>{collocations.map((value) => <li key={value} lang={language}>{value}</li>)}</ul>}
-    {usage && usage !== task.exercise.explanation && <p>{usage}</p>}
+    {teachingNote && <p>{teachingNote}</p>}
     {audio && <AudioPlayer key={card.id} audio={audio} text={card.example} label="Örneği dinle" />}
   </>
   if (unknown) return <article className="surface section word-card">
-    <p className="notice">Bu ifade öğrenme ihtiyacı olarak kaydedildi; bağımsız başarı sayılmayacak.</p>
+    <p className="notice">{feedback.text}</p>
+    <p>{feedback.next}</p>
     <h2 lang={language}>{card.term}</h2>{notes}
     <button className="primary" disabled={busy} onClick={() => void continueAfterUnknown()}>
       {step + 1 === steps.length ? 'Çalışmayı bitir' : 'Devam et'}</button>
   </article>
   if (kind !== 'question') return <article className="surface section word-card">
     {kind === 'feedback' && <>
-      <p>{recognized ? 'Bağlamdaki anlamı buldun.' : 'Bağlamdaki anlamı gözden geçir.'}</p>
-      <p>{task.exercise.explanation}</p>
+      <p>{feedback.text}</p>
+      <p>{feedback.next}</p>
     </>}
     <h2 lang={language}>{card.term}</h2>
     {recognized ? <details onToggle={(event) => {
@@ -262,19 +270,24 @@ export function PedagogyResults({ lesson, phase, attempts, actions, state, rende
     {attempts.map((attempt) => {
       const exercise = exercises.find(({ id }) => id === attempt.exerciseId)
       if (!exercise) return null
-      if (exercise.kind === 'open') return renderOpenReview(attempt)
+      if (exercise.kind === 'open' && attempt.response !== 'unknown') return renderOpenReview(attempt)
       const check = p.checks.find(({ conceptId }) => conceptId === attempt.conceptId)
       const wrong = attempt.evidence.outcome === 'incorrect'
       const activity = contextActivityOf(exercise)
       const coaching = coachingForAnswer(state, lesson, exercise, attempt)
+      const card = phase === 'vocabulary' ? lesson.vocabulary.find(({ id }) => id === attempt.conceptId) : undefined
+      const word = card && vocabularyFeedback({ stage: exercise.kind === 'single' ? 'recognition' : 'recall',
+        card, exercise, language: p.language, answer: attempt.answer, correct: attempt.evidence.outcome === 'correct',
+        supported: attempt.study && usedAnswerSupport(attempt), unknown: attempt.response === 'unknown' })
       return <article key={attempt.id} className="surface feedback section">
         <p className={`status ${attempt.evidence.outcome}`}>{wrong ? (finalFailure ? 'Kanıt eksik' : 'Tekrar çalışılacak') :
           attempt.evidence.outcome === 'correct' ? 'Doğru' : 'İnceleme bekliyor'}</p>
         <h2>{exercise.prompt}</h2>{activity && <ContextSources activity={activity} />}<p className="yours" lang={state.profile.language}><strong>Yanıtın</strong> {Array.isArray(attempt.answer) ? attempt.answer.join(' · ') : attempt.answer}</p>
-        {wrong && <p className="expected"><strong>Beklenen yanıt</strong> {Array.isArray(exercise.accepted) ? exercise.accepted.join(' / ') : exercise.accepted}</p>}
-        <p>{exercise.explanation}</p>
+        {wrong && exercise.kind !== 'open' && <p className="expected"><strong>Beklenen yanıt</strong> {Array.isArray(exercise.accepted) ? exercise.accepted.join(' / ') : exercise.accepted}</p>}
+        {word ? <><p>{word.text}</p><p>{word.next}</p></> : <p>{exercise.explanation}</p>}
+        {card && wrong && exercise.kind !== 'single' && <blockquote lang={p.language}>{card.example}</blockquote>}
         {activity && wrong && <p><strong>Bakılacak ipucu</strong> {activity.cue}</p>}
-        {attempt.evidence.outcome === 'correct' && <p>{usedAnswerSupport(attempt) ? 'Destekli uygulama' :
+        {!word && attempt.evidence.outcome === 'correct' && <p>{usedAnswerSupport(attempt) ? 'Destekli uygulama' :
           attempt.context === 'transfer' ? 'Yeni bağlamda doğru kullanım' :
           attempt.context === 'delayed' ? 'Gecikmeli kontrolde doğru yanıt' :
           assessmentMode(exercise) === 'controlled_production' ? 'Kontrollü uygulama' : 'Kesin yanıtlı görev'}</p>}
@@ -296,28 +309,36 @@ export function PedagogyResults({ lesson, phase, attempts, actions, state, rende
   </>
 }
 
-export function TypedReview({ card, learning, language, busy, grade, onRate, delayedContext }: {
+export function TypedReview({ card, learning, language, busy, grade, onRate, delayedContext, contextual }: {
   language: Language
   card: Lesson['vocabulary'][number]
   learning: NonNullable<Lesson['pedagogy']>['vocabulary'][number]
   busy: boolean
   delayedContext?: string
+  contextual?: boolean
   grade: (answer: string) => 'remembered' | 'again'
   onRate: (answer: string) => Promise<boolean>
 }) {
   const { draft, change } = useStudySession()
   const answer = String(draft.answers[card.id] ?? '')
   const feedback = draft.supports.feedback
+  const response = feedback ? vocabularyFeedback({
+    stage: 'delayed', card, exercise: learning.recall, language, answer, correct: grade(answer) === 'remembered',
+  }) : undefined
+  const example = contextual && learning.recall.kind === 'fill'
+    ? learning.recall.prompt.replace('___', learning.recall.accepted[0]) : card.example
   return <article className="surface review-card">
     <h2>İfadeyi hatırla</h2>{delayedContext && <p>{delayedContext}</p>}<p>{learning.recall.prompt}</p>
-    {!feedback ? <form onSubmit={(event) => { event.preventDefault(); change({ supports: { feedback: true } }) }}>
+    {!response ? <form onSubmit={(event) => { event.preventDefault(); change({ supports: { feedback: true } }) }}>
       <TextAnswer language={language} label="Hatırladığın ifade" value={answer}
         onChange={(value) => change({ answers: { [card.id]: value } })} required />
       <div className="button-row"><button className="primary" disabled={!answer.trim()}>Yanıtı karşılaştır</button></div>
     </form> : <>
-      <p>{grade(answer) === 'remembered' ? 'Doğru hatırladın.' : 'Bu ifade için kısa bir tekrar planlanacak.'}</p>
+      <p>{response.text}</p>
       <p className="yours" lang={language}><strong>Yanıtın</strong> {answer}</p><p className="expected"><strong>Hedef ifade</strong> {card.term}</p>
-      <blockquote>{card.example}</blockquote>
+      <blockquote lang={language}>{example}</blockquote>
+      {contextual && <p>{learning.recall.explanation}</p>}
+      <p>{response.next}</p>
       <p><strong>Birlikte kullanılan ifadeler</strong> {learning.collocations.join(' · ')}</p>
       <button className="primary" disabled={busy} onClick={() => void onRate(answer)}>Tekrarı kaydet</button>
     </>}

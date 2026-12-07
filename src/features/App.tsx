@@ -16,7 +16,9 @@ import { useCallback, type ReactNode, lazy, Suspense, useEffect, useRef, useStat
 import { catalog } from '../content/catalog'
 import { listeningPilotFor } from '../content/assessment/listening-pilot'
 import { writingPilotFor } from '../content/assessment/writing-pilot'
-import { vocabularyIndex, vocabularyPool, vocabularyReviewExercise } from '../content/vocabulary'
+import { vocabularyIndex, vocabularyPool, vocabularyReviewStudy } from '../content/vocabulary'
+import { vocabularyFeedback } from '../domain/vocabulary-feedback'
+import { usedAnswerSupport } from '../domain/assessment'
 import { beginSpeaking, markSpeakingSession, canOpenPositionedReading, finishLesson, finishPlacement, finishDiagnostic, finishReview, finishPedagogy, finishTypedReview, finishPoolVocabulary, importReport, lessonTasks, isUnlocked, poolVocabularyTasks } from '../domain/progress'
 import { dailyProgram } from '../domain/daily-program'
 import { assessmentDraftItem, currentAssessmentAnswer, assessmentItem, beginPlacementTrack, finishMiniPlacement, finishPlacementTrack, hasOpenPlacementDraft, isShortRescreen, nextPlacementItem, placementDraftContent, placementRouteAllowed, recordPlacementSample, rescreenPlacementTrack, SHORT_PLACEMENT_LIMIT } from '../domain/adaptive-placement'
@@ -115,6 +117,7 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
   let itemIds: string[] = []
   let minutes = 0
   let content: unknown
+  let reviewRevision: string | undefined
   let exercises: ReturnType<typeof resolveExerciseStudy> | undefined
   let reason: StudyDefinition['reason'] = 'new_learning'
   if (task.kind === 'placement' && !state.placementAt) {
@@ -209,7 +212,7 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
     const entry = vocabularyIndex(course).get(task.cardId)
     if (entry) {
       itemIds = [task.cardId]
-      content = entry.delayedRecall ? [entry.card, entry.learning, entry.delayedRecall] : [entry.card, entry.learning]
+      reviewRevision = vocabularyReviewStudy(entry, resumeRevision).revision
     }
     minutes = 1
     reason = 'due_review'
@@ -229,7 +232,7 @@ function defineStudy(state: LearningState, course: Course, task: StudyTask, now:
   if (!itemIds.length) return
   return {
     definition: { task, itemIds, minutes, reason, budget: state.profile.minutes, contentVersion: course.version,
-      contentRevision: exercises?.contentRevision ?? studyContentRevision(content) },
+      contentRevision: reviewRevision ?? exercises?.contentRevision ?? studyContentRevision(content) },
     previousLesson: exercises?.previousLesson,
   }
 }
@@ -877,18 +880,24 @@ export function App() {
       content = <>
         <header className="page-heading"><div><h1>Kelime çalışmasının sonucu</h1><p>{screen.attempts.length ? 'İlk yazılı tekrar en az 24 saat sonra açılır.' :
           'Atladığın kelimeler daha sonra yeniden çalışılabilir.'}</p></div></header>
-        {tasks.map(({ exercise, label }) => {
+        {tasks.map(({ exercise, label, conceptId }) => {
           const attempt = screen.attempts.find(({ exerciseId }) => exerciseId === exercise.id)
-          if (!attempt) return null
-          if (exercise.kind === 'open') return renderOpenReview(attempt)
+          const card = vocabularyPool(course).get(conceptId)?.card
+          if (!attempt || !card) return null
+          if (exercise.kind === 'open' && attempt.response !== 'unknown') return renderOpenReview(attempt)
+          const feedback = vocabularyFeedback({ stage: exercise.kind === 'single' ? 'recognition' : 'recall',
+            card, exercise, language: course.language, answer: attempt.answer, correct: attempt.evidence.outcome === 'correct',
+            unknown: attempt.response === 'unknown', supported: attempt.study && usedAnswerSupport(attempt) })
           return <article key={exercise.id} className="surface feedback section">
             <h2>{label}</h2><p>{exercise.prompt}</p>
             <p lang={course.language}><strong>Yanıtın</strong> {String(attempt.answer)}</p>
             <p>{attempt.evidence.outcome === 'correct' ? 'Doğru' :
               attempt.evidence.outcome === 'review_required' ? 'İnceleme bekliyor' : 'Tekrarda yeniden dene'}</p>
-            {attempt.evidence.outcome === 'incorrect' &&
+            {attempt.evidence.outcome === 'incorrect' && exercise.kind !== 'open' &&
               <p><strong>Beklenen yanıt</strong> {Array.isArray(exercise.accepted) ? exercise.accepted.join(' / ') : exercise.accepted}</p>}
-            <p>{exercise.explanation}</p>
+            {(exercise.kind !== 'single' || attempt.evidence.outcome !== 'correct') && <p>{feedback.text}</p>}
+            {exercise.kind !== 'single' && attempt.evidence.outcome === 'incorrect' && <blockquote lang={course.language}>{card.example}</blockquote>}
+            {exercise.kind !== 'single' && <p>{feedback.next}</p>}
           </article>
         })}
         {returnActions(screen)}
@@ -897,21 +906,23 @@ export function App() {
       const entry = vocabularyIndex(course).get(screen.cardIds[screen.index])
       if (entry) {
         const { card } = entry
-        const recall = vocabularyReviewExercise(entry)
-        const learning = entry.learning && recall ? { ...entry.learning, recall } : undefined
         const afterReview = (draft: StudyDraft) => () => {
           if (screen.index + 1 < screen.cardIds.length) go({ ...screen, ...extraStudy(draft), index: screen.index + 1 })
           else { go({ type: draft.extraOrigin === 'center' ? 'center' : 'home' }); setNotice('Kelime tekrarları kaydedildi.') }
         }
-        content = study({ kind: 'review', cardId: card.id }, (session) => <>
+        content = study({ kind: 'review', cardId: card.id }, (session) => {
+          const { exercise, context } = vocabularyReviewStudy(entry, session.draft.contentRevision)
+          const learning = entry.learning && exercise ? { ...entry.learning, recall: exercise } : undefined
+          return <>
           <header className="page-heading"><div><h1>Kelime tekrarı</h1><p>Kart {screen.index + 1} / {screen.cardIds.length}</p></div></header>
           {learning ? <TypedReview key={card.id} card={card} learning={learning} language={course.language} busy={busy}
-            delayedContext={entry.sense && 'expansion' in entry.sense ? entry.sense.expansion?.delayed.context : undefined}
+            delayedContext={context} contextual={Boolean(context && entry.contextualReview)}
             grade={(answer) => gradeVocabularyRecall(learning.recall, answer, course.language)}
-            onRate={(answer) => completeStudy(session, (current) => finishTypedReview(current, course, card.id, answer, nowISO()), afterReview(session.draft))} />
+            onRate={(answer) => completeStudy(session, (current) => finishTypedReview(current, course, card.id, answer, nowISO(), session.draft.contentRevision), afterReview(session.draft))} />
             : <ReviewCard key={card.id} card={card} index={screen.index} total={screen.cardIds.length} busy={busy}
               onRate={async (result) => { await completeStudy(session, (current) => finishReview(current, card.id, result, nowISO()), afterReview(session.draft)) }} />}
-        </>)
+          </>
+        })
       }
     } else if (screen.type === 'speaking' && lesson && speakingSession) {
       content = <>{speakingSession.extraDay && <p className="notice">Ek çalışma</p>}

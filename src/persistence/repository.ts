@@ -386,8 +386,11 @@ export function parseBackup(raw: string): LearningState {
       const schedule = reviewSchedules.get(cardId)
       return !schedule || at < schedule.introducedAt ||
         (pool.has(cardId) && (mode !== 'typed' || Date.parse(at) - Date.parse(schedule.introducedAt) < dayMs)) ||
-        (mode === 'typed' && (!answer || ![cards.get(cardId), previousPoolVocabulary(course, cardId)].some((entry) => {
-          const recall = vocabularyReviewExercise(entry)
+        (mode === 'typed' && (!answer || ![
+          vocabularyReviewExercise(cards.get(cardId)),
+          vocabularyReviewExercise(previousPoolVocabulary(course, cardId)),
+          cards.get(cardId)?.contextualReview ? cards.get(cardId)?.learning?.recall : undefined,
+        ].some((recall) => {
           return recall && (gradeVocabularyRecall(recall, answer, course.language) === result ||
             gradeVocabularyRecall(recall, answer, course.language, 'legacy') === result)
         })))

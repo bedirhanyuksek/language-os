@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { beginPlacementTrack, finishMiniPlacement } from '../../src/domain/adaptive-placement'
 import { independentCorrect, usedAnswerSupport } from '../../src/domain/assessment'
 import yearOneTts from '../../src/content/year-one-tts-recordings.json' with { type: 'json' }
-import { previousPoolVocabulary, vocabularyPool } from '../../src/content/vocabulary'
+import { previousPoolVocabulary, vocabularyIndex, vocabularyPool, vocabularyReviewExercise } from '../../src/content/vocabulary'
 import { finishPlacement } from '../../src/domain/progress'
 import { initialState, type LearningState } from '../../src/domain/state'
 import { studyContentRevision } from '../../src/domain/study-session'
@@ -77,6 +77,27 @@ test('Paket 5A keeps an old Spanish draft and opens the repaired review blank', 
   const saved = await storedLearning(page)
   expect(saved.reviewHistory.at(-1)).toMatchObject({ cardId, answer: 'sendero', result: 'again' })
   expect(saved.studyDrafts).toContainEqual(draft)
+})
+
+test('Paket 5B resumes a pre-update review with its original prompt and answer', async ({ page }) => {
+  const course = catalog.es
+  const cardId = 'es.pool-foundations-a1.cold.card'
+  const entry = vocabularyIndex(course).get(cardId)!
+  const state = finishPlacement(initialState({ ...profile, language: 'es' }), course, null, '2026-12-02T08:00:00.000Z')
+  await restore(page, { ...state, reviews: [{ cardId, step: 0, introducedAt: state.placementAt!, dueAt: at }],
+    studyDrafts: [{
+      id: 'd322828e-a794-4fe1-9004-c4a4f507c3dd', task: { kind: 'review', cardId },
+      reason: 'due_review', itemIds: [cardId], contentVersion: 2, contentRevision: studyContentRevision([entry.card, entry.learning]),
+      openedAt: at, updatedAt: at, revision: 0, step: 0, plays: 0, elapsedSeconds: 0, supports: {},
+      answers: { [cardId]: 'frío' }, budget: 15, minutes: 1,
+    }] })
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et' }).click()
+  await expect(page.getByText(entry.learning!.recall.prompt, { exact: true })).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Hatırladığın ifade' })).toHaveValue('frío')
+  await page.getByRole('button', { name: 'Yanıtı karşılaştır' }).click()
+  await expect(page.getByText('Doğru hatırladın.')).toBeVisible()
+  await page.getByRole('button', { name: 'Tekrarı kaydet' }).click()
+  expect((await storedLearning(page)).reviewHistory.at(-1)).toMatchObject({ cardId, answer: 'frío', result: 'remembered' })
 })
 
 for (const [pack, isNew] of [
@@ -172,9 +193,10 @@ for (const language of ['en', 'ru', 'es'] as const) {
     await expect(recognition).toContainText(entry.card.example)
     await page.getByText('İpucu göster', { exact: true }).click()
     await expect(page.locator('details.word-hint')).toContainText(entry.card.context)
-    await recognition.getByRole('radio', { name: recognize.accepted, exact: true }).check()
+    const unlikely = recognize.options.find((option) => option !== recognize.accepted)!
+    await recognition.getByRole('radio', { name: unlikely, exact: true }).check()
     await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
-    await page.getByText('Kullanım örneğini gör', { exact: true }).click()
+    await expect(page.getByText('Seçtiğin anlam bu örnekteki duruma uymuyor.')).toBeVisible()
     await expect(page.getByText(entry.card.example, { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Devam et', exact: true }).click()
     await page.locator(`fieldset[id="${recall.id}"]`).getByRole('textbox').fill(recall.accepted[0])
@@ -182,6 +204,7 @@ for (const language of ['en', 'ru', 'es'] as const) {
     await page.locator(`fieldset[id="${use.id}"]`).getByRole('textbox').fill(use.sample)
     await page.getByRole('button', { name: 'Yanıtı kaydet' }).click()
     await expect(page.getByRole('heading', { name: 'Kelime çalışmasının sonucu' })).toBeVisible()
+    await expect(page.getByText('İpucusuz yazılı hatırlama.', { exact: true })).toBeVisible()
     await page.getByText('Kendi cümleni kontrol et', { exact: true }).click()
     await expect(page.getByText(use.explanation, { exact: true })).toBeVisible()
     const saved = await storedLearning(page)
@@ -206,6 +229,32 @@ for (const language of ['en', 'ru', 'es'] as const) {
     const reviewed = await storedLearning(page)
     expect(reviewed.reviewHistory.at(-1)).toMatchObject({ cardId: id, result: 'remembered', mode: 'typed', at: due })
     expect(reviewed.attempts).toEqual(saved.attempts)
+  })
+}
+
+for (const [language, cardId, wrong, explanation] of [
+  ['en', 'en.pool-wave2-b1.deadline.card', 'appointment', 'Appointment bir görüşme randevusudur.'],
+  ['ru', 'ru.pool-foundations-a1.cup.card', 'чашку', 'Нужна чистая ... burada yalın чашка ister.'],
+  ['es', 'es.pool-foundations-a1.cold.card', 'fría', 'Cümlede nitelediğin isim té ve eril.'],
+] as const) {
+  test(`Paket 5B ${language} contextual review explains an observed mistake`, async ({ page }) => {
+    const course = catalog[language]
+    const estimate = language === 'en' ? 'B1' : 'A1'
+    const state = finishPlacement(initialState({ ...profile, language, estimate, target: estimate }),
+      course, language === 'es' ? null : sampleAnswers(course.placement), '2026-12-02T08:00:00.000Z')
+    await restore(page, { ...state, reviews: [{ cardId, step: 0, introducedAt: state.placementAt!, dueAt: at }] })
+    const entry = vocabularyIndex(course).get(cardId)!
+    const review = vocabularyReviewExercise(entry)!
+    await page.getByRole('button', { name: 'Kelimeleri tekrar et' }).click()
+    await expect(page.getByText(review.prompt, { exact: true })).toBeVisible()
+    await expect(page.getByText(entry.learning!.recall.prompt, { exact: true })).toHaveCount(0)
+    await expect(page.getByText(explanation, { exact: false })).toHaveCount(0)
+    await page.getByRole('textbox', { name: 'Hatırladığın ifade' }).fill(wrong)
+    await page.getByRole('button', { name: 'Yanıtı karşılaştır' }).click()
+    await expect(page.getByText(explanation, { exact: false })).toBeVisible()
+    await expect(page.getByText('Bu ifade için kısa bir tekrar planlanacak.')).toBeVisible()
+    await page.getByRole('button', { name: 'Tekrarı kaydet' }).click()
+    expect((await storedLearning(page)).reviewHistory.at(-1)).toMatchObject({ cardId, answer: wrong, result: 'again' })
   })
 }
 

@@ -20,7 +20,7 @@ import { phaseMinutes, vocabularyCardLimit } from './study-session'
 import { dayMs, firstReviewAt, reviewDueAt, scheduleReview } from './review'
 import { reportSchema, validateSpeakingReport, pendingSpeakingCorrections, speakingFocus, speakingSuccesses, speakingWordGaps, type SpeakingReport, type SpeakingSession } from './speaking'
 import type { LearningState, StudySession } from './state'
-import { vocabularyIndex, vocabularyPool, vocabularyReviewExercise } from '../content/vocabulary'
+import { vocabularyIndex, vocabularyPool, vocabularyReviewExercise, vocabularyReviewStudy } from '../content/vocabulary'
 import { focusedWordActivities, selectPoolCards, vocabularyLoad, vocabularyMinutes } from './vocabulary-load'
 
 type AnsweredExercise = { exercise: Exercise; conceptId: string }
@@ -236,9 +236,12 @@ export function finishPedagogy(
   ] }, 'lesson', lesson.id, minutes, now)
 }
 
-export function finishTypedReview(state: LearningState, course: Course, cardId: string, answer: string, now: string) {
+export function finishTypedReview(state: LearningState, course: Course, cardId: string, answer: string, now: string, savedRevision?: string) {
   if (!answer.trim() || answer.length > 2000) throw new Error('Geçerli bir hatırlama yanıtı yaz.')
-  const exercise = vocabularyReviewExercise(vocabularyIndex(course).get(cardId))
+  const entry = vocabularyIndex(course).get(cardId)
+  const study = entry && savedRevision ? vocabularyReviewStudy(entry, savedRevision) : undefined
+  if (study && study.revision !== savedRevision) throw new Error('Kelime tekrarının soru sürümü değişti.')
+  const exercise = study?.exercise ?? vocabularyReviewExercise(entry)
   if (!exercise) throw new Error('Kelime üretim görevi bulunamadı.')
   return finishReview(state, cardId, gradeVocabularyRecall(exercise, answer, course.language), now, answer.trim())
 }
