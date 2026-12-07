@@ -1,6 +1,6 @@
 import type { Lesson } from '../content/schema'
 import { conceptAttempts, latestWordReview, lessonAttempts } from './learning-history'
-import { assess } from './assessment'
+import { assess, independentCorrect } from './assessment'
 import type { LearningState } from './state'
 
 // Instruction and practice are prerequisites for attempting a task, never claims of mastery.
@@ -8,14 +8,14 @@ export function wordPreparation(state: LearningState, lesson: Lesson) {
   return lesson.vocabulary.map((card) => {
     const learning = lesson.pedagogy?.vocabulary.find(({ cardId }) => cardId === card.id)
     const attempts = conceptAttempts(state, card.id).filter(({ context }) => context === 'vocabulary')
-    const recall = attempts.find(({ exerciseId }) => exerciseId === learning?.recall.id)
+    const recalls = attempts.filter(({ exerciseId }) => exerciseId === learning?.recall.id)
     const use = attempts.find(({ exerciseId }) => exerciseId === learning?.use.id)
     const lastReview = latestWordReview(state, card.id)
     const known = lastReview?.mode === 'typed' && lastReview.result === 'remembered' && learning &&
       typeof lastReview.answer === 'string' && assess(learning.recall, lastReview.answer, state.profile.language).outcome === 'correct'
     return { card, introduced: attempts.length > 0, practiced: Boolean(use),
-      recalled: recall?.evidence.outcome === 'correct' || known,
-      prepared: !learning || Boolean(use || recall) || known }
+      recalled: recalls.some(independentCorrect) || known,
+      prepared: !learning || Boolean(use || recalls.length) || known }
   })
 }
 

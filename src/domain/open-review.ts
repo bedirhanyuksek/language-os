@@ -1,7 +1,7 @@
 import { openFollowupContexts } from '../content/open-followup-contexts'
 import { z } from 'zod'
 import { pedagogyExercises, type Course, type Exercise } from '../content/schema'
-import { vocabularyPool } from '../content/vocabulary'
+import { previousPoolVocabulary, vocabularyPool } from '../content/vocabulary'
 import { idSchema, languageSchema, openFollowupPhase, openFollowupSchema, type ExerciseAttempt } from './model'
 import { reviewReferenceSchema, validateReviewFeedback, type ReviewFeedbackRecord } from './review-contract'
 import type { LearningState } from './state'
@@ -87,9 +87,14 @@ export function openReviewInput(request: OpenReviewRequest, review: OpenReview, 
 export function connectedOpenReview(course: Course, request: OpenReviewRequest) {
   const exercise = publishedExercise(course, request.exerciseId)
   if (!exercise || course.language !== request.language) throw new Error('Alıştırma bulunamadı.')
-  const original = openReviewSnapshot(exercise)
-  const review = request.phase ? followupSnapshot(exercise.id, original, request.phase) : original
-  if (!review || review.revision !== request.revision) throw new Error('Alıştırma sürümü eşleşmiyor.')
+  const previous = previousPoolVocabulary(course, exercise.id.replace(/\.use$/u, ''))?.learning.use
+  const review = [exercise, previous].flatMap((definition) => {
+    if (definition?.kind !== 'open') return []
+    const original = openReviewSnapshot(definition)
+    const snapshot = request.phase ? followupSnapshot(exercise.id, original, request.phase) : original
+    return snapshot ? [snapshot] : []
+  }).find(({ revision }) => revision === request.revision)
+  if (!review) throw new Error('Alıştırma sürümü eşleşmiyor.')
   return openReviewInput(request, review, course)
 }
 

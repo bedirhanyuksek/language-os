@@ -4,7 +4,8 @@ import { dayMs } from '../../domain/review'
 import { speakingSuccesses } from '../../domain/speaking'
 import { outcomesFor } from './inventory'
 import { packedLessons } from './packs'
-import { vocabularyIndex } from '../vocabulary'
+import { canonicalVocabularySense, vocabularyIndex, vocabularyReviewExercise } from '../vocabulary'
+import { assess, independentCorrect, usedAnswerSupport } from '../../domain/assessment'
 
 type Strand = [area: string, taughtBy?: string[], encounteredIn?: string[]]
 
@@ -99,22 +100,34 @@ export function vocabularyEvidence(course: Course, state: LearningState) {
     else histories.set(review.cardId, [review])
   }
   const schedules = new Map(state.reviews.map((card) => [card.cardId, card]))
-  return [...vocabularyIndex(course).values()].map(({ card: { id, term }, senseId }) => {
+  return [...vocabularyIndex(course).values()].map((entry) => {
+    const { card: { id, term }, senseId } = entry
     const attempts = attemptsByCard.get(id) ?? []
     const schedule = schedules.get(id)
     const typedReviews = histories.get(id) ?? []
+    const correctRecalls = attempts.filter(({ evidence }) => evidence.observation === 'controlled_production' && evidence.outcome === 'correct')
+    const delayed = vocabularyReviewExercise(entry)
+    const remembered = typedReviews.filter(({ at, result }) => schedule && result === 'remembered' &&
+      Date.parse(at) - Date.parse(schedule.introducedAt) >= dayMs)
+    const validRecall = (answer: string | undefined) => Boolean(delayed && answer &&
+      (assess(delayed, answer, course.language).outcome === 'correct' ||
+        assess(delayed, answer, course.language, 'legacy').outcome === 'correct'))
     return {
       cardId: id,
       senseId,
+      canonicalSenseId: canonicalVocabularySense(course, id),
       term,
       encountered: attempts.length > 0 || Boolean(schedule),
       recognized: attempts.some(({ evidence }) => evidence.observation === 'recognition' && evidence.outcome === 'correct'),
-      recalled: attempts.some(({ evidence }) => evidence.observation === 'controlled_production' && evidence.outcome === 'correct'),
-      productionSubmitted: attempts.some(({ evidence }) => evidence.observation === 'free_production'),
+      recalled: correctRecalls.some(independentCorrect),
+      independentRecall: correctRecalls.some((attempt) => Boolean(attempt.study) && independentCorrect(attempt)),
+      supportedRecall: correctRecalls.some(usedAnswerSupport),
+      unverifiedRecall: correctRecalls.some((attempt) => !attempt.study),
+      productionSubmitted: attempts.some(({ evidence, response }) => evidence.observation === 'free_production' && response !== 'unknown'),
       independentUseReported: reportedUse.has(id),
       failedTypedRecalls: typedReviews.filter(({ result }) => result === 'again').length,
-      delayedRecall: Boolean(schedule && typedReviews.some(({ at, result }) =>
-        result === 'remembered' && Date.parse(at) - Date.parse(schedule.introducedAt) >= dayMs)),
+      delayedRecall: remembered.some(({ answer }) => validRecall(answer)),
+      historicalDelayedRecall: remembered.some(({ answer }) => !validRecall(answer)),
     }
   })
 }

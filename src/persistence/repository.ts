@@ -5,7 +5,7 @@ import { z } from 'zod'
 import { catalog, legacyCatalog } from '../content/catalog'
 import { beforeYearOneRepairs } from '../content/curriculum/year-one-repair-practice'
 import { previousCurriculumExercises } from '../content/curriculum/practice-history'
-import { vocabularyIndex, vocabularyPool, vocabularyReviewExercise } from '../content/vocabulary'
+import { previousPoolVocabulary, vocabularyIndex, vocabularyPool, vocabularyReviewExercise } from '../content/vocabulary'
 import { dayMs } from '../domain/review'
 import { pedagogyExercises, receptionExercises, type Exercise } from '../content/schema'
 import { diagnosticTasks } from '../domain/diagnostic'
@@ -361,11 +361,14 @@ export function parseBackup(raw: string): LearningState {
     }
     const previous = previousCurriculumExercises.get(attempt.exerciseId)
     const beforeRepair = beforeYearOneRepairs.get(attempt.exerciseId)
+    const oldWord = !attempt.lessonId && attempt.context === 'vocabulary'
+      ? previousPoolVocabulary(course, attempt.conceptId)?.learning : undefined
+    const previousWord = oldWord && [oldWord.recognize, oldWord.recall, oldWord.use].find(({ id }) => id === attempt.exerciseId)
     const earlierAlternatives = beforeNaturalAlternatives(definition)
     if (unknown !== (attempt.response === 'unknown') ||
       !definition || definition.id !== attempt.exerciseId || !validOpenReview(course, attempt, definition) ||
       !(matchesEvidence(definition) || (previous && matchesEvidence(previous)) || (beforeRepair && matchesEvidence(beforeRepair)) ||
-        (earlierAlternatives && matchesEvidence(earlierAlternatives)))) {
+        (previousWord && matchesEvidence(previousWord)) || (earlierAlternatives && matchesEvidence(earlierAlternatives)))) {
       throw new Error('Alıştırma kaydı içerik veya değerlendirme kurallarıyla eşleşmiyor.')
     }
   }
@@ -381,12 +384,13 @@ export function parseBackup(raw: string): LearningState {
         !state.attempts.some(({ context, lessonId, evidence }) => context === 'listening' && lessonId === id && evidence.outcome === 'incorrect')) ||
     state.reviewHistory.some(({ cardId, at, result, mode, answer }) => {
       const schedule = reviewSchedules.get(cardId)
-      const recall = vocabularyReviewExercise(cards.get(cardId))
       return !schedule || at < schedule.introducedAt ||
         (pool.has(cardId) && (mode !== 'typed' || Date.parse(at) - Date.parse(schedule.introducedAt) < dayMs)) ||
-        (mode === 'typed' &&
-        (!recall || !answer || (gradeVocabularyRecall(recall, answer, course.language) !== result &&
-          gradeVocabularyRecall(recall, answer, course.language, 'legacy') !== result)))
+        (mode === 'typed' && (!answer || ![cards.get(cardId), previousPoolVocabulary(course, cardId)].some((entry) => {
+          const recall = vocabularyReviewExercise(entry)
+          return recall && (gradeVocabularyRecall(recall, answer, course.language) === result ||
+            gradeVocabularyRecall(recall, answer, course.language, 'legacy') === result)
+        })))
     }) ||
     state.reviews.some(({ cardId, dueAt, introducedAt }) => !cards.has(cardId) ||
       (pool.has(cardId) && Date.parse(dueAt) - Date.parse(introducedAt) < dayMs)) ||

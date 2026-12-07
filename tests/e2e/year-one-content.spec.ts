@@ -2,9 +2,10 @@ import { expect, test, type Page } from '@playwright/test'
 import { beginPlacementTrack, finishMiniPlacement } from '../../src/domain/adaptive-placement'
 import { independentCorrect, usedAnswerSupport } from '../../src/domain/assessment'
 import yearOneTts from '../../src/content/year-one-tts-recordings.json' with { type: 'json' }
-import { vocabularyPool } from '../../src/content/vocabulary'
+import { previousPoolVocabulary, vocabularyPool } from '../../src/content/vocabulary'
 import { finishPlacement } from '../../src/domain/progress'
 import { initialState, type LearningState } from '../../src/domain/state'
+import { studyContentRevision } from '../../src/domain/study-session'
 import { exportBackup } from '../../src/persistence/repository'
 import { catalog } from './catalog-fixture'
 import { storedLearning } from './teaching'
@@ -50,6 +51,32 @@ test('Cyrillic model uses upright text and keeps Turkish reading assistance in i
   await page.getByRole('button', { name: 'Rehberli pratiğe geç' }).click()
   await expect(page.getByRole('heading', { name: 'Rehberli pratik' })).toBeVisible()
   await expect(help).toHaveCount(0)
+})
+
+test('Paket 5A keeps an old Spanish draft and opens the repaired review blank', async ({ page }) => {
+  const course = catalog.es
+  const cardId = 'es.pool-year-one-zz-4.084.card'
+  const previous = previousPoolVocabulary(course, cardId)!
+  const state = finishPlacement(initialState({ ...profile, language: 'es' }), course, null, '2026-12-02T08:00:00.000Z')
+  const draft = {
+    id: 'd322828e-a794-4fe1-9004-c4a4f507c3dd', task: { kind: 'review' as const, cardId },
+    reason: 'due_review' as const, itemIds: [cardId], contentVersion: 2 as const,
+    contentRevision: studyContentRevision([previous.card, previous.learning, previous.delayedRecall]),
+    openedAt: at, updatedAt: at, revision: 0, step: 0, plays: 0, elapsedSeconds: 0, supports: {},
+    answers: { [cardId]: 'sendero' }, budget: 15, minutes: 1,
+  }
+  await restore(page, { ...state, studyDrafts: [draft], reviews: [{ cardId, step: 0, introducedAt: state.placementAt!, dueAt: at }] })
+  await expect(page.getByText('Eski taslaklar', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Kelimeleri tekrar et' }).click()
+  const answer = page.getByRole('textbox', { name: 'Hatırladığın ifade' })
+  await expect(answer).toHaveValue('')
+  await answer.fill('sendero')
+  await page.getByRole('button', { name: 'Yanıtı karşılaştır' }).click()
+  await expect(page.getByText('Bu ifade için kısa bir tekrar planlanacak.')).toBeVisible()
+  await page.getByRole('button', { name: 'Tekrarı kaydet' }).click()
+  const saved = await storedLearning(page)
+  expect(saved.reviewHistory.at(-1)).toMatchObject({ cardId, answer: 'sendero', result: 'again' })
+  expect(saved.studyDrafts).toContainEqual(draft)
 })
 
 for (const [pack, isNew] of [

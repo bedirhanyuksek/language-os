@@ -2,6 +2,8 @@ import 'fake-indexeddb/auto'
 import { expect, test } from 'vitest'
 import { independentCorrect } from '../src/domain/assessment'
 import { catalog } from '../src/content/catalog'
+import { vocabularyEvidence } from '../src/content/curriculum/language-audit'
+import { vocabularyPool } from '../src/content/vocabulary'
 import type { Course, Lesson } from '../src/content/schema'
 import { dailyProgram } from '../src/domain/daily-program'
 import { phaseTasks } from '../src/domain/pedagogy'
@@ -195,23 +197,25 @@ test('skipping every card saves active seconds without scheduling or completing 
   } finally { await repository.delete() }
 })
 
-test('a mixed group preserves only the hinted answer’s support and leaves skipped cards available', async () => {
-  const course = catalog.es
+test.each(['en', 'ru', 'es'] as const)('%s separates hinted, independent, unknown and skipped vocabulary', async (language) => {
+  const course = catalog[language]
   const initial = learner(course)
-  const state = { ...initial, profile: { ...initial.profile, minutes: 15 } }
-  const cardIds = poolVocabularyPlan(state, course, at, zone)!.cardIds
-  expect(cardIds).toHaveLength(3)
+  const state = { ...initial, profile: { ...initial.profile, minutes: 20 } }
+  const cardIds = [...vocabularyPool(course).values()].filter(({ sense }) => sense.expansion && sense.band === 'A1')
+    .slice(0, 4).map(({ card }) => card.id)
+  expect(cardIds).toHaveLength(4)
   const tasks = poolVocabularyTasks(course, cardIds, true)
-  const hinted = tasks[0].exercise.id
-  const independent = tasks[1].exercise.id
+  const hinted = tasks[1].exercise.id
+  const independent = tasks[4].exercise.id
+  const unknown = tasks[7].exercise.id
   const answers = Object.fromEntries(Object.entries(sampleAnswers(tasks)).map(([id, answer]) =>
-    [id, tasks.find(({ exercise }) => exercise.id === id)?.conceptId === cardIds[2] ? 'Şimdilik geç' : answer]))
-  const repository = new IndexedLearningRepository('mixed-vocabulary-help')
+    [id, tasks.find(({ exercise }) => exercise.id === id)?.conceptId === cardIds[3] ? 'Şimdilik geç' : id === unknown ? 'Bilmiyorum' : answer]))
+  const repository = new IndexedLearningRepository(`mixed-vocabulary-help-${language}`)
   try {
     await repository.create(state)
     const draft = await repository.openStudy(state.profile.id, {
       task: { kind: 'vocabulary', cardIds: [...cardIds] }, itemIds: tasks.map(({ exercise }) => exercise.id),
-      contentVersion: 2, contentRevision: studyContentRevision(tasks), reason: 'new_learning', minutes: 15, budget: 15,
+      contentVersion: 2, contentRevision: studyContentRevision(tasks), reason: 'new_learning', minutes: 6, budget: 20,
     }, studyCursor(state), at)
     const opened = await repository.saveStudy(state.profile.id, draft.id, draft.revision, {
       supports: { ['opened:wordHint:' + hinted]: true },
@@ -220,8 +224,14 @@ test('a mixed group preserves only the hinted answer’s support and leaves skip
       finishPoolVocabulary(current, course, cardIds, answers, at, zone, undefined, undefined, { focused: true, opened: true }))
     expect(saved.attempts.find(({ exerciseId }) => exerciseId === hinted)?.study?.supports).toEqual(['wordHint:' + hinted])
     expect(independentCorrect(saved.attempts.find(({ exerciseId }) => exerciseId === independent))).toBe(true)
-    expect(saved.reviews.map(({ cardId }) => cardId)).toEqual(cardIds.slice(0, 2))
-    expect(saved.attempts.some(({ conceptId }) => conceptId === cardIds[2])).toBe(false)
-    expect(poolVocabularyPlan(saved, course, at, zone, 0, [cardIds[2]], 15)?.cardIds).toEqual([cardIds[2]])
+    expect(saved.attempts.find(({ exerciseId }) => exerciseId === unknown)).toMatchObject({ response: 'unknown', evidence: { outcome: 'review_required' } })
+    expect(saved.reviews.map(({ cardId }) => cardId)).toEqual(cardIds.slice(0, 3))
+    expect(saved.attempts.some(({ conceptId }) => conceptId === cardIds[3])).toBe(false)
+    const evidence = new Map(vocabularyEvidence(course, saved).map((row) => [row.cardId, row]))
+    expect(evidence.get(cardIds[0])).toMatchObject({ recalled: false, supportedRecall: true, independentRecall: false, productionSubmitted: true })
+    expect(evidence.get(cardIds[1])).toMatchObject({ recalled: true, supportedRecall: false, independentRecall: true, productionSubmitted: true })
+    expect(evidence.get(cardIds[2])).toMatchObject({ recalled: false, supportedRecall: false })
+    expect(evidence.get(cardIds[3])).toMatchObject({ encountered: false, recalled: false })
+    expect(parseBackup(exportBackup(saved))).toEqual(saved)
   } finally { await repository.delete() }
 })

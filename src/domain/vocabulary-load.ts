@@ -1,5 +1,5 @@
 import { usesShortPlacement } from './placement-state'
-import { vocabularyIndex, vocabularyPool } from '../content/vocabulary'
+import { canonicalVocabularySense, supersededVocabularySuccess, vocabularyIndex, vocabularyPool } from '../content/vocabulary'
 import type { Course } from '../content/schema'
 import { levelSchema } from './model'
 import { placementEntry } from './adaptive-placement'
@@ -9,12 +9,11 @@ import { workingPlacement } from './working-placement'
 export function vocabularyLoad(state: LearningState, course: Course, now: string, timeZone: string, remaining: number, extra = false) {
   const day = new Intl.DateTimeFormat('en-CA', { timeZone, dateStyle: 'short' })
   const today = day.format(new Date(now))
-  const index = vocabularyIndex(course)
   const seen = new Set<string>()
   const introducedToday = new Set<string>()
   for (const { context, conceptId, at } of state.attempts) {
     if (context !== 'vocabulary' || at > now) continue
-    const senseId = index.get(conceptId)?.senseId
+    const senseId = canonicalVocabularySense(course, conceptId)
     if (!senseId || seen.has(senseId)) continue
     seen.add(senseId)
     if (day.format(new Date(at)) === today) introducedToday.add(senseId)
@@ -24,11 +23,12 @@ export function vocabularyLoad(state: LearningState, course: Course, now: string
   const schedules = new Map(state.reviews.map((review) => [review.cardId, review]))
   const recent = new Map<string, 'remembered' | 'again'>()
   for (let indexInHistory = state.reviewHistory.length - 1; indexInHistory >= 0 && recent.size < 12; indexInHistory--) {
-    const { cardId, mode, at, result } = state.reviewHistory[indexInHistory]
-    const senseId = index.get(cardId)?.senseId
+    const { cardId, mode, at, result, answer } = state.reviewHistory[indexInHistory]
+    const senseId = canonicalVocabularySense(course, cardId)
     const schedule = schedules.get(cardId)
     if (mode !== 'typed' || !senseId || recent.has(senseId) || at < cutoff || at > now || !schedule ||
-        Date.parse(at) - Date.parse(schedule.introducedAt) < dayMs) continue
+        Date.parse(at) - Date.parse(schedule.introducedAt) < dayMs ||
+        (result === 'remembered' && supersededVocabularySuccess(course, cardId, answer))) continue
     recent.set(senseId, result)
   }
   const recalled = [...recent.values()].filter((result) => result === 'remembered').length
@@ -67,7 +67,7 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
     if (introducedAt > now) continue
     const entry = index.get(cardId)
     if (entry) {
-      encountered.add(entry.senseId)
+      encountered.add(canonicalVocabularySense(course, cardId) ?? entry.senseId)
       knownMeanings.add(key(entry.card.term, entry.card.meaning))
     }
   }
@@ -83,9 +83,11 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
     if (review.mode !== 'typed' || review.result !== 'remembered' || review.at > now) continue
     const entry = index.get(review.cardId)
     if (!entry) continue
-    encountered.add(entry.senseId)
+    encountered.add(canonicalVocabularySense(course, review.cardId) ?? entry.senseId)
     knownMeanings.add(key(entry.card.term, entry.card.meaning))
-    if (entry.sense) demonstratedBand = Math.max(demonstratedBand, bands.indexOf(entry.sense.band))
+    if (entry.sense && !supersededVocabularySuccess(course, review.cardId, review.answer)) {
+      demonstratedBand = Math.max(demonstratedBand, bands.indexOf(entry.sense.band))
+    }
   }
   const placement = placementEntry(state)
   const entryBand = course.unit.lessons.find(({ id }) => id === placement?.id)?.objective.level
@@ -98,7 +100,8 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
   const skills = state.profile.prioritySkills ?? []
   const choices = requested ? requested.flatMap((id) => pool.get(id) ?? []) : [...pool.values()]
   const candidates = choices.filter(({ card, sense }) =>
-    bands.indexOf(sense.band) <= level && !encountered.has(sense.id) && !knownMeanings.has(key(card.term, card.meaning)))
+    bands.indexOf(sense.band) <= level && !encountered.has(canonicalVocabularySense(course, card.id) ?? sense.id) &&
+    !knownMeanings.has(key(card.term, card.meaning)))
   const recentContexts = state.activity.filter(({ kind, at, minutes }) => kind === 'vocabulary' && minutes > 0 && at <= now).slice(-4)
     .map(({ itemId }) => pool.get(itemId)?.sense.context)
   const recentUse = (context: string) => recentContexts.filter((value) => value === context).length
@@ -107,11 +110,13 @@ export function selectPoolCards(state: LearningState, course: Course, now: strin
     related(b.sense.useSkills, skills) - related(a.sense.useSkills, skills) ||
     related(b.sense.goals, goals) - related(a.sense.goals, goals) || a.card.id.localeCompare(b.card.id))
   const selected: string[] = []
-  for (const { card } of candidates) {
+  for (const { card, sense } of candidates) {
     if (selected.length >= load.availableNew) break
     const meaning = key(card.term, card.meaning)
-    if (knownMeanings.has(meaning)) continue
+    const canonical = canonicalVocabularySense(course, card.id) ?? sense.id
+    if (knownMeanings.has(meaning) || encountered.has(canonical)) continue
     knownMeanings.add(meaning)
+    encountered.add(canonical)
     selected.push(card.id)
   }
   return selected

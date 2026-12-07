@@ -1,8 +1,10 @@
 import { z } from 'zod'
 import { goalSchema, idSchema, languageSchema, levelSchema, skillSchema } from '../domain/model'
 import { studyContentRevision } from '../domain/study-session'
-import { exerciseSchema, type Course, type VocabularyItem } from './schema'
+import { assess } from '../domain/assessment'
+import { exerciseSchema, type Course, type Exercise, type VocabularyItem } from './schema'
 import { audioSchema, type Pedagogy } from './pedagogy-schema'
+import { canonicalVocabularyAliases, poolRepairs } from './vocabulary-repairs'
 
 const text = z.string().trim().min(1)
 const senseSchema = z.strictObject({
@@ -76,6 +78,37 @@ function poolEntry(sense: PoolSense) {
   return { card, learning, senseId: sense.id, sense, delayedRecall, audio: sense.expansion?.media.audio }
 }
 
+function poolAssessmentRevision({ card, learning, delayedRecall }: ReturnType<typeof poolEntry>) {
+  const revision = [card.term, card.meaning, learning.recognize, learning.recall, learning.use]
+  if (delayedRecall) revision.push(delayedRecall)
+  return studyContentRevision(revision)
+}
+
+function repairPoolSense(sense: PoolSense): PoolSense {
+  const repair = poolRepairs[sense.id]
+  if (!repair || !sense.expansion) return sense
+  const meaning = repair.meaning ?? sense.meaning
+  const example = repair.example ?? sense.example
+  const pronunciation = repair.pronunciation ?? sense.pronunciation
+  const updateMeaning = (prompt: string) => prompt.replace(`“${sense.meaning}”`, `“${meaning}”`)
+  const updated: PoolSense = {
+    ...sense, meaning, example, pronunciation, revision: sense.revision + 1,
+    change: 'Language OS 1.0 Paket 5A katalog onarımı', usage: repair.usage ?? sense.usage,
+    collocations: sense.collocations.map((item) => item === sense.example ? example : item),
+    recognition: { ...sense.recognition, prompt: sense.recognition.prompt.replace(sense.example, example) },
+    recall: { ...sense.recall, prompt: updateMeaning(sense.recall.prompt), alternatives: repair.recallAlternatives ?? sense.recall.alternatives },
+    use: { ...sense.use, sample: example },
+    expansion: {
+      ...sense.expansion,
+      communication: { ...sense.expansion.communication, objectiveId: repair.objectiveId ?? sense.expansion.communication.objectiveId },
+      delayed: { ...sense.expansion.delayed, prompt: repair.delayedPrompt ?? updateMeaning(sense.expansion.delayed.prompt),
+        alternatives: repair.delayedAlternatives ?? sense.expansion.delayed.alternatives },
+      media: { ...sense.expansion.media, pronunciation },
+    },
+  }
+  return { ...updated, assessmentRevision: poolAssessmentRevision(poolEntry(updated)) }
+}
+
 export function validateVocabularySenses(input: unknown, courses: Record<Course['language'], Course>) {
   const senses = z.array(vocabularySenseSchema).parse(input)
   const ids = new Set<string>()
@@ -102,7 +135,8 @@ export function validateVocabularySenses(input: unknown, courses: Record<Course[
     ids.add(sense.id)
     meanings.add(meaningKey)
     if ('assessmentRevision' in sense) {
-      const { card, learning, delayedRecall } = poolEntry(sense)
+      const entry = poolEntry(sense)
+      const { card } = entry
       if (sense.expansion) {
         const { communication, delayed, media } = sense.expansion
         const lessons = catalogs.get(sense.language)
@@ -118,11 +152,9 @@ export function validateVocabularySenses(input: unknown, courses: Record<Course[
           throw new Error(`Geçersiz kelime genişletme sözleşmesi: ${sense.id}`)
         }
       }
-      const revision = [card.term, card.meaning, learning.recognize, learning.recall, learning.use]
-      if (delayedRecall) revision.push(delayedRecall)
       // Published exercises remain resolvable when further packages are registered.
       if (poolIds.has(card.id) ||
-          sense.assessmentRevision !== studyContentRevision(revision)) {
+          sense.assessmentRevision !== poolAssessmentRevision(entry)) {
         throw new Error(`Çakışan veya sürümlenmemiş havuz kartı: ${sense.id}`)
       }
       poolIds.add(card.id)
@@ -156,7 +188,12 @@ type Entry = {
   senseId: string
   sense?: VocabularySense
 }
-type CourseIndex = { authored: Map<string, VocabularySense>; pool: Map<string, ReturnType<typeof poolEntry>>; cards?: Map<string, Entry> }
+type CourseIndex = {
+  authored: Map<string, VocabularySense>
+  pool: Map<string, ReturnType<typeof poolEntry>>
+  previousPool?: Map<string, ReturnType<typeof poolEntry>>
+  cards?: Map<string, Entry>
+}
 const indexes = new WeakMap<Course, CourseIndex>()
 
 export function vocabularyHeadword(value: string, language: Course['language']) {
@@ -182,13 +219,22 @@ export function vocabularyReviewExercise(entry: Entry | undefined) {
 }
 
 export function registerVocabularySenses(courses: Record<Course['language'], Course>, input: unknown) {
-  const senses = validateVocabularySenses(input, courses)
+  const previous = new Map<string, ReturnType<typeof poolEntry>>()
+  const repaired = Array.isArray(input) ? input.map((item: VocabularySense) => {
+    if (!item || !poolRepairs[item.id]) return item
+    const old = poolSenseSchema.parse(item)
+    const entry = poolEntry(old)
+    if (old.assessmentRevision !== poolAssessmentRevision(entry)) throw new Error(`Geçersiz önceki kelime sürümü: ${old.id}`)
+    previous.set(entry.card.id, entry)
+    return repairPoolSense(old)
+  }) : input
+  const senses = validateVocabularySenses(repaired, courses)
   for (const course of Object.values(courses)) {
     const authored = new Map(senses.filter(({ language }) => language === course.language)
       .flatMap((sense) => sense.links.map(({ cardId }) => [cardId, sense] as const)))
     const pool = new Map(senses.filter((sense): sense is PoolSense => sense.language === course.language && 'assessmentRevision' in sense)
       .map((sense) => { const entry = poolEntry(sense); return [entry.card.id, entry] }))
-    indexes.set(course, { authored, pool })
+    indexes.set(course, { authored, pool, previousPool: previous })
   }
 }
 
@@ -214,4 +260,33 @@ export function vocabularyIndex(course: Course): ReadonlyMap<string, Entry> {
 export function vocabularyPool(course: Course): ReadonlyMap<string, ReturnType<typeof poolEntry>> {
   vocabularyIndex(course)
   return indexes.get(course)!.pool
+}
+
+export function previousPoolVocabulary(course: Course, cardId: string) {
+  return indexes.get(course)?.previousPool?.get(cardId)
+}
+
+export function supersededVocabularySuccess(course: Course, cardId: string, answer?: string) {
+  if (!answer) return false
+  const previous = previousPoolVocabulary(course, cardId)?.delayedRecall
+  const current = vocabularyIndex(course).get(cardId)?.delayedRecall
+  if (!previous || !current) return false
+  const correct = (exercise: Exercise) => assess(exercise, answer, course.language).outcome === 'correct' ||
+    assess(exercise, answer, course.language, 'legacy').outcome === 'correct'
+  return correct(previous) && !correct(current)
+}
+
+export function canonicalVocabularySense(course: Course, cardId: string) {
+  const cards = vocabularyIndex(course)
+  return cards.get(canonicalVocabularyAliases.get(cardId) ?? cardId)?.senseId ?? cards.get(cardId)?.senseId
+}
+
+export function vocabularyCanonicalCounts(course: Course) {
+  const cards = vocabularyIndex(course)
+  const senses = [...cards.values()].map((entry) => cards.get(canonicalVocabularyAliases.get(entry.card.id) ?? entry.card.id) ?? entry)
+  return {
+    cards: cards.size,
+    lemmas: new Set(senses.map(({ card, sense }) => vocabularyHeadword(sense?.lemma ?? card.term, course.language))).size,
+    senses: new Set(senses.map(({ senseId }) => senseId)).size,
+  }
 }

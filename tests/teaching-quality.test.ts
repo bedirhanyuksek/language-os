@@ -7,6 +7,7 @@ import { englishB2GeneralIds } from '../src/content/curriculum/b2-general-en'
 import { qualityWaveIds } from '../src/content/curriculum/context-activities'
 import { strategyItems, strategyWave } from '../src/content/curriculum/strategy-wave'
 import { beforeYearOneRepairs } from '../src/content/curriculum/year-one-repair-practice'
+import { russianAccusativeModel, spanishGapAgreement, vocabularyQualityIssues } from '../src/content/curriculum/vocabulary-quality'
 import { previousCurriculumExercises } from '../src/content/curriculum/practice-history'
 import { contextActivityOf } from '../src/content/exercise-schema'
 import { pedagogyExercises, type Exercise } from '../src/content/schema'
@@ -20,6 +21,16 @@ import { exportBackup, parseBackup } from '../src/persistence/repository'
 import { completePrerequisites, sampleAnswers, teachWords } from './teaching-fixture'
 
 const courses = Object.values(catalog)
+
+it('detects contextual agreement in known vocabulary and checks the real published cards', () => {
+  expect(spanishGapAgreement('Nuestra ___ termina aquí.', ['senda', 'sendero'])).toEqual(['sendero'])
+  expect(spanishGapAgreement('Trae tu ___ al aula.', ['regleta', 'multicontacto'])).toEqual([])
+  expect(spanishGapAgreement('La ___ está aquí.', ['horno', 'panadería'])).toEqual(['horno'])
+  expect(russianAccusativeModel('эстакада', 'У вокзала построили новую эстакада.')).toBe(false)
+  expect(russianAccusativeModel('сковорода', 'В магазине купили новую сковорода.')).toBe(false)
+  expect(russianAccusativeModel('эстакада', 'У вокзала построили новую эстакаду.')).toBe(true)
+  expect(courses.flatMap(vocabularyQualityIssues)).toEqual([])
+})
 const at = '2026-12-01T10:00:00.000Z'
 const tomorrow = '2026-12-02T10:00:00.000Z'
 

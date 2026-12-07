@@ -5,7 +5,7 @@ import { reviewStatus } from './review-contract'
 import { usedAnswerSupport } from './assessment'
 import { dayMs } from './review'
 import type { Course } from '../content/schema'
-import { vocabularyIndex } from '../content/vocabulary'
+import { supersededVocabularySuccess, vocabularyIndex } from '../content/vocabulary'
 import { skillSchema, type Skill, type ExerciseAttempt } from './model'
 import type { LearningState } from './state'
 import { assessmentItem, familiarPlacementItems } from './adaptive-placement'
@@ -32,12 +32,13 @@ export function skillProfile(state: LearningState, course: Course, now: string) 
         controlled ? 'Rehberli kontrollü uygulama' : 'Rehberli tanıma' :
         attempt.context === 'transfer' ? 'Yeni bağlamda kontrollü uygulama' :
         attempt.context === 'delayed' ? 'Gecikmeli kontrollü uygulama' :
-        attempt.context === 'vocabulary' ? attempt.evidence.outcome === 'review_required' ? 'Yeni cümle örneği' :
+        attempt.context === 'vocabulary' ? attempt.response === 'unknown' ? 'Bilmiyorum · öğretim gerekiyor' :
+          attempt.evidence.observation === 'free_production' ? 'Yeni cümle örneği' :
           controlled ? 'Öğretim sonrası hatırlama' : 'Anlam tanıma' :
         attempt.context === 'revision' ? 'Destekli revizyon' :
         attempt.context === 'placement' || attempt.context === 'diagnostic' ? 'Eski başlangıç örneği' :
         skill === 'writing' ? 'Yeni metin örneği' : 'Kaynağa dayalı alımlama'
-      const help = attempt.context === 'vocabulary' && attempt.study?.supports.includes('wordInstruction')
+      const help = attempt.context === 'vocabulary' && attempt.study?.supports.includes('wordInstruction') && !usedAnswerSupport(attempt)
         ? 'Öğretim örneğiyle çalışıldı' : assistance(attempt)
       const comparable = family && ['transfer', 'delayed'].includes(attempt.context) && attempt.study && help === 'Ek destek açılmadı'
       const word = skill === 'vocabulary' ? vocabulary.get(attempt.conceptId) : undefined
@@ -99,10 +100,12 @@ export function skillProfile(state: LearningState, course: Course, now: string) 
     if (skill === 'vocabulary') for (const review of state.reviewHistory) {
       const word = vocabulary.get(review.cardId)
       const label = word?.sense ? `${word.card.term} · ${word.sense.meaning}` : word?.card.term ?? 'Kelime tekrarı'
+      const superseded = review.result === 'remembered' && supersededVocabularySuccess(course, review.cardId, review.answer)
       rows.push({ id: `review-${rows.length}`, at: review.at, label,
         stage: state.reviews.some((card) => card.cardId === review.cardId &&
           Date.parse(review.at) - Date.parse(card.introducedAt) >= dayMs) ? 'Gecikmeli hatırlama' : 'Aynı gün pekiştirme', help: review.mode === 'typed' ? 'Yazılı hatırlama' : 'Öz bildirim',
-        result: review.result === 'remembered' ? 'Hatırlandı' : 'Tekrar gerekiyor' })
+        result: superseded ? 'Önceki sürümde hatırlandı · yeniden doğrulama gerekiyor' :
+          review.result === 'remembered' ? 'Hatırlandı' : 'Tekrar gerekiyor' })
     }
     if (skill === 'speaking') for (const { report, importedAt } of state.speakingAssessments) {
       rows.push({ id: report.sessionId, at: importedAt, label: 'Kullanıcı onaylı konuşma raporu', stage: 'Dış rapor',
