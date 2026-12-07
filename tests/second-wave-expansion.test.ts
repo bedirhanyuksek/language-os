@@ -10,7 +10,7 @@ import ruFourthWave from '../src/content/packs/ru-mvp2b-fourth-wave.json'
 import esFourthWave from '../src/content/packs/es-mvp2b-fourth-wave.json'
 import { catalog, createCatalog } from '../src/content/catalog'
 import { packedLessons } from '../src/content/curriculum/packs'
-import { vocabularyIndex } from '../src/content/vocabulary'
+import { vocabularyIndex, vocabularyReviewExercise } from '../src/content/vocabulary'
 import { beginPlacementTrack, finishMiniPlacement, nextPlacementItem, recordPlacementSample, rescreenPlacementTrack } from '../src/domain/adaptive-placement'
 import { wordsPrepared } from '../src/domain/instruction'
 import { dailyMinutes, dailyPlan, finishLesson, finishPedagogy, finishPlacement, finishTypedReview, isUnlocked, lessonTasks, masteryFor } from '../src/domain/progress'
@@ -137,8 +137,7 @@ test.each(routeCases)('daily planner reaches every %s %s lesson with its prerequ
   const reached = new Set<string>()
   const delayed = new Set<string>()
   const lessonById = new Map(course.unit.lessons.map((lesson) => [lesson.id, lesson]))
-  const recallByCardId = new Map(course.unit.lessons.flatMap(({ pedagogy }) => pedagogy?.vocabulary ?? [])
-    .map(({ cardId, recall }) => [cardId, recall]))
+  const vocabulary = vocabularyIndex(course)
 
   for (let elapsed = 0; elapsed < 240 && delayed.size < ids.size; elapsed++) {
     const now = new Date(Date.parse(startAt) + elapsed * dayLength).toISOString()
@@ -149,9 +148,10 @@ test.each(routeCases)('daily planner reaches every %s %s lesson with its prerequ
 
       if (plan.kind === 'review') {
         for (const cardId of plan.cardIds) {
-          const recall = recallByCardId.get(cardId)
+          const recall = vocabularyReviewExercise(vocabulary.get(cardId))
           if (recall?.kind !== 'fill' && recall?.kind !== 'short') throw new Error(`Missing typed recall task ${cardId}`)
           state = finishTypedReview(state, course, cardId, recall.accepted[0], now)
+          expect(state.reviewHistory.at(-1)?.result, cardId).toBe('remembered')
         }
         continue
       }

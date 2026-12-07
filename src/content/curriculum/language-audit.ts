@@ -109,9 +109,10 @@ export function vocabularyEvidence(course: Course, state: LearningState) {
     const delayed = vocabularyReviewExercise(entry)
     const remembered = typedReviews.filter(({ at, result }) => schedule && result === 'remembered' &&
       Date.parse(at) - Date.parse(schedule.introducedAt) >= dayMs)
-    const validRecall = (answer: string | undefined) => Boolean(delayed && answer &&
-      (assess(delayed, answer, course.language).outcome === 'correct' ||
-        assess(delayed, answer, course.language, 'legacy').outcome === 'correct'))
+    const publishedReviews = [delayed, entry.contextualReview ? entry.learning?.recall : undefined]
+    const validRecall = (answer: string | undefined) => Boolean(answer && publishedReviews.some((exercise) =>
+      exercise && (assess(exercise, answer, course.language).outcome === 'correct' ||
+        assess(exercise, answer, course.language, 'legacy').outcome === 'correct')))
     return {
       cardId: id,
       senseId,

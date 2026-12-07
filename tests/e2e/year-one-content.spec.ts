@@ -285,3 +285,50 @@ test('Paket 4B offline production cache decodes every approved synthetic replace
   expect(decoded).toHaveLength(24)
   expect(decoded.every(({ duration }) => duration > 1)).toBe(true)
 })
+
+for (const [language, cardId, answer] of [
+  ['en', 'en.opinion.word.1', 'propose a change'],
+  ['ru', 'ru.pool-foundations-a1.cheese.card', 'сыра'],
+  ['es', 'es.horario-servicio.word.3', 'estar abierta'],
+] as const) {
+  test(`Paket 5C ${language} opens and records the new contextual review from the daily plan`, async ({ page }) => {
+    const course = catalog[language]
+    const state = finishPlacement(initialState({ ...profile, language }), course,
+      language === 'es' ? null : sampleAnswers(course.placement), '2026-12-02T08:00:00.000Z')
+    const entry = vocabularyIndex(course).get(cardId)!
+    const review = vocabularyReviewExercise(entry)!
+    await restore(page, { ...state, reviews: [{ cardId, step: 0, introducedAt: state.placementAt!, dueAt: at }] })
+    await page.getByRole('button', { name: 'Kelimeleri tekrar et' }).click()
+    await expect(page.getByText(review.prompt, { exact: true })).toBeVisible()
+    await expect(page.getByText(entry.learning!.recall.prompt, { exact: true })).toHaveCount(0)
+    const input = page.getByRole('textbox', { name: 'Hatırladığın ifade' })
+    await expect(input).toHaveValue('')
+    await input.fill(answer)
+    await page.getByRole('button', { name: 'Yanıtı karşılaştır' }).click()
+    await expect(page.getByText('Doğru hatırladın.')).toBeVisible()
+    await page.getByRole('button', { name: 'Tekrarı kaydet' }).click()
+    expect((await storedLearning(page)).reviewHistory.at(-1)).toMatchObject({ cardId, answer, result: 'remembered' })
+  })
+}
+
+test('Paket 5C resumes a Russian review on the old prompt and grades the original case', async ({ page }) => {
+  const course = catalog.ru
+  const cardId = 'ru.pool-foundations-a1.cheese.card'
+  const entry = vocabularyIndex(course).get(cardId)!
+  const state = finishPlacement(initialState({ ...profile, language: 'ru' }), course,
+    sampleAnswers(course.placement), '2026-12-02T08:00:00.000Z')
+  await restore(page, { ...state, reviews: [{ cardId, step: 0, introducedAt: state.placementAt!, dueAt: at }],
+    studyDrafts: [{
+      id: 'd322828e-a794-4fe1-9004-c4a4f507c3dd', task: { kind: 'review', cardId },
+      reason: 'due_review', itemIds: [cardId], contentVersion: 2, contentRevision: studyContentRevision([entry.card, entry.learning]),
+      openedAt: at, updatedAt: at, revision: 0, step: 0, plays: 0, elapsedSeconds: 0, supports: {},
+      answers: { [cardId]: 'сыр' }, budget: 15, minutes: 1,
+    }] })
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et' }).click()
+  await expect(page.getByText(entry.learning!.recall.prompt, { exact: true })).toBeVisible()
+  await expect(page.getByRole('textbox', { name: 'Hatırladığın ifade' })).toHaveValue('сыр')
+  await page.getByRole('button', { name: 'Yanıtı karşılaştır' }).click()
+  await expect(page.getByText('Doğru hatırladın.')).toBeVisible()
+  await page.getByRole('button', { name: 'Tekrarı kaydet' }).click()
+  expect((await storedLearning(page)).reviewHistory.at(-1)).toMatchObject({ cardId, answer: 'сыр', result: 'remembered' })
+})

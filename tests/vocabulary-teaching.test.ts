@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest'
 import { catalog } from '../src/content/catalog'
 import { vocabularyIndex, vocabularyReviewExercise, vocabularyReviewStudy } from '../src/content/vocabulary'
-import { contextualVocabularyReviews } from '../src/content/contextual-vocabulary-reviews'
+import { contextualVocabularyReviews, package5bContextualVocabularyReviews } from '../src/content/contextual-vocabulary-reviews'
 import { assess } from '../src/domain/assessment'
 import { vocabularyFeedback, vocabularyTeachingNote } from '../src/domain/vocabulary-feedback'
 import { studyContentRevision } from '../src/domain/study-session'
@@ -31,7 +31,7 @@ test.each(examples)('%s has a new contextual review with a controlled answer key
 
 test('36 authored reviews stay on published legacy cards and keep the old correct answers', () => {
   for (const course of Object.values(catalog)) {
-    const migrated = [...vocabularyIndex(course).values()].filter(({ contextualReview }) => contextualReview)
+    const migrated = [...vocabularyIndex(course).values()].filter(({ card }) => Object.hasOwn(package5bContextualVocabularyReviews, card.id))
     expect(migrated).toHaveLength(12)
     const prompts = new Set(migrated.map(({ delayedRecall }) => delayedRecall?.prompt))
     expect(prompts.size).toBe(12)

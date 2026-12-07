@@ -266,14 +266,15 @@ export function vocabularyIndex(course: Course): ReadonlyMap<string, Entry> {
         cards.set(card.id, { lesson, card, learning: learning.get(card.id), senseId: sense?.id ?? `legacy:${card.id}`, sense })
       }
     }
-    for (const [id, entry] of index.pool) {
-      const authored = contextualVocabularyReviews[id]
-      const contextualReview = !entry.delayedRecall && authored
-      const delayedRecall = contextualReview ? exerciseSchema.parse({
+    for (const [id, entry] of index.pool) cards.set(id, entry)
+    for (const [id, entry] of cards) {
+      const contextualReview = contextualVocabularyReviews[id]
+      if (!contextualReview || !entry.learning || entry.delayedRecall) continue
+      const delayedRecall = exerciseSchema.parse({
         id: entry.learning.recall.id, skill: 'vocabulary', kind: 'fill',
         prompt: contextualReview.sentence, accepted: contextualReview.accepted, explanation: contextualReview.guidance,
-      }) : entry.delayedRecall
-      cards.set(id, contextualReview ? { ...entry, contextualReview, delayedRecall } : entry)
+      })
+      cards.set(id, { ...entry, contextualReview, delayedRecall })
     }
     index.cards = cards
     indexes.set(course, index)

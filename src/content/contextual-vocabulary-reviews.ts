@@ -1,3 +1,20 @@
+import en_a1 from './contextual-vocabulary/en-a1.json' with { type: 'json' }
+import en_a2 from './contextual-vocabulary/en-a2.json' with { type: 'json' }
+import en_b1 from './contextual-vocabulary/en-b1.json' with { type: 'json' }
+import en_b2_plus from './contextual-vocabulary/en-b2+.json' with { type: 'json' }
+import en_b2 from './contextual-vocabulary/en-b2.json' with { type: 'json' }
+import en_c1 from './contextual-vocabulary/en-c1.json' with { type: 'json' }
+import en_c2 from './contextual-vocabulary/en-c2.json' with { type: 'json' }
+import es_a1 from './contextual-vocabulary/es-a1.json' with { type: 'json' }
+import es_a2 from './contextual-vocabulary/es-a2.json' with { type: 'json' }
+import es_b1 from './contextual-vocabulary/es-b1.json' with { type: 'json' }
+import ru_a1 from './contextual-vocabulary/ru-a1.json' with { type: 'json' }
+import ru_a2 from './contextual-vocabulary/ru-a2.json' with { type: 'json' }
+import ru_b1 from './contextual-vocabulary/ru-b1.json' with { type: 'json' }
+import ru_b2 from './contextual-vocabulary/ru-b2.json' with { type: 'json' }
+import ru_c1 from './contextual-vocabulary/ru-c1.json' with { type: 'json' }
+import ru_c2 from './contextual-vocabulary/ru-c2.json' with { type: 'json' }
+
 type ContextualReview = {
   situation: string
   sentence: string
@@ -6,7 +23,7 @@ type ContextualReview = {
   contrast?: Readonly<Record<string, string>>
 }
 
-export const contextualVocabularyReviews: Readonly<Record<string, ContextualReview>> = {
+export const package5bContextualVocabularyReviews: Readonly<Record<string, ContextualReview>> = {
   'en.pool-everyday.4.card': {
     situation: 'Bir otelden masraf dökümü isteme', sentence: 'The room and meals appear as one charge. Could you email me an ___?',
     accepted: ['itemised bill', 'itemized bill'],
@@ -210,3 +227,24 @@ export const contextualVocabularyReviews: Readonly<Record<string, ContextualRevi
     guidance: 'Por el, karşıya hangi noktadan geçeceğini gösterir. İki ifade de yaya geçidini anlatır.',
   },
 }
+
+export const package5cContextualVocabularyReviews: Readonly<Record<string, ContextualReview>> = {
+  ...en_a1,
+  ...en_a2,
+  ...en_b1,
+  ...en_b2_plus,
+  ...en_b2,
+  ...en_c1,
+  ...en_c2,
+  ...es_a1,
+  ...es_a2,
+  ...es_b1,
+  ...ru_a1,
+  ...ru_a2,
+  ...ru_b1,
+  ...ru_b2,
+  ...ru_c1,
+  ...ru_c2,
+}
+
+export const contextualVocabularyReviews = { ...package5bContextualVocabularyReviews, ...package5cContextualVocabularyReviews }
