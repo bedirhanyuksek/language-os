@@ -14,6 +14,8 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
   const [playing, setPlaying] = useState(false)
   const [message, setMessage] = useState('')
   const [recordingAttempt, setRecordingAttempt] = useState(0)
+  const [fallbackFor, setFallbackFor] = useState<string>()
+  const [failedRecording, setFailedRecording] = useState<string>()
   const speech = useRef<SpeechSynthesisUtterance | null>(null)
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => {
@@ -66,32 +68,49 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
     onStart?.()
     window.speechSynthesis.speak(utterance)
   }
-  const local = localTtsClip(audio, text)
+  const candidate = localTtsClip(audio, text)
+  const local = candidate?.url === fallbackFor ? undefined : candidate
   const replayAt = local ? local.segmentStarts[replaySegment ?? 0] : startAt
-  if (audio.kind === 'recording') return <>
-    <audio key={recordingAttempt} controls preload="none" src={local?.url ?? recordings[`../content${audio.src}`] ?? audio.src}
-      onPlay={onStart} onLoadedMetadata={({ currentTarget }) => {
-        if (replayAt !== undefined && replayAt > 0 && replayAt < currentTarget.duration) currentTarget.currentTime = replayAt
-      }} onEnded={({ currentTarget: { played, duration } }) => {
-        if (requireFullPlayback) {
-          const complete = Number.isFinite(duration) && played.length === 1 &&
-            played.start(0) <= 0.15 && played.end(0) >= duration - 0.15
-          if (!complete) {
-            setMessage('Soruları açmak için kaydı başından sonuna kadar dinle.')
+  if (audio.kind === 'recording') {
+    const localPilot = import.meta.env.DEV && import.meta.env.VITE_PILOT_AUDIO_REVIEW === '1' && audio.src.startsWith('/audio/pilot.')
+    const legacy = recordings[`../content${audio.src}`] ?? (localPilot || audio.src.startsWith('/audio-packs/') ? audio.src : undefined)
+    const src = local?.url ?? legacy
+    const hasFailed = failedRecording === src && Boolean(src)
+    if (!src) return <p role="status">Bu çalışma için oynatılabilir ses kaydı yok.</p>
+    return <>
+      {!hasFailed && <audio key={recordingAttempt} controls preload="none" src={src}
+        onPlay={onStart} onLoadedMetadata={({ currentTarget }) => {
+          if (replayAt !== undefined && replayAt > 0 && replayAt < currentTarget.duration) currentTarget.currentTime = replayAt
+        }} onEnded={({ currentTarget: { played, duration } }) => {
+          if (requireFullPlayback) {
+            const complete = Number.isFinite(duration) && played.length === 1 &&
+              played.start(0) <= 0.15 && played.end(0) >= duration - 0.15
+            if (!complete) {
+              setMessage('Soruları açmak için kaydı başından sonuna kadar dinle.')
+              return
+            }
+            setMessage('')
+            setRecordingAttempt((attempt) => attempt + 1)
+          }
+          onEnd?.()
+        }} onError={() => {
+          if (local && legacy && local.url !== legacy) {
+            setFallbackFor(local.url)
+            setMessage('Yedek ses hazır. Dinlemek için oynat düğmesine bas.')
             return
           }
-          setMessage('')
-          setRecordingAttempt((attempt) => attempt + 1)
-        }
-        onEnd?.()
-      }} onError={unavailable} aria-label={label} />
-    {audio.synthetic && <p><small>{local ? `Sentetik ses · ${localTtsLabel(local.model.id)}` : 'Sentetik ses · doğal konuşma incelemesi bekliyor'}</small></p>}
-    {message && <button type="button" className="secondary" onClick={() => {
-      setMessage('')
-      setRecordingAttempt(recordingAttempt + 1)
-    }}>Sesi yeniden yükle</button>}
-    {message && <p role="status">{message}</p>}
-  </>
+          setFailedRecording(src)
+          unavailable()
+        }} aria-label={label} />}
+      {audio.synthetic && <p><small>{local ? `Sentetik ses · ${localTtsLabel(local.model.id)}` : 'Sentetik ses · doğal konuşma incelemesi bekliyor'}</small></p>}
+      {hasFailed && <button type="button" className="secondary" onClick={() => {
+        setMessage('')
+        setFailedRecording(undefined)
+        setRecordingAttempt((attempt) => attempt + 1)
+      }}>Sesi yeniden yükle</button>}
+      {message && <p role="status">{message}</p>}
+    </>
+  }
   return <>
     <button type="button" className="secondary" disabled={playing} onClick={play}>{playing ? 'Ses çalıyor…' : label}</button>
     {message && <p role="status">{message}</p>}

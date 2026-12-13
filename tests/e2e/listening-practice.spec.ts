@@ -72,10 +72,14 @@ test.describe('unavailable audio', () => {
   test('failure and quiet deferral leave listening unscored and resume next day', async ({ page }) => {
     await page.route('**/*.mp3', (request) => request.abort())
     const { source } = await openDailyListening(page)
-    await page.getByLabel('Dinleme kaydı').evaluate(async (element: HTMLAudioElement) => {
-      await element.play().catch(() => undefined)
-    })
+    const audio = page.getByLabel('Dinleme kaydı')
+    const play = () => audio.evaluate((element: HTMLAudioElement) => element.play().catch(() => undefined))
+    await expect(audio).toHaveAttribute('src', /\.silero-.*\.mp3$/)
+    await play()
+    await expect(page.getByText('Yedek ses hazır. Dinlemek için oynat düğmesine bas.')).toBeVisible()
+    await play()
     await expect(page.getByText('Ses kaydı açılamadı.', { exact: true })).toBeVisible()
+    await expect(audio).toHaveCount(0)
     await expect(page.getByText(source.items[0].exercise.prompt, { exact: true })).toHaveCount(0)
     await page.getByRole('button', { name: 'Dinlemeyi bugünlük ertele' }).click()
     await expect(page.getByRole('heading', { name: 'Bugünkü plan', exact: true })).toBeVisible()

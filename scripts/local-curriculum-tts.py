@@ -15,7 +15,11 @@ MODELS = json.loads(Path(__file__).with_name("curriculum-tts-models.json").read_
 
 def checked_model(language):
     model = MODELS[language]
-    variable = "LANGUAGE_OS_KOKORO_DIR" if language == "en" else "LANGUAGE_OS_SILERO_DIR"
+    variable = {
+        "en": "LANGUAGE_OS_KOKORO_DIR",
+        "es": "LANGUAGE_OS_KOKORO_ES_DIR",
+        "ru": "LANGUAGE_OS_SILERO_DIR",
+    }[language]
     if not os.environ.get(variable):
         raise ValueError(f"{variable} is required")
     directory = Path(os.environ[variable])
@@ -31,7 +35,7 @@ def checked_model(language):
 
 def synthesizer(language):
     directory = checked_model(language)
-    if language == "en":
+    if language in {"en", "es"}:
         from kokoro_onnx import Kokoro
 
         voice_pack = {
@@ -48,7 +52,7 @@ def synthesizer(language):
             engine.voices = voice_pack
 
         def render(voice, text):
-            audio, rate = engine.create(text.replace("’", "'"), voice=voice, lang="en-us", speed=1)
+            audio, rate = engine.create(text.replace("’", "'"), voice=voice, lang="es" if language == "es" else "en-us", speed=1)
             if rate != RATE:
                 raise ValueError(f"Unexpected sample rate: {rate}")
             return audio

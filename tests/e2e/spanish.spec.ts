@@ -58,7 +58,7 @@ async function teachSpanishWords(page: import('@playwright/test').Page, lesson: 
   expect(wordsPrepared(await stored(page), lesson)).toBe(true)
 }
 
-test('Spanish beginner starts with sounds before questions and preserves a separate workspace', async ({ page }) => {
+test('Spanish beginner starts with sounds before questions and preserves a separate workspace', async ({ page, context }) => {
   await page.clock.setFixedTime(new Date('2026-11-20T10:00:00Z'))
   await page.goto('/')
   await page.getByRole('radio', { name: /İspanyolca/ }).check()
@@ -71,6 +71,9 @@ test('Spanish beginner starts with sounds before questions and preserves a separ
   await page.getByRole('button', { name: 'Öğretime geç', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
   expect((await stored(page)).placementTrack?.samples).toEqual([])
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+  await page.reload()
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
   await page.getByRole('button', { name: 'Bugün', exact: true }).click()
   await expect(page.getByRole('heading', { name: /Selamlaş ve kendini tanıt/ })).toBeVisible()
   await page.getByRole('button', { name: 'Derse başla' }).click()
@@ -81,8 +84,16 @@ test('Spanish beginner starts with sounds before questions and preserves a separ
   await expect(page.getByRole('heading', { name: 'Harf ile sesi eşleştir' })).toBeVisible()
   await expect(page.locator('blockquote[lang="es"]')).toHaveText('Hola, me llamo Ana.')
   await expect(page.locator('fieldset[id^="es.saludos"]')).toHaveCount(0)
-  // Spanish models now play the bundled recording instead of device speech synthesis.
-  await expect(page.locator('audio[aria-label="Cümleyi dinle"]')).toHaveAttribute('src', /es\.saludos\.model\.1.*\.mp3$/)
+  const audio = page.getByLabel('Cümleyi dinle')
+  await expect(audio).toHaveAttribute('src', /es\.saludos\.model\.1\.[a-f0-9]{12}\.kokoro-.*\.mp3$/)
+  await context.setOffline(true)
+  await audio.evaluate(async (element: HTMLAudioElement) => {
+    element.playbackRate = 4
+    const ended = new Promise<void>((resolve) => element.addEventListener('ended', () => resolve(), { once: true }))
+    await element.play()
+    await ended
+  })
+  await context.setOffline(false)
   await page.getByRole('button', { name: 'Sonraki örnek' }).click()
   await page.getByRole('button', { name: 'Rehberli pratiğe geç' }).click()
   for (const [id, response] of [

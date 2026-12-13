@@ -9,6 +9,7 @@ import { catalog, publishCourse } from '../src/content/catalog'
 import { curriculumCoverage } from '../src/content/curriculum/coverage'
 import { measureCurriculum } from '../src/content/curriculum/inventory'
 import { author, type Module } from '../src/content/continuity'
+import offlineRecordings from '../src/content/offline-tts-recordings.json'
 import spanish from '../src/content/es.json'
 import firstWave from '../src/content/packs/es-mvp2b-first-wave.json'
 import secondWave from '../src/content/packs/es-mvp2b-second-wave.json'
@@ -186,14 +187,15 @@ test('tutor and speaking contexts use Spanish examples and Turkish explanations'
     observations: [], confidence: 'low', transcriptAvailability: 'unavailable', completionStatus: 'partial' }), session, lesson).language).toBe('es')
 })
 
-test('Spanish uses all 54 recordings in authored order with matching text and source metadata', () => {
+test('Spanish keeps all 54 original recordings plus the approved replacements with their source metadata', () => {
   const clips: { file: string; text: string; options: string[] }[] = JSON.parse(execFileSync(process.execPath,
     ['scripts/curriculum-audio.mjs', '--list', 'es.json'], { encoding: 'utf8' }))
   const todo = readFileSync('docs/SPANISH_AUDIO_TODO.md', 'utf8')
   expect(clips).toHaveLength(54)
   expect(new Set(clips.map(({ file }) => file)).size).toBe(54)
+  const replacements = Object.values(offlineRecordings).filter(({ language }) => language === 'es')
   expect(readdirSync('src/content/audio').filter((file) => /^es\..*\.mp3$/.test(file)).sort())
-    .toEqual(clips.map(({ file }) => file).sort())
+    .toEqual([...clips, ...replacements].map(({ file }) => file).sort())
   expect(todo.match(/^\| es\./gm)).toHaveLength(54)
   const authored = course.unit.lessons.filter(({ teaching }) => !teaching?.audioMode).flatMap((lesson) => {
     const p = lesson.pedagogy!

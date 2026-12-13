@@ -177,7 +177,7 @@ test.describe('media loaded without the installed cache', () => {
   test.use({ serviceWorkers: 'block' })
 
   test('Russian A1 corrupted local recording stays unavailable and transcript remains a separate evidence path', async ({ page, context }) => {
-    await context.route('**/ru.assess.a1.l1-*.mp3', (route) => route.fulfill({
+    await context.route('**/ru.assess.a1.l1*.mp3', (route) => route.fulfill({
       status: 200,
       contentType: 'audio/mpeg',
       body: Buffer.from('corrupted local recording'),
@@ -193,6 +193,8 @@ test.describe('media loaded without the installed cache', () => {
       media.muted = true
       await media.play().catch(() => undefined)
     })
+    await expect(page.getByText('Yedek ses hazır. Dinlemek için oynat düğmesine bas.')).toBeVisible()
+    await page.getByLabel('Değerlendirme sesini dinle').evaluate((node) => (node as HTMLAudioElement).play().catch(() => undefined))
     await expect(page.getByText('Ses kaydı açılamadı.', { exact: true })).toBeVisible()
     expect((await stored(page)).placementTrack!.samples.some(({ itemId }) => itemId === 'ru.assess.a1.l1')).toBe(false)
 
@@ -229,6 +231,7 @@ test('English B1 bank v1 evidence reaches successful listening, a harder recordi
   await followup(page)
   await choose(page, 'en.assess.adv.v1')
   await followup(page)
+  await expect(page.getByLabel('Değerlendirme sesini dinle')).toHaveAttribute('src', /en\.assess\.b1\.l2\.[a-f0-9]{12}\.kokoro-.*\.mp3$/)
   await playAudio(page)
   await choose(page, 'en.assess.b1.l2')
   await fixedDay(page, 3)

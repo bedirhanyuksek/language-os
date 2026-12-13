@@ -25,10 +25,13 @@ function turns(text) {
   if (lines.length > 1 && lines.every((line) => /^[\p{L}][\p{L} .-]{0,24}:\s+\S/u.test(line))) {
     return lines.map((line) => line.slice(line.indexOf(':') + 1).trim())
   }
+  if (/^\s*[—–]\s+/u.test(text)) {
+    return text.trim().split(/(?:^|\s+)[—–]\s+/u).filter(Boolean).map((turn) => turn.trim())
+  }
   return text.split(/(?:^|\n)\s*[—–]\s+/u).filter((turn) => turn.trim()).map((turn) => turn.trim())
 }
 
-export function planCurriculumTts(materials, overrides = {}, { spanishVersion = 'local-engine', encoderVersion = 'mp3-24k-64k-v1' } = {}) {
+export function planCurriculumTts(materials, overrides = {}, { encoderVersion = 'mp3-24k-64k-v1' } = {}) {
   const ids = new Set()
   return materials.map((material) => {
     const { id, language, text } = material
@@ -37,7 +40,7 @@ export function planCurriculumTts(materials, overrides = {}, { spanishVersion = 
       throw new Error(`Geçersiz veya tekrarlı TTS malzemesi: ${id}`)
     }
     ids.add(id)
-    const model = language === 'es' ? { ...models.es, version: spanishVersion } : models[language]
+    const model = models[language]
     const job = { ...material, model }
     try {
       const sourceTurns = turns(text)

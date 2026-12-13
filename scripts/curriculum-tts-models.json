@@ -24,11 +24,17 @@
     "voices": ["ru_aigul", "ru_alexandr"]
   },
   "es": {
-    "id": "espeak-ng",
-    "version": "local-engine",
-    "license": "GPL-3.0-or-later",
-    "source": "https://github.com/espeak-ng/espeak-ng",
-    "attribution": "eSpeak NG contributors",
-    "voices": ["es", "es-la"]
+    "id": "kokoro-82m-onnx",
+    "version": "1.0",
+    "license": "Apache-2.0",
+    "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+    "attribution": "Hexgrad Kokoro and ONNX Community",
+    "runtime": {"kokoro-onnx": "0.6.1", "onnxruntime": "1.32.0", "phonemizer": "3.6.0", "espeakng-loader": "0.2.4"},
+    "weights": {
+      "model_quantized.onnx": "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478",
+      "ef_dora.bin": "f66ec66bd295acb18372e37008533a9a3228483ccd294e7538d5d9294ac9a532",
+      "em_alex.bin": "27809e9eafdcbcfff90a3016c697568676531de2a2c39cee29c96c7bd6b83e95"
+    },
+    "voices": ["ef_dora", "em_alex"]
   }
 }

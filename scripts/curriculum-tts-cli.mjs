@@ -36,36 +36,18 @@ function outputPath(value) {
 
 function synthesizeBatch(requests) {
   const errors = {}
-  const python = requests.filter(({ job }) => job.language !== 'es')
-  if (python.length) {
+  if (requests.length) {
     const scratch = mkdtempSync(join(tmpdir(), 'language-os-tts-jobs-'))
     try {
       const input = join(scratch, 'jobs.json')
       const output = join(scratch, 'failures.json')
-      writeFileSync(input, JSON.stringify(python.map(({ job, wavPath }) => ({ job, wavPath }))))
+      writeFileSync(input, JSON.stringify(requests.map(({ job, wavPath }) => ({ job, wavPath }))))
       run(process.env.LANGUAGE_OS_TTS_PYTHON || 'python3', [worker, input, output])
       Object.assign(errors, JSON.parse(readFileSync(output, 'utf8')))
     } catch (error) {
-      for (const { job } of python) errors[job.id] = failure(error)
+      for (const { job } of requests) errors[job.id] = failure(error)
     } finally {
       rmSync(scratch, { recursive: true, force: true })
-    }
-  }
-  for (const { job, wavPath } of requests.filter(({ job }) => job.language === 'es')) {
-    try {
-      const paths = job.segments.map((segment, index) => {
-        const file = job.segments.length === 1 ? wavPath : `${wavPath}.${index}.wav`
-        run('espeak-ng', ['-b', '1', '-v', segment.voice, '-s', '140', '-w', file, '--', segment.input])
-        return file
-      })
-      if (paths.length > 1) {
-        const filters = paths.map((_, index) => `[${index}:a]aresample=24000${index < paths.length - 1 ? ',apad=pad_dur=0.38' : ''}[s${index}]`)
-        const concat = paths.map((_, index) => `[s${index}]`).join('') + `concat=n=${paths.length}:v=0:a=1`
-        run('ffmpeg', ['-v', 'error', '-nostdin', '-y', ...paths.flatMap((file) => ['-i', file]),
-          '-filter_complex', [...filters, concat].join(';'), wavPath])
-      }
-    } catch (error) {
-      errors[job.id] = failure(error)
     }
   }
   return errors
@@ -132,14 +114,8 @@ export async function curriculumTtsCli(args) {
       throw new Error('Yerel paket yalnızca mevcut EN/RU sentetik kayıtlarını değiştirebilir.')
     }
     const overrides = values.has('--pronunciation') ? { ...defaults, ...JSON.parse(readFileSync(values.get('--pronunciation'), 'utf8')) } : defaults
-    let spanishVersion = 'local-engine'
-    try {
-      if (!reportOnly && selected.some(({ language }) => language === 'es')) spanishVersion = run('espeak-ng', ['--version']).split('\n')[0]
-    } catch {
-      spanishVersion = 'unavailable'
-    }
     const encoderVersion = reportOnly ? undefined : run('ffmpeg', ['-version']).split('\n')[0]
-    const jobs = planCurriculumTts(selected, overrides, { spanishVersion, encoderVersion })
+    const jobs = planCurriculumTts(selected, overrides, { encoderVersion })
     const rows = jobs.map((job) => ({ ...job, legacy: job.bundledFile
       ? existsSync(join(repo, 'src/content/audio', job.bundledFile)) ? 'available' : 'missing' : 'no_bundled_file' }))
     if (reportOnly) {

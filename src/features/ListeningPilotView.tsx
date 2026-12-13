@@ -23,7 +23,7 @@ export function ListeningPilotView({ pilot, familiar, busy, submit, leave }: {
     </div></header>
     <section className="surface section">
       <h2>{pilot.title}</h2>
-      <AudioPlayer audio={pilot.audio} text="" label="Pilot ses kaydını dinle" requireFullPlayback
+      <AudioPlayer audio={pilot.audio} text={pilot.transcript} label="Pilot ses kaydını dinle" requireFullPlayback
         onEnd={() => change({ plays: snapshot().plays + 1, supports: { audioUnavailable: false } })}
         onUnavailable={() => change({ supports: { audioUnavailable: true } })} />
       {draft.plays > 0 && <p>Tamamlanan dinleme: {draft.plays}</p>}

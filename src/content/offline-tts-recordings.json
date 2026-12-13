@@ -1,0 +1,3065 @@
+{
+  "/audio/en.assess.adv.l2.mp3": {
+    "file": "en.assess.adv.l2.787758266d2f.kokoro.mp3",
+    "id": "en.assess.adv.l2",
+    "language": "en",
+    "text": "The pilot got useful responses from the people who booked online. That tells us rather less about the people who never got to the booking page. Let’s keep one site open and invite that group to try a different booking method. We can then decide whether the first result holds.",
+    "sha256": "787758266d2fe0ffe4280a779f96d1a0336bf12cab690783ba9277418e15444a",
+    "productionId": "2c3b5860a9f29be5d51e270a5914891c8a5fd5aec6a3f4019bd296063ea5663a",
+    "duration": 15.96,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "The pilot got useful responses from the people who booked online. That tells us rather less about the people who never got to the booking page. Let's keep one site open and invite that group to try a different booking method. We can then decide whether the first result holds."
+    }
+  },
+  "/audio/en.assess.b1.l2.mp3": {
+    "file": "en.assess.b1.l2.ed082653124f.kokoro.mp3",
+    "id": "en.assess.b1.l2",
+    "language": "en",
+    "text": "A quick message for anyone coming to the rehearsal. The main doors are locked while the floor is being repaired. Walk around to the entrance beside the car park. We are starting at the usual time, and you can leave your bag in the hall as normal.",
+    "sha256": "ed082653124f5d389990e0889dbe2d37c41bf13027100f28d3c78a4097990a60",
+    "productionId": "7cd9d183155ba1013c6b1cc350f7f1b0af1b9500e4fe960202bd0fb94a9034cd",
+    "duration": 13.848,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "a quick message for anyone coming to the rehearsal. The main doors are locked while the floor is being repaired. Walk around to the entrance beside the car park. We are starting at the usual time and you can leave your bag in the hall as normal."
+    }
+  },
+  "/audio/en.assess.b1.l3.mp3": {
+    "file": "en.assess.b1.l3.ba14198b5def.kokoro.mp3",
+    "id": "en.assess.b1.l3",
+    "language": "en",
+    "text": "The survey makes a good case for morning appointments, but changing the whole timetable this week would leave nobody at the afternoon desk. Before we move anything, could we settle who is able to keep that desk open? We can come back to the proposed change on Friday.",
+    "sha256": "ba14198b5def79841b424451d8f30a7f551e8168d96101406f1fbe008cf33479",
+    "productionId": "1b29f7e45593a8709886fed9549eab85373d8ce271e0fe9e132e97e7e26f957d",
+    "duration": 15.168,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "The survey makes a good case for morning appointments, but changing the whole timetable this week would leave nobody at the afternoon desk. Before we move anything, could we settle who is able to keep that desk open? We can come back to the proposed change on Friday."
+    }
+  },
+  "/audio/en.brief.retry.mp3": {
+    "file": "en.brief.retry.7fad6aef82e9.kokoro.mp3",
+    "id": "en.brief.retry",
+    "language": "en",
+    "text": "The council has not approved the extra evening bus. The regular route will run as usual. An extra bus is possible if a driver becomes available on Saturday.",
+    "sha256": "7fad6aef82e96561ec86912ece36eef979aef2bf7f1dcf1c93b5e2ae41fbfd46",
+    "productionId": "f2c396bd3273df762e4adad3cbe04d5e372e698864511b7e3b9e7ace2e74dbbf",
+    "duration": 10.296,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "The council has not approved the extra evening bus. The regular route will run as usual. An extra bus is possible if a driver becomes available on Saturday."
+    }
+  },
+  "/audio/en.creative-response.retry.mp3": {
+    "file": "en.creative-response.retry.7c399c8f28cc.kokoro.mp3",
+    "id": "en.creative-response.retry",
+    "language": "en",
+    "text": "I was confused by the last picture. Then I heard the same whistle as in the opening scene. I thought the boy might have returned.",
+    "sha256": "7c399c8f28cc8e8fc5784bbd73317c7f90c08d9e37a7f524cf0503757d7465a6",
+    "productionId": "92d4f29fcd1cbb5e7cbee1018c587485cb54b286d8afcdd2d795781841ddae38",
+    "duration": 7.248,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "I was confused by the last picture. Then I heard the same whistle as in the opening scene. I thought the boy might have returned."
+    }
+  },
+  "/audio/en.culture-visit.input.mp3": {
+    "file": "en.culture-visit.input.34d15c71cb98.kokoro.mp3",
+    "id": "en.culture-visit.input",
+    "language": "en",
+    "text": "Visitor: At my old group we brought a broken item and sat down. Should I do that here? Host: Please write your name beside the item first. Then we call people in order. Visitor: Do I need to bring tools? Host: No. We share the tools here.",
+    "sha256": "34d15c71cb98469a0e721253b861e4e2c98190fecfc3e8bacaa8af061b4caa1b",
+    "productionId": "f8735aec4e82a44558b222b6522f6451900c7dedcd162d6993daed4208fe9a5f",
+    "duration": 14.832,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Visitor, at my old group, we brought a broken item and sat down. Should I do that here? Host, please write your name beside the item first. Then we call people in order. Visitor, do I need to bring tools? Host, no, we share the tools here."
+    }
+  },
+  "/audio/en.detour.retry.mp3": {
+    "file": "en.detour.retry.27b7ac4e661d.kokoro.mp3",
+    "id": "en.detour.retry",
+    "language": "en",
+    "text": "Turn left at the museum. Go straight until you reach the blue gate. The hall is opposite that gate.",
+    "sha256": "27b7ac4e661da18fa1111913b3ff14f8e2ff2ef2a444633b4ae4ed97c6dffa8a",
+    "productionId": "98d6085174a920bddfa2521f4a4b287296c8a0e838a0b7fe25d604719083d2ca",
+    "duration": 5.736,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Turn left at the museum. Go straight until you reach the blue gate. The hall is opposite that gate."
+    }
+  },
+  "/audio/en.education-talk.input.mp3": {
+    "file": "en.education-talk.input.e8ed44d07f75.kokoro.mp3",
+    "id": "en.education-talk.input",
+    "language": "en",
+    "text": "Tutor: What did you find hard about the chart? Learner: People could see the bars, but I lost them when I changed units. Tutor: Show one unit at a time. Could you also pause before you show the final value? Learner: I can try that. Which example made the change easiest to follow? Tutor: The one about a family’s weekly budget.",
+    "sha256": "e8ed44d07f75d0cd580824ee28d898785f2b0c83f43fad9dc798929826d0b68e",
+    "productionId": "bfc0ddd8ae70ae40edf3b6c5ad39dae3315a78538d84f0bd10fc3538df5abc65",
+    "duration": 19.632,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Tutor, what did you find hard about the chart? Learner, people could see the bars, but I lost them when I changed units. Tutor, show one unit at a time. Could you also pause before you show the final value? Learner, I can try that. Which example made the change easiest to follow? Tutor, the one about a family's weekly budget."
+    }
+  },
+  "/audio/en.emotion.input.mp3": {
+    "file": "en.emotion.input.23325573747a.kokoro.mp3",
+    "id": "en.emotion.input",
+    "language": "en",
+    "text": "Rosa: I thought we were still meeting outside. I felt a bit left out when I found everyone inside. Malik: I’m sorry. I thought the new message went to both chats. Rosa: Would you mind sending me a text next time? Malik: I can do that. Can you tell me which of the chats you still use?",
+    "sha256": "23325573747a260aa0c4b8b979ca00f27c0eac444ae65975b91e3e0c34577068",
+    "productionId": "3f0ed5f92dd031a46ce855cf8e75d15389c36cd09fc6bf57bd8b144363e7b556",
+    "duration": 16.92,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Rosa, I thought we were still meeting outside. I felt a bit left out when I found everyone inside. Malik, I'm sorry. I thought the new message went to both chats. Rosa, would you mind sending me a text next time? Malik, I can do that. Can you tell me which of the chats you still use?"
+    }
+  },
+  "/audio/en.emotion.retry.mp3": {
+    "file": "en.emotion.retry.18a07117780d.kokoro.mp3",
+    "id": "en.emotion.retry",
+    "language": "en",
+    "text": "— I was worried when the parcel did not arrive. — The courier sent the notice to the old address. — Could we update the contact before the next delivery? — Yes, I’ll do that today.",
+    "sha256": "18a07117780d7f13257c039e89a1625e299b4ce8940a811347034094a64d705f",
+    "productionId": "f297e7eda1274a9ca1b34493f804d9cbc24e608a4bf3a9d2b80b13581f9b3e30",
+    "duration": 10.032,
+    "segmentStarts": [
+      0,
+      2.702,
+      5.599,
+      8.563
+    ],
+    "voices": [
+      "af_heart",
+      "am_michael",
+      "af_heart",
+      "am_michael"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "I was worried when the parcel did not arrive. The courier sent the notice to the old address. Could we update the contact before the next delivery? Yes, I'll do that today."
+    }
+  },
+  "/audio/en.evidence.retry.mp3": {
+    "file": "en.evidence.retry.35a5589a1249.kokoro.mp3",
+    "id": "en.evidence.retry",
+    "language": "en",
+    "text": "Complaints fell, although we also made the complaint form harder to find. That makes the headline number difficult to interpret. The interview notes show that people sometimes raised the same problem at reception instead. We need to count reports from both channels for six weeks and keep the process unchanged during that period. Changing it midway would make the comparison harder.",
+    "sha256": "35a5589a12499fd17fc99cfd032ae2a84176fd2043a9958fb2c4ab991b442256",
+    "productionId": "e7a47aebc7a7dd9d044add1dbc5e37de3c176cf83e10730a6554779196242582",
+    "duration": 21.816,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Complaints fell, although we also made the complaint form harder to find. That makes the headline number difficult to interpret. The interview notes show that people sometimes raised the same problem at reception instead. We need to count reports from both channels for six weeks and keep the process unchanged during that period. Changing it midway would make the comparison harder."
+    }
+  },
+  "/audio/en.fiction.retry.mp3": {
+    "file": "en.fiction.retry.6adc2d641e17.kokoro.mp3",
+    "id": "en.fiction.retry",
+    "language": "en",
+    "text": "Review host: We hear a key turn, but we never see the hall. I read the sound as Ben leaving. My colleague thinks someone has just arrived. We agree that the scene never tells us which side of the door the key is on.",
+    "sha256": "6adc2d641e17761dd2b8ab7e9fb0c9681fbf736b2f547b077086d547707a559a",
+    "productionId": "6dd303952284ba72938932aef62e4d767567401483a6608af2d4d8367b00d486",
+    "duration": 12.624,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Review host, we hear a key turn, but we never see the hall. I read the sound as Ben leaving. My colleague thinks someone has just arrived. We agree that the scene never tells us which side of the door the key is on."
+    }
+  },
+  "/audio/en.fluency.retry.mp3": {
+    "file": "en.fluency.retry.f7060bb615d9.kokoro.mp3",
+    "id": "en.fluency.retry",
+    "language": "en",
+    "text": "Trustee: We can open the letter in the study room. Does that mean the researcher can reproduce it? Librarian: We need a separate decision for publication. The last paragraph names a patient, and changing the name might still leave the dates and treatment visible. We can arrange a supervised reading first.",
+    "sha256": "f7060bb615d9cbe1e2e827a781b01ae687f50fb99e0604e021009e8c6bd9dc83",
+    "productionId": "0b21c975762bb869e11a8f895773bbbb6535ce84c621b55e478a785aa708612f",
+    "duration": 17.736,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "trustee, we can open the letter in the study room. Does that mean the researcher can reproduce it? Librarian, we need a separate decision for publication. The last paragraph names a patient and changing the name might still leave the dates and treatment visible. We can arrange a supervised reading first."
+    }
+  },
+  "/audio/en.genres.retry.mp3": {
+    "file": "en.genres.retry.396f30e49c36.kokoro.mp3",
+    "id": "en.genres.retry",
+    "language": "en",
+    "text": "I am calling about the late train. I will follow up in writing to ask who will pay the replacement fare. We know the late train missed the connection, but we do not know how many passengers bought a new ticket.",
+    "sha256": "396f30e49c36fcb347eacf3b8ab50ec80efbb3e76a2014c2388760c4114ecdff",
+    "productionId": "d0b0e93f9288fda752ceadba80db6d6b7610b79cba5fd7ac2038406ecae113c2",
+    "duration": 11.688,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "I am calling about the late train. I will follow up in writing to ask who will pay the replacement fare. We know the late train missed the connection, but we do not know how many passengers bought a new ticket."
+    }
+  },
+  "/audio/en.home.input.mp3": {
+    "file": "en.home.input.e62b93dc0100.kokoro.mp3",
+    "id": "en.home.input",
+    "language": "en",
+    "text": "There are two chairs in the room. Put your coat on the chair by the window. Your bag is under the other chair.",
+    "sha256": "e62b93dc0100a8c49ff27fcac13c21e31abd9ab1804bb51f21983495d0c798d2",
+    "productionId": "c1f2aaf527f5c56b9297d03165581e935914759e5f0e5d5802e274374e63b342",
+    "duration": 5.952,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "There are two chairs in the room. Put your coat on the chair by the window. Your bag is under the other chair."
+    }
+  },
+  "/audio/en.home.retry.mp3": {
+    "file": "en.home.retry.763d4223e60e.kokoro.mp3",
+    "id": "en.home.retry",
+    "language": "en",
+    "text": "The keys are on the desk, next to a blue cup. Your book is under the chair.",
+    "sha256": "763d4223e60e526ececf9e86dae26dfef7bc821272ed71b1491268d44b9ee900",
+    "productionId": "f2a6e90c48dab4e0adaf7346fdad308c96ec68759e69f92bc3344c1b17ba2a4f",
+    "duration": 3.984,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "The keys are on the desk next to a blue cup. Your book is under the chair."
+    }
+  },
+  "/audio/en.host.retry.mp3": {
+    "file": "en.host.retry.cd8d28fa56d8.kokoro.mp3",
+    "id": "en.host.retry",
+    "language": "en",
+    "text": "Would you mind showing me where the coats go? Not at all. The spare room is on the left. Do bring your plate into the kitchen afterwards, if you can.",
+    "sha256": "cd8d28fa56d8359ea2be092f4f94cf408c26e231d0d86d593091de20f5c0f825",
+    "productionId": "57104777b5df798c050acd3350a66f2084ccd7d4019c4f883a211c63d593e711",
+    "duration": 8.304,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Would you mind showing me where the coats go? Not at all. The spare room is on the left. Do bring your plate into the kitchen afterwards if you can."
+    }
+  },
+  "/audio/en.identity.input.mp3": {
+    "file": "en.identity.input.3beac71eb458.kokoro.mp3",
+    "id": "en.identity.input",
+    "language": "en",
+    "text": "Hi, I’m Emma. I’m from York. Are you in Group A?",
+    "sha256": "3beac71eb458dd32c8eb7d4259a8312529caa8b3f5bbca2633dbbffa1defed3c",
+    "productionId": "3a3327a90afbd5ee61c63248bd2bf6a6c6220424adabafcb5a6c7f60c1cbcf99",
+    "duration": 2.808,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Hi, I'm Emma. I'm from York. Are you in Group A?"
+    }
+  },
+  "/audio/en.identity.retry.mp3": {
+    "file": "en.identity.retry.092d3b7a8ea9.kokoro.mp3",
+    "id": "en.identity.retry",
+    "language": "en",
+    "text": "Hello, I’m Marta. I’m from Porto. What’s your name?",
+    "sha256": "092d3b7a8ea9d7b2002305e1dfcdd6cb7055cd9b5dd3ad8b960a9a64dbc1249b",
+    "productionId": "72802c91ad5bd5fc7a755291608e0f127ef82aecb8ac4da0b739bd8c3f274fb8",
+    "duration": 2.856,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Hello, I'm Marta, I'm from Porto, what's your name?"
+    }
+  },
+  "/audio/en.implication.input.mp3": {
+    "file": "en.implication.input.5b0688c92b15.kokoro.mp3",
+    "id": "en.implication.input",
+    "language": "en",
+    "text": "Well, that is an ambitious reading of the figures. We have two good months, both in the holiday season. I would not call the change permanent. I would keep the trial, but wait for data from an ordinary month before we make a wider claim. The holiday roster matters because we had extra staff, and the change might have worked quite differently without them. If you are recording the minutes, please distinguish my support for collecting more evidence from approval of expansion. I would rather keep both possibilities open. If the same effect shows up with our ordinary roster, we can revisit the proposal. If it does not, we need to know whether staffing or the new procedure made the difference.",
+    "sha256": "5b0688c92b1543699a4a5798da993b83dea478e40d5bad4b9edc6bde9445559c",
+    "productionId": "f52971c29a54311d4bff89be745dae87640de740b2157e9d317601b9748be815",
+    "duration": 39.84,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Well, that is an ambitious reading of the figures. We have two good months, both in the holiday season. I would not call the change permanent. I would keep the trial, but wait for data from an ordinary month before we make a wider claim. The holiday roster matters because we had extra staff, and the change might have worked quite differently without them. If you are recording the minutes, please distinguish my support for collecting more evidence from approval of expansion. I would rather keep both possibilities open. If the same effect shows up with our ordinary roster, we can revisit the proposal. If it does not, we need to know whether staffing or the new procedure made the difference."
+    }
+  },
+  "/audio/en.implication.retry.mp3": {
+    "file": "en.implication.retry.b6cbe2d8550a.kokoro.mp3",
+    "id": "en.implication.retry",
+    "language": "en",
+    "text": "You could call the response encouraging, if by encouraging you mean that someone wrote back. We still have no date and no budget. Ask for both before we tell the team the partnership is going ahead.",
+    "sha256": "b6cbe2d8550a5c1b0e5806bfd8637edf55edbd306b9662a7eca1228faa4ea1aa",
+    "productionId": "554a72dee4bb66d71b82fc62b524dfefa020daac9ac4ab2f87c7711f33354792",
+    "duration": 11.616,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "You could call the response encouraging. If by encouraging, you mean that someone wrote back. We still have no date and no budget. Ask for both before we tell the team the partnership is going ahead."
+    }
+  },
+  "/audio/en.instructions.input.mp3": {
+    "file": "en.instructions.input.6cc5d090da0e.kokoro.mp3",
+    "id": "en.instructions.input",
+    "language": "en",
+    "text": "— Can I put my bike in the rack now? — First, get a numbered tag from the front desk. Put it on the bike. Keep the small part. — What if the collection point is closed? — Ask the front desk to open it.",
+    "sha256": "6cc5d090da0ef48d8404cfb14e6646cff53835897b28f553e97671886af7e380",
+    "productionId": "655057fbc15a398a456fd9b81886450b54e047df2905a8c9784e817e15e14b57",
+    "duration": 11.664,
+    "segmentStarts": [
+      0,
+      2.095,
+      7.769,
+      9.938
+    ],
+    "voices": [
+      "af_heart",
+      "am_michael",
+      "af_heart",
+      "am_michael"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Can I put my bike in the rack now? First, get a numbered tag from the front desk. Put it on the bike, keep the small part. What if the collection point is closed? Ask the front desk to open it."
+    }
+  },
+  "/audio/en.instructions.retry.mp3": {
+    "file": "en.instructions.retry.d74531c4b3ae.kokoro.mp3",
+    "id": "en.instructions.retry",
+    "language": "en",
+    "text": "First, write your name on the sheet. Put on the gloves before touching the plants. If the gloves are too small, ask for a larger pair.",
+    "sha256": "d74531c4b3ae8d14cfae01f9a40ece5ccbe0504fec45d2b3d422e203aadef2cf",
+    "productionId": "192404cb4d958a99ac00f836c9e73e6e12133f476c0d6bfbe3d66611f3e9b21a",
+    "duration": 7.656,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "First, write your name on the sheet. Put on the gloves before touching the plants. If the gloves are too small, ask for a larger pair."
+    }
+  },
+  "/audio/en.interaction.retry.mp3": {
+    "file": "en.interaction.retry.514fc8ea5cf5.kokoro.mp3",
+    "id": "en.interaction.retry",
+    "language": "en",
+    "text": "Could I add something about the new plan? Do you mean we would begin at eight every week? No, only on Saturdays. What made you choose Saturday? The volunteers are free then. Could we hear from the people who take the early bus?",
+    "sha256": "514fc8ea5cf582cdde1d18ca7afe3c2ee5c029588cb75b31eea5a8ee08ff8fcb",
+    "productionId": "b5afaaaa20797099edbc3ab4569c7c0505529840e847cd9206e48c52284dd2f5",
+    "duration": 13.056,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Could I add something about the new plan? Do you mean we would begin at eight every week? No, only on Saturdays. What made you choose Saturday? The volunteers are free then. Could we hear from the people who take the early bus?"
+    }
+  },
+  "/audio/en.intercultural.retry.mp3": {
+    "file": "en.intercultural.retry.88ff74698b48.kokoro.mp3",
+    "id": "en.intercultural.retry",
+    "language": "en",
+    "text": "I took his short answer as an objection. When we spoke, he said his phone was about to lose power. He still wanted a place on the trip. I’ll ask him directly before I change the list.",
+    "sha256": "88ff74698b487df2253b3276136d565b869e84add7ce5ceaad18c56f4809a3a7",
+    "productionId": "d049efc3443ec2aede420ceecfe9dc4ff3130533099e9e1fc8d1d23ff904aa0c",
+    "duration": 10.848,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "I took his short answer as an objection. When we spoke, he said his phone was about to lose power. He still wanted a place on the trip. I'll ask him directly before I change the list."
+    }
+  },
+  "/audio/en.invite.input.mp3": {
+    "file": "en.invite.input.8a41339e3796.kokoro.mp3",
+    "id": "en.invite.input",
+    "language": "en",
+    "text": "Would you like to come for dinner on Friday? I would love to, but I already have plans. How about having lunch on Sunday instead? Sunday works for me. Shall we meet at noon?",
+    "sha256": "8a41339e3796797da4543116832f747f752e13ca248525138b1e3bbcf22a1ec3",
+    "productionId": "b729d870e2d2f4d996fb2b0d7dd6657535009fe08cac72711634eb077601c28f",
+    "duration": 9.696,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Would you like to come for dinner on Friday? I would love to, but I already have plans. How about having lunch on Sunday instead? Sunday works for me. Shall we meet at noon?"
+    }
+  },
+  "/audio/en.media.retry.mp3": {
+    "file": "en.media.retry.3f200ebb644b.kokoro.mp3",
+    "id": "en.media.retry",
+    "language": "en",
+    "text": "A listener says the museum is charging more because family tickets disappeared from the website. The museum confirms the tickets are still available at the desk. That answers the price claim, but it leaves an access problem: people who book online cannot see their cheapest option.",
+    "sha256": "3f200ebb644bb711334a618e1f98dbfc042836ec0dd76f4b3cd0363d27193707",
+    "productionId": "3326a3c4dd64263084eb3a429060d684bc6c14c63691179175ac239111aad7e4",
+    "duration": 16.632,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "A listener says the museum is charging more because family tickets disappeared from the website. The museum confirms the tickets are still available at the desk. That answers the price claim, but it leaves an access problem. People who book online cannot see their cheapest option."
+    }
+  },
+  "/audio/en.mediation.input.mp3": {
+    "file": "en.mediation.input.9d4a731d8fc5.kokoro.mp3",
+    "id": "en.mediation.input",
+    "language": "en",
+    "text": "Archivist: We can preserve the tape in a restricted collection. That will give us time to make an accurate copy before the tape deteriorates further. Community editor: Keeping the tape is not my objection. My concern is reuse. A voice can be identifiable even after you remove the name, particularly in a small community. Chair: Then can we agree on preservation now and discuss public access later? Community editor: Yes, if families can hear the proposed extract first. And a permission for a local workshop should not become a permission for an online release. Archivist: We can document those as separate decisions. Chair: Please tell the board what they may do today, and tell the families what still requires their answer.",
+    "sha256": "9d4a731d8fc5b2af45ff55c851957819b3476cae05032c9860cd17f48faac123",
+    "productionId": "a5f39a32e0c211c5b668212d5d655c7fba375dd3b8fcfe9e0561c28469836404",
+    "duration": 44.328,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Archivist, we can preserve the tape in a restricted collection. That will give us time to make an accurate copy before the tape deteriorates further. Community Editor, keeping the tape is not my objection. My concern is reuse. A voice can be identifiable even after you remove the name, particularly in a small community. Chair, then can we agree on preservation now and discuss public access later? Community Editor. Yes, if families can hear the proposed extract first and a permission for a local workshop should not become a permission for an online release. Archivist, we can document those as separate decisions. Chair, please tell the board what they may do today and tell the families what still requires their answer."
+    }
+  },
+  "/audio/en.mediation.retry.mp3": {
+    "file": "en.mediation.retry.59933d462d92.kokoro.mp3",
+    "id": "en.mediation.retry",
+    "language": "en",
+    "text": "The school can keep the translated scripts for the class. Sharing them with another school is a new use. We should first ask contributors whether they want their names to remain. In the meantime, everyone can read a summary of the project without the quotations.",
+    "sha256": "59933d462d92acf15c125a327de84d868fad3be453845d0e6b7decc961900382",
+    "productionId": "5e46f49c42fa76166eeec3590705d90e1e20ae3b2d6a31a155e7947970b0bbab",
+    "duration": 14.856,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "The school can keep the translated scripts for the class. Sharing them with another school is a new use. We should first ask contributors whether they want their names to remain. In the meantime, everyone can read a summary of the project without the quotations."
+    }
+  },
+  "/audio/en.newsviews.input.mp3": {
+    "file": "en.newsviews.input.6eb6e029e4c9.kokoro.mp3",
+    "id": "en.newsviews.input",
+    "language": "en",
+    "text": "Presenter: Both writers accept that the number of cycle trips rose. In the first piece, a parent describes letting her child ride to school for the first time. In the second, a shopkeeper cannot receive goods before opening. Guest: Those experiences can both be true. The count answers a question about use, but does not necessarily prove a change in safety. Presenter: What should go into the next evaluation? Guest: Keep the count. Add reports of near misses and check when businesses need access. A more useful headline would name the gain and the unresolved cost.",
+    "sha256": "6eb6e029e4c9f66c827f011ab10c1b706e8fe290c41818d1bd478fa309879fef",
+    "productionId": "924a1b94fbcfbeb9615d7d66164fa98a0b7873cbdfde6e551b15f3f9e5f429dc",
+    "duration": 35.976,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "presenter, both writers accept that the number of cycle trips rose. In the first piece, a parent describes letting her child ride to school for the first time. In the second, a shopkeeper cannot receive goods before opening. Guest, those experiences can both be true. The count answers a question about use, but does not necessarily prove a change in safety. Presenter, what should go into the next evaluation? Guest, keep the count. Add reports of near misses and check when businesses need access. A more useful headline would name the gain and the unresolved cost."
+    }
+  },
+  "/audio/en.newsviews.retry.mp3": {
+    "file": "en.newsviews.retry.fad232d55cf8.kokoro.mp3",
+    "id": "en.newsviews.retry",
+    "language": "en",
+    "text": "One article supports a late bus because boarding counts rose. The other says drivers wait too long at the end of the route. The manager accepts both concerns. She wants to run the bus for another four weeks while logging actual arrival times, before deciding whether to move the last stop.",
+    "sha256": "fad232d55cf8afe1ff504c7fab980da69d00fb0d4a5c3065143bb5ad51635ca6",
+    "productionId": "135b68694dbcf43f3fa94e773d453fcd7f144d8b0e09c9d5bdb0d71cf45f46f0",
+    "duration": 17.4,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "One article supports a late bus because boarding counts rose. The other says drivers wait too long at the end of the route. The manager accepts both concerns. She wants to run the bus for another four weeks while logging actual arrival times before deciding whether to move the last stop."
+    }
+  },
+  "/audio/en.nuance.input.mp3": {
+    "file": "en.nuance.input.dbd47f91a0e6.kokoro.mp3",
+    "id": "en.nuance.input",
+    "language": "en",
+    "text": "Chair: Can we play the edited clip at the opening? Archivist: My concern is less about the name than about the detail that gives away the factory. Contributor: I can live with an internal copy provided that I can withdraw it through one person. Volunteer: I can take requests this week. Contributor: I need a permanent contact, not a name that changes every Friday. Chair: Then the custodian is the contact. We can keep the copy, and we will ask again before any public use. Archivist: Can the brochure list the exhibition? Chair: Yes, but not the contributor whose excerpt is still under discussion. Contributor: That works for me if the brochure makes no promise about the clip. Chair: Agreed. The exhibition date is separate from permission to release the recording.",
+    "sha256": "dbd47f91a0e6913c3c6f33694595a31450ec120efd0d619ef2f5fba12ceece1f",
+    "productionId": "0a923f91aa88bd676e925870dab3ff0d22d0461a44341cbea6a53dadba8f4e93",
+    "duration": 45.84,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Chair, can we play the edited clip at the opening? Archivist, my concern is less about the name than about the detail that gives away the factory. Contributor, I can live with an internal copy provided that I can withdraw it through one person. Volunteer, I can take requests this week. Contributor, I need a permanent contact, not a name that changes every Friday. Chair, then the custodian is the contact. We can keep the copy and we will ask again before any public use. Archivist, can the brochure list the exhibition? Chair, yes, but not the contributor whose excerpt is still under discussion. Contributor, that works for me if the brochure makes no promise about the clip. Chair, agreed. The exhibition date is separate from permission to release the recording."
+    }
+  },
+  "/audio/en.online-debate.retry.mp3": {
+    "file": "en.online-debate.retry.31c8f65adb7e.kokoro.mp3",
+    "id": "en.online-debate.retry",
+    "language": "en",
+    "text": "Moderator: We agree on a paper notice. Are we agreed on its location? Visitor: At the main gate, if the sign can be seen from the street. Librarian: Check that first. If it cannot, use the corner window and keep the sign at eye level.",
+    "sha256": "31c8f65adb7e9acc2f2c45039a2729092722a303b6a3dc8b97d9b35cc6dd9338",
+    "productionId": "b90f1a832559aebf3dd8968576a49365605dd1a629bfd5934f75d03d258e830a",
+    "duration": 14.52,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Moderator, we agree on a paper notice. Are we agreed on its location? Visitor, at the main gate, if the sign can be seen from the street. Librarian, check that first. If it cannot, use the corner window and keep the sign at eye level."
+    }
+  },
+  "/audio/en.rebuttal.input.mp3": {
+    "file": "en.rebuttal.input.e871d317dcfb.kokoro.mp3",
+    "id": "en.rebuttal.input",
+    "language": "en",
+    "text": "Granted, the evening service increased the staff workload. Even so, the trial was useful because it brought in people who could not come during the day. I would keep Saturday only. Before we extend it again, we need to know whether the extra visitors return.",
+    "sha256": "e871d317dcfb1e72290cde22042cb3d911d96493dad8b79868b9ecc41d9af843",
+    "productionId": "cd70754cb0e8252bc3db119ff4902dae804ce3b2dd82386bd7a95900166e0c9d",
+    "duration": 15.072,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Granted, the evening service increased the staff workload. Even so, the trial was useful because it brought in people who could not come during the day. I would keep Saturday only. Before we extend it again, we need to know whether the extra visitors return."
+    }
+  },
+  "/audio/en.rebuttal.retry.mp3": {
+    "file": "en.rebuttal.retry.bb1e2058ee5d.kokoro.mp3",
+    "id": "en.rebuttal.retry",
+    "language": "en",
+    "text": "Granted, online appointments are cheaper. Even so, some patients cannot use the website. I would keep a phone line for urgent bookings and compare waiting times after six weeks.",
+    "sha256": "bb1e2058ee5dbb1c74abf3e98e9f078cc0214c595d1763d7caf132ccf8d631d7",
+    "productionId": "9c78e012e9fef5e3c29e8ff20da99062731a1f12ecb98a4298c0eb9ce3f4bdc9",
+    "duration": 10.992,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Granted, online appointments are cheaper. Even so, some patients cannot use the website. I would keep a phone line for urgent bookings and compare waiting times after six weeks."
+    }
+  },
+  "/audio/en.reformulate.retry.mp3": {
+    "file": "en.reformulate.retry.72f2aecad7ab.kokoro.mp3",
+    "id": "en.reformulate.retry",
+    "language": "en",
+    "text": "Editor: The notice says anyone can reserve a whole display room. Clerk: The policy lets local clubs request a table for one event. The room itself has a separate application. We still have to check availability before we offer a table. Editor: I will tell readers how to make a request and when they can expect us to reply.",
+    "sha256": "72f2aecad7ab65cb649e9741d95251e6c028047f95c8ff2e585f9e0e0b648a18",
+    "productionId": "68f312940549a9403b4765cf4d43e3729d4f8a07c84e6d91df24f07999169648",
+    "duration": 19.752,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Editor, the notice says anyone can reserve a whole display room. Clerk, the policy lets local clubs request a table for one event. The room itself has a separate application. We still have to check availability before we offer a table. Editor, I will tell readers how to make a request and when they can expect us to reply."
+    }
+  },
+  "/audio/en.register-speech.retry.mp3": {
+    "file": "en.register-speech.retry.6110c6ca458c.kokoro.mp3",
+    "id": "en.register-speech.retry",
+    "language": "en",
+    "text": "Manager: The new ramp serves the side entrance, but the main entrance is unchanged. Guide: If you are coming today, use the side door for step-free access. I can show you the route.",
+    "sha256": "6110c6ca458c1e57edabc94dfafbbb57b5a41490428d926c2125f0c396aeafe7",
+    "productionId": "f63b78f3e7e3b391db43ee8df47b2666c46a68cfe5ec49dca125059a276edaf1",
+    "duration": 11.232,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Manager, the new ramp serves the side entrance, but the main entrance is unchanged. Guide, if you are coming today, use the side door for step-free access. I can show you the route."
+    }
+  },
+  "/audio/en.register.input.mp3": {
+    "file": "en.register.input.efc6f6f5d1ee.kokoro.mp3",
+    "id": "en.register.input",
+    "language": "en",
+    "text": "Secretary: The written record says a provisional reduction in capacity was agreed. Front desk: People are asking whether they should buy new tickets for the afternoon. Secretary: No. The change applies to two Friday evenings only. Front desk: Then I can lead with that, and give the time for the ticket update next. Manager: Include the reason near the end. First we run a sound check. If it fails, do not advertise the extra screening plan as confirmed. Secretary: Also keep the review date separate from the ticket update. We can decide on an extension after reading the report.",
+    "sha256": "efc6f6f5d1ee8a5f5817327844942e6a9f62061e0a2b995098d7cf19f20ea72e",
+    "productionId": "7c082b48e781d406a091b3455090161be89d6bfb0f02878ae3ab9f21307b9bd1",
+    "duration": 36.6,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Secretary, the written record says a provisional reduction in capacity was agreed. Front desk, people are asking whether they should buy new tickets for the afternoon. Secretary, no. The change applies to two Friday evenings only. Front desk, then I can lead with that and give the time for the ticket update next. Manager, include the reason near the end. First, we run a sound check. If it fails, do not advertise the extra screening plan as confirmed. Secretary also keep the review date separate from the ticket update. We can decide on an extension after reading the report."
+    }
+  },
+  "/audio/en.report.input.mp3": {
+    "file": "en.report.input.caf79828cfee.kokoro.mp3",
+    "id": "en.report.input",
+    "language": "en",
+    "text": "Sam told me the supplier had sent the parcel on Monday. The tracking page only confirms that a label was printed. We’ll ask the carrier whether it actually collected the parcel.",
+    "sha256": "caf79828cfee4f9070b4917e8325696a9c414b670a0c3edbcf583612b298db51",
+    "productionId": "dc9d19907b405c0874d6ea478453d059b0c20e2834f774d81e5ada4f71e96966",
+    "duration": 10.416,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Sam told me the supplier had sent the parcel on Monday. The tracking page only confirms that a label was printed. We'll ask the carrier whether it actually collected the parcel."
+    }
+  },
+  "/audio/en.report.retry.mp3": {
+    "file": "en.report.retry.910ce8317d50.kokoro.mp3",
+    "id": "en.report.retry",
+    "language": "en",
+    "text": "The shop owner said the payment had failed at three. The bank only confirms a pending charge. We’ll ask whether the charge was later reversed.",
+    "sha256": "910ce8317d50de017635c437401eb7afab1ea8731270d20acb6c5b300d1887c4",
+    "productionId": "0d531fa68e41ce6f048c1282f725052550825537ffd0a912ede9dd496808d3d1",
+    "duration": 8.088,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "The shop owner said the payment had failed at three. The bank only confirms a pending charge. We'll ask whether the charge was later reversed."
+    }
+  },
+  "/audio/en.routine.diagnostic.mp3": {
+    "file": "en.routine.diagnostic.f6d771a6b401.kokoro.mp3",
+    "id": "en.routine.diagnostic",
+    "language": "en",
+    "text": "I normally take the train. Today I am taking the bus.",
+    "sha256": "f6d771a6b401463ad26b366400dabf25a437533ac196d0838d9757cdb9c2fe43",
+    "productionId": "846cd0228901b65ed6c1fa799cfe3bf0bebbd6964d7ee072bc679155dc47830d",
+    "duration": 3.264,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "I normally take the train, today I am taking the bus."
+    }
+  },
+  "/audio/en.routine.mp3": {
+    "file": "en.routine.f06ef53d5163.kokoro.mp3",
+    "id": "en.routine.input",
+    "language": "en",
+    "text": "I usually take the bus to work. Today I am walking because the bus is late.",
+    "sha256": "f06ef53d51631c28399223769fe4b163456ba6dc580f853bf200dae283c4498f",
+    "productionId": "4901960532f5b836c7d71f40088c42c2be3386b32bba174194cf36582400c542",
+    "duration": 4.488,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "I usually take the bus to work. Today, I am walking because the bus is late."
+    }
+  },
+  "/audio/en.routine.retry.mp3": {
+    "file": "en.routine.retry.67aa38bd8298.kokoro.mp3",
+    "id": "en.routine.retry",
+    "language": "en",
+    "text": "I usually work upstairs. Today I am working in the lobby because we have visitors.",
+    "sha256": "67aa38bd829829b08f127cff1e0ef07dccd188ca8d44f27196bbad3841d73b1e",
+    "productionId": "ed17d14433f89dcb85ebddd058a1775f0f7b29f7999495f50536e2807a19fdb0",
+    "duration": 4.872,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "I usually work upstairs. Today I am working in the lobby because we have visitors."
+    }
+  },
+  "/audio/en.shopping.input.mp3": {
+    "file": "en.shopping.input.07bb433bed12.kokoro.mp3",
+    "id": "en.shopping.input",
+    "language": "en",
+    "text": "— Do you have these shirts in blue? — Yes, in small or medium. — Two small shirts, please. Can I try one on? — Yes, the changing room is by the desk.",
+    "sha256": "07bb433bed12fb5cab73fcfdff9b3c7b385c527b104ee3b2373b76fe0e8c89d2",
+    "productionId": "673b8b971d8ef6df5c228d9ddd02cce0db303727056c94e30958922feac7fa35",
+    "duration": 9.168,
+    "segmentStarts": [
+      0,
+      1.912,
+      3.913,
+      6.831
+    ],
+    "voices": [
+      "af_heart",
+      "am_michael",
+      "af_heart",
+      "am_michael"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Do you have these shirts in blue? Yes, in small or medium? Two small shirts please, can I try one on? Yes, the changing room is by the desk."
+    }
+  },
+  "/audio/en.symptoms.input.mp3": {
+    "file": "en.symptoms.input.22a58b83bcd6.kokoro.mp3",
+    "id": "en.symptoms.input",
+    "language": "en",
+    "text": "I’ve had a blocked nose since Monday. The sore throat started this morning. I haven’t had a cough.",
+    "sha256": "22a58b83bcd65d692cdf054b6f1e8dcdaee535a789a32e4f8c70eb84c5014357",
+    "productionId": "9312fa4f64c49c7c7eed7cd917cdb2728a6858636dd3ab7e327f832d167eadbe",
+    "duration": 5.304,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "I've had a blocked nose since Monday. The sore throat started this morning. I haven't had a cough."
+    }
+  },
+  "/audio/en.symptoms.retry.mp3": {
+    "file": "en.symptoms.retry.297c1ff39f3d.kokoro.mp3",
+    "id": "en.symptoms.retry",
+    "language": "en",
+    "text": "I’ve had a cough for three days. I felt tired yesterday, and my nose became blocked this morning.",
+    "sha256": "297c1ff39f3df3263b33a84bc9c089b811d206f9d27e94d9815a9e63912b11a5",
+    "productionId": "c2e9122ce59be1d9088254cd276c934762119a4f321289727a335da8a141d83a",
+    "duration": 5.808,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "I've had a cough for three days. I felt tired yesterday and my nose became blocked this morning."
+    }
+  },
+  "/audio/en.synthesis.input.mp3": {
+    "file": "en.synthesis.input.e8f3660a590f.kokoro.mp3",
+    "id": "en.synthesis.input",
+    "language": "en",
+    "text": "While sales rose, returns rose too. The trial appears to attract more buyers. We’ll check why items were returned before expanding.",
+    "sha256": "e8f3660a590f2519530f270ea8a0c67d0b11eb47fe3ff62e0737f0902a77f9c9",
+    "productionId": "567504dcf53d472e130193364cec5501777fbd826ef11e11c9a56f16d60b119b",
+    "duration": 8.16,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "While sales rose, returns rose, too. The trial appears to attract more buyers. We'll check why items were returned before expanding."
+    }
+  },
+  "/audio/en.synthesis.retry.mp3": {
+    "file": "en.synthesis.retry.9edb7e257a2b.kokoro.mp3",
+    "id": "en.synthesis.retry",
+    "language": "en",
+    "text": "The guide appears to help new staff. While quiz scores rose, trainers still noted errors on live calls. We’ll observe five more calls.",
+    "sha256": "9edb7e257a2be9da62b042f438c788f621ceba4c78d8ef906460147e77ce05f2",
+    "productionId": "3719c3352803deaf461205adf85bf679a7872edd64e8d29c89afbdac2fa64204",
+    "duration": 7.896,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "The guide appears to help new staff. While quiz scores rose, trainers still noted errors on live calls. We'll observe five more calls."
+    }
+  },
+  "/audio/en.tradeoff.mp3": {
+    "file": "en.tradeoff.b4fa82e1bbbb.kokoro.mp3",
+    "id": "en.tradeoff.input",
+    "language": "en",
+    "text": "Although the bus is cheaper, the train is more reliable. If our schedule were flexible, I would take the bus. Today, I recommend the train.",
+    "sha256": "b4fa82e1bbbb3ac67728e1ac59bad2fb0e659b12028fb0356de08fd54c31e7d9",
+    "productionId": "37acf00c502be445df626e77cf614e1345c8283143b42c7e753806518e623de1",
+    "duration": 8.472,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Although the bus is cheaper, the train is more reliable. If our schedule were flexible, I would take the bus. Today, I recommend the train."
+    }
+  },
+  "/audio/en.tradeoff.retry.mp3": {
+    "file": "en.tradeoff.retry.e4b28842ddda.kokoro.mp3",
+    "id": "en.tradeoff.retry",
+    "language": "en",
+    "text": "Although the online course is flexible, the classroom course offers live practice. If my shifts changed, I would choose the classroom course.",
+    "sha256": "e4b28842dddabd682690f899d932529d97fbab0b83117b7168cd2c8965201f3f",
+    "productionId": "c3b02be77991253a1df327ad0cd1513fcfda9c195aa0de887dfefcda98f9cf73",
+    "duration": 8.4,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Although the online course is flexible, the classroom course offers live practice. If my shifts changed, I would choose the classroom course."
+    }
+  },
+  "/audio/en.uncertainty.retry.mp3": {
+    "file": "en.uncertainty.retry.044f364fd35f.kokoro.mp3",
+    "id": "en.uncertainty.retry",
+    "language": "en",
+    "text": "The guest may have called the old number. The line cannot have reached our office: it was disconnected in May. We should check which number was printed on her ticket before we draw a conclusion.",
+    "sha256": "044f364fd35febf91375652e9d53fde3e6769fe33be2e62628639913bd88a784",
+    "productionId": "f5ea39e32e44105954ed760d0293a6e3f3f751c52fa3b276b58e56b0f874f441",
+    "duration": 10.68,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "af_heart"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "The guest may have called the old number. The line cannot have reached our office. It was disconnected in May. We should check which number was printed on her ticket before we draw a conclusion."
+    }
+  },
+  "/audio/es.cafe.model.1.mp3": {
+    "file": "es.cafe.model.1.66b524e8005b.kokoro.mp3",
+    "id": "es.cafe.model.1",
+    "language": "es",
+    "text": "Quisiera un café con leche, por favor.",
+    "sha256": "66b524e8005b04fe5bdb6a7221f3acd7d6cd0be554c1897a7b752ea74de1299c",
+    "productionId": "c7f45c8d80952cf81460c71f333e69cfb78ddcd44c64484cc1c38f15a2384c95",
+    "duration": 2.16,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "quisiera un café con leche por favor."
+    }
+  },
+  "/audio/es.cafe.word.1.mp3": {
+    "file": "es.cafe.word.1.e60713fc8d84.kokoro.mp3",
+    "id": "es.cafe.word.1.example",
+    "language": "es",
+    "text": "La cuenta, por favor.",
+    "sha256": "e60713fc8d84a919b097c1453fa30914b2d370e27040d7e38926a2ec53e7cf2d",
+    "productionId": "0748740eefaf9cd703e2782ce19b64c4c676693a1a18680672a9f6c3ac2261a2",
+    "duration": 1.464,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "La cuenta, por favor."
+    }
+  },
+  "/audio/es.saludos.model.1.mp3": {
+    "file": "es.saludos.model.1.1b177ad6d4a3.kokoro.mp3",
+    "id": "es.saludos.model.1",
+    "language": "es",
+    "text": "Hola, me llamo Ana.",
+    "sha256": "1b177ad6d4a3a40cb3e69fd14bba9a286664010a861050ec0f359dbfec7332f6",
+    "productionId": "fa732718b4d9075706e205dbff97067b92604a38ff61e10d7743456066963a0e",
+    "duration": 1.272,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Hola, me llamo Ana."
+    }
+  },
+  "/audio/es.saludos.retry.mp3": {
+    "file": "es.saludos.retry.e7d6d0f97f79.kokoro.mp3",
+    "id": "es.saludos.retry",
+    "language": "es",
+    "text": "Hola, me llamo Rosa. Mucho gusto.",
+    "sha256": "e7d6d0f97f799bdac367580e6ce5df8511c702ad2b04e4722f78b9ec6b86a9d6",
+    "productionId": "dc5ee2561343887fe71da17b102a634bab4e9924114ef4630d8b223bf090eadf",
+    "duration": 2.112,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Hola, me llamo Rosa, mucho gusto."
+    }
+  },
+  "/audio/es.saludos.word.1.mp3": {
+    "file": "es.saludos.word.1.44cb03fccf03.kokoro.mp3",
+    "id": "es.saludos.word.1.example",
+    "language": "es",
+    "text": "Hola, soy Eva.",
+    "sha256": "44cb03fccf033535e89c6e20fa41bfea37d5ca70ba7ecdb2369db2df57192e83",
+    "productionId": "4c4999aceaa262ac35b8d153a907d9c120357f558fcd073dfd1279ed86620c3e",
+    "duration": 1.128,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Hola soy Eva."
+    }
+  },
+  "/audio/es.saludos.word.2.mp3": {
+    "file": "es.saludos.word.2.e887b50c38a4.kokoro.mp3",
+    "id": "es.saludos.word.2.example",
+    "language": "es",
+    "text": "Me llamo Pablo. Mucho gusto.",
+    "sha256": "e887b50c38a431211d648bdb488daa263d1b0e92523632a4669aae31a377d984",
+    "productionId": "463ae0077ae3f5387382822d1bdf0e43f8e82d7ec75a30130f2be40914a2e606",
+    "duration": 1.848,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Me llamo Pablo, mucho gusto."
+    }
+  },
+  "/audio/es.ser-estar.input.mp3": {
+    "file": "es.ser-estar.input.00b0a2b2599d.kokoro.mp3",
+    "id": "es.ser-estar.input",
+    "language": "es",
+    "text": "Hola, soy Marcos. Soy profesor. Hoy estoy en casa y estoy bien.",
+    "sha256": "00b0a2b2599d12afad80d5b39234d1ef61ab245bfac5c8251a661869610e73da",
+    "productionId": "f5424848bfcb989117db7b24c9504333d92d972c80a4db41921cfb00d76f91af",
+    "duration": 3.552,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Hola soy Marcos, soy profesor, hoy estoy en casa y estoy bien."
+    }
+  },
+  "/audio/es.ser-estar.model.1.mp3": {
+    "file": "es.ser-estar.model.1.c27064709519.kokoro.mp3",
+    "id": "es.ser-estar.model.1",
+    "language": "es",
+    "text": "Soy estudiante. Mi amiga es médica.",
+    "sha256": "c27064709519f900e234a90b1b4ba4e7270a0ddd2a11a605822ef3b4cd1d14b1",
+    "productionId": "dedb7a4a3b6a7c975305f4c7e4a261256563f7ffb6b17eb3a8f5dc4e4925444c",
+    "duration": 2.112,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Soy estudiante, mi amiga es médica."
+    }
+  },
+  "/audio/es.ser-estar.model.2.mp3": {
+    "file": "es.ser-estar.model.2.e5fbe8fec06c.kokoro.mp3",
+    "id": "es.ser-estar.model.2",
+    "language": "es",
+    "text": "Estoy bien. La escuela está en el centro.",
+    "sha256": "e5fbe8fec06c22a2e5a5c6c5e349fa655383ba2b61432cff03df0e23ced5303e",
+    "productionId": "5938baae80ec4506253d691655da0d933679ad3e1531dec9c1d3ed4d86f525c5",
+    "duration": 2.304,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Estoy bien la escuela está en el centro."
+    }
+  },
+  "/audio/es.ser-estar.retry.mp3": {
+    "file": "es.ser-estar.retry.647fe29cf052.kokoro.mp3",
+    "id": "es.ser-estar.retry",
+    "language": "es",
+    "text": "Soy Andrés, estudiante. Hoy estoy en la escuela. Estoy muy bien.",
+    "sha256": "647fe29cf0522166145b5f64c39f7424b79ec7e66bac4e719f7c951af8e2bb9b",
+    "productionId": "1a79d55a4ea821e28c64145610588031d57c4dd4710e37ecb625f71a446c9107",
+    "duration": 3.408,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Soy Andrés estudiante, hoy estoy en la escuela, estoy muy bien."
+    }
+  },
+  "/audio/es.ser-estar.word.1.mp3": {
+    "file": "es.ser-estar.word.1.c25b73d5fbe6.kokoro.mp3",
+    "id": "es.ser-estar.word.1.example",
+    "language": "es",
+    "text": "Mi hermano es estudiante.",
+    "sha256": "c25b73d5fbe68f4b083890ffdacebf2b29c73f7ab8b18c970e39a528638ed315",
+    "productionId": "3fc5e5d33560d1c5297614f8bda92743c63d5e7cc519e5a608cf774fc2ceb245",
+    "duration": 1.728,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Mi hermano es estudiante."
+    }
+  },
+  "/audio/es.ser-estar.word.2.mp3": {
+    "file": "es.ser-estar.word.2.6d710a5fda08.kokoro.mp3",
+    "id": "es.ser-estar.word.2.example",
+    "language": "es",
+    "text": "Hoy estoy bien.",
+    "sha256": "6d710a5fda08debe3c4b96562a929f011ae59ca2d1ad42f11c2255aaab359042",
+    "productionId": "507a257338cb6f24b3957e6a556b254313276d166ac6333729095ee6d0b2093f",
+    "duration": 1.08,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ef_dora"
+    ],
+    "model": {
+      "id": "kokoro-82m-onnx",
+      "version": "1.0",
+      "source": "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX",
+      "license": "Apache-2.0",
+      "attribution": "Hexgrad Kokoro and ONNX Community"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Hoy estoy bien."
+    }
+  },
+  "/audio/ru.assess.a1.l1.mp3": {
+    "file": "ru.assess.a1.l1.7e72488130c2.silero.mp3",
+    "id": "ru.assess.a1.l1",
+    "language": "ru",
+    "text": "Здравствуйте! Меня зовут Нина. А это Дима. Билет для Димы. Спасибо.",
+    "sha256": "7e72488130c26833c0e4722e32c478dd74a2ba81f14afc7ecfa8658f43076bd9",
+    "productionId": "a1252e4bd06fb42f60e3542c27f176b3e3f95770603e5d2a158ce714c06a15a8",
+    "duration": 6.888,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Здравствуйте, меня зовут Нина, а это Дима. Билет для Димы. Спасибо."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.assess.a1.l2.mp3": {
+    "file": "ru.assess.a1.l2.6943af7b8ad3.silero.mp3",
+    "id": "ru.assess.a1.l2",
+    "language": "ru",
+    "text": "Доброе утро. Я Мария. Со мной Павел. Иван ещё дома. Мы ждём автобус.",
+    "sha256": "6943af7b8ad3c18c7d0a41af50df373bde044e0695d6b50a7221d27f445d202b",
+    "productionId": "0a903af507d743eb0df47d66dd4fdbebd18da53e62f34a9304ac5e997240d817",
+    "duration": 7.704,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Доброе утро, я Мария, со мной Павел, Иван еще дома, мы ждем автобус."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.city.model.1.mp3": {
+    "file": "ru.city.model.1.9e4d4cc172dd.silero.mp3",
+    "id": "ru.city.model.1",
+    "language": "ru",
+    "text": "Самара → Я живу в Самаре. Москва → Она живёт в Москве.",
+    "sha256": "9e4d4cc172ddbc9a775e3c941ec61b4f52ddf90aa9c176c708c8682cbca9b6ad",
+    "productionId": "2a0b733c77d6666fac4da70fdf317214dfd2b67004ade7e41a6131df8549eadd",
+    "duration": 4.32,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Самара я живу в Самаре. Москва она живет в Москве."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.city.model.2.mp3": {
+    "file": "ru.city.model.2.dd32ce7797be.silero.mp3",
+    "id": "ru.city.model.2",
+    "language": "ru",
+    "text": "— Где вы живёте? — Я не живу в Москве. Я живу в Самаре.",
+    "sha256": "dd32ce7797be1b5f3a7c9894e106efe7fe3921a13eca137e8630b0c0f32d40c7",
+    "productionId": "938a9ac969cc3a85d58222b2a06af7679e589e55d8edad12d0462671fb3d2222",
+    "duration": 4.296,
+    "segmentStarts": [
+      0,
+      1.377
+    ],
+    "voices": [
+      "ru_aigul",
+      "ru_alexandr"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Где вы живете? Я не живу в Москве, я живу в Самаре."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.city.word.1.mp3": {
+    "file": "ru.city.word.1.8573119242fd.silero.mp3",
+    "id": "ru.city.word.1.example",
+    "language": "ru",
+    "text": "Я живу в Самаре.",
+    "sha256": "8573119242fd4f2ad5d476b7cc589033cf6f460a5fbcae126b396b6f127c9e28",
+    "productionId": "b9edfc302766120f7a03fd231357ec032acbf4e57e32d9b8989341fb5923a16c",
+    "duration": 1.416,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Я живу в Самаре."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.culture.input.mp3": {
+    "file": "ru.culture.input.f40b757bb374.silero.mp3",
+    "id": "ru.culture.input",
+    "language": "ru",
+    "text": "— Зайдёшь на чай? — Да, я могу в семь. Тебе принести пирог? — Спасибо, пирог уже есть. Лучше приходи без еды. Я угощу тебя чаем или соком.",
+    "sha256": "f40b757bb374a4df9a3e762dc520affd83b0c1e1b8217a3dbb968d8ac187ac74",
+    "productionId": "32c1dbe407e10fa099b80c65f4e5df9f22b44853656baf899d67b23a1f4cbced",
+    "duration": 12.264,
+    "segmentStarts": [
+      0,
+      1.455,
+      4.576
+    ],
+    "voices": [
+      "ru_aigul",
+      "ru_alexandr",
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Зайдешь на чай? Да, я могу в семь, тебе принести пирог. Спасибо, пирог уже есть. Лучше приходи без еды. Я угощу тебя чаем или соком."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.cyrillic.diagnostic.mp3": {
+    "file": "ru.cyrillic.diagnostic.9ceca604f3cd.silero.mp3",
+    "id": "ru.cyrillic.diagnostic",
+    "language": "ru",
+    "text": "Саша. Роман. Нина.",
+    "sha256": "9ceca604f3cdac663d9bcce81e5707004a9d28daf31042e581a1d28aad8f4213",
+    "productionId": "c8e3fed9567d38a2547e10a06599af2de24f03e88fb22e7a56d5410c6a03e4f6",
+    "duration": 2.52,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Саша Роман Нина"
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.cyrillic.model.1.mp3": {
+    "file": "ru.cyrillic.model.1.7fff5151c9c6.silero.mp3",
+    "id": "ru.cyrillic.model.1",
+    "language": "ru",
+    "text": "Роман · Нина · Соня",
+    "sha256": "7fff5151c9c6d2e24b69f22211ce531e7eb2e323d33056e74230fa2cab280a40",
+    "productionId": "f83663c3d2b194435c63b085076898b15601e5b920500259e3019a0f2b923e19",
+    "duration": 1.488,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Роман Нина Соня."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.cyrillic.model.2.mp3": {
+    "file": "ru.cyrillic.model.2.b1e135575443.silero.mp3",
+    "id": "ru.cyrillic.model.2",
+    "language": "ru",
+    "text": "метро́",
+    "sha256": "b1e135575443ea1d14495765601d25e6219943013082fee1c8be0f1512e016ae",
+    "productionId": "de01b8ba92e612e8707842548bee8cb05c2f5a8973e22f7fb849cf13fc69dfde",
+    "duration": 0.72,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Метро"
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.cyrillic.word.1.mp3": {
+    "file": "ru.cyrillic.word.1.60fca2a3a993.silero.mp3",
+    "id": "ru.cyrillic.word.1.example",
+    "language": "ru",
+    "text": "Это метро.",
+    "sha256": "60fca2a3a993db02910714330f70c0c171ba7613604634e4fe9d25754da06fe6",
+    "productionId": "1af5921c1b8ff68176f2b08e80506335e346a7143642e7c89ef0cb139faa973e",
+    "duration": 0.912,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Это метро."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.family.model.1.mp3": {
+    "file": "ru.family.model.1.6530be11063f.silero.mp3",
+    "id": "ru.family.model.1",
+    "language": "ru",
+    "text": "Это мой брат. А это моя сестра.",
+    "sha256": "6530be11063fc50b8ff097c0818a1e870387cfbb23bf63ec410acd604ddc6ef7",
+    "productionId": "d3e33fb43377a1c32c3ea6404083187a94cf0cf04df5dd0b43c7bec0367f2241",
+    "duration": 2.976,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Это мой брат, а это моя сестра."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.family.model.2.mp3": {
+    "file": "ru.family.model.2.65b0d2de32a0.silero.mp3",
+    "id": "ru.family.model.2",
+    "language": "ru",
+    "text": "У меня есть сестра. А у вас есть брат?",
+    "sha256": "65b0d2de32a06cd7e2eb5efe09914d994c8539051667474de748d267e8a8d0b3",
+    "productionId": "e1ee59f7680574ded57b21d5295600189276d61ee2ccfa84cbfce1030ae90f06",
+    "duration": 3.192,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "У меня есть сестра, а у вас есть брат."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.family.word.1.mp3": {
+    "file": "ru.family.word.1.c2304c168786.silero.mp3",
+    "id": "ru.family.word.1.example",
+    "language": "ru",
+    "text": "Это моя младшая сестра.",
+    "sha256": "c2304c1687860be6e3ee2dad654165225b105f1b34de785868df81d8e5dc12e6",
+    "productionId": "910adcbf55555b33b63e821fff260be6ef5f7f7d79318757ed0ea5cfb3caa762",
+    "duration": 1.872,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Это моя младшая сестра."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.family.word.2.mp3": {
+    "file": "ru.family.word.2.216f2eac757c.silero.mp3",
+    "id": "ru.family.word.2.example",
+    "language": "ru",
+    "text": "У меня есть старший брат.",
+    "sha256": "216f2eac757ce351c2190ea152f4178ea9ee8aab6d8357bc1dcbbf15ad864130",
+    "productionId": "f344ea73f8a16e33f9f6bca9013f4382fa495c75c097e2d9c28316463f2ea22e",
+    "duration": 1.68,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "У меня есть старший брат."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.forms.model.2.mp3": {
+    "file": "ru.forms.model.2.ed46c1a0d34c.silero.mp3",
+    "id": "ru.forms.model.2",
+    "language": "ru",
+    "text": "Моя фамилия Орлова, а имя Анна.",
+    "sha256": "ed46c1a0d34ce48712bed7c4807585b864f0b8685d3a446465bb10c45f8d2d56",
+    "productionId": "c0a2bfdd71ecc71962837200442fb7b390b9143e5cb9cb12adf035e5c94e83bd",
+    "duration": 3.168,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "моя фамилия Орлова, а имя Анна."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.forms.word.1.mp3": {
+    "file": "ru.forms.word.1.5a5d7a931dc1.silero.mp3",
+    "id": "ru.forms.word.1.example",
+    "language": "ru",
+    "text": "Пожалуйста, заполните анкету.",
+    "sha256": "5a5d7a931dc1bdd93785305ceab0f554072573b17177d3283a3a62eba5dc0d37",
+    "productionId": "0eae66898671f40fa32fc60e2ca58dba8d92a4205f4e93b6039db8b0e8740d13",
+    "duration": 2.352,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Пожалуйста, заполните анкету."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.forms.word.2.mp3": {
+    "file": "ru.forms.word.2.ba84dcceb83f.silero.mp3",
+    "id": "ru.forms.word.2.example",
+    "language": "ru",
+    "text": "В анкете нужно указать возраст.",
+    "sha256": "ba84dcceb83fd2d73a681fea2a0252534a1327068a7f7a26f87b5564a83e22aa",
+    "productionId": "ef3a5c4aaca055df03de555b6d9c0b108701f8180c1f614a912a9a7aa052fb99",
+    "duration": 2.328,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "В анкете нужно указать возраст."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.home.model.1.mp3": {
+    "file": "ru.home.model.1.59fee368381a.silero.mp3",
+    "id": "ru.home.model.1",
+    "language": "ru",
+    "text": "Ключ на столе, а сумка в комнате.",
+    "sha256": "59fee368381a5c6b8a9f54cc936b087180884a19846b687ac55da400dac6e852",
+    "productionId": "99fc0595126d9e995198d1d202f3f1739e62ca894388ebc2360bc664bbb17072",
+    "duration": 2.712,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Ключ на столе, а сумка в комнате."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.home.model.2.mp3": {
+    "file": "ru.home.model.2.5439500b4d3a.silero.mp3",
+    "id": "ru.home.model.2",
+    "language": "ru",
+    "text": "В комнате есть шкаф. Книга лежит на полке.",
+    "sha256": "5439500b4d3a4beaa700a0b695225d25e25a435b4652009c189ce9fa79aa9089",
+    "productionId": "b433bcce9bb44348f53dc7a3bc9c2033afead78489cf056842ec11547f41e7c9",
+    "duration": 3.672,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "В комнате есть шкаф. Книга лежит на полке."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.home.word.1.mp3": {
+    "file": "ru.home.word.1.2460818010cb.silero.mp3",
+    "id": "ru.home.word.1.example",
+    "language": "ru",
+    "text": "Словарь на полке.",
+    "sha256": "2460818010cbfe466dc04f8f3526c981048c8307975931833df25435d283d22c",
+    "productionId": "e9393f7081384abe6e97e67904a506d4ff01e4099a1212f3588006b23f034e43",
+    "duration": 1.344,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "словарь на полке."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.home.word.2.mp3": {
+    "file": "ru.home.word.2.e0f6ba79df94.silero.mp3",
+    "id": "ru.home.word.2.example",
+    "language": "ru",
+    "text": "Куртка в шкафу.",
+    "sha256": "e0f6ba79df94ae4a581a993d23ff0d3fa0c306005dae0b8df71c9a6234b598dd",
+    "productionId": "1e416b89c944fd875d6bb5b251a9f275d5a62f5a4c5bd52bc997bcfeaf13f2f2",
+    "duration": 1.176,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Куртка в шкафу"
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.instructions.retry.mp3": {
+    "file": "ru.instructions.retry.c1ee1255b47b.silero.mp3",
+    "id": "ru.instructions.retry",
+    "language": "ru",
+    "text": "Перед входом положите сумку в шкаф. Потом возьмите ключ. Если свободного шкафа нет, попросите корзину.",
+    "sha256": "c1ee1255b47bd12352684b20b6d8ea0fef9d31b63af78efbd5fd05f109c46f22",
+    "productionId": "62c0218fe440bc69a041fbf8245a9e3ca98960f559a367fcb30ba9bf67a18d75",
+    "duration": 8.712,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Перед входом положите сумку в шкаф, потом возьмите ключ, если свободного шкафа нет, попросите корзину."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.intro.model.1.mp3": {
+    "file": "ru.intro.model.1.d5ea16fb402f.silero.mp3",
+    "id": "ru.intro.model.1",
+    "language": "ru",
+    "text": "— Здравствуйте! Меня зовут Оля. — Как вас зовут?",
+    "sha256": "d5ea16fb402f6be7c7b3312d5e262de34d321077e191dc1cc1a83c6ef8a12397",
+    "productionId": "f6c28d3b13979c638761d0874637da90c30b0f518073a6cbb7f4904f30e8a467",
+    "duration": 3.336,
+    "segmentStarts": [
+      0,
+      2.36
+    ],
+    "voices": [
+      "ru_aigul",
+      "ru_alexandr"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Здравствуйте, меня зовут Оля. Как вас зовут?"
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.intro.model.2.mp3": {
+    "file": "ru.intro.model.2.9059a2863217.silero.mp3",
+    "id": "ru.intro.model.2",
+    "language": "ru",
+    "text": "Привет! Как тебя зовут?",
+    "sha256": "9059a28632170316db0b0aaf1a2799998e387f4cf17370a09ed24d0e3700e22d",
+    "productionId": "d19acf6ec080677e0c30c09e6f54ed112a18d4f07e728904dc5f3c08a5077b08",
+    "duration": 1.512,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Привет, как тебя зовут!"
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.intro.word.1.mp3": {
+    "file": "ru.intro.word.1.c2905c05dfbf.silero.mp3",
+    "id": "ru.intro.word.1.example",
+    "language": "ru",
+    "text": "Здравствуйте! Меня зовут Иван.",
+    "sha256": "c2905c05dfbf58626a5a8128526d70a07ce49cab597abb49fe77989fef1da14d",
+    "productionId": "ccce16ca10757934f91a07fcec4a30083993a638975bc7bd45c51997c0d1d6fa",
+    "duration": 2.016,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Здравствуйте, меня зовут Иван."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.intro.word.2.mp3": {
+    "file": "ru.intro.word.2.54734da15fdb.silero.mp3",
+    "id": "ru.intro.word.2.example",
+    "language": "ru",
+    "text": "Меня зовут Ирина.",
+    "sha256": "54734da15fdbe3a4cac27eb31e3adc24deb30c630764c1585e841096edd91778",
+    "productionId": "408e09304531ba479b4a53a1788ebc0e86e94356134b0228eeca88d1b1c75458",
+    "duration": 1.416,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Меня зовут Ирина."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.meeting.mp3": {
+    "file": "ru.meeting.5232029af0fc.silero.mp3",
+    "id": "ru.meeting.input",
+    "language": "ru",
+    "text": "Сегодня я работаю до шести. Давайте встретимся завтра в семь. Хорошо, завтра в семь.",
+    "sha256": "5232029af0fc78fe5eb7f79c3ce57a03f2e4c082838690edc47d3733f530f056",
+    "productionId": "3e1ba7360ba3cdd14f3437eca554c37c41a449b5221779cd31411e12b2e6f073",
+    "duration": 6.744,
+    "segmentStarts": [
+      0,
+      5.317
+    ],
+    "voices": [
+      "ru_aigul",
+      "ru_alexandr"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Сегодня я работаю до шести. Давайте встретимся завтра в семь. Хорошо завтра в семь."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.numbers.word.2.mp3": {
+    "file": "ru.numbers.word.2.44a4f2a35152.silero.mp3",
+    "id": "ru.numbers.word.2.example",
+    "language": "ru",
+    "text": "Запишите номер телефона, пожалуйста.",
+    "sha256": "44a4f2a35152db9348e50824e15a28e27ff5f25939e2ddd9b554a5115e4fa1f9",
+    "productionId": "10ec4ba6d0aa868c8453eae0acba229966a77471dedf2684a4d7bfb20c6225b9",
+    "duration": 2.904,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Запишите номер телефона, пожалуйста."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.numbers.word.3.mp3": {
+    "file": "ru.numbers.word.3.2e0b3570739a.silero.mp3",
+    "id": "ru.numbers.word.3.example",
+    "language": "ru",
+    "text": "Сколько стоит билет?",
+    "sha256": "2e0b3570739a3131a07c6da1a1b87d1607ae5a3f036f5525269d98aca1ca9d3f",
+    "productionId": "2a9241122d25af7a01766e96433e699c086b8adcf3ce30f5168d1edfc958e368",
+    "duration": 1.488,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Сколько стоит билет?"
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.order.model.2.mp3": {
+    "file": "ru.order.model.2.60833dc430f0.silero.mp3",
+    "id": "ru.order.model.2",
+    "language": "ru",
+    "text": "Можно кофе? Нет, спасибо, мне воду, пожалуйста.",
+    "sha256": "60833dc430f02cf6dfb070ac9727055578cfa3f79b8ea2f357ee6c3a6d36bf70",
+    "productionId": "63f903579777e2e2bba3693a955993a8bc98750c7291bccc02339da5dc36c992",
+    "duration": 4.224,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Можно кофе? Нет, спасибо, мне воду, пожалуйста."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.repair.input.mp3": {
+    "file": "ru.repair.input.6743f0e16ba4.silero.mp3",
+    "id": "ru.repair.input",
+    "language": "ru",
+    "text": "Как вас зовут? Меня зовут Ира. Извините, повторите чуть медленнее. Ира. Напишите имя, пожалуйста.",
+    "sha256": "6743f0e16ba456e56a751803dae3e8e112ec379a410731cd5be7db40d7422065",
+    "productionId": "b42729be86deaccc349e104b8f111ddf10acf971997b0b20e312d38e265ed1a8",
+    "duration": 8.592,
+    "segmentStarts": [
+      0,
+      1.392,
+      2.84,
+      5.714,
+      6.572
+    ],
+    "voices": [
+      "ru_aigul",
+      "ru_alexandr",
+      "ru_aigul",
+      "ru_alexandr",
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Как вас зовут? Меня зовут Ира. Извините, повторите чуть медленнее. Ира. Напишите имя, пожалуйста."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.repair.model.1.mp3": {
+    "file": "ru.repair.model.1.ae2009cab005.silero.mp3",
+    "id": "ru.repair.model.1",
+    "language": "ru",
+    "text": "Извините, повторите, пожалуйста, чуть медленнее.",
+    "sha256": "ae2009cab005575b108e0fd2e2b4df490e3bd6bd8d0995d2d964c32380809249",
+    "productionId": "0cbdf8eb440d628b05e18a30a24bd5760f81e7922aa2d3eacf86dab4ea2a8827",
+    "duration": 3.528,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Извините, повторите, пожалуйста, чуть медленнее."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.repair.model.2.mp3": {
+    "file": "ru.repair.model.2.c92604882246.silero.mp3",
+    "id": "ru.repair.model.2",
+    "language": "ru",
+    "text": "Как пишется это имя? Напишите его, пожалуйста.",
+    "sha256": "c92604882246a6e49fde563b34550337d75c460772a5a9639b2d65f0439db67d",
+    "productionId": "60d5d09d7740bbca9ab2f2fb2087e725f07b3bcf18af6ba26b1298411d04685c",
+    "duration": 4.104,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Как пишется это имя? Напишите его, пожалуйста."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.repair.word.1.mp3": {
+    "file": "ru.repair.word.1.71ed0fed1a1a.silero.mp3",
+    "id": "ru.repair.word.1.example",
+    "language": "ru",
+    "text": "Скажите ещё раз, пожалуйста.",
+    "sha256": "71ed0fed1a1a3e98f9a230b4b32bb9418261952bbe400a1e71dc02dc25b8a39d",
+    "productionId": "e7faf358b485beea76be2ba332103db999b8581621900aed789ade8a75b9818a",
+    "duration": 2.112,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Скажите еще раз, пожалуйста."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.repair.word.2.mp3": {
+    "file": "ru.repair.word.2.4e0c4d9df5c9.silero.mp3",
+    "id": "ru.repair.word.2.example",
+    "language": "ru",
+    "text": "Говорите чуть медленнее, пожалуйста.",
+    "sha256": "4e0c4d9df5c9fc5cef3257e59d7670661e956443c6b10b1677e55e87383e1444",
+    "productionId": "a15dee9418c0642e18cd5d5d3ad5453f5beb213c07d0ff289288d52fa736b089",
+    "duration": 2.544,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Говорите чуть медленнее, пожалуйста."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.roles.word.1.mp3": {
+    "file": "ru.roles.word.1.b2cffb989954.silero.mp3",
+    "id": "ru.roles.word.1.example",
+    "language": "ru",
+    "text": "Она врач.",
+    "sha256": "b2cffb98995466bfbd3ae3fbf0e6bb558adf2c81d4daaa4300aaab0723e5e167",
+    "productionId": "007e89d3a88d8cdb9ee5a819b0d60a39f549a80784a07bbfa014fd68938e7179",
+    "duration": 0.84,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Она врач."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.roles.word.2.mp3": {
+    "file": "ru.roles.word.2.33f5d19c6d95.silero.mp3",
+    "id": "ru.roles.word.2.example",
+    "language": "ru",
+    "text": "Я инженер.",
+    "sha256": "33f5d19c6d9575dcfa93711a11efe28f1c5e565869e851c4f16b8f611da9dccc",
+    "productionId": "546d5931370e7834033e9f5bf47d2917a19cb4cd814e1eb0c0ab5181deb26384",
+    "duration": 1.032,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Я инженер"
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.short-message.model.1.mp3": {
+    "file": "ru.short-message.model.1.fa31ec463774.silero.mp3",
+    "id": "ru.short-message.model.1",
+    "language": "ru",
+    "text": "Я могу в шесть.",
+    "sha256": "fa31ec463774321ec2999919c9b5a0d0880a573e382c905f5a41c9fcc83f0008",
+    "productionId": "900cadea372cc4f1432e8a957188b9b5c75d665c54061a9e8e2bb753c1be40a6",
+    "duration": 1.2,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Я могу в шесть."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.short-message.word.1.mp3": {
+    "file": "ru.short-message.word.1.97a71499759d.silero.mp3",
+    "id": "ru.short-message.word.1.example",
+    "language": "ru",
+    "text": "Давай встретимся у входа.",
+    "sha256": "97a71499759d69552eafa08fe0be8ba3517a18f9eeb93836f66b3821f0d0a3d2",
+    "productionId": "7a2086691720419cc1bf68dd932c8c204351fc977d5116c3bf835d9c11c4d8de",
+    "duration": 1.896,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Давай встретимся у входа."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  },
+  "/audio/ru.weekend.retry.mp3": {
+    "file": "ru.weekend.retry.55eb65cdf371.silero.mp3",
+    "id": "ru.weekend.retry",
+    "language": "ru",
+    "text": "Мы были в городе утром. После обеда Оля работала, а мы гуляли в парке.",
+    "sha256": "55eb65cdf371c8e8a5a8e2164f057ed8785c96bd393b6b4e6c1910b3cc523990",
+    "productionId": "ac0bf2d378e2d7258b636bda1f57c452d3939017ba3db6c346714e7dfbdadbf3",
+    "duration": 6,
+    "segmentStarts": [
+      0
+    ],
+    "voices": [
+      "ru_aigul"
+    ],
+    "model": {
+      "id": "silero-v5-cis-base",
+      "version": "v5_cis_base",
+      "source": "https://github.com/snakers4/silero-models#v5-cis-base-models",
+      "license": "MIT",
+      "attribution": "Silero Team"
+    },
+    "acousticReview": "pending_human_review",
+    "asr": {
+      "engine": "Whisper base",
+      "modelSha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "status": "matched",
+      "recognized": "Мы были в городе утром. После обеда Оля работала, а мы гуляли в парке."
+    },
+    "pronunciationRisk": "stress_and_proper_names"
+  }
+}

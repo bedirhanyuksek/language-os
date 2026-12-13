@@ -38,6 +38,7 @@ for (const language of ['en', 'ru'] as const) {
     await button(page, 'Gelişimim').click()
     await page.getByRole('button', { name: /^Dinleme / }).click()
     await button(page, 'Dinlemeye devam et').click()
+    if (language === 'ru') await expect(page.getByLabel('Pilot ses kaydını dinle')).toHaveAttribute('src', /\.silero-.*\.mp3$/)
     await expect(page.getByRole('radio')).toHaveCount(0)
     await expect(page.getByText(pilot.transcript, { exact: true })).toHaveCount(0)
     await playRecording(page)
@@ -67,12 +68,28 @@ for (const language of ['en', 'ru'] as const) {
 test.describe('pilot audio unavailable', () => {
   test.use({ serviceWorkers: 'block' })
 
+  test('Silero failure falls back to the original offline asset without counting playback', async ({ page, context }) => {
+    await context.route(/ru\.assess\.a1\.l2\.[a-f0-9]{12}\.silero-.*\.mp3$/, (route) => route.abort())
+    await openPilot(page, 'ru')
+    const player = page.getByLabel('Pilot ses kaydını dinle')
+    await expect(player).toHaveAttribute('src', /\.silero-.*\.mp3$/)
+    await player.evaluate((node) => (node as HTMLAudioElement).play().catch(() => undefined))
+    await expect(page.getByText('Yedek ses hazır. Dinlemek için oynat düğmesine bas.')).toBeVisible()
+    await expect(player).toHaveAttribute('src', /ru\.assess\.a1\.l2-.*\.mp3$/)
+    await expect(page.getByRole('radio')).toHaveCount(0)
+    await playRecording(page)
+    await expect(page.getByText('Tamamlanan dinleme: 1')).toBeVisible()
+  })
+
   test('unavailable audio stays unscored until the learner chooses transcript practice', async ({ page, context }) => {
     const pilot = listeningPilotFor('ru')!
-    await context.route('**/ru.assess.a1.l2-*.mp3', (route) => route.abort())
+    await context.route('**/ru.assess.a1.l2*.mp3', (route) => route.abort())
     await openPilot(page, 'ru')
     await page.getByLabel('Pilot ses kaydını dinle').evaluate((node) => (node as HTMLAudioElement).play().catch(() => undefined))
+    await expect(page.getByText('Yedek ses hazır. Dinlemek için oynat düğmesine bas.')).toBeVisible()
+    await page.getByLabel('Pilot ses kaydını dinle').evaluate((node) => (node as HTMLAudioElement).play().catch(() => undefined))
     await expect(page.getByText('Ses kaydı açılamadı.')).toBeVisible()
+    await expect(page.getByLabel('Pilot ses kaydını dinle')).toHaveCount(0)
     await expect(page.getByRole('radio')).toHaveCount(0)
     await button(page, 'Şimdilik geç').click()
     await page.getByRole('button', { name: /^Dinleme / }).click()

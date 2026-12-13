@@ -7,6 +7,18 @@ import process from 'node:process'
 import { fileURLToPath, pathToFileURL, URL } from 'node:url'
 
 const args = process.argv.slice(2)
+if (args.includes('--runtime-inventory')) {
+  const { createServer } = await import('vite')
+  const server = await createServer({ configFile: false, logLevel: 'error',
+    server: { middlewareMode: true, ws: false, watch: null }, optimizeDeps: { noDiscovery: true } })
+  try {
+    const { inventories } = await server.ssrLoadModule('/scripts/runtime-audio-inventory.ts')
+    process.stdout.write(JSON.stringify(inventories, null, 2) + '\n')
+  } finally {
+    await server.close()
+  }
+  process.exit(0)
+}
 if (args.includes('--tts') || args.includes('--audio-report')) {
   const { curriculumTtsCli } = await import('./curriculum-tts-cli.mjs')
   await curriculumTtsCli(args)

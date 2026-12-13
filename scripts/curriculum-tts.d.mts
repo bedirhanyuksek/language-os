@@ -7,7 +7,7 @@ type Result = Job & {
   error?: string
 }
 export function planCurriculumTts(materials: readonly Material[], overrides?: Record<string, Segment[]>,
-  options?: { spanishVersion?: string; encoderVersion?: string }): Job[]
+  options?: { encoderVersion?: string }): Job[]
 export function runCurriculumTts(jobs: Job[], options: {
   outputDirectory: string
   synthesize: (job: Job, wavPath: string) => void
