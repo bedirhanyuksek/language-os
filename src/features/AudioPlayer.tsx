@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { localTtsClip, localTtsLabel } from '../content/local-tts'
+import { lessonClip, localTtsClip, localTtsLabel } from '../content/local-tts'
 import type { ListeningActivity } from '../content/pedagogy-schema'
 
 const recordings = import.meta.glob<string>('../content/audio/*.mp3', { eager: true, import: 'default', query: '?url' })
 
-export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUnavailable, requireFullPlayback, startAt, replaySegment }: {
+export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUnavailable, requireFullPlayback, startAt, replaySegment, materialId }: {
   audio: ListeningActivity['audio']; text: string; label?: string
   onEnd?: () => void; onStart?: () => void; onUnavailable?: () => void
   requireFullPlayback?: boolean
+  materialId?: string
   startAt?: number
   replaySegment?: number
 }) {
@@ -21,6 +22,7 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
   useEffect(() => () => {
     window.clearTimeout(timer.current)
     if (speech.current) {
+      speech.current.onstart = null
       speech.current.onend = null
       speech.current.onerror = null
       window.speechSynthesis?.cancel()
@@ -29,6 +31,7 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
   function unavailable() {
     window.clearTimeout(timer.current)
     if (speech.current) {
+      speech.current.onstart = null
       speech.current.onend = null
       speech.current.onerror = null
       speech.current = null
@@ -36,7 +39,7 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
     }
     setPlaying(false)
     setMessage(audio.kind === 'recording' ? 'Ses kaydı açılamadı.' :
-      'Bu cihazda uygun yerel ses açılamadı. Ses paketini kontrol edip tekrar deneyebilirsin.')
+      'Bu cihazda uygun yerel ses açılamadı. Cihaz ayarlarında bu dil için çevrimdışı konuşma sesi yüklü mü kontrol et.')
     onUnavailable?.()
   }
   function play() {
@@ -54,7 +57,13 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
     utterance.voice = voice
     utterance.lang = voice.lang
     utterance.rate = audio.rate
+    let started = false
+    utterance.onstart = () => {
+      started = true
+      onStart?.()
+    }
     utterance.onend = () => {
+      if (!started || speech.current !== utterance) { unavailable(); return }
       window.clearTimeout(timer.current)
       speech.current = null
       setPlaying(false)
@@ -64,13 +73,36 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
     utterance.onerror = unavailable
     setMessage('')
     setPlaying(true)
-    timer.current = window.setTimeout(unavailable, 60_000)
-    onStart?.()
-    window.speechSynthesis.speak(utterance)
+    timer.current = window.setTimeout(unavailable, Math.max(60_000, text.length * 180))
+    try { window.speechSynthesis.speak(utterance) } catch { unavailable() }
   }
-  const candidate = localTtsClip(audio, text)
+  function finishRecording({ currentTarget }: { currentTarget: HTMLAudioElement }) {
+    const { played, duration } = currentTarget
+    if (requireFullPlayback) {
+      if (!currentTarget.ended || !Number.isFinite(duration) || duration <= 0 || played.length !== 1 || played.start(0) > 0.15 || played.end(0) < duration - 0.15) {
+        setMessage('Soruları açmak için kaydı başından sonuna kadar dinle.')
+        return
+      }
+      setRecordingAttempt((attempt) => attempt + 1)
+    }
+    setMessage('')
+    onEnd?.()
+  }
+  const candidate = audio.kind === 'synthesis' && materialId ? lessonClip(materialId, text) : localTtsClip(audio, text)
   const local = candidate?.url === fallbackFor ? undefined : candidate
   const replayAt = local ? local.segmentStarts[replaySegment ?? 0] : startAt
+  if (audio.kind === 'synthesis' && local) {
+    return <>
+      <audio key={recordingAttempt} controls preload="none" src={local.url} aria-label={label}
+        onPlay={onStart} onEnded={finishRecording}
+        onError={() => {
+          setFallbackFor(local.url)
+          setMessage('Kayıt açılamadı. Cihazda yüklü bir sesle tekrar deneyebilirsin.')
+        }} />
+      <p><small>Sentetik ses · {localTtsLabel(local.model.id)}</small></p>
+      {message && <p role="status">{message}</p>}
+    </>
+  }
   if (audio.kind === 'recording') {
     const localPilot = import.meta.env.DEV && import.meta.env.VITE_PILOT_AUDIO_REVIEW === '1' && audio.src.startsWith('/audio/pilot.')
     const legacy = recordings[`../content${audio.src}`] ?? (localPilot || audio.src.startsWith('/audio-packs/') ? audio.src : undefined)
@@ -81,19 +113,7 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
       {!hasFailed && <audio key={recordingAttempt} controls preload="none" src={src}
         onPlay={onStart} onLoadedMetadata={({ currentTarget }) => {
           if (replayAt !== undefined && replayAt > 0 && replayAt < currentTarget.duration) currentTarget.currentTime = replayAt
-        }} onEnded={({ currentTarget: { played, duration } }) => {
-          if (requireFullPlayback) {
-            const complete = Number.isFinite(duration) && played.length === 1 &&
-              played.start(0) <= 0.15 && played.end(0) >= duration - 0.15
-            if (!complete) {
-              setMessage('Soruları açmak için kaydı başından sonuna kadar dinle.')
-              return
-            }
-            setMessage('')
-            setRecordingAttempt((attempt) => attempt + 1)
-          }
-          onEnd?.()
-        }} onError={() => {
+        }} onEnded={finishRecording} onError={() => {
           if (local && legacy && local.url !== legacy) {
             setFallbackFor(local.url)
             setMessage('Yedek ses hazır. Dinlemek için oynat düğmesine bas.')

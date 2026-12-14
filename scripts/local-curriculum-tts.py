@@ -3,6 +3,7 @@ import hashlib
 from importlib.metadata import version
 import json
 import os
+from shutil import copyfile
 from pathlib import Path
 import sys
 import wave
@@ -114,9 +115,16 @@ def main(input_path, output_path):
         except Exception as error:
             failures.update({item["job"]["id"]: str(error) for item in group})
             continue
+        rendered = {}
         for item in group:
             try:
-                write_clip(render, item)
+                key = item["job"]["productionId"]
+                if key in rendered:
+                    for suffix in ("", ".segments.json"):
+                        copyfile(rendered[key] + suffix, item["wavPath"] + suffix)
+                else:
+                    write_clip(render, item)
+                    rendered[key] = item["wavPath"]
             except Exception as error:
                 failures[item["job"]["id"]] = str(error)
     Path(output_path).write_text(json.dumps(failures, ensure_ascii=False))

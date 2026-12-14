@@ -24,7 +24,7 @@ export function audioMaterials(course: Course) {
       const id = `${lesson.id}.${name}`
       materials.push({ ...base, kind: 'listening', id, text: activity.transcript,
         bundledFile: activity.audio.kind === 'recording' ? activity.audio.src.split('/').at(-1) : undefined,
-        synthetic: activity.audio.kind === 'recording' && activity.audio.synthetic })
+        supplemental: activity.audio.kind === 'synthesis', synthetic: activity.audio.kind === 'synthesis' || activity.audio.synthetic })
     }
     for (const card of lesson.vocabulary) {
       const item = vocabularyIndex(course).get(card.id)

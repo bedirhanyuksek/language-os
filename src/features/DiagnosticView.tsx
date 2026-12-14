@@ -21,7 +21,7 @@ export function DiagnosticView({ state, course, busy, submit, back }: {
     {item.passage && <p className="surface" lang={course.language}>{item.passage}</p>}
     {item.audio && <div className="surface">
       <p>Önce kaydı dinle. Soru ses tamamlandığında açılır.</p>
-      <AudioPlayer audio={item.audio.audio} text={item.audio.transcript} label="Tanılama kaydını dinle" onEnd={() => change({ plays: 1 })} />
+      <AudioPlayer requireFullPlayback audio={item.audio.audio} text={item.audio.transcript} label="Tanılama kaydını dinle" onEnd={() => change({ plays: 1 })} />
     </div>}
     {(!item.audio || played) && <section className="section"><ExerciseForm
       tasks={[{ exercise: item.exercise, conceptId: item.lesson.objective.id, label: item.label }]}

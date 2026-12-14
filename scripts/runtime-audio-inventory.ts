@@ -20,6 +20,7 @@ export function runtimeAudioInventory(course: Course, includeNew = true) {
     ...(includeNew ? offline : {}),
   }
   const media = new Map<string, { engine: string; source: string }>()
+  const listeningTasks: { id: string; mode: 'script' | 'device'; file?: string }[] = []
   const availability = { textOnlyListening: 0, deviceVoiceListening: 0, missingRecording: 0, cardsWithoutAudio: 0, deviceVoiceModels: 0 }
   const exists = (name: string) => existsSync(new URL('../src/content/audio/' + name, import.meta.url))
   function add(audio: ListeningActivity['audio'], text: string) {
@@ -41,11 +42,23 @@ export function runtimeAudioInventory(course: Course, includeNew = true) {
     }
     const pilot = pilotModelForLesson(lesson.id)
     if (pilot) add(pilot.audio, pilot.transcript)
-    for (const listening of [lesson.pedagogy?.listening, lesson.pedagogy?.receptionRetry?.listening]) {
+    for (const [part, listening] of [
+      ['input', lesson.pedagogy?.listening], ['retry', lesson.pedagogy?.receptionRetry?.listening],
+    ] as const) {
       if (!listening) continue
-      if (lesson.teaching?.audioMode === 'script-practice') availability.textOnlyListening++
-      else if (listening.audio.kind === 'synthesis') availability.deviceVoiceListening++
-      else add(listening.audio, listening.transcript)
+      if (listening.audio.kind === 'recording') {
+        add(listening.audio, listening.transcript)
+        continue
+      }
+      const id = `${lesson.id}.${part}`
+      const clip = recordings[`/audio/${id}.mp3`]
+      const file = clip?.text === listening.transcript && exists(clip.file) ? clip.file : undefined
+      const mode = lesson.teaching?.audioMode === 'script-practice' ? 'script' : 'device'
+      listeningTasks.push({ id, mode, file })
+      if (!file) {
+        if (mode === 'script') availability.textOnlyListening++
+        else availability.deviceVoiceListening++
+      }
     }
     if (['en.experience', 'en.routine', 'ru.intro', 'ru.cyrillic'].includes(lesson.id)) {
       const listening = lesson.pedagogy?.diagnostic?.listening
@@ -68,7 +81,7 @@ export function runtimeAudioInventory(course: Course, includeNew = true) {
   if (pilot) add(pilot.audio, pilot.transcript)
   const engines: Record<string, number> = {}
   for (const { engine } of media.values()) engines[engine] = (engines[engine] ?? 0) + 1
-  return { engines, availability, media: Object.fromEntries(media) }
+  return { engines, availability, listeningTasks, media: Object.fromEntries(media) }
 }
 
 export const inventories = Object.fromEntries(Object.values(catalog).map((course) => [

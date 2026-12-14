@@ -16,6 +16,8 @@ import { ExerciseForm } from './ExerciseForm'
 import { TextAnswer } from './TextAnswer'
 import { pedagogyLabel } from './labels'
 import { useStudySession } from './study-session-context'
+import type { ListeningActivity } from '../content/pedagogy-schema'
+import { lessonClip } from '../content/local-tts'
 import { audioLocales } from '../content/teaching'
 import { vocabularyFeedback, vocabularyTeachingNote } from '../domain/vocabulary-feedback'
 
@@ -29,11 +31,14 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
   const { step, plays, answers: collected, supports } = session.draft
   const path = teachingPaths[lesson.id]
   const stagePurpose = phase === 'transfer' ? path?.transfer : phase === 'delayed' ? path?.delayed : undefined
-  const unavailable = supports.audioUnavailable
+  const transcriptOpened = supports['opened:transcript']
+  const unavailable = supports.audioUnavailable || transcriptOpened
   const p = lesson.pedagogy!
   const reception = phase === 'reading' || phase === 'listening' ? receptionTask(state, lesson, phase) : undefined
   const reading = reception && 'text' in reception.material ? reception.material : p.reading
   const listening = reception && 'audio' in reception.material ? reception.material : p.listening
+  const materialId = `${lesson.id}.${listening === p.listening ? 'input' : 'retry'}`
+  const bundled = phase === 'listening' && listening.audio.kind === 'synthesis' && lessonClip(materialId, listening.transcript)
   const scriptPractice = phase === 'listening' && lesson.teaching?.audioMode === 'script-practice'
   const transferCorrections = phase === 'transfer' ? pendingSpeakingCorrections(state, lesson).filter((item, index, all) =>
     tasks.some(({ conceptId }) => conceptId === item.conceptId) &&
@@ -94,24 +99,29 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
     {phase === 'listening' && <section className="surface section">
       <h2>{scriptPractice ? 'Okumadan önce' : 'Dinlemeden önce'}</h2><p>{listening.preparation}</p>
       {scriptPractice ? <>
-        <p lang={p.language} className="passage">{listening.transcript}</p>
-        {[listening.main, listening.detail].map((exercise) => <details key={exercise.id}>
-          <summary>{exercise.prompt}</summary>
-          <p>{exercise.explanation}</p>
-        </details>)}
-        <p>Bu materyalin incelenmiş ses kaydı bekleniyor. Bu çalışmadan dinleme kanıtı kaydedilmez.</p>
+        <ScriptPractice activity={listening} id={materialId} language={p.language} />
+        {p.receptionRetry && lessonClip(`${lesson.id}.retry`, p.receptionRetry.listening.transcript) &&
+          <details><summary>İkinci örneği dinle</summary>
+            <ScriptPractice activity={p.receptionRetry.listening} id={`${lesson.id}.retry`} language={p.language} />
+          </details>}
+        <p>Bu çalışmadan dinleme kanıtı kaydedilmez.</p>
         <button className="primary" disabled={busy} onClick={() => void submit({}, 'unavailable')}>Metin çalışmasını bitir</button>
       </> : <>
-        {lesson.teaching?.audioMode === 'device-synthesis' && listening.audio.kind === 'synthesis' &&
+        {!bundled && lesson.teaching?.audioMode === 'device-synthesis' && listening.audio.kind === 'synthesis' &&
           <p><small>Yerel cihaz sesi · tüm replikler aynı sesle okunur</small></p>}
-        <AudioPlayer audio={listening.audio} text={listening.transcript} requireFullPlayback
+        <AudioPlayer key={materialId} materialId={materialId} audio={listening.audio} text={listening.transcript} requireFullPlayback
           onStart={() => session.change({ supports: { audioStarted: true } })}
           label={plays ? 'Tekrar dinle' : 'Kaydı dinle'} onEnd={() => session.change({ plays: session.snapshot().plays + 1, supports: { audioUnavailable: false } })}
-          onUnavailable={() => session.change({ supports: { audioUnavailable: true, 'opened:transcript': true } })} />
-        {unavailable && <><blockquote lang={p.language}>{listening.transcript}</blockquote><p>Bu metni inceleyebilirsin. Dinleme kanıtı kaydedilmez.</p></>}
+          onUnavailable={() => session.change({ supports: { audioUnavailable: true } })} />
+        {unavailable && <p>Bu çalışmadan dinleme kanıtı kaydedilmez.</p>}
+        {transcriptOpened ? <blockquote lang={p.language}>{listening.transcript}</blockquote> :
+          unavailable && <button className="link-button" disabled={busy}
+            onClick={() => session.change({ supports: { 'opened:transcript': true } })}>
+            Puan almadan metni incele
+          </button>}
         {onDefer && <button className="link-button" disabled={busy} onClick={() => void onDefer()}>Bugünlük ertele ve sessiz çalışmaya dön</button>}
-        {unavailable && !onDefer && <button className="link-button" disabled={busy} onClick={() => void submit({}, 'unavailable')}>Metinle çalış ve dinlemeyi atla</button>}
-        {plays > 0 && tasks.length > 1 && <p className="section">İlk dinlemede ana fikre, tekrar dinlerken ayrıntıya odaklan.</p>}
+        {unavailable && !onDefer && <button className="link-button" disabled={busy} onClick={() => void submit({}, 'unavailable')}>Dinlemeyi atla</button>}
+        {!unavailable && plays > 0 && tasks.length > 1 && <p className="section">İlk dinlemede ana fikre, tekrar dinlerken ayrıntıya odaklan.</p>}
       </>}
     </section>}
     {phase === 'vocabulary' && <VocabularyPractice language={p.language} focused={focusedVocabulary}
@@ -121,10 +131,10 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
         return card && learning ? { card, learning, usage: lesson.teaching?.vocabulary.find(({ cardId }) => cardId === id)?.usage,
           audio: learning.audio ?? audio } : undefined
       }} tasks={tasks} busy={busy} submit={submit} />}
-    {phase === 'listening' && !scriptPractice && plays > step && step < tasks.length && <section className="section">
+    {phase === 'listening' && !scriptPractice && !unavailable && plays > step && step < tasks.length && <section className="section">
       <ExerciseForm key={step} tasks={[tasks[step]]} language={p.language} busy={busy} submitLabel={step === tasks.length - 1 ? 'Yanıtları değerlendir' : 'Ana fikri kaydet'} onSubmit={next} />
     </section>}
-    {phase === 'listening' && !scriptPractice && step === 1 && plays === 1 && <p className="section" role="status">Ayrıntı sorusuna geçmek için bir kez daha dinle.</p>}
+    {phase === 'listening' && !scriptPractice && !unavailable && step === 1 && plays === 1 && <p className="section" role="status">Ayrıntı sorusuna geçmek için bir kez daha dinle.</p>}
     {phase !== 'listening' && phase !== 'vocabulary' && <section className="section">
       {phase === 'foundation' && <div className="surface">
         <p>Önceki kazanımdaki kısa alıştırmayı çöz. Sonra yeni konuya farklı bir örnekle dön.</p>
@@ -144,6 +154,21 @@ export function PedagogyView({ course, lesson, phase, tasks, busy, submit, state
 }
 
 type WordLearning = NonNullable<Lesson['pedagogy']>['vocabulary'][number]
+
+function ScriptPractice({ activity, id, language }: { activity: ListeningActivity; id: string; language: Language }) {
+  const clip = lessonClip(id, activity.transcript)
+  return <>
+    {clip && <AudioPlayer key={id} materialId={id} audio={activity.audio} text={activity.transcript} />}
+    <details open={!clip}>
+      <summary>Diyalog metni ve açıklamalar</summary>
+      <p lang={language} className="passage">{activity.transcript}</p>
+      {[activity.main, activity.detail].map((exercise) => <details key={exercise.id}>
+        <summary>{exercise.prompt}</summary>
+        <p>{exercise.explanation}</p>
+      </details>)}
+    </details>
+  </>
+}
 
 type VocabularyEntry = { card: VocabularyItem; learning: WordLearning; usage?: string; audio?: WordLearning['audio'] }
 
@@ -202,6 +227,9 @@ export function VocabularyPractice({ language, getEntry, focused, tasks, busy, s
     {learning.pronunciation !== card.term && <p lang={language}>{learning.pronunciation}</p>}<blockquote lang={language}>{card.example}</blockquote>
     <p>{card.context}</p>{collocations.length > 0 && <ul>{collocations.map((value) => <li key={value} lang={language}>{value}</li>)}</ul>}
     {teachingNote && <p>{teachingNote}</p>}
+    {!audio && <AudioPlayer key={card.id} audio={{ kind: 'synthesis', locale: audioLocales[language], rate: .85 }}
+      text={language === 'ru' && learning.pronunciation.replace(/\u0301/gu, '') === card.term
+        ? learning.pronunciation : card.term} label="Kelimeyi cihaz sesiyle dinle" />}
     {audio && <AudioPlayer key={card.id} audio={audio} text={card.example} label="Örneği dinle" />}
   </>
   if (unknown) return <article className="surface section word-card">
@@ -249,6 +277,7 @@ export function PedagogyResults({ lesson, phase, attempts, actions, state, rende
   const p = lesson.pedagogy!
   const retry = p.receptionRetry?.listening
   const listening = retry && retryListening ? retry : p.listening
+  const materialId = `${lesson.id}.${listening === p.listening ? 'input' : 'retry'}`
   const alternate = p.receptionRetry
   const alternateIds = [alternate?.reading.question.id, alternate?.listening.main.id, alternate?.listening.detail.id]
   const finalFailure = attempts.some(({ exerciseId, evidence }) =>
@@ -262,7 +291,7 @@ export function PedagogyResults({ lesson, phase, attempts, actions, state, rende
     {phase === 'listening' && <article className="surface">
       <h2>Transkript</h2><p lang={p.language}>{listening.transcript}</p>
       {lesson.teaching?.audioMode !== 'script-practice' &&
-        <AudioPlayer audio={listening.audio} text={listening.transcript} label="Transkriptle dinle" />}
+        <AudioPlayer key={materialId} materialId={materialId} audio={listening.audio} text={listening.transcript} label="Transkriptle dinle" />}
       {!attempts.length && <p>Bu çalışma için dinleme kanıtı kaydedilmedi.</p>}
     </article>}
     {finalFailure && <p className="notice">Yeni örnekte de zorlandın. Bu beceride kanıt henüz eksik; mevcut iki görev kullanıldı. Diğer becerilere çalışmaya devam edebilirsin.</p>}

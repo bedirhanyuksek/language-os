@@ -26,6 +26,12 @@ for (const language of ['en', 'ru'] as const) {
     const firstRecall = finishTypedReview(introduced, course, oldId, old.card.term, '2026-11-27T12:00:00.000Z')
     const state = finishTypedReview(firstRecall, course, oldId, old.card.term, '2026-11-28T12:00:00.000Z')
 
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'speechSynthesis', { value: {
+        getVoices: () => [{ lang: 'en-US', localService: false }, { lang: 'ru-RU', localService: false }],
+        speak: () => { throw new Error('Remote speech must not run') },
+      } })
+    })
     await page.clock.setFixedTime(new Date(now))
     await page.goto('/')
     await page.getByText('Önceden kaydedilmiş bir yedeğin var mı?').click()
@@ -65,6 +71,8 @@ for (const language of ['en', 'ru'] as const) {
       await page.getByRole('button', { name: 'Bilmiyorum', exact: true }).click()
       await expect(page.locator('.word-card')).toContainText('Bu ifade öğrenme ihtiyacı olarak kaydedildi')
       await expect(page.locator('.word-card')).toContainText(entry.card.meaning)
+      await page.getByRole('button', { name: 'Kelimeyi cihaz sesiyle dinle' }).click()
+      await expect(page.getByText(/Bu cihazda uygun yerel ses açılamadı/)).toBeVisible()
       await page.getByRole('button', { name: /^(Devam et|Çalışmayı bitir)$/ }).click()
     }
     await expect(page.getByRole('button', { name: 'Günlük plana dön', exact: true })).toBeVisible()

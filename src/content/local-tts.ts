@@ -23,6 +23,11 @@ export function localTtsClip(audio: ListeningActivity['audio'], text: string) {
   return local?.text === text ? local : current?.text === text ? current : undefined
 }
 
+export function lessonClip(id: string, text: string) {
+  const clip = bundled[`/audio/${id}.mp3`]
+  return clip?.text === text ? clip : undefined
+}
+
 export function localTtsLabel(id: string) {
   return id === 'kokoro-82m-onnx' ? 'Kokoro 82M' : 'Silero v5 CIS Base'
 }

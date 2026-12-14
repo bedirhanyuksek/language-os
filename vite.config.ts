@@ -26,6 +26,17 @@ export default defineConfig({
     ] } } },
   },
   plugins: [react(), {
+    name: 'offline-tts-runtime-metadata',
+    apply: 'build',
+    enforce: 'pre',
+    transform(source, id) {
+      if (!id.endsWith('/src/content/offline-tts-recordings.json')) return
+      // Keep authoring hashes and ASR transcripts out of the browser bundle.
+      const manifest: typeof import('./src/content/offline-tts-recordings.json') = JSON.parse(source)
+      return JSON.stringify(Object.fromEntries(Object.entries(manifest).map(([key, { file, text, model, segmentStarts }]) =>
+        [key, { file, text, model, segmentStarts }])))
+    },
+  }, {
     name: 'local-tts-bundle',
     configResolved(config) {
       if (config.command !== 'build' || !process.env.LANGUAGE_OS_LOCAL_TTS_DIR) return

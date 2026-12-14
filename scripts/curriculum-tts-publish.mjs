@@ -16,31 +16,38 @@ const content = join(root, 'src/content')
 const index = join(content, 'offline-tts-recordings.json')
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const digest = (path) => createHash('sha256').update(readFileSync(path)).digest('hex')
+const whisperBase = 'd01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9'
 const sha = /^[a-f0-9]{64}$/u
 function transcriptWords(text, language) {
   const normalized = text.normalize('NFC').toLocaleLowerCase(language).replace(/’/gu, "'")
   return (language === 'ru' ? normalized.replace(/ё/gu, 'е') : normalized).match(/[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu) ?? []
 }
 
+// Device-voice activities have no legacy MP3. Reserve a lookup key only at publication.
+function sourceFile(current) {
+  return current?.supplemental ? `${current.id}.mp3` : current?.bundledFile
+}
+
 export function approvedTtsRecording(item, audioReview, modelSha256, current) {
   const { artifact, model, productionId, segments, qc } = item
-  if (!current?.synthetic || current.text !== item.text || current.bundledFile !== item.bundledFile ||
-      !/^[a-z0-9.-]+\.mp3$/u.test(item.bundledFile) ||
+  const source = sourceFile(current)
+  if (!current?.synthetic || current.id !== item.id || current.text !== item.text || current.bundledFile !== item.bundledFile ||
+      !/^[a-z0-9.-]+\.mp3$/u.test(source) ||
       !['generated', 'unchanged'].includes(item.status) || !artifact || !sha.test(artifact.sha256) ||
       !sha.test(productionId) || artifact.file !== `${productionId}.${artifact.sha256}.mp3` ||
       model.id !== models[current.language].id || model.license !== models[current.language].license ||
       model.version !== models[current.language].version || model.source !== models[current.language].source ||
-      !Number.isFinite(qc?.duration) || qc.duration <= 0 || !Array.isArray(segments) || !Array.isArray(qc.segmentStarts) ||
+      !Number.isFinite(qc?.duration) || qc.duration < .2 || qc.duration > Math.max(5, item.text.split(/\s+/u).length * 3) || !Array.isArray(segments) || !Array.isArray(qc.segmentStarts) ||
       JSON.stringify(segments) !== JSON.stringify(current.segments) || qc.segmentStarts.length !== segments.length || !segments.every(({ voice }) => models[current.language].voices.includes(voice)) ||
       qc.segmentStarts[0] !== 0 ||
       qc.segmentStarts.some((start, i) => !Number.isFinite(start) || start >= qc.duration || i > 0 && start <= qc.segmentStarts[i - 1]) ||
-      !sha.test(modelSha256) || audioReview?.status !== 'matched' || audioReview.sha256 !== artifact.sha256 ||
+      modelSha256 !== whisperBase || audioReview?.status !== 'matched' || audioReview.sha256 !== artifact.sha256 ||
       audioReview.productionId !== productionId || audioReview.expected !== segments.map(({ text }) => text).join(' ') ||
       !audioReview.recognized?.trim() ||
       transcriptWords(audioReview.expected, current.language).join(' ') !==
         transcriptWords(audioReview.recognized, current.language).join(' ')) return
   const suffix = current.language === 'ru' ? 'silero' : 'kokoro'
-  const file = item.bundledFile.replace(/\.mp3$/u, `.${artifact.sha256.slice(0, 12)}.${suffix}.mp3`)
+  const file = source.replace(/\.mp3$/u, `.${artifact.sha256.slice(0, 12)}.${suffix}.mp3`)
   return {
     file, id: item.id, language: current.language, text: item.text, sha256: artifact.sha256, productionId,
     duration: qc.duration, segmentStarts: qc.segmentStarts, voices: segments.map(({ voice }) => voice),
@@ -64,14 +71,17 @@ async function publish(directories) {
       const reviews = read(join(directory, 'curriculum-tts-asr.json'))
       if (reviews.format !== 1) throw new Error('Desteklenmeyen transkripsiyon raporu.')
       for (const item of items) {
-        const key = `/audio/${item.bundledFile}`
+        const current = indexed.get(item.id)
+        const source = sourceFile(current)
+        if (!source) continue
+        const key = `/audio/${source}`
         if (Object.hasOwn(yearOne, key) || Object.hasOwn(russian, key) || Object.hasOwn(next, key)) continue
-        const recording = approvedTtsRecording(item, reviews.items[item.id], reviews.modelSha256, indexed.get(item.id))
+        const recording = approvedTtsRecording(item, reviews.items[item.id], reviews.modelSha256, current)
         if (!recording) continue
         const path = join(directory, item.artifact.file)
-        const legacy = join(content, 'audio', item.bundledFile)
+        const legacy = join(content, 'audio', source)
         const target = join(content, 'audio', recording.file)
-        if (!existsSync(legacy) || digest(path) !== recording.sha256) throw new Error(`Ses bütünlüğü geçersiz: ${item.id}`)
+        if ((!current.supplemental && !existsSync(legacy)) || digest(path) !== recording.sha256) throw new Error(`Ses bütünlüğü geçersiz: ${item.id}`)
         if (existsSync(target) && digest(target) !== recording.sha256) throw new Error(`Ses dosyası çakışıyor: ${recording.file}`)
         copies.push({ path, target })
         next[key] = recording

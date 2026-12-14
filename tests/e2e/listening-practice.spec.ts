@@ -154,3 +154,70 @@ test('Russian A1 opens the next daily recommendation after day-one supported lis
   await expect(page.getByText(/Bu çalışma değişti/)).toHaveCount(0)
   expect((await storedLearning(page)).studyDrafts?.length).toBeGreaterThan(0)
 })
+
+test('seeking to the end offline cannot unlock a listening answer', async ({ page, context }) => {
+  const { source } = await openDailyListening(page)
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await context.setOffline(true)
+  await page.reload()
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et' }).click()
+  const player = page.getByLabel('Dinleme kaydı')
+  await player.evaluate(async (audio: HTMLAudioElement) => {
+    await audio.play()
+    audio.currentTime = audio.duration - 0.3
+  })
+  await expect(page.getByText('Soruları açmak için kaydı başından sonuna kadar dinle.')).toBeVisible()
+  await expect(page.getByText(source.items[0].exercise.prompt, { exact: true })).toHaveCount(0)
+  await expect(page.getByText(source.transcript, { exact: true })).toHaveCount(0)
+  await player.evaluate(async (audio: HTMLAudioElement) => {
+    audio.currentTime = 0
+    audio.playbackRate = 4
+    await audio.play()
+  })
+  await expect(page.getByText(/Tamamlanan dinleme: 1/)).toBeVisible()
+})
+
+test('a missing preferred clip can be replayed from the offline backup before answering', async ({ page, context }) => {
+  const { source } = await openDailyListening(page)
+  const player = page.getByLabel('Dinleme kaydı')
+  await expect(player).toHaveAttribute('src', /\.silero-.*\.mp3$/)
+  const deleted = await player.evaluate(async (audio: HTMLAudioElement) => {
+    await navigator.serviceWorker.ready
+    const name = (await caches.keys()).find((key) => key.startsWith('language-os-'))!
+    return (await caches.open(name)).delete(audio.src)
+  })
+  expect(deleted).toBe(true)
+  await context.setOffline(true)
+  await page.reload()
+  await page.getByRole('button', { name: 'Kaldığın yerden devam et' }).click()
+  await player.evaluate((audio: HTMLAudioElement) => audio.play().catch(() => undefined))
+  await expect(page.getByText(/Yedek ses hazır/)).toBeVisible()
+  await expect(page.getByText(source.items[0].exercise.prompt, { exact: true })).toHaveCount(0)
+  await player.evaluate(async (audio: HTMLAudioElement) => {
+    audio.playbackRate = 4
+    await audio.play()
+  })
+  await expect(page.getByText(/Tamamlanan dinleme: 1/)).toBeVisible()
+})
+
+test('new multilingual lesson clips decode from the installed cache without a network', async ({ page, context }) => {
+  await page.goto('/')
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await context.setOffline(true)
+  await page.reload()
+  const results = await page.evaluate(async () => {
+    const name = (await caches.keys()).find((key) => key.startsWith('language-os-'))!
+    const requests = await (await caches.open(name)).keys()
+    const decoder = new OfflineAudioContext(1, 1, 24000)
+    return Promise.all(['en.phone-message.input', 'ru.daily-mood.input', 'es.horario-diario.input'].map(async (id) => {
+      const request = requests.find(({ url }) => url.includes('/' + id + '.'))!
+      const response = await fetch(request.url)
+      const decoded = await decoder.decodeAudioData(await response.arrayBuffer())
+      return { id, duration: decoded.duration, channels: decoded.numberOfChannels }
+    }))
+  })
+  for (const clip of results) {
+    expect(clip.duration, clip.id).toBeGreaterThan(1)
+    expect(clip.channels, clip.id).toBe(1)
+  }
+})

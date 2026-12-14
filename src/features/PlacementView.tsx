@@ -33,7 +33,7 @@ export function PlacementView({ item, language, busy, mini, rescreen, progress, 
     {item.passage && <blockquote lang={language} className="surface passage">{item.passage}</blockquote>}
     {item.transcript && <section className="surface section">
       <p>Önce kaydı dinle. İstersen metinle çalış; bu, sesli ölçümden ayrı kaydedilir.</p>
-      <AudioPlayer
+      <AudioPlayer requireFullPlayback
         audio={{ kind: 'recording', src: `/audio/${item.id}.mp3`, synthetic: true, locale: language === 'en' ? 'en-US' : 'ru-RU',
           license: 'MIT', source: 'https://github.com/espeak-ng/espeak-ng' }}
         text={item.transcript} label="Değerlendirme sesini dinle"
