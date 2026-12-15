@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto'
 import { expect, test } from 'vitest'
 import { catalog } from '../src/content/catalog'
-import { vocabularyPool } from '../src/content/vocabulary'
+import { vocabularyPool, vocabularyReviewExercise } from '../src/content/vocabulary'
 import { independentCorrect, usedAnswerSupport } from '../src/domain/assessment'
 import { dailyProgram } from '../src/domain/daily-program'
 import { finishLesson, finishPedagogy, finishPlacement, finishPoolVocabulary, finishTypedReview, lessonTasks, poolVocabularyTasks } from '../src/domain/progress'
@@ -99,6 +99,20 @@ test.each(profiles)('$language $minutes-minute day resumes its draft and separat
     const next = finishTypedReview(learned, course, id, entry.card.term, due)
     expect(next.reviewHistory.at(-1)).toMatchObject({ cardId: id, mode: 'typed', result: 'remembered' })
     expect(parseBackup(exportBackup(next))).toEqual(next)
+
+    // Follow a second trajectory where the learner forgets the same word.
+    expect(vocabularyReviewExercise(entry)?.prompt).not.toBe(entry.learning.recall.prompt)
+    const missed = finishTypedReview(learned, course, id, '???', due)
+    expect(missed.reviewHistory.at(-1)?.result).toBe('again')
+    const retry = '2026-12-05T08:41:00.000Z'
+    expect(missed.reviews.find((card) => card.cardId === id)?.dueAt).toBe(retry)
+    const restored = parseBackup(exportBackup(missed))
+    const repaired = finishTypedReview(restored, course, id, entry.card.term, retry)
+    const confirmed = finishTypedReview(repaired, course, id, entry.card.term, '2026-12-06T08:41:00.000Z')
+    const later = '2026-12-09T08:41:00.000Z'
+    expect(confirmed.reviews.find((card) => card.cardId === id)?.dueAt).toBe(later)
+    const retained = finishTypedReview(parseBackup(exportBackup(confirmed)), course, id, entry.card.term, later)
+    expect(retained.reviewHistory.slice(-4).map((item) => item.result)).toEqual(['again', 'remembered', 'remembered', 'remembered'])
   } finally {
     await repo.delete()
   }

@@ -1,3 +1,5 @@
+import { vocabularyIndex } from '../content/vocabulary'
+import { dueCards } from '../domain/progress'
 import { openReviewStatus } from '../domain/open-review'
 import { useState, type ReactNode } from 'react'
 import type { Course } from '../content/schema'
@@ -208,6 +210,8 @@ export function SkillProfile({ state, course, plan, timeZone, onEdit, onSkill, o
 }) {
   const position = workingPlacement(state)
   const evidence = skillProfile(state, course, now)
+  const due = dueCards(state, now)
+  const [showDue, setShowDue] = useState(false)
   const assessment = progressPlacementRuns(state).at(-1)
   const recommendations = [plan, ...alternatives].filter((task) => 'minutes' in task || task.kind === 'assessment_gap').slice(0, 3)
   return <>
@@ -234,6 +238,13 @@ export function SkillProfile({ state, course, plan, timeZone, onEdit, onSkill, o
           <small>{readout.label}</small><small>{readout.source}</small><small>{readout.needed}</small>
         </button>
       })}</div>
+    </section>
+    <section className="section progress-metrics" aria-label="Çalışma ve tekrar">
+      <div>Kaydedilen etkinlik <strong>{state.activity.length}</strong></div>
+      {due.length > 0 && <details open={showDue} onToggle={(event) => setShowDue(event.currentTarget.open)}>
+        <summary>Tekrar bekleyen {due.length} ifade</summary>
+        {showDue && <ul>{due.map((id) => <li key={id}>{vocabularyIndex(course).get(id)?.card.term ?? 'Kelime tekrarı'}</li>)}</ul>}
+      </details>}
     </section>
     <section className="section progress-route">
       <h2>Sıradaki çalışmalar</h2>

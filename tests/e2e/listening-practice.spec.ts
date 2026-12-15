@@ -221,3 +221,47 @@ test('new multilingual lesson clips decode from the installed cache without a ne
     expect(clip.channels, clip.id).toBe(1)
   }
 })
+
+test('silent playback cannot unlock listening, a fresh audible replay can', async ({ page }) => {
+  const { source } = await openDailyListening(page)
+  const player = page.getByLabel('Dinleme kaydı')
+  for (const mode of ['muted', 'zero', 'partial']) {
+    await player.evaluate(async (audio: HTMLAudioElement, mode) => {
+      audio.playbackRate = 4
+      audio.muted = mode === 'muted'
+      audio.volume = mode === 'zero' ? 0 : 1
+      if (mode === 'partial') {
+        audio.addEventListener('playing', () => {
+          audio.muted = true
+          setTimeout(() => { audio.muted = false }, 100)
+        }, { once: true })
+      }
+      await audio.play()
+      await new Promise<void>((resolve) => audio.addEventListener('ended', () => resolve(), { once: true }))
+    }, mode)
+    await expect(page.getByText(/Ses kapalıydı/)).toBeVisible()
+    await expect(page.getByText(source.items[0].exercise.prompt, { exact: true })).toHaveCount(0)
+    await expect(page.getByText(source.transcript, { exact: true })).toHaveCount(0)
+    expect((await storedLearning(page)).listeningPractice ?? []).toHaveLength(0)
+  }
+  await player.evaluate(async (audio: HTMLAudioElement) => {
+    audio.playbackRate = 4
+    await audio.play()
+  })
+  await expect(page.getByText(/Tamamlanan dinleme: 1/)).toBeVisible()
+})
+
+test('an interrupted first audio cache installation warns before the learner goes offline', async ({ page, context }) => {
+  let interrupted = false
+  await context.route('**/*.mp3', async (route) => {
+    if (!interrupted && route.request().serviceWorker()) {
+      interrupted = true
+      return route.abort()
+    }
+    return route.continue()
+  })
+  await page.goto('/')
+  await expect.poll(() => interrupted, { timeout: 15000 }).toBe(true)
+  await expect(page.getByRole('alert')).toContainText('Çevrimdışı kurulum tamamlanamadı')
+  await expect(page.getByRole('button', { name: 'Başlangıç taramasına geç' })).toBeEnabled()
+})

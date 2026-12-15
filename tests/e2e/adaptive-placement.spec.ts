@@ -190,7 +190,6 @@ test.describe('media loaded without the installed cache', () => {
 
     await page.getByLabel('Değerlendirme sesini dinle').evaluate(async (node) => {
       const media = node as HTMLMediaElement
-      media.muted = true
       await media.play().catch(() => undefined)
     })
     await expect(page.getByText('Yedek ses hazır. Dinlemek için oynat düğmesine bas.')).toBeVisible()

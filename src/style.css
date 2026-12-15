@@ -819,7 +819,7 @@ audio { display: block; width: 100%; max-width: 520px; margin-block: 16px; }
 
 /* The upright Cyrillic glyphs are kept in learning text, with the serif retained for display headings. */
 .notes [lang="ru"], .passage[lang="ru"], blockquote[lang="ru"], .yours[lang="ru"],
-.exercise-form[data-learning-language="ru"] .exercise-prompt {
+.text-answer input[lang="ru"], .exercise-form[data-learning-language="ru"] .exercise-prompt {
   font-family: var(--sans);
   font-style: normal;
   line-height: 1.65;

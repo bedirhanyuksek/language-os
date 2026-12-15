@@ -25,10 +25,9 @@ function formatActiveTime(seconds: number) {
   return seconds >= 60 ? `${Math.floor(seconds / 60)} dk ${seconds % 60} sn` : `${seconds} sn`
 }
 
-export function Dashboard({ state, course, program, start, choose, continueLearning, startExtra, resume, onCenter, onStop, onDefer, onQuiet }: {
+export function Dashboard({ state, course, program, start, choose, continueLearning, resume, onCenter, onStop, onDefer, onQuiet }: {
   state: LearningState; course: Course; program: ReturnType<typeof dailyProgram>; start: () => void; choose: (task: StudyPlan) => void
   continueLearning: (task: StudyPlan) => void
-  startExtra: (task: StudyPlan) => void
   resume?: { title: string; description: string; action: () => void }
   onCenter: () => void
   onStop?: () => void
@@ -101,7 +100,7 @@ export function Dashboard({ state, course, program, start, choose, continueLearn
       </section>
     </div>
     {!resume && continuationChoices.length > 0 && <div className="button-row section">
-      {continuationChoices.filter(({ task }) => task !== primaryContinuation).map(({ label, task }) => <button className="secondary" key={label} onClick={() => startExtra(task)}>
+      {continuationChoices.filter(({ task }) => task !== primaryContinuation).map(({ label, task }) => <button className="secondary" key={label} onClick={() => continueLearning(task)}>
         {continuationLabel(label, task)}</button>)}
     </div>}
     {!resume && program.reinforcementToday && !planComplete && !targetReached && !stopped &&

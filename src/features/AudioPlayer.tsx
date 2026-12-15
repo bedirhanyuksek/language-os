@@ -76,9 +76,23 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
     timer.current = window.setTimeout(unavailable, Math.max(60_000, text.length * 180))
     try { window.speechSynthesis.speak(utterance) } catch { unavailable() }
   }
+  // A played range includes muted intervals. Unmuting just before the end
+  // must not turn a silent attempt into listening evidence.
+  const silentAttempt = useRef<HTMLAudioElement | null>(null)
+  function checkVolume({ currentTarget }: { currentTarget: HTMLAudioElement }) {
+    if (requireFullPlayback && !currentTarget.paused && (currentTarget.muted || currentTarget.volume === 0)) {
+      silentAttempt.current = currentTarget
+    }
+  }
   function finishRecording({ currentTarget }: { currentTarget: HTMLAudioElement }) {
     const { played, duration } = currentTarget
     if (requireFullPlayback) {
+      if (silentAttempt.current === currentTarget || currentTarget.muted || currentTarget.volume === 0) {
+        silentAttempt.current = null
+        setMessage('Ses kapalıydı. Soruları açmak için sesi açıp kaydı baştan dinle.')
+        setRecordingAttempt((attempt) => attempt + 1)
+        return
+      }
       if (!currentTarget.ended || !Number.isFinite(duration) || duration <= 0 || played.length !== 1 || played.start(0) > 0.15 || played.end(0) < duration - 0.15) {
         setMessage('Soruları açmak için kaydı başından sonuna kadar dinle.')
         return
@@ -94,7 +108,7 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
   if (audio.kind === 'synthesis' && local) {
     return <>
       <audio key={recordingAttempt} controls preload="none" src={local.url} aria-label={label}
-        onPlay={onStart} onEnded={finishRecording}
+        onPlay={onStart} onPlaying={checkVolume} onVolumeChange={checkVolume} onEnded={finishRecording}
         onError={() => {
           setFallbackFor(local.url)
           setMessage('Kayıt açılamadı. Cihazda yüklü bir sesle tekrar deneyebilirsin.')
@@ -111,7 +125,7 @@ export function AudioPlayer({ audio, text, label = 'Dinle', onEnd, onStart, onUn
     if (!src) return <p role="status">Bu çalışma için oynatılabilir ses kaydı yok.</p>
     return <>
       {!hasFailed && <audio key={recordingAttempt} controls preload="none" src={src}
-        onPlay={onStart} onLoadedMetadata={({ currentTarget }) => {
+        onPlay={onStart} onPlaying={checkVolume} onVolumeChange={checkVolume} onLoadedMetadata={({ currentTarget }) => {
           if (replayAt !== undefined && replayAt > 0 && replayAt < currentTarget.duration) currentTarget.currentTime = replayAt
         }} onEnded={finishRecording} onError={() => {
           if (local && legacy && local.url !== legacy) {

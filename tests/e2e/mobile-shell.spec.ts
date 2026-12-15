@@ -34,7 +34,7 @@ test('native shell hides OAuth and AI without requests or a service worker at 36
   await page.getByRole('button', { name: 'Başlangıç taramasına geç' }).click()
   await expect(page.locator('fieldset[id="en.assess.b1.g1"]')).toBeVisible()
   await page.getByRole('button', { name: 'Öğretime geç', exact: true }).click()
-  await page.getByRole('button', { name: 'Günlük planı aç' }).click()
+  await page.getByRole('button', { name: 'Bugün', exact: true }).click()
   await expect(page.getByRole('heading', { name: catalog.en.unit.lessons.find(({ id }) => id === 'en.experience')!.title, exact: true })).toBeVisible()
   await fitsViewport(page)
   await page.getByRole('button', { name: 'Derse başla' }).click()

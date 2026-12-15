@@ -90,7 +90,7 @@ test('after explicit confirmation, a mocked connected tutor response saves autom
   await send.click()
   await expect(page.getByText('ChatGPT planı üzerinden alındı', { exact: true })).toBeVisible()
   await expect(page.getByText(revision, { exact: true })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'İnceleme bekliyor' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'İncelendi · Geri bildirim hazır' })).toBeVisible()
   expect(submissions).toBe(1)
 })
 

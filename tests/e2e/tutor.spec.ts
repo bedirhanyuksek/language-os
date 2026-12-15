@@ -1,4 +1,5 @@
-import { teachVocabulary } from './teaching'
+import { openReviewRubric } from '../../src/domain/open-review'
+import { teachVocabulary, clearPlannedReviews } from './teaching'
 import { expect, test, type Page } from '@playwright/test'
 import { catalog } from './catalog-fixture'
 import { restoreLegacy } from './legacy-profile'
@@ -7,8 +8,7 @@ const course = catalog.en
 const lesson = course.unit.lessons[0]
 const guided = lesson.concepts.map(({ variants }) => variants.filter(({ kind }) => !['single', 'multiple', 'matching'].includes(kind)))
 const draft = 'I joined the team last year.'
-const feedback = { task: 'feedback', grammar: 'Simple Past burada doğru.', vocabulary: 'Uygun.',
-  naturalness: 'Doğal.', suitability: 'Tarih doğru verilmiş. Tarihsiz bir deneyim de ekleyebilirsin.', corrections: [] }
+const revision = 'Tarihsiz bir deneyim de ekleyebilirsin.'
 
 async function startLesson(page: Page) {
   await page.goto('/')
@@ -44,7 +44,10 @@ test('coaching follows the explanation and saved draft, with approval per reques
     } })
     const body = route.request().postDataJSON()
     requests.push(body)
-    return route.fulfill({ json: { result: body.request.task === 'feedback' ? feedback : {
+    return route.fulfill({ json: { result: body.request.task === 'open_review' ? {
+      version: 1, reference: body.request.reference, corrections: [], revision,
+      rubric: openReviewRubric.map(({ criterion }) => ({ criterion, observation: 'Geçmiş deneyimin zamanı açık.' })),
+    } : {
       task: 'explanation', text: 'Bitmiş zamanı söylediğinde Simple Past kullan.',
     } } })
   })
@@ -67,13 +70,17 @@ test('coaching follows the explanation and saved draft, with approval per reques
   await teachVocabulary(page, course, lesson)
   await page.getByRole('button', { name: 'Pratiğe başla' }).click()
   await submitLesson(page, [lesson.production])
-  await page.getByRole('button', { name: 'Yanıtım hakkında geri bildirim al' }).click()
-  await page.getByRole('button', { name: 'Onayla ve gönder' }).click()
-  await expect(page.getByText(feedback.grammar)).toBeVisible()
-  await expect(page.getByText('İnceleme bekliyor', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'İnceleme bekliyor' })).toBeVisible()
+  await page.getByRole('button', { name: 'İnceleme iste' }).click()
+  const send = page.getByRole('button', { name: 'Metnimi gönder ve geri bildirimi kaydet' })
+  await expect(send).toBeDisabled()
+  expect(requests).toHaveLength(1)
+  await page.getByRole('checkbox', { name: 'Limit sonrası ücretli kredi kullanımını kapattım.' }).check()
+  await send.click()
+  await expect(page.getByText(revision, { exact: true })).toBeVisible()
   expect(requests).toMatchObject([
     { allowPlanOrCredits: true, request: { task: 'explanation', question: 'Simple Past ile farkı ne?' } },
-    { allowPlanOrCredits: true, request: { task: 'feedback', sentence: draft, exerciseId: lesson.production.id } },
+    { confirmPlanOnly: true, request: { task: 'open_review', sentence: draft, exerciseId: lesson.production.id } },
   ])
   expect(requests.every((request) => !Object.hasOwn(request as object, 'model'))).toBe(true)
   await page.getByRole('button', { name: 'Günlük plana dön' }).click()
@@ -105,6 +112,7 @@ for (const failure of ['quota', 'invalid', 'practice'] as const) {
     await submitLesson(page, guided.map(([exercise]) => exercise), true)
     await expect(page.getByRole('button', { name: 'Bu hatayı farklı bir örnekle çalış' })).toHaveCount(0)
     await page.getByRole('button', { name: 'Günlük plana dön' }).click()
+    await clearPlannedReviews(page, course)
     await page.getByRole('button', { name: 'Pratiğe başla' }).click()
     await submitLesson(page, [guided[0][1]], true)
     await page.getByRole('button', { name: 'Bu hatayı farklı bir örnekle çalış' }).click()

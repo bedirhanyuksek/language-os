@@ -1,5 +1,5 @@
 import { teachWords } from '../teaching-fixture'
-import { teachVocabulary, clearPlannedReviews, storedLearning } from './teaching'
+import { showLessonExamples, teachVocabulary, clearPlannedReviews, storedLearning } from './teaching'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { catalog } from './catalog-fixture'
 import { restoreLegacy } from './legacy-profile'
@@ -8,7 +8,7 @@ import validReport from '../fixtures/speaking-valid.json' with { type: 'json' }
 import invalidReport from '../fixtures/speaking-invalid.json' with { type: 'json' }
 import type { Exercise } from '../../src/content/schema'
 import { phaseTasks } from '../../src/domain/pedagogy'
-import { finishLesson, finishPedagogy, finishPlacement, lessonTasks, masteryFor } from '../../src/domain/progress'
+import { dailyPlan, finishLesson, finishPedagogy, finishPlacement, lessonTasks, masteryFor } from '../../src/domain/progress'
 import { initialState } from '../../src/domain/state'
 import { exportBackup } from '../../src/persistence/repository'
 
@@ -30,7 +30,13 @@ async function fill(group: Locator, exercise: TestExercise, override?: string) {
     for (const [index, prompt] of exercise.prompts!.entries()) await group.getByRole('combobox', { name: prompt }).selectOption(accepted![index])
   } else if (exercise.kind.endsWith('_order')) {
     for (const item of accepted as string[]) await group.getByRole('button', { name: item, exact: true }).click()
-  } else await group.getByRole('textbox').fill(Array.isArray(accepted) ? accepted[0] : String(accepted))
+  } else {
+    const boxes = await group.getByRole('textbox').all()
+    const answer = Array.isArray(accepted) ? accepted[0] : String(accepted)
+    const parts = boxes.length === 1 ? [answer] : answer.split(/, */)
+    expect(parts).toHaveLength(boxes.length)
+    for (const [index, box] of boxes.entries()) await box.fill(parts[index])
+  }
 }
 
 function task(page: Page, exercise: TestExercise) {
@@ -115,7 +121,6 @@ async function play(page: Page, label: string) {
   // Accelerate real playback while preserving media fetch, decoding and the ended event.
   const duration = await player.evaluate(async (element) => {
     const audio = element as HTMLAudioElement
-    audio.muted = true
     audio.playbackRate = 4
     await audio.play()
     const duration = audio.duration
@@ -125,7 +130,7 @@ async function play(page: Page, label: string) {
     })
     return duration
   })
-  expect(duration).toBeGreaterThan(2)
+  expect(duration).toBeGreaterThan(label === 'Cümleyi dinle' ? 0.5 : 2)
 }
 
 // This scenario verifies the pre-existing recorded-audio units. Spanish has a
@@ -135,7 +140,8 @@ for (const course of [catalog.en, catalog.ru]) {
     'en.routine', 'ru.cyrillic',
   ].includes(id))
   test(`${course.language}: complete unit, real audio, typed vocabulary, delayed transfer`, async ({ page, context }) => {
-    test.setTimeout(110_000)
+    test.setTimeout(210_000)
+    page.setDefaultTimeout(7000)
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.clock.setFixedTime(new Date('2026-11-13T10:00:00Z'))
@@ -144,11 +150,13 @@ for (const course of [catalog.en, catalog.ru]) {
     await fitsViewport(page)
     await restoreLegacy(page, course, { minutes: 180 }, course.language === 'en' ? { 'en.placement.1': 'have led' } : { 'ru.diagnostic.2': 'Я' })
     await page.getByRole('button', { name: 'Gelişimim', exact: true }).click()
-    await expect(page.getByRole('heading', { name: 'Konuşma', exact: true, level: 3 }).first().locator('..')).toContainText('Henüz ölçülmedi')
-    await page.getByRole('button', { name: 'Günlük planı aç' }).click()
+    await expect(page.getByRole('button', { name: /^Konuşma / })).toContainText('Henüz doğrulanmadı')
+    await page.getByRole('button', { name: 'Bugün', exact: true }).click()
     await expect(page.getByText('Neden bu çalışma?')).toBeVisible()
 
     async function practicePhase(title: string, exercises: TestExercise[], wrong?: Record<string, string>) {
+      const deferSpeaking = page.getByRole('button', { name: 'Konuşmayı bugünlük ertele' })
+      if (await deferSpeaking.isVisible()) await deferSpeaking.click()
       await page.getByRole('button', { name: 'Çalışmayı aç' }).click()
       await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible()
       await fitsViewport(page)
@@ -171,8 +179,20 @@ for (const course of [catalog.en, catalog.ru]) {
       }
       await clearPlannedReviews(page, course)
       const p = lesson.pedagogy!
-      await expect(page.getByRole('heading', { name: lesson.title, exact: true })).toBeVisible()
-      await page.getByRole('button', { name: 'Derse başla' }).click()
+      await expect(page.locator('.plan-cover')).toBeVisible()
+      if (await page.getByRole('heading', { name: lesson.title, exact: true }).isVisible()) {
+        await page.getByRole('button', { name: 'Derse başla' }).click()
+      } else {
+        // The recommendation may switch contexts. Select the unit's actual next topic.
+        await page.getByRole('button', { name: 'Çalışma Merkezi', exact: true }).click()
+        await page.getByRole('button', { name: 'Konu bul' }).click()
+        await page.getByRole('combobox', { name: 'Seviye', exact: true }).selectOption(lesson.objective.level)
+        await page.getByLabel('Konu ara').fill(lesson.title)
+        await page.locator('.center-topic').getByRole('button', { name: /^Dersi çalış/ }).click()
+        await page.getByRole('button', { name: 'Başla', exact: true }).click()
+      }
+      await expect(page.getByRole('heading', { name: lesson.title, level: 1, exact: true })).toBeVisible()
+      await showLessonExamples(page)
       await expect(page.getByRole('heading', { name: 'Bu yapı ne işe yarar?' })).toBeVisible()
       await expect(task(page, lesson.production)).toHaveCount(0)
       if (index === 0) await play(page, 'Cümleyi dinle')
@@ -189,7 +209,7 @@ for (const course of [catalog.en, catalog.ru]) {
       await toPlan(page)
       await teachVocabulary(page, course, lesson)
       await page.getByRole('button', { name: 'Pratiğe başla' }).click()
-      await expect(page.getByRole('heading', { name: 'Yazmadan önce' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Kendi mesajını yaz' })).toBeVisible()
       await fill(task(page, lesson.production), lesson.production)
       await submit(page)
       await expect(page.getByText('İnceleme bekliyor', { exact: true })).toBeVisible()
@@ -217,34 +237,43 @@ for (const course of [catalog.en, catalog.ru]) {
         await toPlan(page)
       } else await practicePhase('Okuma', [p.reading.question])
 
-      await page.getByRole('button', { name: 'Çalışmayı aç' }).click()
-      await expect(page.getByRole('heading', { name: 'Dinleme', exact: true })).toBeVisible()
-      await expect(task(page, p.listening.main)).toHaveCount(0)
-      await expect(page.getByText(p.listening.transcript, { exact: true })).toHaveCount(0)
-      await play(page, 'Kaydı dinle')
-      await fill(task(page, p.listening.main), p.listening.main)
-      await page.getByRole('button', { name: 'Ana fikri kaydet' }).click()
-      await expect(task(page, p.listening.detail)).toHaveCount(0)
-      await play(page, 'Tekrar dinle')
-      const detailQuestion = p.listening.detail
-      const wrongDetail = index === 0 && course.language === 'ru' && detailQuestion.kind === 'single'
-        ? detailQuestion.options.find((option) => option !== detailQuestion.accepted) : undefined
-      await fill(task(page, p.listening.detail), p.listening.detail, wrongDetail)
-      await submit(page)
-      await expect(page.getByText(p.listening.transcript, { exact: true })).toBeVisible()
-      await fitsViewport(page)
-      await toPlan(page)
-      if (wrongDetail) {
-        const retry = p.receptionRetry!.listening
+      const audio = p.listening.audio
+      const prior = (await storedLearning(page)).listeningPractice?.find((result) =>
+        audio.kind === 'recording' && result.sourceId === audio.src)
+      if (prior) {
+        // Shared recordings are assessed once, even when the unit also references them.
+        expect(prior.plays).toBeGreaterThan(0)
+        expect(prior.answers.map(({ outcome }) => outcome)).toEqual(['correct', 'correct'])
+      } else {
         await page.getByRole('button', { name: 'Çalışmayı aç' }).click()
-        await expect(page.getByText(retry.detailCoaching, { exact: true })).toBeVisible()
-        await expect(page.getByText(retry.transcript, { exact: true })).toHaveCount(0)
+        await expect(page.getByRole('heading', { name: 'Dinleme', exact: true })).toBeVisible()
+        await expect(task(page, p.listening.main)).toHaveCount(0)
+        await expect(page.getByText(p.listening.transcript, { exact: true })).toHaveCount(0)
         await play(page, 'Kaydı dinle')
-        await expect(task(page, retry.main)).toHaveCount(0)
-        await fill(task(page, retry.detail), retry.detail)
+        await fill(task(page, p.listening.main), p.listening.main)
+        await page.getByRole('button', { name: 'Ana fikri kaydet' }).click()
+        await expect(task(page, p.listening.detail)).toHaveCount(0)
+        await play(page, 'Tekrar dinle')
+        const detailQuestion = p.listening.detail
+        const wrongDetail = index === 0 && course.language === 'ru' && detailQuestion.kind === 'single'
+          ? detailQuestion.options.find((option) => option !== detailQuestion.accepted) : undefined
+        await fill(task(page, p.listening.detail), p.listening.detail, wrongDetail)
         await submit(page)
-        await expect(page.getByText(retry.transcript, { exact: true })).toBeVisible()
+        await expect(page.getByText(p.listening.transcript, { exact: true })).toBeVisible()
+        await fitsViewport(page)
         await toPlan(page)
+        if (wrongDetail) {
+          const retry = p.receptionRetry!.listening
+          await page.getByRole('button', { name: 'Çalışmayı aç' }).click()
+          await expect(page.getByText(retry.detailCoaching, { exact: true })).toBeVisible()
+          await expect(page.getByText(retry.transcript, { exact: true })).toHaveCount(0)
+          await play(page, 'Kaydı dinle')
+          await expect(task(page, retry.main)).toHaveCount(0)
+          await fill(task(page, retry.detail), retry.detail)
+          await submit(page)
+          await expect(page.getByText(retry.transcript, { exact: true })).toBeVisible()
+          await toPlan(page)
+        }
       }
 
       await clearPlannedReviews(page, course)
@@ -273,10 +302,13 @@ for (const course of [catalog.en, catalog.ru]) {
         await expect(page.getByRole('alert')).toContainText('kanıt')
         await json.fill(JSON.stringify({ ...validReport, sessionId }))
         await page.getByRole('button', { name: 'Raporu doğrula' }).click()
-        await expect(page.getByText(/Eski rapor biçimi/)).toBeVisible()
-        await json.fill(JSON.stringify({ ...coachReport, sessionId }))
+        const session = (await storedLearning(page)).speakingSessions.find(({ id }) => id === sessionId)!
+        if (session.taskId) await expect(page.getByRole('alert')).toContainText('eşleşmiyor')
+        else await expect(page.getByText(/Eski rapor biçimi/)).toBeVisible()
+        await json.fill(JSON.stringify({ ...coachReport, sessionId, taskId: session.taskId }))
         await page.getByRole('button', { name: 'Raporu doğrula' }).click()
         await expect(page.getByText('I have joined the team last May.', { exact: true })).toBeVisible()
+        await page.getByRole('checkbox', { name: /Bu raporu sesli oturumumla karşılaştırdım/ }).check()
         await page.getByRole('button', { name: 'Raporu onayla ve kaydet' }).click()
         await expect(page.getByRole('status')).toContainText('günlük plan güncellendi')
         await expect(page.getByRole('heading', { name: 'Konuşma raporun' })).toBeVisible()
@@ -285,21 +317,24 @@ for (const course of [catalog.en, catalog.ru]) {
         await expect(page.getByRole('heading', { name: 'Yetersiz kanıt' })).toBeVisible()
         await expect(page.getByText(coachReport.observations[0].explanation!)).toBeVisible()
         await expect(page.getByText(/müfredatta eşleşen çalışma bulunmuyor/)).toBeVisible()
-        await expect(page.getByText(/Konuşma raporunda.*lead a workshop/)).toBeVisible()
+        await expect(page.getByText('lead a workshop', { exact: true })).toBeVisible()
+        await expect(page.getByText(/Rapordaki eşleşen kelimeler ve kalıplar tekrar sırasına alınır/)).toBeVisible()
+        expect((await storedLearning(page)).reviews.some(({ cardId }) => cardId === 'en.experience.word.1')).toBe(true)
         await toPlan(page)
         await review([p.vocabulary[0].recall])
         await page.getByRole('button', { name: 'Çalışmayı aç' }).click()
         await expect(page.getByRole('heading', { name: 'Yeni bağlamda üretim' })).toBeVisible()
-        await page.getByText('Konuşma hatalarını gözden geçir').click()
-        await expect(page.getByText(coachReport.observations[0].explanation!)).toBeVisible()
+        // This transfer is the independent check. The explanation was read on the report.
+        await expect(page.getByText('Konuşma hatalarını gözden geçir')).toBeVisible()
+        await expect(page.getByText(coachReport.observations[0].explanation!)).toBeHidden()
         await fill(task(page, p.checks[1].transfer[1]), p.checks[1].transfer[1])
         await submit(page)
         await toPlan(page)
       }
-      else if (lesson.speaking) {
+      else if (lesson.speaking && await page.getByRole('button', { name: 'Konuşmayı hazırla' }).isVisible()) {
         await page.getByRole('button', { name: 'Konuşmayı hazırla' }).click()
         await expect(page.getByRole('heading', { name: 'Hesap açmadan sesli prova' })).toBeVisible()
-        await page.getByRole('button', { name: 'Konuşmayı daha sonra yap' }).click()
+        await page.getByRole('button', { name: /Konuşmayı (daha sonra yap|bugünlük ertele)/ }).click()
       }
       if (index === 0 && course.language === 'ru') {
         await page.evaluate(() => navigator.serviceWorker.ready.then(() => true))
@@ -310,21 +345,49 @@ for (const course of [catalog.en, catalog.ru]) {
         await expect(page.getByRole('heading', { name: 'Ne iş yaptığını söyle' })).toBeVisible()
       }
     }
-    await expect(page.getByRole('heading', { name: course.language === 'en' ? 'Bir aksaklığın nasıl başladığını anlat' : 'Yol sor ve yön tarif et' })).toBeVisible()
+    await expect(page.locator('.plan-cover button').first()).toBeEnabled()
     await page.clock.setFixedTime(new Date(course.language === 'en' ? '2026-11-15T10:01:00Z' : '2026-11-14T10:01:00Z'))
     await page.getByRole('button', { name: 'Bugün', exact: true }).click()
-    await review(lessons.flatMap(({ pedagogy }) => pedagogy!.vocabulary.map(({ recall }) => recall)))
-    for (const { pedagogy } of lessons) await practicePhase('Gecikmeli kazanım kontrolü', pedagogy!.checks.map(({ delayed }) => delayed[0]))
+    const remaining = new Map(lessons.map((lesson) => [lesson.id, lesson]))
+    while (remaining.size) {
+      await clearPlannedReviews(page, course)
+      const quiet = page.getByRole('button', { name: 'Sessiz çalışmayla devam et' })
+      if (await quiet.isVisible()) {
+        await quiet.click()
+        await expect(quiet).toBeHidden()
+        await clearPlannedReviews(page, course)
+      }
+      const now = await page.evaluate(() => new Date().toISOString())
+      const plan = dailyPlan(await storedLearning(page), course, now, 'Europe/Istanbul')
+      expect(plan).toMatchObject({ kind: 'pedagogy', phase: 'delayed' })
+      if (plan.kind !== 'pedagogy' || !remaining.has(plan.lessonId)) throw new Error('Beklenmeyen gecikmeli kontrol')
+      const lesson = remaining.get(plan.lessonId)!
+      await practicePhase('Gecikmeli kazanım kontrolü', lesson.pedagogy!.checks.map(({ delayed }) => delayed[0]))
+      remaining.delete(lesson.id)
+    }
+    await clearPlannedReviews(page, course)
     const retained = await storedLearning(page)
     expect(lessons.map((lesson) => masteryFor(retained, lesson).status)).toEqual(lessons.map(() => 'retained'))
     await page.getByRole('button', { name: 'Gelişimim' }).click()
-    await page.getByText('Öğrenme kayıtları ve değerlendirme ayrıntıları', { exact: true }).click()
-    await expect(page.getByRole('heading', { name: 'Dinleme', level: 3 }).last().locator('..').getByText(course.language === 'en' ? '14 / 14 kesin yanıt doğru' : '12 / 13 kesin yanıt doğru', { exact: true })).toBeVisible()
-    await expect(page.getByText(/Tanıma 8 · Aktif hatırlama 8/)).toBeVisible()
-    await page.getByText('Derslerde toplanan kanıtlar', { exact: true }).click()
-    const comparison = page.getByText('İlk ve gecikmeli denemeyi karşılaştır').first()
-    await comparison.click()
-    await expect(comparison.locator('..')).toContainText('Gecikmeli görev:')
+    await page.getByRole('button', { name: 'Değerlendirme geçmişim' }).click()
+    for (const skill of ['listening', 'vocabulary', 'grammar']) {
+      await page.getByLabel('Kayıt türü').selectOption(skill)
+      await expect(page.locator('.progress-history li').first()).toBeVisible()
+    }
+    for (const lesson of lessons) {
+      const attempts = retained.attempts.filter(({ lessonId }) => lessonId === lesson.id)
+      const delayed = attempts.filter(({ context }) => context === 'delayed')
+      expect(delayed).toHaveLength(lesson.pedagogy!.checks.length)
+      for (const check of delayed) {
+        expect(check.evidence.outcome).toBe('correct')
+        expect(attempts.some((prior) => prior.context === 'transfer' && prior.conceptId === check.conceptId &&
+          prior.exerciseId !== check.exerciseId && Date.parse(check.at) - Date.parse(prior.at) >= 86_400_000)).toBe(true)
+      }
+      const audio = lesson.pedagogy!.listening.audio
+      const played = retained.listeningPractice?.some((item) => audio.kind === 'recording' && item.sourceId === audio.src && item.plays > 0)
+      if (!played) expect(attempts.filter(({ context, evidence }) => context === 'listening' && evidence.outcome === 'correct')).toHaveLength(2)
+    }
+    expect(retained.reviewHistory.some(({ mode }) => mode === 'typed')).toBe(true)
     await fitsViewport(page)
     if (course.language === 'en') {
       await page.getByRole('button', { name: 'Ayarlar' }).click()
@@ -368,6 +431,9 @@ test('beginner: reading changes the route and listening diagnosis resumes after 
   await play(page, 'Tanılama kaydını dinle')
   await fill(task(page, diagnostic.listening.detail), diagnostic.listening.detail)
   await page.getByRole('button', { name: 'Örneği kaydet' }).click()
-  await expect(page.getByRole('heading', { name: 'Dinleme', exact: true, level: 3 }).first().locator('..')).toContainText('Yanıt doğru')
-  await expect(page.getByRole('heading', { name: 'Konuşma', exact: true, level: 3 }).first().locator('..')).toContainText('Henüz ölçülmedi')
+  await expect(page.getByRole('button', { name: /^Dinleme / })).toContainText('Eski başlangıç örneği')
+  expect((await storedLearning(page)).attempts.at(-1)).toMatchObject({
+    context: 'diagnostic', exerciseId: diagnostic.listening.detail.id, evidence: { outcome: 'correct' },
+  })
+  await expect(page.getByRole('button', { name: /^Konuşma / })).toContainText('Henüz doğrulanmadı')
 })

@@ -69,3 +69,25 @@ test('measured target survives a legacy vocabulary draft and two extra activitie
   ])
   expect(saved.attempts.find(({ exerciseId }) => exerciseId === learning.use.id)?.evidence.outcome).toBe('review_required')
 })
+
+test('daily alternatives count towards an unfinished measured target', async ({ page }) => {
+  const now = '2026-11-30T10:00:00.000Z'
+  const state = finishPlacement(initialState({
+    id: '20e64cd2-1d07-451a-adf3-0f828259c215', language: 'es', estimate: 'A1', target: 'A2',
+    minutes: 5, goals: ['general'], days: [1, 2, 3, 4, 5],
+  }), catalog.es, null, '2026-11-29T10:00:00.000Z')
+  const fixture = { ...state, activity: [{ id: 'initial-work', at: now, minutes: 5, elapsedSeconds: 37,
+    kind: 'lesson' as const, itemId: 'es.saludos' }] }
+  await page.clock.setFixedTime(new Date(now))
+  await page.goto('/')
+  await page.getByText('Önceden kaydedilmiş bir yedeğin var mı?').click()
+  await page.getByLabel('Yedek dosyası').setInputFiles({ name: 'partial.json', mimeType: 'application/json',
+    buffer: Buffer.from(exportBackup(fixture)) })
+  await page.getByRole('button', { name: 'Yedeği geri yükle' }).click()
+  await expect(page.getByRole('progressbar', { name: 'Ölçülen etkin süre hedefi' })).toHaveAttribute('value', '37')
+  await page.getByRole('button', { name: /^Serbest kelime pratiği/ }).click()
+  await expect(page.locator('.study-origin')).toHaveText('Bugünkü çalışma')
+  const draft = (await storedLearning(page)).studyDrafts?.at(-1)
+  expect(draft?.task.kind).toBe('vocabulary')
+  expect(draft?.extraDay).toBeUndefined()
+})

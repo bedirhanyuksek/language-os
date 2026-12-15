@@ -947,7 +947,6 @@ export function App() {
         </details>}
         <Dashboard state={state} course={course} program={program} start={() => start()} choose={start}
           continueLearning={(task) => start(task, program.targetReached || program.stopped ? true : 'target')}
-          startExtra={(task) => start(task, true)}
           onStop={() => void changeDay('stopped')}
           onQuiet={shownPlan?.kind === 'speaking' ? () => void changeDay('quiet') : undefined}
           onDefer={shownPlan?.kind === 'speaking' ? () => void changeDay('speaking') : (shownPlan?.kind === 'listening-practice' || shownPlan?.kind === 'pedagogy' && shownPlan.phase === 'listening' &&

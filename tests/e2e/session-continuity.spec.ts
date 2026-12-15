@@ -1,4 +1,4 @@
-import { teachVocabulary, clearPlannedReviews, reviewPlannedBatch } from './teaching'
+import { showLessonExamples, completeDailyListening, teachVocabulary, clearPlannedReviews, reviewPlannedBatch } from './teaching'
 import { expect, test, type Page } from '@playwright/test'
 import { catalog } from './catalog-fixture'
 import { restoreLegacy } from './legacy-profile'
@@ -61,10 +61,16 @@ async function saved(page: Page) {
 
 async function toPlan(page: Page) {
   await page.getByRole('button', { name: 'Günlük plana dön' }).click()
+  await completeDailyListening(page)
 }
 
 async function openExamples(page: Page, lesson: Course['unit']['lessons'][number]) {
+  await expect(page.locator('.plan-cover')).toBeVisible()
+  if (await page.getByRole('button', { name: 'Dinlemeyi aç' }).isVisible()) {
+    await page.getByRole('button', { name: 'Bugünlük ertele ve sessiz çalışmaya dön' }).click()
+  }
   await page.getByRole('button', { name: 'Derse başla' }).click()
+  await showLessonExamples(page)
   await page.screenshot({ path: test.info().outputPath(`grammar-${lesson.id}.png`), fullPage: true })
   for (const [index, item] of lesson.teaching!.models.entries()) {
     await expect(page.getByText(item.phrase, { exact: true }).first()).toBeVisible()
@@ -84,8 +90,8 @@ async function onboard(page: Page, course: Course, target: string, minutes: stri
     await page.getByRole('button', { name: 'Bilmiyorum', exact: true }).click()
   }
   expect((await stored(page)).placementAt).toBeTruthy()
-  await expect(page.getByRole('heading', { name: 'Gelişimim', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Günlük planı aç', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Tarama tamamlandı', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Bugün', exact: true }).click()
 }
 
 async function submitPractice(page: Page) {
@@ -97,22 +103,31 @@ async function playAudio(page: Page, label: string) {
   await expect(player).toHaveAttribute('aria-label', label)
   await player.evaluate(async (element) => {
     const audio = element as HTMLAudioElement
-    audio.muted = true
     audio.playbackRate = 4
     await audio.play()
+    await new Promise<void>((resolve) => audio.addEventListener('ended', () => resolve(), { once: true }))
   })
-  await expect(player).toHaveJSProperty('ended', true)
 }
 
-async function solvePhase(page: Page, course: Course, phase: 'transfer' | 'reading' | 'listening' | 'delayed', now = firstDay) {
+async function solvePhase(page: Page, course: Course, phase: 'transfer' | 'reading' | 'listening' | 'delayed' | 'revision', now = firstDay) {
   await clearPlannedReviews(page, course)
   const state = await stored(page)
   const proposal = dailyPlan(state, course, now, zone)
-  expect(proposal).toMatchObject({ kind: 'pedagogy', phase })
-  if (proposal.kind !== 'pedagogy') throw new Error('Beklenen öğrenme aşaması açılmadı.')
-  const lesson = course.unit.lessons.find(({ id }) => id === proposal.lessonId)!
-  await page.getByRole('button', { name: 'Çalışmayı aç' }).click()
-  const items = phaseTasks(state, lesson, phase, now, proposal.vocabularyCardIds)
+  const lessonId = state.attempts.slice().reverse().find((attempt) => attempt.context === 'lesson' && attempt.evidence.outcome === 'review_required')?.lessonId
+  const lesson = course.unit.lessons.find(({ id }) => id === lessonId)!
+  if (proposal.kind === 'pedagogy' && proposal.phase === phase && proposal.lessonId === lesson.id) {
+    await page.getByRole('button', { name: 'Çalışmayı aç' }).click()
+  } else {
+    // The adaptive plan can move on before the learner chooses to finish a topic.
+    await page.getByRole('button', { name: 'Çalışma Merkezi', exact: true }).click()
+    await page.getByRole('button', { name: 'Konu bul' }).click()
+    await page.getByRole('combobox', { name: 'Seviye', exact: true }).selectOption(lesson.objective.level)
+    await page.getByLabel('Konu ara').fill(lesson.title)
+    const title = { revision: 'Yazını gözden geçir', transfer: 'Yeni bir örnek dene', reading: 'Okuma', listening: 'Dinleme', delayed: 'Öğrendiklerini hatırla' }[phase]
+    await page.locator('.center-topic').getByText(title, { exact: true }).click({ timeout: 4000 })
+    await page.getByRole('button', { name: 'Başla', exact: true }).click()
+  }
+  const items = phaseTasks(state, lesson, phase, now)
   for (const [index, { exercise }] of items.entries()) {
     if (phase === 'listening') await playAudio(page, index === 0 ? 'Kaydı dinle' : 'Tekrar dinle')
     await fill(page, exercise)
@@ -130,7 +145,7 @@ test('Russian A1 at fifteen minutes resumes Kiril repair offline and proceeds to
   await onboard(page, course, 'A1', '15')
   await openExamples(page, kiril)
   const guided = lessonTasks(await stored(page), kiril)
-  for (const [index, { exercise }] of guided.entries()) await fill(page, exercise, index === 0 ? 'xxx' : answer(exercise))
+  for (const [index, { exercise }] of guided.entries()) await fill(page, exercise, index === 0 ? 'кофе' : answer(exercise))
   await submitPractice(page)
   await toPlan(page)
   await page.getByText('Neden bu çalışma?', { exact: true }).click()
@@ -175,13 +190,7 @@ test('Russian A1 at fifteen minutes resumes Kiril repair offline and proceeds to
     [detail.id, 'correct', 2],
   ])
   await reviewPlannedBatch(page, course, third)
-  const state = await stored(page)
-  const plan = dailyPlan(state, course, third, zone)
-  if (plan.kind === 'pedagogy' && plan.phase === 'revision') {
-    await page.getByRole('button', { name: 'Çalışmayı aç' }).click()
-    await submitPractice(page)
-    await toPlan(page)
-  }
+  await solvePhase(page, course, 'revision', third)
   const fourth = '2026-11-17T10:03:00.000Z'
   await page.clock.setFixedTime(new Date(fourth))
   await page.reload()
@@ -194,6 +203,7 @@ test('Russian A1 at fifteen minutes resumes Kiril repair offline and proceeds to
   const introduction = course.unit.lessons.find(({ id }) => id === 'ru.intro')!
   await expect(page.getByRole('heading', { name: introduction.title, exact: true })).toBeVisible()
   await page.getByRole('button', { name: 'Derse başla' }).click()
+  await showLessonExamples(page)
   await expect(page.getByText(introduction.teaching!.models[0].phrase, { exact: true }).first()).toBeVisible()
 })
 
@@ -216,6 +226,7 @@ test('English B1 at thirty minutes saves a retry once, teaches words, and record
   await fill(page, retry)
   await saved(page)
 
+  const priorActivities = (await stored(page)).activity.filter(({ itemId }) => itemId === lesson.id).length
   const other = await context.newPage()
   await other.clock.setFixedTime(new Date(firstDay))
   await other.goto('/')
@@ -233,7 +244,7 @@ test('English B1 at thirty minutes saves a retry once, teaches words, and record
   await expect.poll(async () => {
     const state = await stored(page)
     return state.activity.filter(({ itemId }) => itemId === lesson.id).length
-  }).toBe(2)
+  }).toBe(priorActivities + 1)
   await expect.poll(async () => Number(await page.getByRole('button', { name: 'Günlük plana dön' }).isVisible()) +
     Number(await other.getByRole('button', { name: 'Günlük plana dön' }).isVisible())).toBe(1)
   const winner = await page.getByRole('button', { name: 'Günlük plana dön' }).isVisible() ? page : other
@@ -265,8 +276,9 @@ test('English B1 at thirty minutes saves a retry once, teaches words, and record
   await solvePhase(winner, course, 'delayed', nextDay)
   await winner.getByRole('button', { name: 'Gelişimim', exact: true }).click()
   await winner.screenshot({ path: test.info().outputPath('skill-profile.png'), fullPage: true })
-  await winner.getByText('Derslerde toplanan kanıtlar', { exact: true }).click()
-  await expect(winner.getByText(/İlk ve gecikmeli denemeyi karşılaştır/).first()).toBeVisible()
+  await expect(winner.locator('.skill-grid button')).toHaveCount(6)
+  await winner.getByRole('button', { name: 'Değerlendirme geçmişim' }).click()
+  await expect(winner.getByLabel('Kayıt türü')).toBeVisible()
   const state = await stored(winner)
   expect(state.reviewHistory.some(({ mode, at }) => mode === 'typed' && at === nextDay)).toBe(true)
   expect(state.attempts.find(({ context }) => context === 'delayed')?.study?.sessionId).toBeTruthy()

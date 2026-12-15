@@ -18,7 +18,7 @@ async function openRecall(page: Page, language: 'es' | 'ru') {
       ? exercise.accepted[0] : exercise.accepted]))
   const state = {
     ...finishPlacement(initialState(profile), course, answers, at),
-    reviews: [{ cardId: card.id, step: 0, dueAt: at, introducedAt: at }],
+    reviews: [{ cardId: card.id, step: 0, dueAt: at, introducedAt: '2026-11-20T10:00:00.000Z' }],
   }
   await page.clock.setFixedTime(new Date(at))
   await page.goto('/')

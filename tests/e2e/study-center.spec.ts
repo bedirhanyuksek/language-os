@@ -76,7 +76,7 @@ test('starts extra vocabulary before the daily target, resumes and shows separat
   await expect(page.locator('.plan-budget')).toContainText('Henüz ölçülmedi / 5 dk')
 })
 
-test('completed target keeps continuation and center filters lead to an actual grammar lesson', async ({ page }) => {
+test('legacy estimated minutes keep continuation and center filters lead to an actual grammar lesson', async ({ page }) => {
   await openWithBackup(page, 5)
   await expect(page.getByRole('button', { name: '5 dakikalık hedefime devam et' })).toBeVisible()
   await center(page)
@@ -106,6 +106,7 @@ test('completed target keeps continuation and center filters lead to an actual g
   await page.getByRole('radio', { name: '5 dk', exact: true }).check()
   await page.getByRole('button', { name: 'Başla', exact: true }).click()
   await expect(page.getByText('Ek çalışma', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Örneklerle başla' }).click()
   await page.getByRole('button', { name: 'Sonraki örnek' }).click()
   await page.getByRole('button', { name: 'Rehberli pratiğe geç' }).click()
   await page.locator('fieldset[id="es.saludos.form.1.guided.1"]').getByRole('textbox').fill('Buenos')
@@ -119,7 +120,8 @@ test('completed target keeps continuation and center filters lead to an actual g
   await page.getByRole('button', { name: /^(Alıştırma yap|Kelimeleri öğren)/ }).click()
   await expect(page.getByRole('radio', { name: '5 dk', exact: true })).toBeChecked()
   await page.getByRole('button', { name: 'Bugün', exact: true }).click()
-  await expect(page.getByRole('heading', { name: 'Günlük plan tamamlandı' })).toBeVisible()
+  await expect(page.getByRole('button', { name: '5 dakikalık hedefime devam et' })).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: 'Ölçülen etkin süre hedefi' })).toHaveAttribute('value', '0')
   const saved = await storedLearning(page)
   expect(saved.activity.at(-1)).toMatchObject({ itemId: 'es.saludos', extraOrigin: 'center' })
   expect(saved.attempts.filter(({ lessonId }) => lessonId === 'es.saludos')).toHaveLength(2)
